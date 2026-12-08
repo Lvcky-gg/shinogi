@@ -5,7 +5,7 @@ A dark, single-page study app for Japanese swords (nihontō).
 - **Kantei**:
   - Enter measurements (nagasa, sori, motohaba, sakihaba, kasane) and pick what you see in the sugata, jigane, hamon, bōshi, nakago and mei.
   - An animated blade redraws to match.
-  - A kantei sheet reasons through period, tradition and school, and ranks 470 smiths across 78 schools.
+  - A kantei sheet reasons through period, tradition and school, and ranks 495 smiths across 78 schools.
 - **Practice**: nyūsatsu-style guessing, graded atari / dōzen.
 - **Smiths & schools**: full school write-ups, smith notes, and dealer and auction search links.
 - **Lineage**:

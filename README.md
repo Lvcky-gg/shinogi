@@ -1,0 +1,21 @@
+# Shinogi — Nihonto Atlas 鎬
+
+A dark, single-page study app for Japanese swords (nihontō).
+
+- **Kantei**:
+  - Enter measurements (nagasa, sori, motohaba, sakihaba, kasane) and pick what you see in the sugata, jigane, hamon, bōshi, nakago and mei.
+  - An animated blade redraws to match.
+  - A kantei sheet reasons through period, tradition and school, and ranks 324 smiths across 75 schools.
+- **Practice**: nyūsatsu-style guessing, graded atari / dōzen.
+- **Smiths & schools**: full school write-ups, smith notes, and dealer and auction search links.
+- **Lineage**:
+  - A teacher–student tree centred on any smith.
+  - A timeline map of family lines and stylistic influences.
+- **Market ledger and library tracker**: kept in your browser (localStorage).
+- **Reference**: periods, the Gokaden, a nengō converter, a mei reader, provinces, papers, care, a glossary, and study resources, including [Grey Doffin](https://japaneseswordbooksandtsuba.com).
+
+Plain HTML. No build step. `index.html` loads `data/*.json`.
+
+Run it locally with `python3 -m http.server` and open http://localhost:8000. Opening the file directly will not load the data.
+
+> The smith, school and lineage data was compiled from general knowledge. Many attributions are traditional and debated. Check them against Fujishiro, Sesko, the Jūyō Zufu and NBTHK papers before relying on them.

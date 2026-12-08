@@ -1113,10 +1113,14 @@ function bkApply(d){
   market.forEach(m=>{if(ALIAS[m.smithId])m.smithId=ALIAS[m.smithId];saveMarket(m)});Object.keys(lib).forEach(id=>saveLib(id,custom.find(c=>c.id===id)));
   syncMeas();update();renderMarket();renderLib();renderPst();
 }
-function bkExport(){
-  const d=bkSnap(),n=(d['shinogi.market']||[]).length,stamp=new Date().toISOString().slice(0,10);
-  const blob=new Blob([JSON.stringify({app:'shinogi',v:1,saved:new Date().toISOString(),data:d},null,1)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`shinogi-backup-${stamp}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+/* inside Claude the page cannot download by itself, so it asks the host to save the file; elsewhere a plain download */
+let dlP=null;const dlApi=()=>dlP??=(window.claude?.use?window.claude.use('downloads').catch(()=>null):Promise.resolve(null));
+async function bkExport(){
+  const d=bkSnap(),n=(d['shinogi.market']||[]).length,stamp=new Date().toISOString().slice(0,10),filename=`shinogi-backup-${stamp}.json`;
+  const text=JSON.stringify({app:'shinogi',v:1,saved:new Date().toISOString(),data:d},null,1);
+  if(window.claude?.use){const api=await dlApi();if(!api){$('#bkmsg').textContent='Saving files is not available here.';return}
+    try{await api.save({filename,data:text})}catch{$('#bkmsg').textContent='The backup was not saved.';return}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
   $('#bkmsg').textContent=`Saved shinogi-backup-${stamp}.json: ${n} ledger entr${n===1?'y':'ies'}, ${Object.keys(d['shinogi.lib']||{}).length} tracked books, ${(d['shinogi.prac']||{}).n||0} practice votes.`;
 }
 async function bkImport(f){
@@ -1218,7 +1222,7 @@ function bind(){
   $('#pdiff').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pd=+b.dataset.d;[...$('#pdiff').children].forEach(x=>x.setAttribute('aria-pressed',x===b));pq&&!pq.done?showQ():newQ()});
   ['#nq','#ny'].forEach(id=>$(id).addEventListener('input',nengo));$('#mei').addEventListener('input',meiRead);$('#pq').addEventListener('input',renderProv);$('#gq').addEventListener('input',renderGloss);
   window.addEventListener('hashchange',route);
-  $('#bkexp').onclick=bkExport;$('#bkimp').onclick=()=>$('#bkfile').click();$('#bkfile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)bkImport(f)};
+  $('#bkexp').onclick=bkExport;dlApi();$('#bkimp').onclick=()=>$('#bkfile').click();$('#bkfile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)bkImport(f)};
 }
 const VIEWS=['kantei','practice','smiths','lineage','market','library','reference'];
 function route(){

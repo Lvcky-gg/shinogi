@@ -28,6 +28,11 @@ for a, b, k in L['edges']:
     if a == b: err.append(f'self edge {a}')
 pairs = collections.Counter(frozenset(e[:2]) for e in L['edges'])
 err += [f'duplicate edge {set(p)}' for p, v in pairs.items() if v > 1]
+try: A = json.load(open('data/aliases.json'))
+except FileNotFoundError: A = {}
+for o, n in A.items():
+    if n not in ids: err.append(f'alias {o} -> unknown smith {n}')
+    if o in ids: err.append(f'alias {o} is still a smith id')
 names = collections.defaultdict(list)
 for r in S: names[(r[1], r[3])].append(r[0])
 warn += [f'same name and school: {v}' for v in names.values() if len(v) > 1]

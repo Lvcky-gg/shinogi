@@ -6,13 +6,14 @@ A dark, single-page study app for Japanese swords (nihontō).
   - Enter measurements (nagasa, sori, motohaba, sakihaba, kasane) and pick what you see in the sugata, jigane, hamon, bōshi, nakago and mei.
   - An animated blade redraws to match.
   - A kantei sheet reasons through period, tradition and school, and ranks 490 smiths across 78 schools.
-- **Practice**: nyūsatsu-style guessing, graded atari / dōzen.
+- **Practice**: nyūsatsu-style guessing, graded atari / dōzen. Narrow it to one tradition or period; blades you miss come back for review.
 - **Smiths & schools**: full school write-ups, smith notes, and dealer and auction search links.
 - **Lineage**:
   - A teacher–student tree centred on any smith.
   - A timeline map of family lines and stylistic influences.
 - **Market ledger and library tracker**: kept in your browser (localStorage); back up and restore them from Reference → Your data.
-- **Links**: `#smith/<id>` and `#school/<id>` open a smith or school directly.
+- **Links**: `#smith/<id>` and `#school/<id>` open a smith or school directly. **Share** on the Kantei toolbar copies a link that reopens your picks and measurements.
+- **Keys**: `/` search, `1`–`7` sections, `N` next practice blade, `?` the full list.
 - **Reference**: periods, the Gokaden, a nengō converter, a mei reader, provinces, papers, care, a glossary, and study resources, including [Grey Doffin](https://japaneseswordbooksandtsuba.com).
 
 Plain HTML. No build step. `index.html` loads `data/*.json`.

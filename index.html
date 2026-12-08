@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shinogi Nihonto Atlas</title>
-<meta name="claude:search" content="A dark, lacquer-black nihonto study app. Pick sugata, blade type, measurements, jigane, hamon, bōshi, nakago and mei features and it draws them on an animated blade, writes a step-by-step kantei, ranks over 300 smiths and 75 schools, and suggests which features to check next. It also has kantei practice, school write-ups, a nengō date converter and mei kanji reader, a market ledger with dealer search links, and a library tracker of major and rare Japanese sword books.">
+<meta name="claude:search" content="A dark, lacquer-black nihonto study app. Pick sugata, blade type, measurements, jigane, hamon, bōshi, nakago and mei features and it draws them on an animated blade, writes a step-by-step kantei, ranks over 450 smiths and 78 schools, and suggests which features to check next. It also has kantei practice, school write-ups, a nengō date converter and mei kanji reader, a market ledger with dealer search links, and a library tracker of major and rare Japanese sword books.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -17,6 +17,8 @@
 :root{color-scheme:dark;--bg:#0a0908;--bg2:#121010;--panel:#171413;--line:#2b2624;--line2:#3a3330;--ink:#eee8e1;--mute:#a39990;--dim:#7a7069;--shu:#d23a2c;--shu2:#8f2219;--steel:#c9d0d6}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+/* no visible scrollbars anywhere; areas still scroll by wheel, trackpad, touch, keys and (lineage) drag */
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none;width:0;height:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Shippori Mincho B1",Georgia,serif;font-weight:700;letter-spacing:-.01em;line-height:1.1;margin:0}
@@ -50,7 +52,7 @@ nav a[aria-current=page]{color:var(--ink);background:var(--panel);box-shadow:ins
 .grp>summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;min-height:44px}
 .grp>summary::-webkit-details-marker{display:none}
 .grp>summary h3{font-size:18px}
-.grp>summary small{font-size:13px;color:var(--dim)}
+.grp>summary small{font-size:13px;color:var(--dim);margin-left:auto}
 .grp>summary small b{color:var(--shu);font-weight:500}
 .chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 14px}
 .chip{min-height:36px;padding:6px 11px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--mute);font-size:14px;line-height:1.2;transition:background .15s,color .15s,border-color .15s}
@@ -67,7 +69,21 @@ nav a[aria-current=page]{color:var(--ink);background:var(--panel);box-shadow:ins
 .btn.pri{background:var(--shu);border-color:var(--shu);color:#fff}
 .btn.sm{min-height:36px;padding:4px 12px;font-size:14px}
 .inp{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--bg2);font-size:16px;color:var(--ink)}
-.sheet{position:sticky;top:70px;max-height:calc(100vh - 86px);overflow:auto;scrollbar-width:thin}
+.sheet{position:sticky;top:70px;max-height:calc(100vh - 86px);overflow:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sec2{border-top:1px solid var(--line)}
+.sec2>summary{list-style:none;cursor:pointer;padding:12px 20px;min-height:44px;display:flex;align-items:center;justify-content:space-between}
+.sec2>summary::-webkit-details-marker{display:none}
+.sec2>summary h4{margin:0;font-size:13.5px;color:var(--mute);font-weight:500}
+.sec2>summary::after,.grp>summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--dim);border-bottom:1.5px solid var(--dim);transform:rotate(45deg);transition:transform .2s;flex:none;align-self:center}
+.sec2[open]>summary::after,.grp[open]>summary::after{transform:rotate(-135deg)}
+.ginfo{margin:-4px 16px 14px;padding:8px 12px;border-left:2px solid var(--shu);background:var(--bg2);border-radius:0 8px 8px 0;font-size:14px;color:#d9d1c9}
+.ginfo b{color:var(--ink);font-weight:500}
+.excl{color:var(--dim);font-size:12.5px}
+.warnline{color:#ffb3aa}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);z-index:60;display:flex;gap:14px;align-items:center;padding:10px 12px 10px 18px;border-radius:12px;background:#231e1c;border:1px solid var(--line2);box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .25s;max-width:min(560px,92vw)}
+.toast.on{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
 .verdict{padding:18px 20px 14px;border-bottom:1px solid var(--line)}
 .verdict .lab{font-size:14px;color:var(--mute)}
 .verdict h2{font-size:clamp(30px,3.4vw,44px);margin:4px 0 2px}
@@ -180,7 +196,8 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
 .loading i{display:block;height:3px;background:var(--line);margin-top:10px;border-radius:2px;overflow:hidden}
 .loading i b{display:block;height:100%;width:0;background:var(--shu);transition:width .2s}
 .lwrap{overflow:auto;border-radius:14px;background:radial-gradient(120% 90% at 50% 0%,#1c1816,#0c0a09);border:1px solid var(--line);max-height:78vh;overscroll-behavior:contain}
-.lwrap svg{display:block}
+.lwrap svg{display:block;user-select:none;-webkit-user-select:none}
+.lwrap{cursor:grab}.lwrap.dragging{cursor:grabbing}.lwrap.dragging .lnode,.lwrap.dragging .mdot{cursor:grabbing}
 .lnode{cursor:pointer;transition:transform .6s cubic-bezier(.6,0,.2,1),opacity .4s}
 .lnode rect{fill:#1d1918;stroke:var(--line2)}
 .lnode:hover rect{stroke:var(--dim)}
@@ -242,13 +259,14 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
         <div id="picker"></div>
       </div>
     </div>
-    <aside class="sheet panel" aria-live="polite">
+    <aside class="sheet panel" aria-label="Kantei sheet">
       <div class="verdict" id="verdict"></div>
-      <div class="sec"><h4>Reasoning</h4><ul class="chain" id="chain"></ul></div>
-      <div class="sec"><h4>Period probability</h4><div class="era" id="era"></div><div class="eralab" id="eralab"></div></div>
-      <div class="sec"><h4>Tradition lean</h4><div class="dens" id="dens"></div></div>
-      <div class="sec" id="nextsec"><h4>Check next to separate the leaders</h4><ul class="next" id="next"></ul></div>
+      <div class="sr" role="status" aria-live="polite" id="status"></div>
+      <div class="sec" style="padding-bottom:0"><h4>Ranking <span class="note" style="font-weight:400">· fit to your picks, best first</span></h4></div>
       <ol class="cands" id="cands"></ol>
+      <div class="sec" id="nextsec" style="border-top:1px solid var(--line)"><h4>Check next to separate the leaders</h4><ul class="next" id="next"></ul></div>
+      <details class="sec2" data-sec="why" open><summary><h4>Reasoning</h4></summary><div class="sec" style="border:0;padding-top:0"><ul class="chain" id="chain"></ul></div></details>
+      <details class="sec2" data-sec="era" open><summary><h4>Period and tradition</h4></summary><div class="sec" style="border:0;padding-top:0"><div class="era" id="era"></div><div class="eralab" id="eralab"></div><h4 style="margin:14px 0 8px;font-size:13.5px;color:var(--mute);font-weight:500">Tradition lean</h4><div class="dens" id="dens"></div></div></details>
     </aside>
   </div></div>
 </section>
@@ -275,7 +293,7 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
 </div></div></section>
 
 <section id="v-lineage" class="view"><div class="band"><div class="wrap">
-  <div class="hd"><div><h1>Lineage</h1><p id="lintro">Who taught whom, family lines across generations, and the stylistic debts between schools. Click any smith to re-centre the tree on them.</p></div>
+  <div class="hd"><div><h1>Lineage</h1><p id="lintro">Who taught whom, family lines across generations, and the stylistic debts between schools. Click any smith to re-centre the tree on them; drag to move around the chart.</p></div>
   <div class="row"><div class="seg2" id="lmode"><button data-m="tree" aria-pressed="true">Tree</button><button data-m="map" aria-pressed="false">Timeline map</button></div><input class="inp" id="lsearch" list="smithlist" placeholder="Centre on a smith" aria-label="Centre the lineage on a smith"><label class="note" id="lonlyl" style="display:none;align-items:center;gap:6px;min-height:44px"><input type="checkbox" id="lonly" checked> Only smiths with known links</label></div></div>
   <div id="lhead"></div>
   <div class="lgd" id="lgd"></div>
@@ -347,7 +365,8 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
 </div></div></section>
 </main>
 
-<dialog id="dlg"><div class="dh"><div><div class="jp" id="djp"></div><h2 id="dtitle"></h2><div class="note" id="dsub"></div></div><button class="btn" id="dclose">Close</button></div><div id="dbody"></div></dialog>
+<dialog id="dlg"><div class="dh"><div><div class="jp" id="djp"></div><h2 id="dtitle"></h2><div class="note" id="dsub"></div></div><span class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn sm" id="dback" hidden>← Back</button><button class="btn" id="dclose">Close</button></span></div><div id="dbody"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastt"></span><button class="btn sm" id="toastu">Undo</button></div>
 
 <script>
 {
@@ -355,6 +374,16 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* fold: lower-case and strip macrons/accents so "soshu" finds "Sōshū" */
+const fold=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+let toastT=null,toastUndo=null;
+function toast(msg,undo){
+  $('#toastt').textContent=msg;toastUndo=undo||null;$('#toastu').hidden=!undo;$('#toast').classList.add('on');
+  clearTimeout(toastT);toastT=setTimeout(()=>{$('#toast').classList.remove('on');toastUndo=null},7000);
+}
+/* remember which control had focus so a re-render can put it back */
+function focusKey(){const a=document.activeElement;if(!a||!a.dataset)return null;for(const k of ['c','id','add'])if(a.dataset[k]!=null)return {k,v:a.dataset[k]};return null}
+function refocus(f){if(!f)return;let el=document.querySelector(`[data-${f.k}="${CSS.escape(f.v)}"]`);if(!el&&f.k==='add')el=document.querySelector(`#picker [data-c="${CSS.escape(f.v)}"]`)||$('#next button');el?.focus({preventScroll:true})}
 const DEN={Yamashiro:'山城伝',Yamato:'大和伝',Bizen:'備前伝',Soshu:'相州伝',Mino:'美濃伝',Wakimono:'脇物'};
 const DENS=Object.keys(DEN);
 let FEAT={},GROUPS=[],SCH={},SCHOOLS=[],S=[],BY={},BOOKS=[],REF={},PER={},PERK=[];
@@ -478,6 +507,7 @@ function summary(r){
   if(bladeType()==='t_tanto'&&all.includes('z_shinogi'))warn.push('Shinogi-zukuri tantō are uncommon: often late Muromachi, shinshintō, or a cut-down blade.');
   if(+meas.nagasa>=60.6&&all.includes('s_hira')&&!all.includes('s_nanboku'))warn.push('A long hira-zukuri blade points to a Nanbokuchō ōdachi-style piece or a shinshintō copy.');
   if(bladeType()==='long'&&all.includes('s_uchizori'))warn.push('Uchizori belongs to tantō; check the measurements.');
+  if(typeConflict())warn.push(typeConflict());
   if(a.anti.length)warn.push(`${a.s.name} normally contradicts: ${a.anti.map(c=>FEAT[c].n).join(', ')}.`);
   return {h:a.s.name,jp:a.s.jp,
     p:`Reads as ${PER[eTop[0][0]].n}${eTop[1][1]>eTop[0][1]*.7?' (or '+PER[eTop[1][0]].n+')':''}, ${dTop[0][0]}-den${nie&&!nioi?' with nie-based hataraki':nioi&&!nie?' in nioi':''}. Atari: ${a.s.name} of ${a.s.school}, ${a.s.prov} (${conf}). ${same.length?'Dōzen for '+same.map(x=>x.s.name).join(', ')+'. ':'Dōzen for any '+a.s.school+' smith. '}Next: ${r.slice(1,4).map(x=>x.s.name).join(', ')}.`,warn};
@@ -485,12 +515,29 @@ function summary(r){
 
 /* ---------- picker ---------- */
 let openG=new Set(store.get('shinogi.openg',['Type & length','Sugata & period','Jigane & hada','Hamon','Hataraki','Bōshi']));
+/* groups where only one answer can be true: picking one replaces the other */
+const EXCL=new Set(['Form','Type & length','Kissaki','Mune','Nakagojiri']);
+/* within the Nakago group only the outline and the length are exclusive (ō-suriage combines with either) */
+const EXCLSETS=[['g_kijimomo','g_furisode','g_futsu','n_tanago','n_funagata'],['g_long','g_short']];
+let infoC=null;
+const infoHTML=c=>`<b>${esc(FEAT[c].n)}</b> · ${esc(FEAT[c].d)}`;
+function typeOfChip(){if(sel.has('t_tanto'))return 't_tanto';if(sel.has('t_wakizashi')||sel.has('t_kodachi'))return 't_wakizashi';if(['t_tachi','t_katana','t_odachi'].some(c=>sel.has(c)))return 'long';return null}
+function typeConflict(){const c=typeOfChip();if(!c||blank(meas.nagasa))return '';const m=bladeType();if(c===m)return '';const N={t_tanto:'tantō',t_wakizashi:'wakizashi',long:'long sword'};return `Nagasa ${+meas.nagasa} cm makes this a ${N[m]}, so the ${N[c]} type chip is ignored. Clear the nagasa or the chip.`}
 function renderPicker(){
   const d=derived();
-  $('#picker').innerHTML=GROUPS.map(g=>{const n=g.items.filter(i=>sel.has(i[0])).length,nd=g.items.filter(i=>d.has(i[0])).length;
-    return `<details class="grp" data-g="${g.g}" ${openG.has(g.g)?'open':''}><summary><h3>${g.g}</h3><small>${g.jp}${n?` · <b>${n}</b>`:''}${nd?` · ${nd} from size`:''}</small></summary><div class="chips">${g.items.map(i=>`<button class="chip${d.has(i[0])?' der':''}" data-c="${i[0]}" aria-pressed="${sel.has(i[0])}" title="${esc(i[2])}${d.has(i[0])?' (from '+esc(d.get(i[0]))+')':''}">${i[1]}</button>`).join('')}</div></details>`}).join('');
+  $('#picker').innerHTML=GROUPS.map(g=>{const n=g.items.filter(i=>sel.has(i[0])).length,nd=g.items.filter(i=>d.has(i[0])).length,inf=infoC&&g.items.some(i=>i[0]===infoC);
+    return `<details class="grp" data-g="${g.g}" ${openG.has(g.g)?'open':''}><summary><h3>${g.g}</h3><small>${EXCL.has(g.g)?'<span class="excl">pick one · </span>':''}${g.jp}${n?` · <b>${n}</b>`:''}${nd?` · ${nd} from size`:''}</small></summary><div class="chips">${g.items.map(i=>`<button class="chip${d.has(i[0])?' der':''}" data-c="${i[0]}" aria-pressed="${sel.has(i[0])}" aria-describedby="gi-${g.items[0][0]}" title="${esc(i[2])}${d.has(i[0])?' (from '+esc(d.get(i[0]))+')':''}">${i[1]}</button>`).join('')}</div><p class="ginfo" id="gi-${g.items[0][0]}" ${inf?'':'hidden'}>${inf?infoHTML(infoC):''}</p></details>`}).join('');
   $('#nsel').textContent=sel.size?sel.size+' feature'+(sel.size>1?'s':'')+' chosen':'';
-  $('#dernote').innerHTML=d.size?'From measurements: '+[...d].map(([c,w])=>`<b style="color:var(--steel);font-weight:500">${FEAT[c].n}</b> <span class="note">(${esc(w)})</span>`).join(', '):'Leave blank if unknown. Measurements set the blade type, period fit and proportions, and the drawing is made to scale.';
+  const tc=typeConflict();
+  $('#dernote').innerHTML=(tc?`<div class="warnline">${esc(tc)}</div>`:'')+(d.size?'From measurements: '+[...d].map(([c,w])=>`<b style="color:var(--steel);font-weight:500">${FEAT[c].n}</b> <span class="note">(${esc(w)})</span>`).join(', '):'Leave blank if unknown. Measurements set the blade type, period fit and proportions, and the drawing is made to scale.');
+}
+function showInfo(chip){const c=chip.dataset.c,p=chip.closest('details')?.querySelector('.ginfo');if(!p||!FEAT[c])return;infoC=c;p.innerHTML=infoHTML(c);p.hidden=false}
+function toggleFeat(c){
+  if(sel.has(c)){sel.delete(c);return}
+  const g=GROUPS.find(g=>g.items.some(i=>i[0]===c));
+  if(g&&EXCL.has(g.g))g.items.forEach(i=>sel.delete(i[0]));
+  EXCLSETS.forEach(set=>{if(set.includes(c))set.forEach(x=>sel.delete(x))});
+  sel.add(c);
 }
 function save(){store.set('shinogi.sel',[...sel]);store.set('shinogi.meas',meas)}
 
@@ -519,8 +566,10 @@ function smithDetail(x){
 
 /* ---------- results ---------- */
 function update(){
+  const fk=focusKey();
   renderPicker();save();
   const r=score();last=r;const sm=summary(r);
+  $('#status').textContent=r.length?`Top call ${r[0].s.name}, ${Math.round(r[0].sc*100)}% fit. ${r[1]?'Next '+r[1].s.name+'.':''}`:'';
   $('#verdict').innerHTML=`<div class="lab">${r.length?'Kantei · atari':'Kantei'}</div><h2>${esc(sm.h)}</h2>${sm.jp?`<div class="jp">${esc(sm.jp)}</div>`:''}<p>${esc(sm.p)}</p>${sm.warn.map(w=>`<p class="note">${esc(w)}</p>`).join('')}`;
   $('#chain').innerHTML=chain().map(([g,t])=>`<li><span>${g}</span><span>${t}</span></li>`).join('')||'<li><span></span><span class="note">Nothing chosen yet.</span></li>';
   const ed=r.length?eraDist(r):{},mx=Math.max(.001,...Object.values(ed));const eTop=r.length?Object.entries(ed).sort((a,b)=>b[1]-a[1])[0][0]:'';
@@ -532,6 +581,7 @@ function update(){
   $('#next').innerHTML=dis.map(x=>`<li><button data-add="${x.c}">+ ${FEAT[x.c].n}</button><span class="note">favours ${esc(x.fav.slice(0,3).join(', '))}; against ${esc(x.neg.slice(0,3).join(', '))}</span></li>`).join('');
   $('#cands').innerHTML=r.length?r.slice(0,12).map((x,i)=>`<li class="cand"><button data-id="${x.s.id}" aria-expanded="${open===x.s.id}"><span class="rk">${i+1}</span><span class="cn"><b>${esc(x.s.name)}</b> <span>${esc(x.s.jp)}</span><small>${esc(x.s.school)} · ${esc(x.s.prov)} · ${esc(x.s.yrs)}</small></span><span class="pct">${Math.round(x.sc*100)}%<div class="bar"><i style="width:${Math.round(x.sc*100)}%"></i></div></span></button>${open===x.s.id?`<div class="detail">${smithDetail(x)}</div>`:''}</li>`).join(''):`<li class="empty">Nothing chosen. Try a preset to watch the engine reason.</li>`;
   R.set(target(r[0]?.s),blade);
+  refocus(fk);
 }
 
 /* ---------- blade renderer ---------- */
@@ -613,17 +663,24 @@ function target(top,force){
   const hira=has('s_hira')||(ty==='t_tanto'&&!has('z_shinogi'));
   const kl=has('k_o')||has('s_nanboku')||has('s_shinshinto')?.11:has('k_nobi')||has('s_keicho')?.085:has('k_ko')||has('s_heian')?.045:has('k_ikubi')||has('s_ikubi')?.05:.07;
   const pos=has('o_koshi')||has('s_heian')?.36:has('o_saki')||has('s_uchigatana')?.66:.5;
-  const nakR=ty==='t_tanto'?.42:has('g_short')||has('s_uchigatana')?.27:has('n_osuriage')?.24:.31;
+  /* nakago: numeric so it tweens like the blade. nkW = width left at the jiri, nkBelly = fish-belly swell,
+     nkKiji = edge-side narrowing (kijimomo), nkCurve = extra bend toward the mune, jx/jy/jr = jiri depth, peak position (0 mune, 1 ha), roundness */
+  const shape=['g_kijimomo','g_furisode','n_tanago','n_funagata','g_futsu'].find(has)||'';
+  const nakR=has('n_osuriage')?.2:ty==='t_tanto'?(shape==='g_furisode'?.47:.42):has('g_short')||has('s_uchigatana')?.25:has('g_long')?.37:.31;
+  const NK={g_kijimomo:[.66,0,.2,.3],g_furisode:[.7,0,0,.7],n_tanago:[.7,.22,0,0],n_funagata:[.55,.12,0,.15],g_futsu:[.8,0,0,0],'':[.72,0,0,0]}[shape];
+  const nkCurve=NK[3]+(has('g_long')?.45:0);
+  const jc=['n_kirijiri','n_iriyama','n_kenjiri','n_hakurijiri','n_kurijiri'].find(has)||(has('n_osuriage')?'n_kirijiri':'n_kurijiri');
+  const [jx,jy,jr]={n_kirijiri:[.05,.5,0],n_iriyama:[.32,.27,0],n_kenjiri:[.5,.5,0],n_hakurijiri:[.34,.3,1],n_kurijiri:[.36,.5,1]}[jc];
   const hc=first('h_')||'h_suguha',bc=[...s].find(c=>BOSHI[c])||'b_komaru';
   const ham=[];for(let i=0;i<NH;i++)ham.push(Math.min(.8,hamonAt(hc,i/(NH-1)*nag*14)));
   const hY=ham[NH-1];
   let bp=BOSHI[bc].map(([a,v])=>[a,v<.25?Math.max(.08,hY+v):Math.max(hY+.05,v)]);
   const ke=has('b_kaerifukai')?-.9:has('b_kaeriasai')?.2:null;
   if(ke!==null&&bc!=='b_yakitsume'&&bc!=='b_ichimai'){const l=bp[bp.length-1];bp.push([ke,Math.max(l[1],.97)])}
-  return {nag,sori,moto,saki,hira:hira?1:0,kl,pos,nakR,ham,boshi:resample(bp,NB),hc,bc,ty,has:[...s,...der.keys()],top:top||null};
+  return {nag,sori,moto,saki,hira:hira?1:0,kl,pos,nakR,nkW:NK[0],nkBelly:NK[1],nkKiji:NK[2],nkCurve,jx,jy,jr,nMk:has('n_osuriage')?2:1,ham,boshi:resample(bp,NB),hc,bc,ty,has:[...s,...der.keys()],top:top||null};
 }
 const lerp=(a,b,t)=>a+(b-a)*t;
-function mix(A,B,t){return {...B,nag:lerp(A.nag,B.nag,t),sori:lerp(A.sori,B.sori,t),moto:lerp(A.moto,B.moto,t),saki:lerp(A.saki,B.saki,t),hira:lerp(A.hira,B.hira,t),kl:lerp(A.kl,B.kl,t),pos:lerp(A.pos,B.pos,t),nakR:lerp(A.nakR,B.nakR,t),ham:B.ham.map((v,i)=>lerp(A.ham[i],v,t)),boshi:B.boshi.map((p,i)=>[lerp(A.boshi[i][0],p[0],t),lerp(A.boshi[i][1],p[1],t)])}}
+function mix(A,B,t){return {...B,nag:lerp(A.nag,B.nag,t),sori:lerp(A.sori,B.sori,t),moto:lerp(A.moto,B.moto,t),saki:lerp(A.saki,B.saki,t),hira:lerp(A.hira,B.hira,t),kl:lerp(A.kl,B.kl,t),pos:lerp(A.pos,B.pos,t),nakR:lerp(A.nakR,B.nakR,t),...Object.fromEntries(['nkW','nkBelly','nkKiji','nkCurve','jx','jy','jr'].map(k=>[k,lerp(A[k]??B[k],B[k],t)])),ham:B.ham.map((v,i)=>lerp(A.ham[i],v,t)),boshi:B.boshi.map((p,i)=>[lerp(A.boshi[i][0],p[0],t),lerp(A.boshi[i][1],p[1],t)])}}
 function geom(svg,P){
   const W=svg.clientWidth,H=svg.clientHeight;
   const nakCm=P.nag*P.nakR,tot=P.nag+nakCm,ex=1.75;
@@ -660,15 +717,18 @@ function draw(svg,P,phase){
   const shin='M'+back.map(p=>f1([p[0],p[1]+wid(p[0])*.3])).join(' L')+' L'+f1(Y(xT,tipY));
   const yok='M'+f1(Y(xY,yb+wY*.3))+' L'+f1(Y(xY,yb+wY));
   const has=c=>P.has.includes(c);
+  /* nakago outline: machi step at xN, taper, belly, kijimomo edge cut, extra curve, then a tweenable jiri */
+  const nk=x=>{const t=Math.max(0,Math.min(1,(xN-x)/Math.max(1,xN-x0))),base=g.wB*.9,wt=base*(1-(1-P.nkW)*t);
+    const top=yb+g.wB*.03+(base-wt)*.4*(1-P.nkKiji*3)-P.nkCurve*g.wB*t*t;
+    const w=wt*(1+P.nkBelly*Math.sin(Math.PI*t))*(1-P.nkKiji*Math.min(1,t*2.2));
+    return [Y(x,top),Y(x,top+w)]};
   const nb=[],ne=[];
-  for(let x=xN;x>x0;x-=3){let w=wid(x);const t=(xN-x)/(xN-x0);if(has('n_tanago'))w*=1+.16*Math.sin(Math.PI*t);if(has('g_kijimomo'))w*=1-.16*Math.min(1,t*2);if(has('g_furisode'))w*=1-.08*t;nb.push(Y(x,yb));ne.push(Y(x,yb+w))}
-  nb.push(Y(x0,yb));const jw=wid(x0)*(has('g_kijimomo')?.84:1);ne.push(Y(x0,yb+jw));
-  const nl=ne[ne.length-1];let jiri;
-  if(has('n_kirijiri'))jiri=' L'+f1(nl);
-  else if(has('n_iriyama'))jiri=' L'+f1(Y(x0-jw*.22,yb+jw*.62))+' L'+f1(nl);
-  else if(has('n_kenjiri'))jiri=' L'+f1(Y(x0-jw*.32,yb+jw*.45))+' L'+f1(nl);
-  else if(has('n_hakurijiri'))jiri=' Q'+f1(Y(x0-jw*.32,yb+jw*.78))+' '+f1(nl);
-  else jiri=' Q'+f1(Y(x0-jw*.38,yb+jw*.5))+' '+f1(nl);
+  for(let x=xN;x>x0;x-=3){const [t,e]=nk(x);nb.push(t);ne.push(e)}
+  const [jt,je]=nk(x0);nb.push(jt);ne.push(je);
+  const jw=je[1]-jt[1],jp=[];
+  for(let i=1;i<12;i++){const u=i/12,side=u<P.jy?u/P.jy:(1-u)/(1-P.jy),rd=Math.sqrt(Math.max(0,1-((u-P.jy)/(u<P.jy?P.jy:1-P.jy))**2));
+    jp.push([x0-P.jx*jw*lerp(side,rd,P.jr),jt[1]+jw*u])}
+  const jiri=' L'+jp.map(f1).join(' L');
   const nak='M'+nb.map(f1).join(' L')+jiri+' L'+[...ne].reverse().map(f1).join(' L')+'Z';
   const hbw=Math.max(12,g.pxcm*3.3),hx1=xN+hbw;
   const hab=`M${f1(Y(xN,yb-2.5))} L${f1(Y(hx1,yb-2.5))} L${f1(Y(hx1,yb+wid(hx1)+2.5))} L${f1(Y(xN,yb+wid(xN)+2.5))}Z`;
@@ -678,10 +738,11 @@ function draw(svg,P,phase){
   set('nak','d',nak);set('hab','d',hab);
   const axis=yb+g.wB+Math.max(0,g.sor)+10;set('reflg','transform',`translate(0,${(2*axis).toFixed(1)}) scale(1,-1)`);
   const gl=svg.querySelector('[data-k="glint"]');if(gl){if(phase!=null){gl.setAttribute('transform',`translate(${lerp(x0-160,xT+160,phase).toFixed(1)},0) skewX(-24)`);gl.setAttribute('opacity',Math.sin(Math.PI*phase).toFixed(2))}else gl.setAttribute('opacity',0)}
-  return {g,hp,bpt};
+  return {g,hp,bpt,nk};
 }
 function decor(svg,P,D){
-  const {g,hp,bpt}=D;const {x0,xN,xY,yb,wid,Y}=g;const has=c=>P.has.includes(c);
+  const {g,hp,bpt,nk}=D;const {x0,xN,xY,yb,wid,Y}=g;
+  const nIn=(x,k)=>{const [a,b]=nk(x);return [a[0],a[1]+(b[1]-a[1])*k]};const has=c=>P.has.includes(c);
   const j=['j_masame','j_itamasa','j_ayasugi','j_mokume','j_muji','j_konuka','j_nashiji','j_oitame','j_matsukawa','j_koitame','j_zanguri','j_chirimen','j_itame'].find(has)||'j_itame';
   let hada='';const n=Math.round((xY-xN)/7);
   for(let i=0;i<n;i++){
@@ -712,17 +773,17 @@ function decor(svg,P,D){
   let carve='';if(has('r_kurikara')||has('r_bonji')||has('r_ken')||has('r_elaborate')){const x=xN+g.pxcm*5,p=Y(x,yb+wid(x)*(P.hira>.5?.32:.14));const s=Math.max(.5,wid(xN)/42);carve=`<g transform="translate(${f1(p)}) scale(${s.toFixed(2)})" stroke="#0f1416" fill="none" stroke-width="1.8" opacity=".85">${has('r_kurikara')||has('r_elaborate')?'<path d="M0,0 L70,0 M4,-6 c8,-10 18,8 28,0 s18,-10 26,0 s14,8 20,0 M70,-4 l8,4 l-8,4"/>':''}${has('r_bonji')?'<path d="M-14,-6 q6,-8 10,0 q-6,4 0,10 M-26,-5 q4,10 8,0"/>':''}${has('r_ken')?'<path d="M84,-3 L110,0 L84,3Z"/>':''}</g>`}
   let yas='';const yc=['n_kiri','n_kattesagari','n_katteagari','n_sujikai','n_osujikai','n_takanoha','n_higaki'].find(has)||'n_kattesagari';
   const ys=has('n_kesho')?xN-g.pxcm*1.6:xN-2;const ystep=Math.max(3.5,g.pxcm*.32);
-  for(let x=x0+g.pxcm*2;x<ys-2;x+=ystep){const a=Y(x,yb+2),b=Y(x,yb+wid(x)-2),dy=b[1]-a[1];
+  for(let x=x0+g.pxcm*2;x<ys-2;x+=ystep){const a=nIn(x,.04),b=nIn(x,.96),dy=b[1]-a[1];
     if(yc==='n_kiri')yas+=`M${f1(a)} L${f1(b)} `;
     else if(yc==='n_takanoha')yas+=`M${f1([a[0]-6,a[1]])} L${f1([a[0],a[1]+dy/2])} L${f1([a[0]-6,b[1]])} `;
     else if(yc==='n_higaki')yas+=`M${f1([a[0]-4,a[1]])} L${f1([b[0]+4,b[1]])} M${f1([a[0]+4,a[1]])} L${f1([b[0]-4,b[1]])} `;
     else{const sl=yc==='n_osujikai'?dy*.9:yc==='n_sujikai'?dy*.55:yc==='n_katteagari'?-dy*.18:dy*.18;yas+=`M${f1([a[0]-sl,a[1]])} L${f1(b)} `}}
-  if(has('n_kesho'))for(let x=ys;x<xN-3;x+=3){const a=Y(x,yb+2),b=Y(x,yb+wid(x)-2);yas+=`M${f1([a[0]-3,a[1]])} L${f1([b[0]+3,b[1]])} `}
-  const mk=Y(x0+(xN-x0)*.68,yb+wid(xN)*.45);
-  let mei='';if(P.top&&!has('mei_mumei')&&!has('n_osuriage')){const chars=[...P.top.jp.replace(/\(.*?\)|（.*?）|[\s()（）・/]|二代|三代|新刀|後代/g,'')].slice(0,6);const fs=Math.max(9,Math.min(16,wid(xN)*.42));chars.forEach((c,i)=>{const p=Y(x0+(xN-x0)*.52-i*fs*1.15,yb+wid(xN)*.5);mei+=`<text x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}" font-size="${fs.toFixed(1)}" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 ${p[0].toFixed(1)} ${p[1].toFixed(1)})">${esc(c)}</text>`})}
+  if(has('n_kesho'))for(let x=ys;x<xN-3;x+=3){const a=nIn(x,.04),b=nIn(x,.96);yas+=`M${f1([a[0]-3,a[1]])} L${f1([b[0]+3,b[1]])} `}
+  const mks=[nIn(x0+(xN-x0)*.62,.45),...(P.nMk>1?[nIn(x0+(xN-x0)*.3,.45)]:[])];
+  let mei='';if(P.top&&!has('mei_mumei')&&!has('n_osuriage')){const chars=[...P.top.jp.replace(/\(.*?\)|（.*?）|[\s()（）・/]|二代|三代|新刀|後代/g,'')].slice(0,6);const fs=Math.max(9,Math.min(16,wid(xN)*.42));chars.forEach((c,i)=>{const p=nIn(x0+(xN-x0)*.5-i*fs*1.15,.5);mei+=`<text x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}" font-size="${fs.toFixed(1)}" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 ${p[0].toFixed(1)} ${p[1].toFixed(1)})">${esc(c)}</text>`})}
   svg.querySelector('[data-k="deco"]').innerHTML=`${uts?`<path d="${uts}" stroke="#b3bcc3" stroke-width="${(wid(xN)*.14).toFixed(1)}" fill="none" opacity=".16" filter="url(#hz)"/>`:''}<path d="${hada}" stroke="#97a0a7" stroke-width=".7" fill="none" opacity=".32"/><path d="${chik}" stroke="#cfd6db" stroke-width=".9" fill="none" opacity=".42"/><g fill="#e6ebee" opacity=".5">${dots}</g>${hi}${carve}`;
   svg.querySelector('[data-k="deco2"]').innerHTML=`<g fill="#eef1f3" opacity=".75" filter="url(#sf)">${tob}</g><path d="${ashi}" stroke="#fff" stroke-width="1" opacity=".5" fill="none"/><path d="${kin}" stroke="#262c31" stroke-width=".9" opacity=".6" fill="none"/>${ex}<g fill="#fff" class="${RM?'':'tw'}">${nie}</g>`;
-  svg.querySelector('[data-k="naked"]').innerHTML=`<path d="${yas}" stroke="#120d0b" stroke-width=".9" fill="none" opacity=".75"/><circle cx="${mk[0].toFixed(1)}" cy="${mk[1].toFixed(1)}" r="${(wid(xN)*.11).toFixed(1)}" fill="#070606" stroke="#5a3b2c"/><g fill="#120c0a" stroke="#6b4a3a" stroke-width=".4" font-family="'Shippori Mincho B1',serif">${mei}</g>`;
+  svg.querySelector('[data-k="naked"]').innerHTML=`<path d="${yas}" stroke="#120d0b" stroke-width=".9" fill="none" opacity=".75"/>${mks.map(mk=>`<circle cx="${mk[0].toFixed(1)}" cy="${mk[1].toFixed(1)}" r="${(wid(xN)*.1).toFixed(1)}" fill="#070606" stroke="#5a3b2c"/>`).join('')}<g fill="#120c0a" stroke="#6b4a3a" stroke-width=".4" font-family="'Shippori Mincho B1',serif">${mei}</g>`;
 }
 function skeleton(svg){
   const id=svg.id;
@@ -776,17 +837,20 @@ const roB=new ResizeObserver(()=>{[blade,pblade].forEach(s=>R.redraw(s))});
 
 /* ---------- smiths & schools view ---------- */
 function renderSmiths(){
-  const q=$('#sq').value.toLowerCase(),d=$('#sden').value,p=$('#sper').value;
+  const q=fold($('#sq').value.trim()),d=$('#sden').value,p=$('#sper').value;
   if(smode==='schools'){
-    const xs=SCHOOLS.filter(s=>(!d||s.den===d)&&(!p||s.pers.includes(p))&&(!q||(s.n+s.jp+s.prov+s.hist+s.mem).toLowerCase().includes(q)));
+    const xs=SCHOOLS.filter(s=>(!d||s.den===d)&&(!p||s.pers.includes(p))&&(!q||fold(s.n+' '+s.jp+' '+s.prov+' '+s.hist+' '+s.mem).includes(q)));
     $('#smlist').innerHTML=xs.map(s=>`<button class="smc" data-school="${s.id}"><span class="jp">${esc(s.jp)}</span><b style="font-size:18px">${esc(s.n)}</b><span class="note">${s.den} · ${esc(s.prov)} · ${esc(s.yrs)}</span><span style="font-size:14px;color:#cfc7bf">${esc(s.hist.slice(0,150))}…</span><span class="note">${(n=>n+(n===1?' smith':' smiths'))(S.filter(x=>x.sid===s.id).length)} in database</span></button>`).join('')||'<p class="empty">No school matches.</p>';
   }else{
-    const xs=S.filter(s=>(!d||s.den===d)&&(!p||s.per.includes(p))&&(!q||(s.name+s.school+s.prov+s.jp+s.note).toLowerCase().includes(q)));
+    const xs=S.filter(s=>(!d||s.den===d)&&(!p||s.per.includes(p))&&(!q||fold(s.name+' '+s.school+' '+s.prov+' '+s.jp+' '+s.note).includes(q)));
     $('#smlist').innerHTML=(xs.slice(0,300).map(s=>`<button class="smc" data-sid="${s.id}"><span class="jp">${esc(s.jp)}</span><b style="font-size:18px">${esc(s.name)}</b><span class="note">${esc(s.school)} · ${esc(s.prov)} · ${esc(s.yrs)}</span><span style="font-size:14px;color:#cfc7bf">${esc(s.note)}</span></button>`).join('')+(xs.length>300?`<p class="note">Showing 300 of ${xs.length}; refine the search.</p>`:''))||'<p class="empty">No smith matches.</p>';
   }
   $('#smintro').textContent=`${SCHOOLS.length} schools with full kantei write-ups and ${S.length} smiths. Open any card for points, lineage, market search and references.`;
 }
-function openDlg(jp,t,sub,html){$('#djp').textContent=jp;$('#dtitle').textContent=t;$('#dsub').textContent=sub;$('#dbody').innerHTML=html;if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0}
+let dlgStack=[],dlgCur=null;
+function openDlg(jp,t,sub,html,fromBack){
+  if(!fromBack){if($('#dlg').open&&dlgCur)dlgStack.push(dlgCur);else dlgStack=[]}
+  dlgCur=[jp,t,sub,html];$('#dback').hidden=!dlgStack.length;$('#djp').textContent=jp;$('#dtitle').textContent=t;$('#dsub').textContent=sub;$('#dbody').innerHTML=html;if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0}
 function showSmith(s){
   const x=last.find(y=>y.s.id===s.id)||{s,hit:null,miss:[],anti:[],m:[]};
   openDlg(s.jp,s.name,`${s.school} · ${s.prov} · ${s.yrs}`,smithDetail(x)+`<div class="tools" style="margin-top:14px"><button class="btn pri" data-load="${s.id}">Load this profile into kantei</button></div>`);
@@ -889,6 +953,14 @@ function mapHighlight(id){
 function renderLineage(){legend();$('#lonlyl').style.display=lmode==='map'?'flex':'none';$('#lsvg').classList.remove('dimall');if(lmode==='tree'){$('#lsvg').innerHTML='';lprev={};renderTree()}else renderMap()}
 function focusLineage(id){if(!BY[id])return;lfocus=id;if(lmode!=='tree'){lmode='tree';[...$('#lmode').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.m==='tree'));$('#lsvg').innerHTML='';lprev={}}renderTree();$('#lonlyl').style.display='none'}
 
+/* ---------- name lookup ---------- */
+/* exact (accent-free) name match, else the smiths whose name or kanji contains the text */
+function findSmiths(text){
+  const q=fold(text.trim());if(!q)return [];
+  const ex=S.find(x=>fold(x.name)===q||x.jp===text.trim());if(ex)return [ex];
+  if(q.length<3)return [];
+  return S.filter(x=>fold(x.name).includes(q)||x.jp.includes(text.trim()));
+}
 /* ---------- practice ---------- */
 let pq=null,pd=7,pst=store.get('shinogi.prac',{n:0,atari:0,dozen:0,streak:0});
 function newQ(){
@@ -901,17 +973,21 @@ function newQ(){
   $('#pguess').value='';$('#presult').innerHTML='<p class="note">Your verdict appears here.</p>';
   R.set(target(null,new Set(feats)),pblade);
 }
-function judge(g){
-  const s=pq.s,name=g.trim().toLowerCase();const guess=S.find(x=>x.name.toLowerCase()===name)||(name.length>3?S.find(x=>x.name.toLowerCase().includes(name)):null);
+function judge(g,id){
+  const s=pq.s;let guess=id?BY[id]:null;
+  if(!guess){const hits=findSmiths(g);
+    if(hits.length>1){const shown=hits.slice(0,12);$('#presult').innerHTML=`<p><b>${hits.length} smiths match "${esc(g.trim())}".</b> Which do you mean?</p><div class="tags">${shown.map(h=>`<button class="chip" data-guess="${h.id}">${esc(h.name)} <span class="note">${esc(h.yrs)}</span></button>`).join('')}</div>${hits.length>12?'<p class="note">More match; type more of the name.</p>':''}`;$('#presult').querySelector('button')?.focus();return}
+    guess=hits[0]||null}
+  if(!guess){$('#presult').innerHTML=`<p><b>No smith matches "${esc(g.trim())}".</b></p><p class="note">Check the spelling; macrons are optional (Soshu finds Sōshū). The blade is still waiting for your vote.</p>`;return}
+  if(pq.done)return;pq.done=true;
   let v,cls;
-  if(!guess){v='Not a smith in the database';cls='no'}
-  else if(guess.id===s.id){v='Atari 当';cls='ok';pst.atari++;pst.streak++}
+  if(guess.id===s.id){v='Atari 当';cls='ok';pst.atari++;pst.streak++}
   else if(guess.sid===s.sid){v='Dōzen 同然, same school';cls='ok';pst.dozen++;pst.streak++}
   else if(guess.den===s.den&&guess.per.some(p=>s.per.includes(p))){v='Right tradition and period';cls='mid';pst.streak=0}
   else if(guess.den===s.den){v='Jidai-chigai 時代違い';cls='mid';pst.streak=0}
   else if(guess.per.some(p=>s.per.includes(p))){v='Kuni-chigai 国違い';cls='mid';pst.streak=0}
   else{v='Hazure 外れ';cls='no';pst.streak=0}
-  if(guess)pst.n++;store.set('shinogi.prac',pst);
+  pst.n++;store.set('shinogi.prac',pst);
   $('#presult').innerHTML=`<div class="big" style="color:${cls==='ok'?'#ffb3aa':cls==='mid'?'var(--steel)':'var(--mute)'}">${v}</div><p>The blade: <b>${esc(s.name)}</b> <span class="jp">${esc(s.jp)}</span>, ${esc(s.school)}, ${esc(s.prov)}, ${esc(s.yrs)}.</p><p class="note">${esc(s.note)}</p><button class="btn sm" data-sid="${s.id}">Open smith</button> <button class="btn sm" data-school="${s.sid}">Open school</button>`;
   renderPst();
 }
@@ -921,8 +997,8 @@ function renderPst(){$('#pstats').innerHTML=`<div class="stat"><b>${pst.n}</b><s
 const fmt=(p,c)=>{try{return new Intl.NumberFormat('en',{style:'currency',currency:c||'JPY',maximumFractionDigits:0}).format(p)}catch{return p+' '+(c||'')}};
 const DEALERS=[['NihontoWatch','https://nihontowatch.com','Aggregates dealer listings worldwide'],['Aoi Art','https://www.aoijapan.com','Tokyo dealer with large stock'],['Iida Koendo','https://www.iidakoendo.com','Tokyo dealer'],['Seiyudo','https://www.seiyudo.com','Tokyo dealer'],['Ginza Seikodo','https://www.ginzaseikodo.com','Tokyo dealer'],['Nihonto.com','https://nihonto.com','Yamasaki family, US'],['Grey Doffin','https://japaneseswordbooksandtsuba.com','Books, tsuba, fittings and swords; Minnesota'],['Bonhams','https://www.bonhams.com','Auction results for Japanese art'],['eBay sold','https://www.ebay.com/sch/i.html?_nkw=nihonto&LH_Sold=1&LH_Complete=1','Recent completed sales; use with care']];
 function renderMarket(){
-  const q=$('#mq').value.toLowerCase(),st=$('#mst').value,dn=$('#mden').value;
-  const xs=market.filter(m=>(!st||m.status===st)&&(!dn||BY[m.smithId]?.den===dn)&&(!q||[m.smith,m.title,m.dealer,m.cert].join(' ').toLowerCase().includes(q))).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  const q=fold($('#mq').value.trim()),st=$('#mst').value,dn=$('#mden').value;
+  const xs=market.filter(m=>(!st||m.status===st)&&(!dn||BY[m.smithId]?.den===dn)&&(!q||fold([m.smith,m.title,m.dealer,m.cert].join(' ')).includes(q))).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
   const c=s=>market.filter(m=>m.status===s).length;
   $('#mstats').innerHTML=`<div class="stat"><b>${c('For sale')}</b><span>For sale</span></div><div class="stat"><b>${c('Sold')}</b><span>Sold records</span></div><div class="stat"><b>${c('Watching')}</b><span>Watching</span></div><div class="stat"><b>${new Set(market.map(m=>m.smithId).filter(Boolean)).size}</b><span>Smiths covered</span></div>`;
   $('#mtable tbody').innerHTML=xs.length?xs.map(m=>`<tr><td><b>${esc(m.smith)}</b></td><td>${esc(m.title||'')}${m.nagasa?` <span class="note">${esc(m.nagasa)} cm</span>`:''}</td><td>${esc(m.dealer||'')}</td><td>${esc(m.cert||'')}</td><td><span class="pill ${m.status==='For sale'?'sale':m.status==='Sold'?'sold':''}">${esc(m.status)}</span></td><td style="white-space:nowrap">${esc(m.date||'')}</td><td class="n">${m.price?esc(fmt(m.price,m.cur)):''}</td><td style="white-space:nowrap">${/^https:\/\//.test(m.url||'')?`<a href="${esc(m.url)}" target="_blank" rel="noopener">Open ↗</a> `:''}<button class="btn sm" data-del="${esc(m.id)}">Remove</button></td></tr>`).join(''):`<tr><td colspan="8" class="empty">Nothing logged yet. Add a listing above, or open any smith and use its dealer links to find one.</td></tr>`;
@@ -1011,46 +1087,67 @@ const PRESETS=[
 /* ---------- wiring ---------- */
 function syncMeas(){M.forEach(k=>{$('#m_'+k).value=blank(meas[k])?'':meas[k]})}
 function bind(){
-  $('#picker').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const c=b.dataset.c;sel.has(c)?sel.delete(c):sel.add(c);update()});
+  $('#picker').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;infoC=b.dataset.c;toggleFeat(b.dataset.c);update()});
+  ['mouseover','focusin'].forEach(t=>$('#picker').addEventListener(t,e=>{const b=e.target.closest&&e.target.closest('.chip');if(b)showInfo(b)}));
   $('#picker').addEventListener('toggle',e=>{const d=e.target.closest&&e.target.closest('details[data-g]');if(!d)return;d.open?openG.add(d.dataset.g):openG.delete(d.dataset.g);store.set('shinogi.openg',[...openG])},true);
   let mt;M.forEach(k=>$('#m_'+k).addEventListener('input',e=>{meas[k]=e.target.value===''?'':+e.target.value;clearTimeout(mt);mt=setTimeout(update,280)}));
-  $('#bReset').onclick=()=>{sel.clear();M.forEach(k=>meas[k]='');syncMeas();update()};
+  const snap=()=>({sel:new Set(sel),meas:{...meas}});
+  const restore=x=>{sel=x.sel;meas=x.meas;syncMeas();update()};
+  $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const was=snap();sel.clear();M.forEach(k=>meas[k]='');syncMeas();update();toast(`Cleared ${was.sel.size} feature${was.sel.size===1?'':'s'} and the measurements.`,()=>restore(was))};
   $('#preset').innerHTML+=PRESETS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
-  $('#preset').onchange=e=>{if(e.target.value==='')return;const p=PRESETS[+e.target.value];sel=new Set(p[1]);meas={...p[2]};syncMeas();e.target.value='';update()};
+  $('#preset').onchange=e=>{if(e.target.value==='')return;const p=PRESETS[+e.target.value],was=snap();sel=new Set(p[1]);meas={...p[2]};syncMeas();e.target.value='';update();if(was.sel.size)toast(`Loaded preset: ${p[0]}.`,()=>restore(was))};
+  $('#toastu').onclick=()=>{const u=toastUndo;toastUndo=null;$('#toast').classList.remove('on');u?.()};
   $('#next').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b){sel.add(b.dataset.add);update()}});
   $('#cands').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;open=open===b.dataset.id?null:b.dataset.id;update()});
   document.addEventListener('click',e=>{
     const sc=e.target.closest('[data-school]');if(sc){e.preventDefault();showSchool(SCH[sc.dataset.school]);return}
-    const c=e.target.closest('[data-sid]');if(c){showSmith(BY[c.dataset.sid]);return}
+    const c=e.target.closest('[data-sid]');if(c&&!c.closest('#lsvg')){showSmith(BY[c.dataset.sid]);return}
     const ld=e.target.closest('[data-load]');if(ld){loadProfile(BY[ld.dataset.load].f);return}
     const ls=e.target.closest('[data-loadschool]');if(ls){loadProfile(SCH[ls.dataset.loadschool].fm);return}
     const bk=e.target.closest('[data-book]');if(bk){$('#lq').value=BOOKS.find(b=>b.id===bk.dataset.book)?.t||'';if($('#dlg').open)$('#dlg').close()}
   });
   $('#dclose').onclick=()=>$('#dlg').close();
+  $('#dback').onclick=()=>{const p=dlgStack.pop();if(p)openDlg(...p,true)};
+  $('#dlg').addEventListener('close',()=>{dlgStack=[];dlgCur=null});
+  $('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
   document.addEventListener('click',e=>{const l=e.target.closest('[data-lin]');if(!l)return;if($('#dlg').open)$('#dlg').close();lfocus=l.dataset.lin;lmode='tree';[...$('#lmode').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.m==='tree'));if(location.hash==='#lineage')renderLineage();else location.hash='lineage'});
   $('#lsvg').addEventListener('click',e=>{const n=e.target.closest('.lnode');if(n){if(n.dataset.sid!==lfocus)focusLineage(n.dataset.sid);return}const m=e.target.closest('.mdot');if(m){const id=m.dataset.mid;if(mapHL===id&&(LIN.up[id]||LIN.down[id]))focusLineage(id);else mapHighlight(id);return}if(lmode==='map'){mapHL=null;$('#lsvg').classList.remove('dimall');$('#lsvg').querySelectorAll('.hl,.foc').forEach(n=>n.classList.remove('hl','foc'))}});
+  /* drag to pan the lineage chart with a mouse or pen; touch already scrolls natively.
+     A drag of more than 5px swallows the click that follows, so letting go over a smith doesn't re-centre the tree. */
+  {const w=$('#lwrap');let dr=null,swallow=false;
+   w.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button!==0)return;dr={x:e.clientX,y:e.clientY,l:w.scrollLeft,t:w.scrollTop,moved:false,id:e.pointerId}});
+   w.addEventListener('pointermove',e=>{if(!dr||e.pointerId!==dr.id)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;
+     if(!dr.moved&&Math.hypot(dx,dy)>5){dr.moved=true;w.classList.add('dragging');try{w.setPointerCapture(e.pointerId)}catch{}}
+     if(dr.moved){w.scrollLeft=dr.l-dx;w.scrollTop=dr.t-dy;e.preventDefault()}});
+   const end=e=>{if(!dr)return;if(dr.moved){swallow=true;setTimeout(()=>swallow=false,0)}w.classList.remove('dragging');dr=null};
+   w.addEventListener('pointerup',end);w.addEventListener('pointercancel',end);
+   w.addEventListener('click',e=>{if(swallow){e.stopPropagation();e.preventDefault();swallow=false}},true);}
   $('#lsvg').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const n=e.target.closest('.lnode,.mdot');if(n){e.preventDefault();n.dispatchEvent(new MouseEvent('click',{bubbles:true}))}}});
   $('#lmode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lmode=b.dataset.m;[...$('#lmode').children].forEach(x=>x.setAttribute('aria-pressed',x===b));renderLineage()});
   $('#lonly').addEventListener('change',renderMap);
-  $('#lsearch').addEventListener('change',e=>{const s=S.find(x=>x.name.toLowerCase()===e.target.value.trim().toLowerCase());if(s){focusLineage(s.id);e.target.value=''}});
+  $('#lsearch').addEventListener('change',e=>{const v=e.target.value.trim();if(!v)return;const hits=findSmiths(v),s=hits.find(h=>LIN.up[h.id]||LIN.down[h.id])||hits[0];
+    if(hits.length===1||(s&&hits.length)){if(hits.length>1&&!hits.every(h=>h===s))toast(`${hits.length} smiths match "${v}"; showing ${s.name}. Pick from the list to choose another.`);focusLineage(s.id);e.target.value=''}
+    else toast(`No smith matches "${v}".`)});
   $('#smode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;smode=b.dataset.m;[...$('#smode').children].forEach(x=>x.setAttribute('aria-pressed',x===b));renderSmiths()});
   ['#sq','#sden','#sper'].forEach(id=>$(id).addEventListener('input',renderSmiths));
   $('#sden').innerHTML='<option value="">All traditions</option>'+DENS.map(d=>`<option>${d}</option>`).join('');
   $('#mden').innerHTML='<option value="">All traditions</option>'+DENS.map(d=>`<option>${d}</option>`).join('');
   $('#sper').innerHTML='<option value="">All periods</option>'+PERK.map(k=>`<option value="${k}">${PER[k].n}</option>`).join('');
-  $('#smithlist').innerHTML=S.map(s=>`<option value="${esc(s.name)}">`).join('');
+  $('#smithlist').innerHTML=S.map(s=>`<option value="${esc(s.name)}" label="${esc(s.jp+' · '+s.school+' · '+s.yrs)}">`).join('');
   $('#dealers').innerHTML=DEALERS.map(([n,u,d])=>`<div class="stat"><a href="${u}" target="_blank" rel="noopener" style="font-size:17px">${n} ↗</a><span style="display:block">${d}</span></div>`).join('');
   ['#mq','#mst','#mden'].forEach(id=>$(id).addEventListener('input',renderMarket));
   $('#f_date').value=today();
-  $('#mform').addEventListener('submit',e=>{e.preventDefault();const name=$('#f_smith').value.trim(),s=S.find(x=>x.name.toLowerCase()===name.toLowerCase());
-    const m={id:'m'+Date.now(),smith:name,smithId:s?.id||'',title:$('#f_title').value.trim(),dealer:$('#f_dealer').value.trim(),price:+$('#f_price').value||0,cur:$('#f_cur').value,status:$('#f_status').value,cert:$('#f_cert').value,nagasa:+$('#f_nagasa').value||'',date:$('#f_date').value||today(),url:$('#f_url').value.trim(),saved:Date.now()};
-    market.push(m);saveMarket(m);e.target.reset();$('#f_date').value=today();renderMarket()});
-  $('#mtable').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.dataset.del;market=market.filter(m=>m.id!==id);delMarket(id);renderMarket()});
+  $('#mform').addEventListener('submit',e=>{e.preventDefault();const name=$('#f_smith').value.trim(),fs=findSmiths(name),s=fs.length===1?fs[0]:null;
+    const m={id:'m'+Date.now(),smith:s?.name||name,smithId:s?.id||'',title:$('#f_title').value.trim(),dealer:$('#f_dealer').value.trim(),price:+$('#f_price').value||0,cur:$('#f_cur').value,status:$('#f_status').value,cert:$('#f_cert').value,nagasa:+$('#f_nagasa').value||'',date:$('#f_date').value||today(),url:$('#f_url').value.trim(),saved:Date.now()};
+    market.push(m);saveMarket(m);e.target.reset();$('#f_date').value=today();renderMarket();
+    if(!s)toast(fs.length?`Saved. "${name}" matches ${fs.length} smiths, so it isn't linked to kantei; pick a name from the list to link it.`:`Saved. "${name}" isn't in the smith database, so it isn't linked to kantei.`)});
+  $('#mtable').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.dataset.del,gone=market.find(m=>m.id===id);market=market.filter(m=>m.id!==id);delMarket(id);renderMarket();if(gone)toast(`Deleted ${gone.smith||'entry'}${gone.title?' · '+gone.title:''}.`,()=>{market.push(gone);saveMarket(gone);renderMarket()})});
   $('#mcopy').onclick=async()=>{const rows=[['smith','description','dealer','paper','status','date','price','currency','nagasa','url'],...market.map(m=>[m.smith,m.title,m.dealer,m.cert,m.status,m.date,m.price,m.cur,m.nagasa,m.url])];const csv=rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');try{await navigator.clipboard.writeText(csv);$('#mcopy').textContent='Copied'}catch{$('#mcopy').textContent='Copy blocked'}setTimeout(()=>$('#mcopy').textContent='Copy as CSV',1600)};
   ['#lq','#lt','#ls'].forEach(id=>$(id).addEventListener('input',renderLib));
   $('#books').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const id=b.dataset.b,k=b.dataset.s;lib[id]={s:lib[id]?.s===k?'none':k};saveLib(id);renderLib()});
   $('#shelf').addEventListener('click',e=>{const b=e.target.closest('[data-spine]');if(!b)return;document.getElementById('bk-'+b.dataset.spine)?.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})});
   $('#bform').addEventListener('submit',e=>{e.preventDefault();const b={id:'c'+Date.now(),t:$('#b_t').value.trim(),a:$('#b_a').value.trim(),y:$('#b_y').value.trim(),lang:'',tier:$('#b_tier').value,tags:[],note:'',custom:true};custom.push(b);lib[b.id]={s:'own'};saveLib(b.id,b);e.target.reset();renderLib()});
+  $('#presult').addEventListener('click',e=>{const b=e.target.closest('[data-guess]');if(b&&pq)judge('',b.dataset.guess)});
   $('#pform').addEventListener('submit',e=>{e.preventDefault();if(pq&&$('#pguess').value.trim())judge($('#pguess').value)});
   $('#pskip').onclick=newQ;
   $('#pdiff').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pd=+b.dataset.d;[...$('#pdiff').children].forEach(x=>x.setAttribute('aria-pressed',x===b));newQ()});

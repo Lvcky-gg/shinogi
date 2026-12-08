@@ -18,4 +18,6 @@ Plain HTML. No build step. `index.html` loads `data/*.json`.
 
 Run it locally with `python3 -m http.server` and open http://localhost:8000. Opening the file directly will not load the data.
 
+After editing anything in `data/`, run `python3 tools/check_data.py`. It catches unknown schools, periods and feature codes, broken lineage links and duplicates. The `tools/add_*.py` scripts record where each batch of data came from.
+
 > The smith, school and lineage data was compiled from general knowledge. Many attributions are traditional and debated. Check them against Fujishiro, Sesko, the Jūyō Zufu and NBTHK papers before relying on them.

@@ -1,0 +1,37 @@
+"""Check data/*.json for broken references. Run from repo root: python3 tools/check_data.py
+Exits non-zero on errors; prints warnings (likely duplicates) without failing."""
+import json, sys, collections
+PER = {'H','KE','KM','KL','NB','MO','ML','SH','SS','GD'}
+S = json.load(open('data/smiths.json')); C = json.load(open('data/schools.json'))
+L = json.load(open('data/lineage.json')); F = json.load(open('data/features.json'))
+codes = {i[0] for g in F for i in g['items']}; sch = {c['id'] for c in C}
+err, warn = [], []
+def wts(s, where):
+    for t in (s or '').split():
+        c, _, w = t.partition(':')
+        if c not in codes: err.append(f'{where}: unknown feature {c}')
+        if w not in ('0','1','2','3'): err.append(f'{where}: bad weight {t}')
+ids = collections.Counter(r[0] for r in S)
+err += [f'duplicate smith id {k}' for k, v in ids.items() if v > 1]
+for r in S:
+    if len(r) != 8: err.append(f'{r[0]}: {len(r)} fields'); continue
+    if r[3] not in sch: err.append(f'{r[0]}: unknown school {r[3]}')
+    bad = set(r[4].split()) - PER
+    if bad: err.append(f'{r[0]}: unknown period {bad}')
+    if not r[7]: warn.append(f'{r[0]}: no note')
+    wts(r[6], r[0])
+for c in C: wts(c.get('f'), 'school ' + c['id'])
+for a, b, k in L['edges']:
+    for x in (a, b):
+        if x not in ids: err.append(f'edge {a}->{b}: unknown smith {x}')
+    if k not in L['kinds']: err.append(f'edge {a}->{b}: unknown kind {k}')
+    if a == b: err.append(f'self edge {a}')
+pairs = collections.Counter(frozenset(e[:2]) for e in L['edges'])
+err += [f'duplicate edge {set(p)}' for p, v in pairs.items() if v > 1]
+names = collections.defaultdict(list)
+for r in S: names[(r[1], r[3])].append(r[0])
+warn += [f'same name and school: {v}' for v in names.values() if len(v) > 1]
+for w in warn: print('warn:', w)
+for e in err: print('ERROR:', e)
+print(f'{len(S)} smiths, {len(C)} schools, {len(L["edges"])} edges: {len(err)} errors, {len(warn)} warnings')
+sys.exit(1 if err else 0)

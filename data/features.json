@@ -117,6 +117,7 @@
  ["mei_katana","Katana-mei","Signed on the side that faces out when worn edge-up.",["MO","ML","SH","SS","GD"]],
  ["mei_niji","Niji-mei","Two-character signature, the smith's name only.",["H","KE","KM","KL","NB"]],
  ["mei_long","Long mei with province and title","Province, title, name and often a date.",["ML","SH","SS","GD"]],
+ ["mei_date","Dated (nengō on the ura)","A year and month on the ura side of the nakago. Common from the Nanbokuchō on, very common in Sue-Bizen and shinshintō.",["NB","MO","ML","SH","SS","GD"]],
  ["mei_kinzogan","Kinzōgan attribution","Gold-inlaid attribution by a Hon'ami appraiser on an ō-suriage blade.",null],
  ["mei_orikaeshi","Orikaeshi-mei","Signature folded over when the nakago was shortened.",null],
  ["mei_gaku","Gaku-mei","Signature cut out and inlaid as a plaque.",null],

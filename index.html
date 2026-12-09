@@ -9,7 +9,7 @@
 <meta property="og:description" content="Kantei study for Japanese swords: an animated blade, a reasoned kantei sheet ranking over 600 smiths, lineage, practice and a market ledger.">
 <meta property="og:image" content="https://lvcky-gg.github.io/shinogi/thumb.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="A dark, lacquer-black nihonto study app. Pick sugata, blade type, measurements, jigane, hamon, bōshi, nakago and mei features and it draws them on an animated blade, writes a step-by-step kantei, ranks over 600 smiths and 78 schools, and suggests which features to check next. It also has kantei practice, school write-ups, a nengō date converter and mei kanji reader, a market ledger with dealer search links, and a library tracker of major and rare Japanese sword books.">
+<meta name="claude:search" content="A dark, lacquer-black nihonto study app with a vermilion seal on the leading smith. Pick sugata, blade type, measurements, jigane, hamon, bōshi, nakago and mei features and it draws them on an animated blade, writes a step-by-step kantei, ranks over 600 smiths and 78 schools, and suggests which features to check next. It also has kantei practice, school write-ups, a nengō date converter and mei kanji reader, a market ledger with dealer search links, and a library tracker of major and rare Japanese sword books.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a0908">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -22,15 +22,16 @@
    PICTURE the live blade: shape, hamon, bōshi, hada, utsuri, habaki and nakago morph as features change
    COLOUR urushi black ground, polished steel and nioi white, shu-urushi vermilion accent, habaki gold only on the drawing
    TYPE Shippori Mincho B1 display + Zen Kaku Gothic New text
-   LAYOUT blade full width under a slim bar; measurements and features left, kantei sheet right; phone stacks blade, verdict, inputs */
+   LAYOUT blade full width under a slim bar; measurements and features left, kantei sheet right; phone stacks blade, verdict, inputs
+   DETAIL a shu seal stamps the leading smith like an origami certificate; section kanji in shu; fine steel grain on the lacquer */
 :root{color-scheme:dark;--bg:#0a0908;--bg2:#121010;--panel:#171413;--line:#2b2624;--line2:#3a3330;--ink:#eee8e1;--mute:#a39990;--dim:#908680;--shu:#d23a2c;--shu2:#8f2219;--steel:#c9d0d6}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 /* no visible scrollbars anywhere; areas still scroll by wheel, trackpad, touch, keys and (lineage) drag */
 *{scrollbar-width:none}*::-webkit-scrollbar{display:none;width:0;height:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font:16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Shippori Mincho B1",Georgia,serif;font-weight:700;letter-spacing:-.01em;line-height:1.1;margin:0}
+body{font:16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:"Shippori Mincho B1",Georgia,serif;font-weight:700;letter-spacing:-.015em;line-height:1.08;margin:0}
 a{color:var(--ink);text-decoration-color:var(--shu);text-underline-offset:3px}
 button,select,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -41,12 +42,15 @@ button{cursor:pointer}
 .brand span{color:var(--shu);font-family:"Shippori Mincho B1",serif;font-size:18px}
 nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;padding:10px 11px;min-height:44px;border-radius:8px;text-decoration:none;color:var(--mute);font-size:15px}
-nav a[aria-current=page]{color:var(--ink);background:var(--panel);box-shadow:inset 0 -2px 0 var(--shu)}
+nav a{transition:color .2s}nav a:hover{color:var(--ink)}nav a[aria-current=page]{color:var(--ink);background:linear-gradient(180deg,transparent,rgba(210,58,44,.12));box-shadow:inset 0 -2px 0 var(--shu)}
 .band{padding:clamp(18px,3vw,36px) max(4vw,16px)}
 .wrap{max-width:1320px;margin:0 auto}
 .view{display:none}.view.on{display:block}
 .bladebox{position:relative;height:clamp(230px,27vw,330px);background:radial-gradient(90% 120% at 55% 10%,#221d1b 0%,#0d0b0a 55%,#070606 100%);border-bottom:1px solid var(--line);overflow:hidden}
 .bladebox svg{position:absolute;inset:0;width:100%;height:100%}
+.bladebox::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:22%;background:linear-gradient(100deg,transparent,rgba(255,250,240,.07) 45%,rgba(255,250,240,.12) 50%,rgba(255,250,240,.07) 55%,transparent);transform:translateX(-120%) skewX(-18deg);animation:sweep 9s 2s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{0%{transform:translateX(-120%) skewX(-18deg)}22%,100%{transform:translateX(560%) skewX(-18deg)}}
+@media(prefers-reduced-motion:reduce){.bladebox::after{display:none}}
 .reading{position:absolute;left:max(4vw,16px);bottom:10px;right:max(4vw,16px);display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mute)}
 .reading b{color:var(--ink);font-weight:500}
 .scale{position:absolute;right:max(4vw,16px);top:12px;font-size:13px;color:var(--dim);text-align:right}
@@ -55,7 +59,7 @@ nav a[aria-current=page]{color:var(--ink);background:var(--panel);box-shadow:ins
 @keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.tw circle{animation:none}.fade{transition:none}}
 .kgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:26px;align-items:start}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.panel{background:linear-gradient(180deg,#1b1816,#151211 140px);border:1px solid var(--line);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.045)}
 .grp{border-bottom:1px solid var(--line)}
 .grp:last-child{border-bottom:0}
 .grp>summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;min-height:44px}
@@ -102,9 +106,15 @@ kbd{font:13px/1.4 "Zen Kaku Gothic New",system-ui,sans-serif;border:1px solid va
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);z-index:60;display:flex;gap:14px;align-items:center;padding:10px 12px 10px 18px;border-radius:12px;background:#231e1c;border:1px solid var(--line2);box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .25s;max-width:min(560px,92vw)}
 .toast.on{transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
-.verdict{padding:18px 20px 14px;border-bottom:1px solid var(--line)}
+.verdict{position:relative;padding:18px 20px 14px;border-bottom:1px solid var(--line)}
+.seal{position:absolute;top:18px;right:20px;width:78px;height:78px;display:grid;place-items:center;background:var(--shu);color:#fbefe6;border-radius:6px;transform:rotate(-4deg);box-shadow:inset 0 0 0 3px var(--shu),inset 0 0 0 4.5px #fbefe6,0 6px 18px rgba(150,20,10,.25);font-family:"Shippori Mincho B1",serif;font-weight:800;line-height:1;opacity:.95}
+.seal span{writing-mode:vertical-rl;font-size:26px;max-height:2.15em;letter-spacing:.02em;display:block}.seal.c3 span{font-size:20px}.seal.c5 span{font-size:15px}
+.seal.stamp{animation:stamp .42s cubic-bezier(.2,1.6,.4,1)}@keyframes stamp{0%{transform:rotate(-12deg) scale(1.6);opacity:0}100%{transform:rotate(-4deg) scale(1);opacity:.95}}
+.verdict.sealed h2,.verdict.sealed>p{padding-right:96px}.verdict.sealed>p+p,.verdict.sealed .note{padding-right:0}
+@media(prefers-reduced-motion:reduce){.seal.stamp{animation:none}}
+@media(max-width:600px){.seal{width:62px;height:62px}.seal span{font-size:21px}.seal.c3 span{font-size:16px}.verdict.sealed h2{padding-right:76px}.verdict.sealed>p{padding-right:0}}
 .verdict .lab{font-size:14px;color:var(--mute)}
-.verdict h2{font-size:clamp(30px,3.4vw,44px);margin:4px 0 2px}
+.verdict h2{font-size:clamp(34px,3.8vw,52px);margin:4px 0 2px;letter-spacing:-.02em}
 .verdict .jp{font-family:"Shippori Mincho B1",serif;color:var(--shu);font-size:20px}
 .verdict p{margin:10px 0 0;color:#d9d1c9;font-size:15.5px}
 .sec{padding:12px 20px;border-bottom:1px solid var(--line)}
@@ -135,7 +145,8 @@ kbd{font:13px/1.4 "Zen Kaku Gothic New",system-ui,sans-serif;border:1px solid va
 .cn small{display:block;color:var(--dim);font-size:13px}
 .pct{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px;text-align:right}
 .bar{height:3px;background:var(--bg2);border-radius:2px;margin-top:4px;width:72px}
-.bar i{display:block;height:100%;background:var(--shu);border-radius:2px;transition:width .5s}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--shu2),var(--shu) 70%,#ff8a6e);border-radius:2px;transition:width .5s}
+.cand:first-child .cn b{font-size:17px}.cand:first-child .rk{color:var(--shu)}.cand:first-child{background:linear-gradient(90deg,rgba(210,58,44,.08),transparent 60%)}
 .detail{padding:0 20px 18px 58px;font-size:15px;color:#d7cfc7}
 .detail p{margin:0 0 10px}
 .tags{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 10px}
@@ -162,7 +173,7 @@ kbd{font:13px/1.4 "Zen Kaku Gothic New",system-ui,sans-serif;border:1px solid va
   .bladebox svg{position:relative!important;display:block;height:58mm!important;inset:auto!important;border-radius:6px}
   .pbg{display:inline!important}
   #scale,.reading{position:static!important;color:#333!important;padding:4px 0 0;text-align:left;right:auto}
-  .kbar,#qjb{display:none!important}
+  .kbar,#qjb,.bladebox::after{display:none!important}.seal{box-shadow:inset 0 0 0 3px var(--shu),inset 0 0 0 4.5px #fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .top,.ktools,.picks,#picker,#next,#nextsec,.toast,nav,.loading,dialog,.grp>summary small,#bkexp{display:none!important}
   .view:not(#v-kantei){display:none!important}
   .bladebox{-webkit-print-color-adjust:exact;print-color-adjust:exact;height:200px}
@@ -180,7 +191,7 @@ kbd{font:13px/1.4 "Zen Kaku Gothic New",system-ui,sans-serif;border:1px solid va
 .links a{display:block;font-size:14px;padding:3px 0}
 .empty{padding:22px 20px;color:var(--mute)}
 .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:18px}
-.hd h1{font-size:clamp(32px,4vw,48px)}
+.hd h1{font-size:clamp(36px,5vw,60px);letter-spacing:-.02em}.hd h1 .hk{font-size:.42em;color:var(--shu);margin-left:.45em;letter-spacing:.08em;font-weight:500;vertical-align:.35em}
 .hd p{margin:6px 0 0;color:var(--mute);max-width:64ch}
 .field{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
 .field input,.field select{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--bg2);font-size:16px;color:var(--ink)}
@@ -213,7 +224,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tier.rare,.tier.archival{background:#2a1715;color:#ffb3aa}
 .smgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
 .smc{padding:14px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line);text-align:left;color:inherit;display:flex;flex-direction:column;gap:4px;min-height:44px}
-.smc:hover{border-color:var(--dim)}
+.smc{transition:transform .2s,border-color .2s;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}.smc:hover{border-color:#6d3a33;transform:translateY(-2px)}@media(prefers-reduced-motion:reduce){.smc{transition:none}.smc:hover{transform:none}}
 .jp{color:var(--shu);font-family:"Shippori Mincho B1",serif}
 .note{font-size:13px;color:var(--dim)}
 .seg2{display:flex;gap:4px;flex-wrap:wrap}
@@ -228,7 +239,7 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
 .dl dt{color:var(--mute)}.dl dd{margin:0}
 .pts{margin:6px 0 12px;padding-left:18px}
 .refgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.card{padding:16px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.card{padding:16px;border-radius:12px;background:linear-gradient(180deg,#1b1816,#151211 120px);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.045)}
 .card h2{font-size:26px;margin-bottom:8px}
 .tlrow{display:grid;grid-template-columns:13em minmax(0,1fr);gap:10px;align-items:center;margin:4px 0;font-size:14px}
 .tlrow .tr{position:relative;height:20px;background:var(--bg2);border-radius:4px}
@@ -276,6 +287,7 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
 @media(max-width:600px){.brand{width:100%}nav{width:100%;overflow-x:auto;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:24px}nav a{padding:8px 10px;min-height:40px;font-size:14px;scroll-snap-align:start}.bladebox{height:clamp(150px,46vw,210px)}.mq{grid-template-columns:minmax(0,1fr)}#pstats .stat{padding:10px 8px}#pstats .stat b{font-size:22px}#pstats .stat span{font-size:12px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}.detail{padding-left:20px}.links{grid-template-columns:minmax(0,1fr)}.gk{grid-template-columns:minmax(0,1fr)}.tlrow{grid-template-columns:7.5em minmax(0,1fr)}.axis{margin-left:calc(7.5em + 10px)}.eralab{font-size:9px;letter-spacing:-.02em}.eralab span{overflow:hidden}.dens{grid-template-columns:repeat(3,minmax(0,1fr))}.meas{grid-template-columns:repeat(2,minmax(0,1fr))}.dl{grid-template-columns:minmax(0,1fr)}.chain li{grid-template-columns:minmax(0,1fr)}}
 .kbar{display:none}
 @media(max-width:860px){.kbar{display:flex;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:30;align-items:center;gap:10px;padding:10px 14px;min-height:48px;border-radius:12px;border:1px solid var(--line2);background:rgba(24,20,19,.96);backdrop-filter:blur(8px);color:var(--ink);font:inherit;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer;transition:transform .25s,opacity .25s}
+ .kbar .mseal{display:grid;place-items:center;width:30px;height:30px;border-radius:4px;background:var(--shu);color:#fbefe6;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:12px;line-height:1;writing-mode:vertical-rl;transform:rotate(-4deg);flex:none}
  .kbar.off{transform:translateY(140%);opacity:0;pointer-events:none}.kbar b{font-weight:600}.kbar .pc{margin-left:auto;color:var(--shu);font-variant-numeric:tabular-nums}
  #v-kantei .band{padding-bottom:84px}}
 button.tlrow{width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:3px 6px;border-radius:6px}
@@ -375,13 +387,13 @@ summary.addbar{display:flex!important;align-items:center;gap:10px;cursor:pointer
 </section>
 
 <section id="v-smiths" class="view"><div class="band"><div class="wrap">
-  <div class="hd"><div><h1>Smiths &amp; schools</h1><p id="smintro"></p></div>
+  <div class="hd"><div><h1>Smiths &amp; schools<span class="hk" aria-hidden="true">刀工</span></h1><p id="smintro"></p></div>
   <div class="row"><div class="seg2" id="smode"><button data-m="schools" aria-pressed="true">Schools</button><button data-m="smiths" aria-pressed="false">Smiths</button></div><input class="inp" id="sq" type="search" placeholder="Search name, school, province" aria-label="Search"><select class="inp" id="sden" aria-label="Tradition"></select><select class="inp" id="sper" aria-label="Period"></select><select class="inp" id="ssort" aria-label="Sort smiths" hidden><option value="name">A–Z</option><option value="date">Oldest first</option><option value="school">By school</option><option value="own">Best documented first</option></select></div></div>
   <div class="smgrid" id="smlist"></div>
 </div></div></section>
 
 <section id="v-lineage" class="view"><div class="band"><div class="wrap">
-  <div class="hd"><div><h1>Lineage</h1><p id="lintro">Who taught whom, family lines across generations, and the stylistic debts between schools. Click any smith to re-centre the tree on them; drag to move around the chart.</p></div>
+  <div class="hd"><div><h1>Lineage<span class="hk" aria-hidden="true">系譜</span></h1><p id="lintro">Who taught whom, family lines across generations, and the stylistic debts between schools. Click any smith to re-centre the tree on them; drag to move around the chart.</p></div>
   <div class="row"><div class="seg2" id="lmode"><button data-m="tree" aria-pressed="true">Tree</button><button data-m="map" aria-pressed="false">Timeline map</button></div><input class="inp" id="lsearch" list="smithlist" placeholder="Centre on a smith" aria-label="Centre the lineage on a smith"><label class="note" id="lonlyl" style="display:none;align-items:center;gap:6px;min-height:44px"><input type="checkbox" id="lonly" checked> Only smiths with known links</label></div></div>
   <div id="lhead"></div>
   <div class="lgd" id="lgd"></div>
@@ -391,7 +403,7 @@ summary.addbar{display:flex!important;align-items:center;gap:10px;cursor:pointer
 </div></div></section>
 
 <section id="v-market" class="view"><div class="band"><div class="wrap">
-  <div class="hd"><div><h1>Market ledger</h1><p>Blades for sale, on hold, watched and sold, kept against the smith database so kantei results show what is on the market. Add entries as you see them, or ask Claude to log listings for you.</p></div></div>
+  <div class="hd"><div><h1>Market ledger<span class="hk" aria-hidden="true">市場</span></h1><p>Blades for sale, on hold, watched and sold, kept against the smith database so kantei results show what is on the market. Add entries as you see them, or ask Claude to log listings for you.</p></div></div>
   <div class="stats" id="mstats"></div>
   <details class="panel" style="margin-bottom:16px"><summary class="btn addbar" style="list-style:none;border:0"><span class="plus" aria-hidden="true">+</span>Add a listing or sale<span class="chev" aria-hidden="true">▾</span></summary>
     <form id="mform" style="padding:4px 16px 16px" class="row">
@@ -417,7 +429,7 @@ summary.addbar{display:flex!important;align-items:center;gap:10px;cursor:pointer
 </div></div></section>
 
 <section id="v-library" class="view"><div class="band"><div class="wrap">
-  <div class="hd"><div><h1>Library</h1><p>The major English and Japanese references, from beginner handbooks to the Jūyō Zufu, the Meibutsu-chō and Edo-period meikan. Lit spines are on your shelf; dashed ones are wanted. For used and out-of-print titles, try <a href="https://japaneseswordbooksandtsuba.com" target="_blank" rel="noopener">Grey Doffin's book list ↗</a>.</p></div>
+  <div class="hd"><div><h1>Library<span class="hk" aria-hidden="true">書庫</span></h1><p>The major English and Japanese references, from beginner handbooks to the Jūyō Zufu, the Meibutsu-chō and Edo-period meikan. Lit spines are on your shelf; dashed ones are wanted. For used and out-of-print titles, try <a href="https://japaneseswordbooksandtsuba.com" target="_blank" rel="noopener">Grey Doffin's book list ↗</a>.</p></div>
   <div class="row"><input class="inp" id="lq" type="search" placeholder="Search title or author" aria-label="Search books"><select class="inp" id="lt" aria-label="Tier"><option value="">All tiers</option><option value="core">Core</option><option value="reference">Reference</option><option value="rare">Rare</option><option value="archival">Archival</option></select><select class="inp" id="ls" aria-label="Status"><option value="">Any status</option><option value="own">Own</option><option value="want">Want</option><option value="read">Read</option><option value="none">Not tracked</option></select></div></div>
   <div class="stats" id="lstats"></div>
   <div class="shelf" id="shelf" aria-label="Bookshelf"></div>
@@ -434,7 +446,7 @@ summary.addbar{display:flex!important;align-items:center;gap:10px;cursor:pointer
 </div></div></section>
 
 <section id="v-reference" class="view"><div class="band"><div class="wrap">
-  <div class="hd"><div><h1>Reference</h1><p>Periods at true scale, the five traditions, how to read a mei and its date, provinces, papers, anatomy, care, and every term the engine uses.</p></div></div>
+  <div class="hd"><div><h1>Reference<span class="hk" aria-hidden="true">資料</span></h1><p>Periods at true scale, the five traditions, how to read a mei and its date, provinces, papers, anatomy, care, and every term the engine uses.</p></div></div>
   <div class="card" style="margin-bottom:16px"><h2>Periods</h2><div id="tl"></div><div id="perdet" style="margin-top:14px"></div></div>
   <div class="card" style="margin-bottom:16px"><h2>The five traditions</h2><div class="gk" id="gk"></div></div>
   <div class="refgrid" style="margin-bottom:16px">
@@ -483,7 +495,7 @@ let meas=store.get('shinogi.meas',{nagasa:71.2,sori:1.6,moto:3.25,saki:2.7,kasan
 let lib=store.get('shinogi.lib',{b1:{s:'own'},b2:{s:'own'},b7:{s:'read'},b13:{s:'want'},b23:{s:'want'}});
 let custom=store.get('shinogi.custom',[]);
 let market=store.get('shinogi.market',[]),ALIAS={};
-let db=null,uid=null,open=null,smode='schools',last=[];
+let db=null,uid=null,open=null,smode='schools',last=[],verdictLead=null;
 let LIN={up:{},down:{},edges:[],kinds:{}},lfocus='masamune',lmode='tree',lprev={},mapHL=null;
 const blank=v=>v===''||v==null||isNaN(+v);
 
@@ -687,7 +699,8 @@ function update(){
   renderPicker();save();
   const r=score();last=r;const sm=summary(r);
   $('#status').textContent=r.length?`Top call ${r[0].s.name}, ${Math.round(r[0].sc*100)}% fit. ${r[1]?'Next '+r[1].s.name+'.':''}`:'';
-  $('#verdict').innerHTML=`<div class="lab">${r.length?(sm.tie?'Kantei · tied lead':'Kantei · atari'):'Kantei'}</div><h2>${esc(sm.h)}</h2>${sm.jp?`<div class="jp">${esc(sm.jp)}</div>`:''}<p>${esc(sm.p)}</p>${sm.warn.map(w=>`<p class="note">${esc(w)}</p>`).join('')}`;
+  const sk=(sm.jp||'').replace(/\(.*?\)|（.*?）|\s/g,'').slice(0,6),newLead=r[0]?.s.id!==verdictLead;verdictLead=r[0]?.s.id;$('#verdict').classList.toggle('sealed',!!sk);
+  $('#verdict').innerHTML=`${sk?`<div class="seal${sk.length>4?' c5':sk.length>2?' c3':''}${newLead?' stamp':''}" aria-hidden="true"><span>${esc(sk)}</span></div>`:''}<div class="lab">${r.length?(sm.tie?'Kantei · tied lead':'Kantei · atari'):'Kantei'}</div><h2>${esc(sm.h)}</h2>${sm.jp&&!sk?`<div class="jp">${esc(sm.jp)}</div>`:''}<p>${esc(sm.p)}</p>${sm.warn.map(w=>`<p class="note">${esc(w)}</p>`).join('')}`;
   $('#chain').innerHTML=chain().map(([g,t])=>`<li><span>${g}</span><span>${t}</span></li>`).join('')||'<li><span></span><span class="note">Nothing chosen yet.</span></li>';
   const ed=r.length?eraDist(r):{},mx=Math.max(.001,...Object.values(ed));const eTop=r.length?Object.entries(ed).sort((a,b)=>b[1]-a[1])[0][0]:'';
   $('#era').innerHTML=PERK.map(k=>`<i class="${k===eTop?'hi':''}" style="height:${r.length?Math.max(3,ed[k]/mx*64):3}px" title="${PER[k].n}: ${Math.round((ed[k]||0)*100)}%"></i>`).join('');
@@ -699,7 +712,7 @@ function update(){
   $('#cands').innerHTML=r.length?r.slice(0,12).map((x,i)=>`<li class="cand"><button data-id="${x.s.id}" aria-expanded="${open===x.s.id}"><span class="rk" ${tie(r,i)?'title="Tied with neighbouring candidates"':''}>${rkl(r,i)}</span><span class="cn"><b>${esc(x.s.name)}</b> <span>${esc(x.s.jp)}</span><small>${esc(x.s.school)} · ${esc(x.s.yrs)} · ${x.hit.length} of ${x.hit.length+x.miss.length+x.anti.length} picks fit${x.anti.length?`, ${x.anti.length} against`:''}</small></span><span class="pct" title="Fit: how strongly this smith's known work shows your picks and measurements, where 100% means every one is a hallmark">${Math.round(x.sc*100)}%<div class="bar"><i style="width:${Math.round(x.sc*100)}%"></i></div></span></button>${open===x.s.id?`<div class="detail">${smithDetail(x)}${(o=>o?`<button class="btn sm" data-cmpab="${x.s.id}/${o.s.id}">Compare with ${esc(o.s.name)}</button>`:'')(r[i===0?1:0])}</div>`:''}</li>`).join(''):`<li class="empty">Nothing chosen yet. Pick what you see on the left, or start from an example:<div class="tags" style="margin-top:10px">${PRESETS.slice(0,4).map((p,i)=>`<button class="btn sm" data-preset="${i}">${esc(p[0])}</button>`).join('')}</div></li>`;
   R.set(target(r[0]?.s),blade);
   $('#ksheet').classList.toggle('blank',!r.length);
-  $('#kbar').innerHTML=r.length?`<span class="note">Leading</span> <b>${esc(r[0].s.name)}</b><span class="pc">${Math.round(r[0].sc*100)}% ↓</span>`:'<span class="note">Pick features to see a ranking</span>';
+  $('#kbar').innerHTML=r.length?`<span class="mseal" aria-hidden="true">${esc((r[0].s.jp||'').replace(/\(.*?\)|\s/g,'').slice(0,2))}</span><span class="note">Leading</span> <b>${esc(r[0].s.name)}</b><span class="pc">${Math.round(r[0].sc*100)}% ↓</span>`:'<span class="note">Pick features to see a ranking</span>';
   refocus(fk);
 }
 

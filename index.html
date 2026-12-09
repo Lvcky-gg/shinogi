@@ -150,7 +150,7 @@ kbd{font:13px/1.4 "Zen Kaku Gothic New",system-ui,sans-serif;border:1px solid va
 .pmap button b{display:block;font-size:1.25em;color:var(--ink);font-weight:500}.pmap button:hover{border-color:var(--shu)}
 .mq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.mq .btn{min-height:48px}
 .mq .btn.ok{background:#1d2a1d;border-color:#4c7a4c}.mq .btn.bad{background:#3a1010;border-color:var(--shu)}
-.meik{font-family:"Shippori Mincho B1",serif;font-size:clamp(30px,5vw,46px);letter-spacing:.12em;writing-mode:vertical-rl;margin:6px auto;min-height:4em;color:var(--ink)}
+.meik{font-family:"Shippori Mincho B1",serif;font-size:clamp(30px,5vw,46px);letter-spacing:.12em;writing-mode:vertical-rl;margin:2px auto;min-height:4em;max-height:6.6em;color:var(--ink)}
 @media print{
   @page{margin:12mm}
   :root{color-scheme:light}
@@ -267,8 +267,17 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
 .med.hl{opacity:1;stroke-width:2}
 @media(prefers-reduced-motion:reduce){.lnode{transition:none}.led{animation:none}}
 @media(max-width:1000px){.gk{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:860px){.kgrid,.prac,.refgrid{grid-template-columns:minmax(0,1fr)}.sheet{position:static;max-height:none}.kgrid .sheet{order:-1}.links{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.meas{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.brand{width:100%}nav{flex-wrap:wrap;width:100%;overflow:visible}nav a{padding:8px 9px;min-height:40px;font-size:14px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}.detail{padding-left:20px}.links{grid-template-columns:minmax(0,1fr)}.gk{grid-template-columns:minmax(0,1fr)}.tlrow{grid-template-columns:7.5em minmax(0,1fr)}.axis{margin-left:calc(7.5em + 10px)}.eralab{font-size:9px;letter-spacing:-.02em}.eralab span{overflow:hidden}.dens{grid-template-columns:repeat(3,minmax(0,1fr))}.meas{grid-template-columns:repeat(2,minmax(0,1fr))}.dl{grid-template-columns:minmax(0,1fr)}.chain li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.kgrid,.prac,.refgrid{grid-template-columns:minmax(0,1fr)}.sheet{position:static;max-height:none}.links{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.meas{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.brand{width:100%}nav{width:100%;overflow-x:auto;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:24px}nav a{padding:8px 10px;min-height:40px;font-size:14px;scroll-snap-align:start}.bladebox{height:clamp(150px,46vw,210px)}.mq{grid-template-columns:minmax(0,1fr)}#pstats .stat{padding:10px 8px}#pstats .stat b{font-size:22px}#pstats .stat span{font-size:12px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}.detail{padding-left:20px}.links{grid-template-columns:minmax(0,1fr)}.gk{grid-template-columns:minmax(0,1fr)}.tlrow{grid-template-columns:7.5em minmax(0,1fr)}.axis{margin-left:calc(7.5em + 10px)}.eralab{font-size:9px;letter-spacing:-.02em}.eralab span{overflow:hidden}.dens{grid-template-columns:repeat(3,minmax(0,1fr))}.meas{grid-template-columns:repeat(2,minmax(0,1fr))}.dl{grid-template-columns:minmax(0,1fr)}.chain li{grid-template-columns:minmax(0,1fr)}}
+.kbar{display:none}
+@media(max-width:860px){.kbar{display:flex;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:30;align-items:center;gap:10px;padding:10px 14px;min-height:48px;border-radius:12px;border:1px solid var(--line2);background:rgba(24,20,19,.96);backdrop-filter:blur(8px);color:var(--ink);font:inherit;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer;transition:transform .25s,opacity .25s}
+ .kbar.off{transform:translateY(140%);opacity:0;pointer-events:none}.kbar b{font-weight:600}.kbar .pc{margin-left:auto;color:var(--shu);font-variant-numeric:tabular-nums}
+ #v-kantei .band{padding-bottom:84px}}
+button.tlrow{width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:3px 6px;border-radius:6px}
+button.tlrow:hover,button.tlrow[aria-pressed=true]{background:#221c1b}button.tlrow[aria-pressed=true] .tr i{box-shadow:0 0 0 2px var(--ink)}
+.lnode .more{fill:var(--shu);font-size:11px;cursor:pointer}.lnode .more:hover{text-decoration:underline}
+.rowlab{align-self:center;min-width:5.2em}
+#pstats{grid-template-columns:repeat(5,minmax(0,1fr))}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -311,7 +320,7 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
         <div id="picker"></div>
       </div>
     </div>
-    <aside class="sheet panel" aria-label="Kantei sheet">
+    <aside class="sheet panel" id="ksheet" aria-label="Kantei sheet">
       <div class="verdict" id="verdict"></div>
       <div class="sr" role="status" aria-live="polite" id="status"></div>
       <div class="sec" style="padding-bottom:0"><h4>Ranking <span class="note" style="font-weight:400">· fit to your picks, best first</span></h4></div>
@@ -321,6 +330,7 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
       <details class="sec2" data-sec="era" open><summary><h4>Period and tradition</h4></summary><div class="sec" style="border:0;padding-top:0"><div class="era" id="era"></div><div class="eralab" id="eralab"></div><h4 style="margin:14px 0 8px;font-size:13.5px;color:var(--mute);font-weight:500">Tradition lean</h4><div class="dens" id="dens"></div></div></details>
     </aside>
   </div></div>
+<button class="kbar off" id="kbar" type="button" aria-label="Jump to the ranking"></button>
 </section>
 
 <section id="v-practice" class="view">
@@ -332,12 +342,12 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
       <div class="tags" id="pfeat"></div>
       <div class="note" id="pmeta"></div>
       <form id="pform" class="row" style="margin-top:12px"><input class="inp" id="pguess" list="smithlist" placeholder="Your call: smith name" style="flex:1 1 220px" aria-label="Your call"><button class="btn pri" type="submit">Submit vote</button><button class="btn" type="button" id="pskip">New blade</button></form>
-      <div class="row" style="margin-top:10px"><span class="note">Focus</span><select class="inp" id="pfden" aria-label="Practice only this tradition"></select><select class="inp" id="pfper" aria-label="Practice only this period"></select><label class="note" style="display:flex;align-items:center;gap:6px;min-height:44px"><input type="checkbox" id="prev" checked> Bring back blades I missed</label></div>
-      <div class="row" style="margin-top:10px"><span class="note">Difficulty</span><div class="seg2" id="pdiff"><button data-d="7" aria-pressed="true">Generous</button><button data-d="5" aria-pressed="false">Standard</button><button data-d="3" aria-pressed="false">Hard</button></div></div>
+      <div class="row" style="margin-top:10px"><span class="note rowlab">Focus</span><select class="inp" id="pfden" aria-label="Practice only this tradition"></select><select class="inp" id="pfper" aria-label="Practice only this period"></select><label class="note" style="display:flex;align-items:center;gap:6px;min-height:44px"><input type="checkbox" id="prev" checked> Bring back blades I missed</label></div>
+      <div class="row" style="margin-top:10px"><span class="note rowlab">Difficulty</span><div class="seg2" id="pdiff"><button data-d="7" aria-pressed="true">Generous</button><button data-d="5" aria-pressed="false">Standard</button><button data-d="3" aria-pressed="false">Hard</button></div></div>
     </div>
     <div class="card"><div id="presult"><p class="note">Your verdict appears here.</p></div><div class="stats" id="pstats" style="margin-top:14px"></div></div>
     <div class="card" id="meiq" style="grid-column:1/-1"><div class="hd" style="margin-bottom:0"><div><h2>Read the mei</h2><p class="note" style="margin:4px 0 0">Which smith signed this? Signatures are given as the kanji usually cut on the nakago, without generation marks.</p></div><span class="note" id="mstat"></span></div>
-      <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center"><div class="meik" id="mk" lang="ja"></div><div><div class="mq" id="mqopts"></div><p id="mres" class="note" role="status" style="min-height:1.6em;margin:10px 0 6px"></p><button class="btn" id="mnext">Next mei</button></div></div></div>
+      <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start"><div class="meik" id="mk" lang="ja"></div><div><div class="mq" id="mqopts"></div><p id="mres" class="note" role="status" style="min-height:1.6em;margin:10px 0 6px"></p><button class="btn" id="mnext">Next mei</button></div></div></div>
   </div></div>
 </section>
 
@@ -655,8 +665,9 @@ function update(){
   $('#dens').innerHTML=DENS.map(d=>`<div class="den${r.length&&d===top?' lead':''}"><i style="--h:${Math.round(ds[d]/dmx*100)}%"></i>${d}</div>`).join('');
   const dis=discriminators(r);$('#nextsec').style.display=dis.length?'':'none';
   $('#next').innerHTML=dis.map(x=>`<li><button data-add="${x.c}">+ ${FEAT[x.c].n}</button><span class="note">favours ${esc(x.fav.slice(0,3).join(', '))}; against ${esc(x.neg.slice(0,3).join(', '))}</span></li>`).join('');
-  $('#cands').innerHTML=r.length?r.slice(0,12).map((x,i)=>`<li class="cand"><button data-id="${x.s.id}" aria-expanded="${open===x.s.id}"><span class="rk">${i+1}</span><span class="cn"><b>${esc(x.s.name)}</b> <span>${esc(x.s.jp)}</span><small>${esc(x.s.school)} · ${esc(x.s.yrs)} · ${x.hit.length} of ${x.hit.length+x.miss.length+x.anti.length} picks fit${x.anti.length?`, ${x.anti.length} against`:''}</small></span><span class="pct" title="Fit: how strongly this smith's known work shows your picks and measurements, where 100% means every one is a hallmark">${Math.round(x.sc*100)}%<div class="bar"><i style="width:${Math.round(x.sc*100)}%"></i></div></span></button>${open===x.s.id?`<div class="detail">${smithDetail(x)}${(o=>o?`<button class="btn sm" data-cmpab="${x.s.id}/${o.s.id}">Compare with ${esc(o.s.name)}</button>`:'')(r[i===0?1:0])}</div>`:''}</li>`).join(''):`<li class="empty">Nothing chosen. Try a preset to watch the engine reason.</li>`;
+  $('#cands').innerHTML=r.length?r.slice(0,12).map((x,i)=>`<li class="cand"><button data-id="${x.s.id}" aria-expanded="${open===x.s.id}"><span class="rk" ${tie(r,i)?'title="Tied with neighbouring candidates"':''}>${rkl(r,i)}</span><span class="cn"><b>${esc(x.s.name)}</b> <span>${esc(x.s.jp)}</span><small>${esc(x.s.school)} · ${esc(x.s.yrs)} · ${x.hit.length} of ${x.hit.length+x.miss.length+x.anti.length} picks fit${x.anti.length?`, ${x.anti.length} against`:''}</small></span><span class="pct" title="Fit: how strongly this smith's known work shows your picks and measurements, where 100% means every one is a hallmark">${Math.round(x.sc*100)}%<div class="bar"><i style="width:${Math.round(x.sc*100)}%"></i></div></span></button>${open===x.s.id?`<div class="detail">${smithDetail(x)}${(o=>o?`<button class="btn sm" data-cmpab="${x.s.id}/${o.s.id}">Compare with ${esc(o.s.name)}</button>`:'')(r[i===0?1:0])}</div>`:''}</li>`).join(''):`<li class="empty">Nothing chosen. Try a preset to watch the engine reason.</li>`;
   R.set(target(r[0]?.s),blade);
+  $('#kbar').innerHTML=r.length?`<span class="note">Leading</span> <b>${esc(r[0].s.name)}</b><span class="pc">${Math.round(r[0].sc*100)}% ↓</span>`:'<span class="note">Pick features to see a ranking</span>';
   refocus(fk);
 }
 
@@ -920,7 +931,7 @@ function renderSmiths(){
   const q=fold($('#sq').value.trim()),d=$('#sden').value,p=$('#sper').value;
   if(smode==='schools'){
     const xs=SCHOOLS.filter(s=>(!d||s.den===d)&&(!p||s.pers.includes(p))&&(!q||fold(s.n+' '+s.jp+' '+s.prov+' '+s.hist+' '+s.mem).includes(q)));
-    $('#smlist').innerHTML=xs.map(s=>`<button class="smc" data-school="${s.id}"><span class="jp">${esc(s.jp)}</span><b style="font-size:18px">${esc(s.n)}</b><span class="note">${s.den} · ${esc(s.prov)} · ${esc(s.yrs)}</span><span style="font-size:14px;color:#cfc7bf">${esc(s.hist.slice(0,150))}…</span><span class="note">${(n=>n+(n===1?' smith':' smiths'))(S.filter(x=>x.sid===s.id).length)} in database</span></button>`).join('')||'<p class="empty">No school matches.</p>';
+    $('#smlist').innerHTML=xs.map(s=>`<button class="smc" data-school="${s.id}"><span class="jp">${esc(s.jp)}</span><b style="font-size:18px">${esc(s.n)}</b><span class="note">${s.den===s.prov?s.den:s.den+' · '+esc(s.prov)} · ${esc(s.yrs)}</span><span style="font-size:14px;color:#cfc7bf">${esc(s.hist.slice(0,150))}…</span><span class="note">${(n=>n+(n===1?' smith':' smiths'))(S.filter(x=>x.sid===s.id).length)} in database</span></button>`).join('')||'<p class="empty">No school matches.</p>';
   }else{
     const so=$('#ssort').value,cmp={name:(a,b)=>fold(a.name).localeCompare(fold(b.name)),date:(a,b)=>yr(a)-yr(b),school:(a,b)=>a.school.localeCompare(b.school)||yr(a)-yr(b),own:(a,b)=>Object.keys(b.own).length-Object.keys(a.own).length||yr(a)-yr(b)}[so];
     const xs=S.filter(s=>(!d||s.den===d)&&(!p||s.per.includes(p))&&(!q||fold(s.name+' '+s.school+' '+s.prov+' '+s.jp+' '+s.note).includes(q))).sort(cmp);
@@ -985,13 +996,17 @@ function legend(){
   const sw=k=>`<svg width="34" height="10" aria-hidden="true"><line x1="2" y1="5" x2="32" y2="5" class="led e-${k}" style="animation:none"/></svg>`;
   $('#lgd').innerHTML=Object.keys(KL).map(k=>`<span>${sw(k)}${KL[k]}</span>`).join('')+'<span>? debated · ~ influence</span>';
 }
+const lexp=new Set();
 function treeData(id){
-  const col=new Map([[id,0]]);
-  let fr=[id];for(let d=1;d<=5;d++){const nx=[];fr.forEach(x=>(LIN.up[x]||[]).forEach(e=>{if(!col.has(e.id)){col.set(e.id,-d);nx.push(e.id)}}));fr=nx}
-  fr=[id];for(let d=1;d<=5;d++){const nx=[];fr.forEach(x=>(LIN.down[x]||[]).forEach(e=>{if(!col.has(e.id)){col.set(e.id,d);nx.push(e.id)}}));fr=nx}
+  const col=new Map([[id,0]]),hid={};col.hid=hid;
+  const walk=(dir,sg)=>{let fr=[id];for(let d=1;d<=5;d++){const nx=[];fr.forEach(x=>{const es=(dir[x]||[]).filter(e=>!col.has(e.id)).sort((a,b)=>yearOf(BY[a.id])-yearOf(BY[b.id]));
+    const cap=d===1||lexp.has(x)?99:3,sh=es.slice(0,cap);if(es.length>cap)hid[x]=(hid[x]||0)+es.length-cap;sh.forEach(e=>{col.set(e.id,sg*d);nx.push(e.id)})});fr=nx}};
+  walk(LIN.up,-1);walk(LIN.down,1);
   let peers=0;(LIN.up[id]||[]).forEach(e=>(LIN.down[e.id]||[]).forEach(p=>{if(!col.has(p.id)&&peers<10){col.set(p.id,0);peers++}}));
   return col;
 }
+const pc=x=>Math.round(x.sc*100),tie=(r,i)=>(i>0&&pc(r[i-1])===pc(r[i]))||(r[i+1]&&i<11&&pc(r[i+1])===pc(r[i]));
+const rkl=(r,i)=>{if(!tie(r,i))return i+1;let j=i;while(j>0&&pc(r[j-1])===pc(r[i]))j--;return '='+(j+1)};
 function renderTree(){
   const svg=$('#lsvg'),col=treeData(lfocus);
   const BW=196,BH=52,CW=250,RH=66;
@@ -1019,9 +1034,10 @@ function renderTree(){
   have.forEach((n,id)=>{if(!P[id]){n.style.opacity=0;setTimeout(()=>n.remove(),RM?0:400)}});
   col.forEach((c,id)=>{let n=have.get(id);const s=BY[id];
     if(!n){n=document.createElementNS('http://www.w3.org/2000/svg','g');n.dataset.sid=id;n.setAttribute('class','lnode');n.setAttribute('tabindex','0');n.setAttribute('role','button');
-      const jj=s.jp.replace(/\(.*?\)|（.*?）|\s/g,'').slice(0,4),mx=Math.floor((BW-28-jj.length*13)/7.1),nm=s.name.length>mx?s.name.slice(0,mx-1)+'…':s.name,sb=(s.school+' · '+s.yrs.replace(/^c\. /,'')).slice(0,30);
+      const jj=s.jp.replace(/\(.*?\)|（.*?）|\s/g,'').slice(0,4),mx=Math.floor((BW-28-jj.length*13)/7.1),nm=s.name.length>mx?s.name.slice(0,mx-1)+'…':s.name,sb=(s.school+' · '+s.yrs.replace(/^c\. /,'')).slice(0,30);n.dataset.sb=sb;
       n.innerHTML=`<title>${esc(s.name)}, ${esc(s.school)}, ${esc(s.yrs)}</title><rect width="${BW}" height="${BH}" rx="9"/><text class="nm" x="12" y="21">${esc(nm)}</text><text class="jj" x="${BW-10}" y="21" text-anchor="end">${esc(jj)}</text><text class="sb" x="12" y="40">${esc(sb)}</text>`;
       n.style.transform=`translate(${from.x}px,${from.y}px)`;n.style.opacity=0;g.appendChild(n);n.getBoundingClientRect()}
+    n.querySelector('.more')?.remove();{const t=n.querySelector('.sb'),b=n.dataset.sb||t.textContent;t.textContent=col.hid[id]&&b.length>19?b.slice(0,18)+'…':b}if(col.hid[id])n.insertAdjacentHTML('beforeend',`<text class="more" data-more="${id}" x="${BW-10}" y="40" text-anchor="end">+${col.hid[id]} more</text>`);
     n.classList.toggle('foc',id===lfocus);n.style.opacity=1;n.style.transform=`translate(${P[id].x}px,${P[id].y}px)`});
   lprev=P;
   const s=BY[lfocus];const up=LIN.up[lfocus]||[],dn=LIN.down[lfocus]||[];
@@ -1110,13 +1126,14 @@ function judge(g,id){
 }
 /* mei quiz: the kanji of one smith's name, four romanised choices from the same tradition where possible */
 let mq=null;const meiOf=s=>s.jp.replace(/[（(].*?[)）]/g,'').replace(/[\s・/]/g,'');
+const meiLabel=n=>n.replace(/\s*\(([^)]*)\)/,(m,x)=>{const r=x.split(/,\s*/).filter(t=>!/[\u3400-\u9fff]/.test(t)&&!/^[A-Z]{2,4}\d+$/.test(t));return r.length?` (${r.join(', ')})`:''});
 function newMei(){
   const pool=S.filter(s=>/[\u4e00-\u9fff]{2,}/.test(meiOf(s))),s=pool[Math.floor(Math.random()*pool.length)],k=meiOf(s);
   const near=x=>(x.sid===s.sid?3:0)+(x.den===s.den?2:0)+(x.per.some(p=>s.per.includes(p))?1:0)+Math.random()*2.5;
-  const opts=[s];for(const x of pool.filter(x=>meiOf(x)!==k&&x.name!==s.name).sort((a,b)=>near(b)-near(a))){if(opts.length>=4)break;if(!opts.some(o=>o.name===x.name))opts.push(x)}
+  const opts=[s];const core=k.replace(/[作造之]$/,'').slice(-2);for(const x of pool.filter(x=>meiOf(x)!==k&&x.name!==s.name&&!meiOf(x).includes(core)&&!(x.jp||'').includes(core)).sort((a,b)=>near(b)-near(a))){if(opts.length>=4)break;if(!opts.some(o=>o.name===x.name))opts.push(x)}
   opts.sort(()=>Math.random()-.5);mq={s,opts,done:false};
   $('#mk').textContent=k;$('#mres').textContent='';
-  $('#mqopts').innerHTML=opts.map(o=>`<button class="btn" data-mei="${o.id}">${esc(o.name)}</button>`).join('');
+  $('#mqopts').innerHTML=opts.map(o=>`<button class="btn" data-mei="${o.id}">${esc(meiLabel(o.name))}</button>`).join('');
 }
 function answerMei(id){
   if(!mq||mq.done)return;mq.done=true;const ok=id===mq.s.id,st=pst.mei=pst.mei||{n:0,ok:0};st.n++;if(ok)st.ok++;store.set('shinogi.prac',pst);
@@ -1125,7 +1142,7 @@ function answerMei(id){
   $('#mstat').textContent=`${st.ok} of ${st.n} read`;$('#mnext').focus();
 }
 function renderPst(){const mi=(pst.miss||[]).length,by=pst.by||{},wr=['Right tradition and period','Jidai-chigai 時代違い','Kuni-chigai 国違い','Hazure 外れ'].filter(k=>by[k]);
-  $('#pstats').innerHTML=`<div class="stat"><b>${pst.n}</b><span>Votes</span></div><div class="stat"><b>${pst.atari}</b><span>Atari</span></div><div class="stat"><b>${pst.dozen}</b><span>Dōzen</span></div><div class="stat"><b>${pst.streak}</b><span>Streak</span></div><div class="stat"><b>${mi}</b><span>To review</span></div>`+(wr.length?`<p class="note" style="grid-column:1/-1;margin:4px 0 0">Misses: ${wr.map(k=>`${esc(k)} ${by[k]}`).join(' · ')}</p>`:'');}
+  $('#pstats').innerHTML=`<div class="stat"><b>${pst.n}</b><span>Votes</span></div><div class="stat"><b>${pst.atari}</b><span>Atari</span></div><div class="stat"><b>${pst.dozen}</b><span>Dōzen</span></div><div class="stat"><b>${pst.streak}</b><span>Streak</span></div><div class="stat"><b>${mi}</b><span>Review</span></div>`+(wr.length?`<p class="note" style="grid-column:1/-1;margin:4px 0 0">Misses: ${wr.map(k=>`${esc(k)} ${by[k]}`).join(' · ')}</p>`:'');}
 
 /* ---------- market ---------- */
 const fmt=(p,c)=>{try{return new Intl.NumberFormat('en',{style:'currency',currency:c||'JPY',maximumFractionDigits:0}).format(p)}catch{return p+' '+(c||'')}};
@@ -1152,10 +1169,12 @@ function renderLib(){
 }
 
 /* ---------- reference ---------- */
+function showPer(k){document.querySelectorAll('#tl [data-perk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.perk===k));const p=PER[k];
+  $('#perdet').innerHTML=p?`<div class="card" style="background:var(--bg2)"><h3 style="margin:0 0 6px">${p.n} <span class="note">${p.r}</span></h3><p style="margin:0 0 6px">${esc(p.t)}</p><p class="note" style="margin:0">${esc(p.m)}</p></div>`:'<p class="note" style="margin:0">Choose a period above for its character and the markers that date a blade to it.</p>'}
 function renderRef(){
   const span=[900,2026];
-  $('#tl').innerHTML=PERK.map(k=>{const p=PER[k];return `<div class="tlrow"><span>${p.n} <span class="note">${p.r}</span></span><div class="tr"><i style="left:${(p.a-span[0])/(span[1]-span[0])*100}%;width:${(p.b-p.a)/(span[1]-span[0])*100}%"></i></div></div>`}).join('')+`<div class="axis">${[1000,1200,1400,1600,1800,2000].map(y=>`<span style="left:${(y-span[0])/(span[1]-span[0])*100}%">${y}</span>`).join('')}</div>`;
-  $('#perdet').innerHTML=PERK.map(k=>{const p=PER[k];return `<details class="grp"><summary><h3>${p.n}</h3><small>${p.r}</small></summary><div style="padding:0 16px 14px"><p style="margin:0 0 6px">${esc(p.t)}</p><p class="note" style="margin:0">${esc(p.m)}</p></div></details>`}).join('');
+  $('#tl').innerHTML=PERK.map(k=>{const p=PER[k];return `<button class="tlrow" data-perk="${k}" aria-pressed="false" aria-controls="perdet"><span>${p.n} <span class="note">${p.r}</span></span><div class="tr"><i style="left:${(p.a-span[0])/(span[1]-span[0])*100}%;width:${(p.b-p.a)/(span[1]-span[0])*100}%"></i></div></button>`}).join('')+`<div class="axis">${[1000,1200,1400,1600,1800,2000].map(y=>`<span style="left:${(y-span[0])/(span[1]-span[0])*100}%">${y}</span>`).join('')}</div>`;
+  showPer(null);
   const GK=[['Yamashiro','Kyōto; elegant tachi, refined jigane',['Ko-itame or nashiji with ji-nie','Suguha or ko-midare in nie','Ko-maru bōshi','Sanjō, Awataguchi, Rai']],['Yamato','Temple smiths of Nara',['High shinogi, wide shinogi-ji','Masame in the hada','Suguha in nie, hotsure, nijūba','Yakitsume or kaen bōshi']],['Bizen','The most prolific province',['Mokume-itame with utsuri','Chōji and gunome in nioi','Ashi and yō abundant','Ichimonji, Osafune, Sue-Bizen']],['Soshu','Kamakura; Masamune and his school',['Itame with chikei and ji-nie','Notare-midare in thick nie','Kinsuji, inazuma, sunagashi','Midare-komi or hakikake bōshi']],['Mino','Seki and the Sengoku battle blades',['Itame with masame, shirake-utsuri','Togari gunome, sanbonsugi','Jizō bōshi','Takanoha yasurime']]];
   $('#gk').innerHTML=GK.map(([n,d,li])=>`<div><span class="jp">${DEN[n]}</span><h3>${n}</h3><div class="note">${d}</div><ul>${li.map(l=>`<li>${l}</li>`).join('')}</ul></div>`).join('');
   const dl=a=>'<dl class="dl">'+a.map(x=>`<dt>${esc(x[0])}${x.length>2?' <span class="jp">'+esc(x[1])+'</span>':''}</dt><dd>${esc(x[x.length-1])}</dd>`).join('')+'</dl>';
@@ -1291,7 +1310,7 @@ function bind(){
   $('#dlg').addEventListener('cancel',e=>{e.preventDefault();closeDlg()});
   $('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))closeDlg()});
   document.addEventListener('click',e=>{const l=e.target.closest('[data-lin]');if(!l)return;if($('#dlg').open)$('#dlg').close();lfocus=l.dataset.lin;lmode='tree';[...$('#lmode').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.m==='tree'));if(location.hash==='#lineage')renderLineage();else location.hash='lineage'});
-  $('#lsvg').addEventListener('click',e=>{const n=e.target.closest('.lnode');if(n){if(n.dataset.sid!==lfocus)focusLineage(n.dataset.sid);return}const m=e.target.closest('.mdot');if(m){const id=m.dataset.mid;if(mapHL===id&&(LIN.up[id]||LIN.down[id]))focusLineage(id);else mapHighlight(id);return}if(lmode==='map'){mapHL=null;$('#lsvg').classList.remove('dimall');$('#lsvg').querySelectorAll('.hl,.foc').forEach(n=>n.classList.remove('hl','foc'))}});
+  $('#lsvg').addEventListener('click',e=>{const mo=e.target.closest('[data-more]');if(mo){lexp.add(mo.dataset.more);renderTree();return}const n=e.target.closest('.lnode');if(n){if(n.dataset.sid!==lfocus)focusLineage(n.dataset.sid);return}const m=e.target.closest('.mdot');if(m){const id=m.dataset.mid;if(mapHL===id&&(LIN.up[id]||LIN.down[id]))focusLineage(id);else mapHighlight(id);return}if(lmode==='map'){mapHL=null;$('#lsvg').classList.remove('dimall');$('#lsvg').querySelectorAll('.hl,.foc').forEach(n=>n.classList.remove('hl','foc'))}});
   /* drag to pan the lineage chart with a mouse or pen; touch already scrolls natively.
      A drag of more than 5px swallows the click that follows, so letting go over a smith doesn't re-centre the tree. */
   {const w=$('#lwrap');let dr=null,swallow=false;
@@ -1302,6 +1321,11 @@ function bind(){
    const end=e=>{if(!dr)return;if(dr.moved){swallow=true;setTimeout(()=>swallow=false,0)}w.classList.remove('dragging');dr=null};
    w.addEventListener('pointerup',end);w.addEventListener('pointercancel',end);
    w.addEventListener('click',e=>{if(swallow){e.stopPropagation();e.preventDefault();swallow=false}},true);}
+  $('#tl').addEventListener('click',e=>{const b=e.target.closest('[data-perk]');if(b)showPer(b.getAttribute('aria-pressed')==='true'?null:b.dataset.perk)});
+  $('#kbar').addEventListener('click',()=>$('#ksheet').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}));
+  if('IntersectionObserver' in window){let sv=false,pv=false;const up=()=>$('#kbar').classList.toggle('off',sv||!pv);
+    new IntersectionObserver(es=>{es.forEach(x=>{if(x.target.id==='ksheet')sv=x.isIntersecting;else pv=x.isIntersecting});up()},{rootMargin:'0px 0px -30% 0px'}).observe($('#ksheet'));
+    new IntersectionObserver(es=>{pv=es[0].isIntersecting;up()}).observe(document.querySelector('#v-kantei .kgrid>div'))}
   $('#lsvg').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const n=e.target.closest('.lnode,.mdot');if(n){e.preventDefault();n.dispatchEvent(new MouseEvent('click',{bubbles:true}))}}});
   $('#lmode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lmode=b.dataset.m;[...$('#lmode').children].forEach(x=>x.setAttribute('aria-pressed',x===b));renderLineage()});
   $('#lonly').addEventListener('change',renderMap);
@@ -1370,6 +1394,7 @@ function showView(v){
   curView=v;
   VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
   document.querySelectorAll('nav a').forEach(a=>{a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  document.querySelector('nav a[aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});
   requestAnimationFrame(()=>{
     if(v==='kantei')R.redraw(blade);
     if(v==='practice'){if(!pq)newQ();else R.redraw(pblade);renderPst();if(!mq)newMei();const st=pst.mei;if(st)$('#mstat').textContent=`${st.ok} of ${st.n} read`}

@@ -728,7 +728,9 @@
 },
 "akihiro": {
 "k": [
-"Enbun–Jōji tantō, shōbu-hi, a low shinogi. [[sk:1368,sk:1237,sk:1208]]"
+"Enbun–Jōji tantō, shōbu-hi, a low shinogi. [[sk:1368,sk:1237,sk:1208]]",
+"Sesko names Akihiro for katakiriha-zukuri. [[sk:1164]]",
+"Sesko names Akihiro for ō-itame. [[sk:1520]]"
 ],
 "p": [
 "Akihiro is placed after Hiromitsu in the Utsunomiya Meikan (1501), active in the Jōji era. Some sources call him Sadamune's son. [[wj-貞宗]]"
@@ -758,11 +760,23 @@
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「長船在光」 is listed as the mixed ō-/yoki-/wazamono group. [[wj-刀剣の業物一覧]]"
 ]
 },
+"chikakage": {
+"k": [
+"Sesko names Osafune Chikakage for shōbu-zukuri. [[sk:1164]]",
+"Sesko names Osafune Chikakage for suguha in nioi-deki. [[sk:1630]]"
+],
+"p": []
+},
 "chogi": {
 "k": [
 "Wide tachi and tantō with large kissaki: powerful Nanbokuchō shapes. [[wj-長義]]",
 "A notare-based hamon with gunome and conspicuous nie: koshi-no-hiraita ō-gunome, paired “ear-shaped” (mimigata) gunome, and a deep kaeri. [[wj-長義]]",
-"He is listed as ō-wazamono in the Kokon Kaji Bikō. [[wj-長義]]"
+"He is listed as ō-wazamono in the Kokon Kaji Bikō. [[wj-長義]]",
+"Sesko names Chōgi Nagayoshi for shōbu-zukuri and unokubi-zukuri. [[sk:1164]]",
+"Sesko names Chōgi Nagayoshi for a high shinogi. [[sk:1208]]",
+"Sesko names Chōgi Nagayoshi for futasuji-hi. [[sk:1237]]",
+"Sesko names Chōgi Nagayoshi for mimigata (mostly seen on his blades). [[sk:1630]]",
+"Sesko names Chōgi Nagayoshi for the Chōgi-bōshi (pointed, nie-rich, long kaeri). [[sk:1685]]"
 ],
 "p": [
 "Chōgi (Nagayoshi) worked in the Nanbokuchō period, with dated works from about 1360 to 1379. He is counted among the Osafune Shitennō and Masamune's Ten Students, though too late to be a direct pupil. His elder brother was Nagashige, and his pupils included Kanenaga, Nagamori and Morinaga. [[wj-長義]]",
@@ -772,7 +786,8 @@
 "go": {
 "k": [
 "A Sōshū base with a bright, clear ji and ha, unlike the dark jigane of other Hokkoku smiths. [[wj-郷義弘]]",
-"Hisaki-sagaru is noted for him. [[sk:1237]]"
+"Hisaki-sagaru is noted for him. [[sk:1237]]",
+"Sesko names Gō Yoshihiro for suguha with a wide nioiguchi. [[sk:1630]]"
 ],
 "p": [
 "Gō (or Ego) Yoshihiro lived at Matsukura-gō in Niikawa, Etchū, and is said to have died at 27. His teacher is given as Masamune or Norishige. With Masamune and Awataguchi Yoshimitsu he forms the “meibutsu sansaku” of the Kyōhō Meibutsuchō, coveted by every daimyō. [[wj-郷義弘]]",
@@ -810,7 +825,8 @@
 },
 "hiromitsu": {
 "k": [
-"Enbun–Jōji tantō, shōbu-hi, a low shinogi. [[sk:1368,sk:1237,sk:1208]]"
+"Enbun–Jōji tantō, shōbu-hi, a low shinogi. [[sk:1368,sk:1237,sk:1208]]",
+"Sesko names Hiromitsu for ō-itame. [[sk:1520]]"
 ],
 "p": [
 "Hiromitsu is said to be Masamune's student, son or adopted son, active in Kamakura. The Ōkurikara Hiromitsu, once a tachi of over 90 cm, is named after the kurikara dragon carved on it. [[wj-大倶利伽羅広光]]"
@@ -821,6 +837,12 @@
 "p": [
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「千手院広長」 is listed as the mixed ō-/yoki-/wazamono group. [[wj-刀剣の業物一覧]]"
 ]
+},
+"hirotsugu_soshu": {
+"k": [
+"Sesko names Sōshū Hirotsugu for katakiriha-zukuri. [[sk:1164]]"
+],
+"p": []
 },
 "hiroyasu_nami": {
 "k": [],
@@ -896,14 +918,18 @@
 },
 "jitsua": {
 "k": [
-"Ayasugi tendencies. [[sk:1520]]"
+"Ayasugi tendencies. [[sk:1520]]",
+"Sesko names Jitsua for itame-nagare. [[sk:1520]]",
+"Sesko names Jitsua for suguha with a hazy, subdued nioiguchi. [[sk:1630]]"
 ],
 "p": [
 "Jitsu’a was Ō-Sa's father. Sesko notes that tradition makes him Sairen's son and the last Chikuzen master in the classical Ko-Kyūshū style, close to Yamato, and that he used kakikudashi-mei. [[wj-左文字源慶,sk:1077]]"
 ]
 },
 "jumyo": {
-"k": [],
+"k": [
+"Sesko names Seki Jumyō for unokubi-zukuri. [[sk:1164]]"
+],
 "p": [
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「関寿命（じゅみょう）」 is listed as the mixed ō-/yoki-/wazamono group. [[wj-刀剣の業物一覧]]"
 ]
@@ -913,11 +939,23 @@
 "Ōmura Kaboku (died 1705), Ōmura Jibuzaemon Yasuhide, was a surgeon from Suruga who served Matsudaira Mitsunaga of Echigo Takada as physician. He began forging in 1644 as a pastime, said to have learned from the Shitahara smiths, and signed Yoshihiro and Yoshihide before using “Kaboku” from 1647. He wrote the treatise Kentō Hihō. [[wj-大村加卜]]"
 ]
 },
+"kagemasa": {
+"k": [
+"Sesko names Osafune Kagemasa for suguha in nioi-deki. [[sk:1630]]"
+],
+"p": []
+},
 "kagemitsu": {
 "k": [
 "Tachi have funbari and a high koshizori without the tip bending down. He made many tantō, which Nagamitsu hardly did, normal in size and often with furisode nakago. [[wj-景光]]",
 "His well-packed ko-itame with vivid midare-utsuri is said to be the most beautiful jigane in the school. [[wj-景光]]",
-"Less large-patterned than Mitsutada and Nagamitsu: suguha with ko-notare or ko-chōji, ko-gunome, and the kataochi-gunome he is said to have originated. [[wj-景光]]"
+"Less large-patterned than Mitsutada and Nagamitsu: suguha with ko-notare or ko-chōji, ko-gunome, and the kataochi-gunome he is said to have originated. [[wj-景光]]",
+"Sesko names Osafune Kagemitsu for katakiriha-zukuri. [[sk:1164]]",
+"Sesko names Osafune Kagemitsu for bōhi ni tsurebi and gomabashi. [[sk:1237]]",
+"Sesko names Osafune Kagemitsu for bō-utsuri. [[sk:1563]]",
+"Sesko names Osafune Kagemitsu for a very bright nioiguchi and ginsuji (in old publications). [[sk:1582]]",
+"Sesko names Osafune Kagemitsu for kataochi-gunome (said to be introduced by him) and suguha in nioi-deki. [[sk:1630]]",
+"Sesko names Osafune Kagemitsu for the sansaku-bōshi, named after the three Osafune masters Nagamitsu, Kagemitsu and Sanenaga. [[sk:1685]]"
 ],
 "p": [
 "Kagemitsu, said to be Nagamitsu's son and Kanemitsu's father, headed the Osafune school as its third master. He was known as Saheie no Jō, and his dated works run from Kagen 4 (1306) to Kenmu 1 (1334). [[wj-景光]]",
@@ -932,6 +970,9 @@
 ]
 },
 "kanefusa": {
+"k": [
+"Sesko names Kanefusa for angular, box-shaped elements and kenbō-midare, the large chōji-midare named after him. [[sk:1630]]"
+],
 "p": [
 "Sesko lists Kanefusa with Kanesada and Ujifusa among the Sue-Seki smiths whose hamon have angular (hako-ba) elements. [[sk:1630]]",
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「関兼房」 is listed as yoki-wazamono. [[wj-刀剣の業物一覧]]"
@@ -939,7 +980,8 @@
 },
 "kanehira": {
 "k": [
-"The Ō-Kanehira and one other tachi carry the long mei “Bizen no Kuni Kanehira saku”; otherwise he usually signed a small two-character “Kanehira”. [[wj-包平]]"
+"The Ō-Kanehira and one other tachi carry the long mei “Bizen no Kuni Kanehira saku”; otherwise he usually signed a small two-character “Kanehira”. [[wj-包平]]",
+"Sesko names Ko-Bizen Kanehira for an occasional maru-mune. [[sk:1208]]"
 ],
 "p": [
 "Kanehira was active around Genryaku (1184–1185) and represents early Ko-Bizen. With Takahira and Sukehira he was called the Sanpira, the “three Hira”. Several smiths of the name are thought to have existed. [[wj-包平]]",
@@ -974,7 +1016,10 @@
 "k": [
 "Many powerful works for the period: ōdachi and sunnobi tantō. [[wj-備前長船兼光]]",
 "Early work is close to Kagemitsu, sober suguha or kataochi-gunome, and later becomes showy notare with gunome. [[wj-備前長船兼光]]",
-"Many blades show “botan-utsuri”, and carving is frequent. [[wj-備前長船兼光]]"
+"Many blades show “botan-utsuri”, and carving is frequent. [[wj-備前長船兼光]]",
+"Sesko names Osafune Kanemitsu for bōhi ni tsurebi and futasuji-hi. [[sk:1237]]",
+"Sesko names Osafune Kanemitsu for bō-utsuri. [[sk:1563]]",
+"Sesko names Osafune Kanemitsu for a rōsoku-style togari-bōshi. [[sk:1685]]"
 ],
 "p": [
 "Four smiths signed Bizen Osafune Kanemitsu, but the name usually means the Nanbokuchō master, called Enbun Kanemitsu. He was Saemon no Jō, grandson of Nagamitsu and son of Kagemitsu, and is ranked among the saijō ō-wazamono. Because of his wide range, two generations were long proposed, but the stronger current view is a single smith whose style changed. His dated works run from Genkō to Ōan. [[wj-備前長船兼光]]",
@@ -984,6 +1029,9 @@
 ]
 },
 "kanemitsu2": {
+"k": [
+"Sesko names Osafune Kanemitsu (Enbun) for notare. [[sk:1630]]"
+],
 "p": [
 "The Enbun-era (1356–1361) Kanemitsu is now generally considered the same smith as the Kanemitsu dated from Genkō to Ōan, his style shifting over time rather than a second generation. The Uesugi held three ubu Enbun ōdachi until the war; one was seized by the US Army and is lost, and two remain as jūyō-bunkazai. [[wj-備前長船兼光]]"
 ]
@@ -1035,7 +1083,9 @@
 ]
 },
 "kanenori_echizen": {
-"k": [],
+"k": [
+"Sesko names Echizen Kanenori for bōhi ni soebi and koshi-bi. [[sk:1237]]"
+],
 "p": [
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「越前兼則」 is listed as yoki-wazamono. [[wj-刀剣の業物一覧]]"
 ]
@@ -1070,6 +1120,9 @@
 ]
 },
 "kanesada_aizu": {
+"k": [
+"Sesko names Izumi no Kami Kanesada (Aizu 11th) for suguha in nie-deki. [[sk:1630]]"
+],
 "p": [
 "The 11th Aizu Kanesada (1838–1903) first signed Kanemoto, became Izumi no Kami in 1863 and then signed Kanesada. From 1869 to 1874 he worked at Kamo in Echigo (“Kamo-uchi”), and in 1892 presented a sword to the Crown Prince. He died in Tōkyō while forging at the army arsenal. His katana carried by the Shinsengumi vice-commander Hijikata Toshizō is a Hino City cultural property. [[wj-和泉守兼定_(十一代会津兼定),wj-和泉守兼定_(土方歳三佩刀)]]",
 "Sesko translated about half of Noboru Toyama's catalogue on him, which traces his signatures and work from first to last. [[sk:1152]]"
@@ -1314,27 +1367,44 @@
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「会津兼友 (初代)」 is listed as wazamono. [[wj-刀剣の業物一覧]]"
 ]
 },
+"kanetsugu_naoe": {
+"k": [
+"Sesko names Naoe Kanetsugu for a wide shinogi-ji. [[sk:1208]]"
+],
+"p": []
+},
 "kanetsune": {
-"k": [],
+"k": [
+"Sesko names Kanetsune for yahazu-midare and suguha in nioi-deki. [[sk:1630]]"
+],
 "p": [
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「関兼常」 is listed as yoki-wazamono. [[wj-刀剣の業物一覧]]"
 ]
 },
 "kaneuji": {
 "k": [
-"Sesko lists Kaneuji for futasuji-hi, and the Shizu school for shōbu-zukuri. [[sk:1237,sk:1164]]"
+"Sesko lists Kaneuji for futasuji-hi, and the Shizu school for shōbu-zukuri. [[sk:1237,sk:1164]]",
+"Sesko names Shizu Kaneuji for itame mixed with masame (early Mino). [[sk:1520]]"
 ],
 "p": [
 "Shizu Kaneuji is said to have come from the Yamato Tegai school and is regarded as a pupil of Masamune, one of the traditional Ten Students. [[wj-正宗十哲]]"
 ]
 },
 "kanewaka": {
+"k": [
+"Sesko names Kanewaka for futasuji-hi. [[sk:1237]]",
+"Sesko names Kanewaka for masame-hada. [[sk:1520]]",
+"Sesko names Kanewaka for angular, box-shaped elements and yahazu-midare. [[sk:1630]]"
+],
 "p": [
 "Sesko names the Kaga smith Kanewaka among shintō smiths whose hamon show angular (hako-ba) elements. [[sk:1630]]",
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「加州兼若（初代）」 is listed as ō-wazamono. [[wj-刀剣の業物一覧]]"
 ]
 },
 "kaneyoshi_zenjo": {
+"k": [
+"Sesko names Zenjō Kaneyoshi for suguha in nioi-deki. [[sk:1630]]"
+],
 "p": [
 "Sesko counts Zenjō Kaneyoshi among the founders or early generations of the later flourishing Seki schools. [[sk:1350]]"
 ]
@@ -1367,7 +1437,8 @@
 },
 "kinju": {
 "k": [
-"A low shinogi and futasuji-hi. [[sk:1208,sk:1237]]"
+"A low shinogi and futasuji-hi. [[sk:1208,sk:1237]]",
+"Sesko names Kinjū for itame mixed with masame (early Mino). [[sk:1520]]"
 ],
 "p": [
 "The Seki smiths of Mino are said to begin with Kinjū of the Nanbokuchō period. [[wj-和泉守兼定]]"
@@ -1391,6 +1462,10 @@
 ]
 },
 "kiyomaro": {
+"k": [
+"Sesko names Minamoto Kiyomaro for a high shinogi. [[sk:1208]]",
+"Sesko names Minamoto Kiyomaro for futasuji-hi. [[sk:1237]]"
+],
 "p": [
 "Minamoto Kiyomaro (1813–1855) was born at Akaiwa in Komoro, Shinano, as Yamaura Tamaki. He learned with his brother Saneo under the Ueda domain smith Kawamura Toshitaka, signing Masayuki and then Hidetoshi. In Edo the bannerman scholar Kubota Sugane became his patron, and from him he took the character 清. [[wj-源清麿,sk:525]]",
 "In 1842 he left Edo after finishing only the first of a hundred subscribed swords (the “Bukikō”) and spent two years at Hagi in Chōshū. The traditional view of a betrayal has recently been challenged: Kubota had just lost office, and receipts for charcoal and steel addressed to Murata Seifū and other Chōshū men have come to light. He took his own life in 1854 at 42. [[wj-源清麿]]"
@@ -1409,9 +1484,18 @@
 ]
 },
 "kiyomitsu_kaga": {
+"k": [
+"Sesko names Kaga Kiyomitsu for koshi-no-hiraita midare. [[sk:1630]]"
+],
 "p": [
 "Kashū Kiyomitsu is a line of Kaga smiths from the 15th century to the end of Edo. Among them are the Hinin Kiyomitsu, who forged in the Kaga domain's outcast shelter in the Enpō era (sixth in the line), and the twelfth, Kiyojirō Kiyomitsu, called a late-Edo master. [[wj-加州清光]]"
 ]
+},
+"kiyondo": {
+"k": [
+"Sesko names Saitō Kiyondo for suguha in nie-deki. [[sk:1630]]"
+],
+"p": []
 },
 "kiyotaka": {
 "p": [
@@ -1420,7 +1504,8 @@
 },
 "kiyotsuna_nio": {
 "k": [
-"Kakikudashi-mei. [[sk:1077]]"
+"Kakikudashi-mei. [[sk:1077]]",
+"Sesko names Niō Kiyotsuna for Niō herakage (shirake utsuri patches). [[sk:1563]]"
 ],
 "p": [
 "Niō Saburō Kiyotsuna was a smith of the Suō Niō school. A wakizashi with his name, in the Gifu Prefectural Museum, is known as the sword used to execute the Shinsengumi leader Kondō Isami. [[wj-二王清綱]]"
@@ -1433,14 +1518,25 @@
 ]
 },
 "korekazu": {
-"k": [],
+"k": [
+"Sesko names Ishidō Korekazu for midare-utsuri in the Bizen revival. [[sk:1563]]"
+],
 "p": [
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「石堂是一=武蔵大掾是一 (初代)」 is listed as yoki-wazamono. [[wj-刀剣の業物一覧]]"
 ]
 },
+"koretsugu": {
+"k": [
+"Sesko names Fukuoka Ishidō Koretsugu for midare-utsuri in the Bizen revival. [[sk:1563]]"
+],
+"p": []
+},
 "kotetsu": {
 "k": [
-"Sesko lists Kotetsu for the Kanbun-shintō sugata, a maru-dome hi, and among the shintō smiths known for notare. [[sk:1350,sk:1237,sk:1630]]"
+"Sesko lists Kotetsu for the Kanbun-shintō sugata, a maru-dome hi, and among the shintō smiths known for notare. [[sk:1350,sk:1237,sk:1630]]",
+"Sesko names Nagasone Kotetsu for a wide shinogi-ji. [[sk:1208]]",
+"Sesko names Nagasone Kotetsu for a very bright nioiguchi. [[sk:1582]]",
+"Sesko names Nagasone Kotetsu for juzu-ba (especially typical). [[sk:1630]]"
 ],
 "p": [
 "Nagasone Okisato (died 1678) took the Buddhist name Kotetsu and is regarded as the foremost shintō smith. He is ranked saijō ō-wazamono in the Kaihō Kenshaku (1797). From a Nagasone family of armourers, of Ōmi or Echizen origin, he moved to Edo at about fifty. The standard view makes Izumi no Kami Kaneshige his teacher. [[wj-長曽祢興里,wj-上総介兼重]]",
@@ -1461,7 +1557,9 @@
 },
 "kunihiro": {
 "k": [
-"Sesko lists the Horikawa school for ō-notare, maru-dome hi and koshi-bi, and Kunihiro himself for myōgō engravings. [[sk:1630,sk:1237,sk:1278]]"
+"Sesko lists the Horikawa school for ō-notare, maru-dome hi and koshi-bi, and Kunihiro himself for myōgō engravings. [[sk:1630,sk:1237,sk:1278]]",
+"Sesko names Horikawa Kunihiro for bōhi ni soebi. [[sk:1237]]",
+"Sesko names Horikawa Kunihiro for nie-utsuri. [[sk:1563]]"
 ],
 "p": [
 "Horikawa Kunihiro (1531–1614), born Tanaka Kunihiro at Aya in Hyūga, first served the Itō. After their fall in 1577 he wandered as a yamabushi and smith. His 1584 Yamabushi Kunihiro bears the inscription “made while a yamabushi”. [[wj-堀川国広]]",
@@ -1529,6 +1627,12 @@
 "Nihonto Club's Hawley-based index (ID KUN219) records Ema Kunihiro (國廣) of Sagami, era Shōwa (1312-1317), active 1313-1317. Ratings: Hawley 125 points. Signatures recorded there include 「江間藤源次太夫國廣」. Its note: “Same as Kunihiro 國弘.” [[nc-KUN219]]"
 ]
 },
+"kunihiro_shinto": {
+"k": [
+"Sesko names Shintōgo Kunihiro for suguha in nie-deki. [[sk:1630]]"
+],
+"p": []
+},
 "kuniie": {
 "p": [
 "Kuniie is the de facto founder of Awataguchi; his predecessor Kuniyori is recorded as “no smith”. The Kotō Mei Zukushi Taizen places him in Tanba in Yamato's Soekami district and dates him around Tenshō (1131–1132). The meikan date Kuniyori around Bunji (1185–1190) and Kuniie around Genryaku (1184–1185). No blades by Kuniie survive, and no record names his teacher. [[sk-y6]]",
@@ -1542,7 +1646,11 @@
 },
 "kunikane": {
 "k": [
-"High shinogi, even masame, nie-deki suguha or gunome, yakizume bōshi with hakikake. [[wj-初代仙台国包]]"
+"High shinogi, even masame, nie-deki suguha or gunome, yakizume bōshi with hakikake. [[wj-初代仙台国包]]",
+"Sesko names Sendai Kunikane (shodai) for a high shinogi. [[sk:1208]]",
+"Sesko names Sendai Kunikane (shodai) for an occasional bōhi ni tsurebi. [[sk:1237]]",
+"Sesko names Sendai Kunikane (shodai) for a conspicuous masame (the Sendai Kunikane lineage). [[sk:1520]]",
+"Sesko names Sendai Kunikane (shodai) for suguha in nie-deki. [[sk:1630]]"
 ],
 "p": [
 "The first Sendai Kunikane (1592–1665) is rated shintō saijō-saku and saijō ō-wazamono. Sent by Date Masamune to study with Etchū no Kami Masatoshi, he worked in the Hōshō manner. A letter from the priest Ungo of Zuigan-ji glosses his name “Kunikan”; “Kunikane” is the reading of the later generations. A katana dated Kan’ei 5 (1628) is a jūyō-bunkazai. [[wj-初代仙台国包]]",
@@ -1564,6 +1672,10 @@
 ]
 },
 "kunikiyo_yamashiro": {
+"k": [
+"Sesko names Yamashiro no Kami Kunikiyo for bōhi ni soebi. [[sk:1237]]",
+"Sesko names Yamashiro no Kami Kunikiyo for suguha in nie-deki. [[sk:1630]]"
+],
 "p": [
 "Yamashiro no Kami Kunikiyo was a pupil of Horikawa Kunihiro and one of Sesko's representatives of the Keichō-shintō sugata. [[wj-堀川国広,sk:1350]]",
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「山城守国清 (初二代)」 is listed as wazamono. [[wj-刀剣の業物一覧]]"
@@ -1571,7 +1683,10 @@
 },
 "kunimichi": {
 "k": [
-"Sesko lists Dewa no Daijō Kunimichi for hisaki-sagaru and kuichigai-bi. [[sk:1237]]"
+"Sesko lists Dewa no Daijō Kunimichi for hisaki-sagaru and kuichigai-bi. [[sk:1237]]",
+"Sesko names Dewa Daijō Kunimichi for bōhi ni soebi and futasuji-hi. [[sk:1237]]",
+"Sesko names Dewa Daijō Kunimichi for masame-hada. [[sk:1520]]",
+"Sesko names Dewa Daijō Kunimichi for nie-utsuri. [[sk:1563]]"
 ],
 "p": [
 "Dewa Daijō Kunimichi was a pupil of Horikawa Kunihiro and one of Sesko's representatives of the Keichō-shintō sugata. [[wj-堀川国広,sk:1350]]",
@@ -1593,7 +1708,10 @@
 "k": [
 "For Sesko the sugata is the key difference from Kunitoshi: most of Kunimitsu's tachi have an elongated chū-kissaki and little taper, pointing to the larger Nanbokuchō blades. [[sk-y18]]",
 "Typical is a suguha-chō full of ko-chōji and ko-gunome ashi, or an undulating suguha, never perfectly straight like a Hizen blade. [[sk-y18]]",
-"Tantō usually have a mitsu-mune. Work attributed to the second generation shows weaker itame with shirake, notare-midare and a smaller mei. [[sk-y18]]"
+"Tantō usually have a mitsu-mune. Work attributed to the second generation shows weaker itame with shirake, notare-midare and a smaller mei. [[sk-y18]]",
+"Sesko names Rai Kunimitsu for shōbu-zukuri and unokubi-zukuri. [[sk:1164]]",
+"Sesko names Rai Kunimitsu for shōbu-hi (a futasuji-hi variant) and gomabashi. [[sk:1237]]",
+"Sesko names Rai Kunimitsu for suguha in nie-deki. [[sk:1630]]"
 ],
 "p": [
 "Kunimitsu took over a flourishing Rai school from Kunitoshi; the widely accepted tradition makes him the son. Dated works run from Karyaku 1 (1326) to Kan’ō 2 (1351). His masterworks cluster around Karyaku and Gentoku (1326–1331), and he likely took over soon after 1321, already a mature master. [[sk-y18]]",
@@ -1612,6 +1730,12 @@
 "Kunimune, known as Bizen Saburō, was the third son of Kunizane. He went to Kamakura by way of Kyōto and is said to have taught Shintōgo Kunimitsu. One account says he died in 1270 aged 94. Four tachi signed “Kunimune” are Kokuhō, among them one beloved by Tokugawa Ieyasu (Nikkō Tōshōgū). [[wj-国宗]]",
 "Another Kokuhō, at Terukuni Shrine, vanished after the war and was returned in 1963 by an American collector named Compton who had acquired it by chance. A shikomi-zue staff Uesugi Kenshin is said to have carried to Kōyasan holds a Kunimune blade. [[wj-国宗]]"
 ]
+},
+"kunimura": {
+"k": [
+"Sesko names Enju Kunimura for suguha in nie-deki. [[sk:1630]]"
+],
+"p": []
 },
 "kuninaga_akasaka": {
 "k": [],
@@ -1633,7 +1757,9 @@
 "k": [
 "Smaller, more angular mei are attributed to the first generation, and larger, rounder ones to the second, which was more productive and made more Nanbokuchō-style blades. [[sk-y23]]",
 "The masterwork tachi has a chū-suguha with many ko-ashi that widens and breaks up at the monouchi into an almost ichimai bōshi, which can recall Gō Yoshihiro at a glance. [[sk-y23]]",
-"Hon’ami practice, which the NBTHK follows, gives unsigned blades close to Kunimitsu but slightly below his quality to Rai Kuninaga or Nakajima-Rai. [[sk-y23]]"
+"Hon’ami practice, which the NBTHK follows, gives unsigned blades close to Kunimitsu but slightly below his quality to Rai Kuninaga or Nakajima-Rai. [[sk-y23]]",
+"Sesko names Nakajima Rai Kuninaga for futasuji-hi. [[sk:1237]]",
+"Sesko names Nakajima Rai Kuninaga for suguha in nie-deki. [[sk:1630]]"
 ],
 "p": [
 "Kuninaga, son of Rai Kunisue and pupil of Kunitoshi, founded the Nakajima-Rai branch after moving to Nakajima in Settsu (the Nihontō Kōza says during Gentoku, 1329–1331). A successor of the same name followed around Shōhei to Ōan. Together they have two jūyō-bunkazai and about 100 jūyō. [[sk-y23]]",
@@ -1703,11 +1829,18 @@
 },
 "kunisuke2": {
 "k": [
-"Kobushi-gata chōji. [[wj-河内守国助]]"
+"Kobushi-gata chōji. [[wj-河内守国助]]",
+"Sesko names Kawachi no Kami Kunisuke (Naka) for kobushigata-chōji (introduced by him). [[sk:1630]]"
 ],
 "p": [
 "The second Kawachi no Kami Kunisuke, called Naka-Kawachi, became very popular for his own kobushi-gata chōji (fist-shaped chōji). [[wj-河内守国助]]"
 ]
+},
+"kunitoki_enju": {
+"k": [
+"Sesko names Enju Kunitoki for suguha in nie-deki. [[sk:1630]]"
+],
+"p": []
 },
 "kunitomo": {
 "k": [
@@ -1727,7 +1860,10 @@
 "Tanobe's “Fuji shape”: a wide, long ko-maru-kaeri that looks like a stylised Mt Fuji, seen on tantō and some tachi. [[sk-y17]]",
 "Late blades can show midare-utsuri with darker antai patches, as Ryōkai's also do, but Ryōkai adds masame and shirake and a more subdued ha. [[sk-y17]]",
 "On Rai tantō the hi sit a little farther from the mune than on Awataguchi tantō. [[sk-y17]]",
-"Tantō range from about 18 to 30 cm, mostly 21–24 cm, including shōbu- and kanmuri-otoshi-zukuri. [[sk-y17]]"
+"Tantō range from about 18 to 30 cm, mostly 21–24 cm, including shōbu- and kanmuri-otoshi-zukuri. [[sk-y17]]",
+"Sesko names Rai Kunitoshi for katakiriha-zukuri and unokubi-zukuri. [[sk:1164]]",
+"Sesko names Rai Kunitoshi for bōhi ni tsurebi and gomabashi. [[sk:1237]]",
+"Sesko names Rai Kunitoshi for suguha in nie-deki. [[sk:1630]]"
 ],
 "p": [
 "Sesko, following Honma's later view and Tanobe, treats Kunitoshi as a single, very long-lived smith. Dated works run from Kōan 1 (1278) to Genkō 1 (1321), and a jūyō-bunkazai tachi dated Shōwa 4 (1315) is signed “at the age of 75”, so he was born in 1240. Works from his last years are thought to be daimei, most likely by Kunimitsu. [[sk-y16,sk-y17]]",
@@ -1739,7 +1875,8 @@
 "k": [
 "Chikei sets him apart from Kunimitsu and Kunitoshi, and Rai-hada is very rare in his work. [[sk-y19]]",
 "Sōshū influence shows most in his tantō: a nie-laden ko-notare with gunome, nijūba and yubashiri, and a wide, bright nioiguchi. [[sk-y19]]",
-"Some tachi are stout, with an almost ikubi chū-kissaki and a nie-laden ko-notare/ko-gunome with prominent muneyaki and tobiyaki. [[sk-y19]]"
+"Some tachi are stout, with an almost ikubi chū-kissaki and a nie-laden ko-notare/ko-gunome with prominent muneyaki and tobiyaki. [[sk-y19]]",
+"Sesko names Rai Kunitsugu for unokubi-zukuri. [[sk:1164]]"
 ],
 "p": [
 "Kunitsugu is listed as son-in-law of Rai Kunitoshi or older cousin of Kunimitsu, and he made some daimei for Kunitoshi. The few dated works run from Karyaku (1326–1329) to Shōkyō (1332–1334), so he was active alongside Kunimitsu, from the end of Kamakura into early Nanbokuchō. [[sk-y19]]",
@@ -1793,7 +1930,9 @@
 "The ko-itame is very dense, clear and “wet-looking”, with nie-utsuri. The hamon is a ko-nie-laden suguha-chō with a wide, bright nioiguchi. [[sk-y11]]",
 "Hallmark: a prominent, broken nijūba over almost the whole blade that runs into the bōshi. Pre-Edo sword books already noted it. [[sk-y11]]",
 "Hi sit close to the mune in the Awataguchi manner. Some end in a diagonal cut just above the habaki, which is unique to Kuniyoshi. [[sk-y11]]",
-"His tantō come in many shapes (standard, hōchō, long and thin, sunnobi) with little or no uchizori. [[sk-y11]]"
+"His tantō come in many shapes (standard, hōchō, long and thin, sunnobi) with little or no uchizori. [[sk-y11]]",
+"Sesko names Awataguchi Kuniyoshi for gomabashi. [[sk:1237]]",
+"Sesko names Awataguchi Kuniyoshi for suguha in nie-deki. [[sk:1630]]"
 ],
 "p": [
 "Kuniyoshi, Norikuni's eldest son, held the title Sahyōe no Jō (one signed tantō reads “Saemon no Jō Kuniyoshi”). He is traditionally dated around Hōji (1247–1249). Old oshigata collections record blades dated Kenji 4 (1278) and Kōan 6 and 10 (1283, 1287), which contradicts the Kotō Meizukushi Taizen's death date of 1267. [[sk-y11]]",
@@ -1812,7 +1951,8 @@
 "Karimata, small crescent-shaped uchinoke just above the habuchi, are a key Kuniyuki feature. They link him to Awataguchi Kuniyasu, Kunikiyo and Ayanokōji Sadatoshi. [[sk-y15]]",
 "His characteristic suguha-chō is packed with small chōji and abundant ashi, yō and karimata, but no chōji protrudes. Sadatoshi has more ups and downs and a hakikake bōshi. Ko-Bizen has a koshizori that bends toward the tip, no karimata and a narrower bōshi. [[sk-y15]]",
 "Mature tachi are wide, with little taper, torii-zori and a stately chū-kissaki, sometimes ikubi. On the Akashi-Kuniyuki muneyaki appears, which became a Rai school trait. [[sk-y15]]",
-"Prominent nijūba before the yokote and in the bōshi link him to Awataguchi Kuniyoshi. Through Kunimura the feature passed to the Enju school, but Enju work shows masame and shirake-utsuri. [[sk-y15]]"
+"Prominent nijūba before the yokote and in the bōshi link him to Awataguchi Kuniyoshi. Through Kunimura the feature passed to the Enju school, but Enju work shows masame and shirake-utsuri. [[sk-y15]]",
+"Sesko names Rai Kuniyuki for bōhi ni tsurebi. [[sk:1237]]"
 ],
 "p": [
 "Kuniyuki is regarded as the founder of the Rai school, because the earliest surviving Rai works are his. Tradition makes him the son of Kuniyoshi, the ancestor said to have come from Korea, but no blade by Kuniyoshi survives. Kuniyuki is traditionally dated between Jōgen (1207–1211) and Shōgen (1259–1260). A blade by his son Kunitoshi is signed “made at the age of 75” and dated 1315, so Kunitoshi was born in 1240, and Sesko finds the Shōgen date more fitting. [[sk-y15]]",
@@ -1822,7 +1962,8 @@
 },
 "kunizane": {
 "k": [
-"Satō describes the signed tachi, a kodachi at the Ise Shrine's Jingū Chōkokan, as having a thin kasane and a tired itame with masame. The hamon runs from ko-midare with tobiyaki into hitatsura, which points to Nanbokuchō. [[sk-y20]]"
+"Satō describes the signed tachi, a kodachi at the Ise Shrine's Jingū Chōkokan, as having a thin kasane and a tired itame with masame. The hamon runs from ko-midare with tobiyaki into hitatsura, which points to Nanbokuchō. [[sk-y20]]",
+"Sesko names Rai Kunizane for suguha in nie-deki. [[sk:1630]]"
 ],
 "p": [
 "Kunizane is listed as Kunitoshi's third son and traditionally dated around Shōwa (1312–1317). Many works attributed to him look clearly Nanbokuchō, so either he lived long or there was a second Kunizane; a later one is listed around Bunna (1352–1356). Sesko leans toward two generations. [[sk-y20]]",
@@ -1842,7 +1983,9 @@
 },
 "masahide": {
 "k": [
-"Maru-dome hi and koshi-bi. [[sk:1237]]"
+"Maru-dome hi and koshi-bi. [[sk:1237]]",
+"Sesko names Suishinshi Masahide for bōhi ni tsurebi; gomabashi and naginata-hi. [[sk:1237]]",
+"Sesko names Suishinshi Masahide for suguha in nie-deki. [[sk:1630]]"
 ],
 "p": [
 "Suishinshi Masahide (1750–1825), Kawabe Gihachirō, was born at Nakayama in the Yonezawa domain. He signed Terukuni at Yamagata, studied in 1771 with Shitahara Yoshihide at Hachiōji, and was retained by the Akimoto of Yamagata in 1774. He studied ancient methods, created shinshintō and taught many pupils. [[wj-水心子正秀_(初代)]]",
@@ -1882,7 +2025,8 @@
 },
 "masakiyo": {
 "k": [
-"Gunome-midare or notare-midare with rough nie and long “imo-no-tsuru” kinsuji. [[wj-主水正正清]]"
+"Gunome-midare or notare-midare with rough nie and long “imo-no-tsuru” kinsuji. [[wj-主水正正清]]",
+"Sesko names Mondo no Shō Masakiyo for futasuji-hi. [[sk:1237]]"
 ],
 "p": [
 "Mondo no Shō Masakiyo (1670–1730), Miyahara Seiemon, a pupil of Maruta Masafusa, is rated shintō saijō-saku and ō-wazamono. He first signed Yoshikage and Kiyomitsu (清盈). In 1721 he forged at Yoshimune's Hama Palace in Edo, won the right to chisel an aoi leaf, and received his title through the shogunate. His pupils Masachika and Masamori signed daimei for him. [[wj-主水正正清]]",
@@ -1903,12 +2047,20 @@
 "Sumitani Masamine (1921–1998), of Matsutō in Ishikawa, graduated in mechanical engineering from Ritsumeikan and trained under Sakurai Masayuki. He won the Masamune Prize three times, made the 1989 Ise Shrine sacred tachi, and became a Living National Treasure in 1981. His copy of the spear Nihongō is called the best of its kind. [[wj-隅谷正峯]]"
 ]
 },
+"masamitsu": {
+"k": [
+"Sesko names Osafune Masamitsu for unokubi-zukuri. [[sk:1164]]",
+"Sesko names Osafune Masamitsu for notare. [[sk:1630]]"
+],
+"p": []
+},
 "masamune": {
 "k": [
 "Long blades are ō-suriage tachi, either slender or wide and powerful with a somewhat extended kissaki (the latter thought to be Nanbokuchō). Tantō are of normal size, mostly muzori or uchizori. The three wide “Hōchō Masamune” tantō are exceptions. [[wj-正宗]]",
 "Notare and gunome-midare full of yubashiri, sunagashi, kinsuji and inazuma. [[wj-正宗]]",
 "Mature works have a funagata nakago with good rust, since the tang too was well forged. The nakago-jiri may be kurijiri or kengyō. [[wj-正宗]]",
-"Horimono are said to be by Daishinbō Yūkei: bonji, suken, tsume and gomabashi, never figures of Buddhist deities. [[wj-正宗]]"
+"Horimono are said to be by Daishinbō Yūkei: bonji, suken, tsume and gomabashi, never figures of Buddhist deities. [[wj-正宗]]",
+"Sesko names Masamune for ō-itame. [[sk:1520]]"
 ],
 "p": [
 "Masamune, also called Gorō Nyūdō or Okazaki Masamune, worked in Kamakura from the end of the Kamakura into the early Nanbokuchō period and is the representative Sōshū smith. His name first appears in the Meizukushi (text of 1316) as a pupil of Shintōgo Kunimitsu. Sesko: whether he was the “greatest” is unanswerable, but he is by far the most famous swordsmith of Japan. [[wj-正宗,sk:1315]]",
@@ -1917,15 +2069,25 @@
 ]
 },
 "masanaga_oshu": {
-"k": [],
+"k": [
+"Sesko names Ōshū Masanaga for bōhi ni soebi. [[sk:1237]]"
+],
 "p": [
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「奥州政長」 is listed as yoki-wazamono. [[wj-刀剣の業物一覧]]"
 ]
 },
+"masashige_sengo": {
+"k": [
+"Sesko names Masashige (Sengo) for angular, box-shaped elements. [[sk:1630]]"
+],
+"p": []
+},
 "masatoshi": {
 "k": [
 "The widest range of the four brothers: flowing itame, with suguha-midare, notare-midare, hako-midare or gunome-chōji. [[wj-越中守正俊]]",
-"Mishina-bōshi: straight and slack. Sesko lists him among the ō-notare smiths. [[wj-越中守正俊,sk:1630]]"
+"Mishina-bōshi: straight and slack. Sesko lists him among the ō-notare smiths. [[wj-越中守正俊,sk:1630]]",
+"Sesko names Etchū no Kami Masatoshi for futasuji-hi. [[sk:1237]]",
+"Sesko names Etchū no Kami Masatoshi for masame-hada. [[sk:1520]]"
 ],
 "p": [
 "Etchū no Kami Masatoshi was born at Seki in Mino, the fourth son of Mutsu no Kami Daidō. He moved to Kyōto in the Bunroku era, settling at Nishinotōin Ebisugawa, and received the title Etchū no Kami on the 12th day of the 9th month of Keichō 2 (1597). He is rated shintō jōjō-saku and wazamono, and the name ran about four generations. [[wj-越中守正俊]]",
@@ -1940,7 +2102,8 @@
 },
 "masatsune_aoe": {
 "k": [
-"Wide shinogi-ji. [[sk:1208]]"
+"Wide shinogi-ji. [[sk:1208]]",
+"Sesko names Ko-Aoe Masatsune for a wide shinogi-ji. [[sk:1208]]"
 ],
 "p": [
 "Masatsune is counted among the Senoo smiths of Bitchū. A Ko-Bizen smith of the same name also worked at that time. The Bitchū Masatsune uses ō-sujikai yasurime, but the two are so alike in workmanship and signature that some connection is assumed. A Kokuhō tachi signed Masatsune was offered to Tsurugaoka Hachimangū by shōgun Yoshimune. [[wj-青江派]]"
@@ -1949,7 +2112,8 @@
 "masatsune_kobizen": {
 "k": [
 "The sugata has koshizori, funbari and a small kissaki. The ko-itame is well packed with good ji-nie, and the hamon is suguha-based with ko-midare and ko-chōji: an archaic look, compared with the large, showy midare of later Bizen. [[wj-正恒]]",
-"Always a two-character mei, with no dates. Unlike Tomonari, he did not carve hi. [[wj-正恒]]"
+"Always a two-character mei, with no dates. Unlike Tomonari, he did not carve hi. [[wj-正恒]]",
+"Sesko names Ko-Bizen Masatsune for an occasional maru-mune. [[sk:1208]]"
 ],
 "p": [
 "Masatsune, active in the late Heian period, ranks with Tomonari as the representative Ko-Bizen master and has the most surviving signed works of the group. He made the famous Nawakiri-Masatsune that Sasaki Takatsuna used at the Battle of the Uji River. [[wj-正恒]]",
@@ -1971,14 +2135,24 @@
 ]
 },
 "masazane": {
+"k": [
+"Sesko names Masazane for futasuji-hi. [[sk:1237]]"
+],
 "p": [
 "Masazane of the Sengo school, a Muramasa disciple, is credited with the spear Tonbokiri (one of the three great spears, Honda Tadakatsu's) and the sword Shishigiri of Sakai Tadatsugu. The Kokon Kaji Bikō lists eight smiths named Masazane, and a Kanabō Masazane and a Mikawa Monju Masazane are sometimes identified with the Tonbokiri maker too. [[we-Muramasa,wj-正真]]"
 ]
 },
+"mitsuhira_ishido": {
+"k": [
+"Sesko names Ishidō Mitsuhira for midare-utsuri in the Bizen revival. [[sk:1563]]"
+],
+"p": []
+},
 "mitsuhira_kyo": {
 "k": [
 "The dated tantō has a standing itame with ji-nie and a nie-laden gunome-midare with sunagashi, kinsuji and hotsure. The bōshi is midare-komi with a pointed, long kaeri. [[sk-y36]]",
-"An attributed kanmuri-otoshi tantō shows a very dense ko-itame with faint nie-utsuri and a narrow ko-nie notare-chō with plenty of kinsuji. [[sk-y36]]"
+"An attributed kanmuri-otoshi tantō shows a very dense ko-itame with faint nie-utsuri and a narrow ko-nie notare-chō with plenty of kinsuji. [[sk-y36]]",
+"His dated 1322 tantō (jūyō-bijutsuhin) has a kanmuri-otoshi shape and uchizori, which the NBTHK says recalls Yamato. An attributed tantō adds a dense ko-itame with ji-nie and a faint nie-utsuri, a ko-nie notare-chō with kinsuji, a sugu bōshi with ko-maru-kaeri, and koshi-bi with soebi. [[sk:3282]]"
 ],
 "p": [
 "Mitsunaga is the earliest Heianjō master with surviving blades. The Kotō Mei Zukushi Taizen gives his life as 1249–1323. A jūyō-bijutsuhin tantō dated Genkō 2 (1322), owned by the Kurokawa Institute of Ancient Cultures, confirms his period; this is about two centuries earlier than the date this atlas gives. [[sk-y36]]",
@@ -1989,7 +2163,8 @@
 "k": [
 "His tantō have a thicker kasane than Kunitoshi's, stronger jigane without Rai-hada, a widely hardened bōshi with a long kaeri that often emphasises nie, and a few more hataraki in the ha. [[sk-y22]]",
 "More than half of his tantō actually have a narrow suguha, despite the saying that his suguha is wider. [[sk-y22]]",
-"Next to Awataguchi Yoshimitsu, his tantō feel more stretched (sunnobi for their width) and less harmonious. [[sk-y22]]"
+"Next to Awataguchi Yoshimitsu, his tantō feel more stretched (sunnobi for their width) and less harmonious. [[sk-y22]]",
+"Sesko names Rai Mitsukane for suguha in nie-deki. [[sk:1630]]"
 ],
 "p": [
 "No long swords by Mitsukane are known, a point already made in Muromachi-period books, and he never signed “Rai”. Tradition says he left the forge of Osafune Nagamitsu, said by some to be his father, and studied in Kyōto under Rai Kunitoshi. The Kotō Meizukushi Taizen gives 1278–1349 for his life. [[sk-y22]]",
@@ -2001,7 +2176,10 @@
 "k": [
 "Mid-Kamakura shape: koshizori, high sori, thick kasane, wide body and ikubi-kissaki. [[wj-光忠]]",
 "Very fine, well-packed ko-itame with fine ji-nie and vivid midare-utsuri. [[wj-光忠]]",
-"Basically a nioi-deki gunome-chōji. The grandest work mixes kawazu-no-ko and jūka-chōji like Fukuoka Ichimonji; others are small-patterned Ko-Bizen-style suguha ko-midare with chōji-ashi. [[wj-光忠]]"
+"Basically a nioi-deki gunome-chōji. The grandest work mixes kawazu-no-ko and jūka-chōji like Fukuoka Ichimonji; others are small-patterned Ko-Bizen-style suguha ko-midare with chōji-ashi. [[wj-光忠]]",
+"Sesko names Osafune Mitsutada for a wide shinogi-ji. [[sk:1208]]",
+"Sesko names Osafune Mitsutada for a conspicuously wide bōhi and bōhi ni tsurebi. [[sk:1237]]",
+"Sesko names Osafune Mitsutada for kawazu-no-ko chōji (especially typical). [[sk:1630]]"
 ],
 "p": [
 "Mitsutada is the effective founder of the Osafune school, placed by the Kokon Meizukushi around Hōji and Kenchō (1247–1255). A former gyobutsu tachi signed “Bizen no Kuni Osafune Mitsutada” (Sannomaru Shōzōkan) confirms he lived at Osafune. A Ko-Bizen smith of the same name is considered a different person. [[wj-光忠]]",
@@ -2010,19 +2188,28 @@
 },
 "mitsuyo": {
 "k": [
-"Wide and powerful blades, famous for sharpness in many records. [[wj-光世]]"
+"Wide and powerful blades, famous for sharpness in many records. [[wj-光世]]",
+"Sesko names Miike Mitsuyo for a conspicuously wide bōhi. [[sk:1237]]"
 ],
 "p": [
 "Miike Tenta Mitsuyo (Buddhist name Genshin) of Miike in Chikugo (present Ōmuta) was active in the late Heian period and founded the Miike school. His Ō-Denta (Kokuhō, Maeda Ikutokukai) is one of the Tenka-goken and the only signed work of the first Mitsuyo (Eihō, 1081–84). Tokugawa Ieyasu's “Sohaya no tsurugi utsusu nari” is attributed to him though unsigned. [[wj-光世,wj-大典太]]"
 ]
 },
 "moriie": {
+"k": [
+"Sesko names Hatakeda Moriie for kawazu-no-ko chōji (especially typical). [[sk:1630]]"
+],
 "p": [
 "Moriie was a hereditary name in Kamakura-period Bizen. The first Moriie, grandson of Fukuoka Ichimonji Morichika, lived first at Hatakeda and then at Osafune, and was a contemporary of Mitsutada (Kenchō–Shōgen). The second worked from Bun’ei to Kōan. The first mostly signed two characters, the second long signatures. As of 2008, ten tachi were jūyō-bunkazai. [[wj-守家]]"
 ]
 },
 "morikage": {
-"k": [],
+"k": [
+"Sesko names Ōmiya Morikage for shōbu-zukuri and unokubi-zukuri. [[sk:1164]]",
+"Sesko names Ōmiya Morikage for a wide shinogi-ji. [[sk:1208]]",
+"Sesko names Ōmiya Morikage for futasuji-hi. [[sk:1237]]",
+"Sesko names Ōmiya Morikage for notare. [[sk:1630]]"
+],
 "p": [
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「大宮盛景」 is listed as yoki-wazamono. [[wj-刀剣の業物一覧]]"
 ]
@@ -2035,7 +2222,10 @@
 },
 "morimitsu": {
 "k": [
-"Itame with mokume and a standing bō-utsuri. The hamon is nioi-deki suguha or gunome-chōji. Horimono such as suken and bonji are common. [[wj-修理亮盛光]]"
+"Itame with mokume and a standing bō-utsuri. The hamon is nioi-deki suguha or gunome-chōji. Horimono such as suken and bonji are common. [[wj-修理亮盛光]]",
+"Sesko names Ōei Bizen Morimitsu for bōhi ni tsurebi. [[sk:1237]]",
+"Sesko names Ōei Bizen Morimitsu for bō-utsuri. [[sk:1563]]",
+"Sesko names Ōei Bizen Morimitsu for suguha in nioi-deki. [[sk:1630]]"
 ],
 "p": [
 "Shuri no Suke Morimitsu, said to be Moromitsu's son, is with Yasumitsu one of the twin pillars of the Ōei-Bizen. He is ranked kotō jōjō-saku and ō-wazamono. The name continued in Osafune to late Muromachi, but post-Ōei Morimitsu works are extremely rare. [[wj-修理亮盛光]]",
@@ -2052,14 +2242,31 @@
 "A tachi signed Moritoshi is a Kokuhō (private collection, Ōsaka). [[wj-青江派]]"
 ]
 },
+"moritsugu_fukuoka": {
+"k": [
+"Sesko names Fukuoka Ishidō Moritsugu for midare-utsuri in the Bizen revival. [[sk:1563]]"
+],
+"p": []
+},
+"moromitsu": {
+"k": [
+"Sesko names Ōei Bizen Moromitsu for bō-utsuri. [[sk:1563]]"
+],
+"p": []
+},
 "motohira": {
+"k": [
+"Sesko names Oku Motohira for futasuji-hi. [[sk:1237]]"
+],
 "p": [
 "Oku Motohira I (1744–1826) was the most famous master of the Oku family, Satsuma domain smiths since the 1640s. His grandson Motohira II (1833–1905) became nominal head at ten. [[sk:2794]]"
 ]
 },
 "motoshige": {
 "k": [
-"Itame with standing utsuri. Early hamon include kataochi-gunome; later ones are nie-laden suguha with ashi, or gunome with ashi and yō. [[wj-長船元重]]"
+"Itame with standing utsuri. Early hamon include kataochi-gunome; later ones are nie-laden suguha with ashi, or gunome with ashi and yō. [[wj-長船元重]]",
+"Sesko names Osafune Motoshige for shōbu-zukuri. [[sk:1164]]",
+"Sesko names Osafune Motoshige for sumigane. [[sk:1456]]"
 ],
 "p": [
 "Motoshige, said to have been called Ōkura no Jō, was the younger brother of Morishige and elder brother of Shigezane. He is ranked chūko-tō jōjō-saku and saijō ō-wazamono, and is listed among Sadamune's three great students, though his style shows little connection. [[wj-長船元重]]",
@@ -2092,7 +2299,10 @@
 },
 "munetsugu": {
 "k": [
-"Bizen-den and Mino-den; saka-chōji. [[wj-固山宗次,sk:1630]]"
+"Bizen-den and Mino-den; saka-chōji. [[wj-固山宗次,sk:1630]]",
+"Sesko names Koyama Munetsugu for bōhi ni tsurebi. [[sk:1237]]",
+"Sesko names Koyama Munetsugu for midare-utsuri in the Bizen revival. [[sk:1563]]",
+"Sesko names Koyama Munetsugu for koshi-no-hiraita midare. [[sk:1630]]"
 ],
 "p": [
 "Koyama Munetsugu (born 1803) of Shirakawa, younger brother of Munehira, followed the Matsudaira to Kuwana but worked for the domain from Edo after studying under Chōunsai Tsunatoshi. He became Bizen no Suke in 1845. He associated with testers including Yamada Asaemon, and Sesko calls him by far the best Kuwana smith of his time. [[wj-固山宗次,sk:4246]]"
@@ -2107,7 +2317,8 @@
 "muramasa": {
 "k": [
 "Gunome clusters joined by long, shallow notare valleys, the omote and ura matching, with a crisp nioiguchi. A tanago-bara nakago. [[we-Muramasa]]",
-"Sesko lists Muramasa for ō-notare and futasuji-hi. [[sk:1630,sk:1237]]"
+"Sesko lists Muramasa for ō-notare and futasuji-hi. [[sk:1630,sk:1237]]",
+"Sesko names Muramasa for angular, box-shaped elements and yahazu-midare. [[sk:1630]]"
 ],
 "p": [
 "Muramasa of Kuwana in Ise founded the Sengo school, which spanned at least three generations. According to Sesko, the first generation's works date from about Bunmei (1469–1487) to Eishō (1504–1521), the oldest dated blade from Bunki 1 (1501). [[we-Muramasa,sk:905]]",
@@ -2118,7 +2329,10 @@
 },
 "myoju": {
 "k": [
-"Suguha or notare hamon; elaborate Fudō and kurikara carvings. [[wj-埋忠明寿]]"
+"Suguha or notare hamon; elaborate Fudō and kurikara carvings. [[wj-埋忠明寿]]",
+"Sesko names Umetada Myōju for a mitsu-mune. [[sk:1208]]",
+"Sesko names Umetada Myōju for koshi-bi. [[sk:1237]]",
+"Sesko names Umetada Myōju for ō-notare. [[sk:1630]]"
 ],
 "p": [
 "Umetada Myōju (1558–1631) is honoured as the founder of shintō and rated shintō saijō-saku. Originally a metalworker serving the Ashikaga, he left few blades. Most are tantō with rich horimono; the only long blade is a jūyō-bunkazai tachi from the Sōma family. His tsuba and habaki are also highly valued. [[wj-埋忠明寿]]"
@@ -2126,7 +2340,8 @@
 },
 "nagamichi": {
 "k": [
-"Like Kotetsu: shallow sori, ko-itame mixed with masame, gunome-midare with sunagashi. [[wj-初代三善長道]]"
+"Like Kotetsu: shallow sori, ko-itame mixed with masame, gunome-midare with sunagashi. [[wj-初代三善長道]]",
+"Sesko names Miyoshi Nagamichi for bōhi ni soebi; futasuji-hi and naginata-hi. [[sk:1237]]"
 ],
 "p": [
 "The first Miyoshi Nagamichi (1633–1685) of the Aizu domain is rated shintō jōjō-saku and saijō ō-wazamono, and called “Aizu Kotetsu” or “Aizu Masamune”. He first signed Michinaga, then changed to Nagamichi on becoming Mutsu Daijō in 1658, since Michinaga was the name of the great Fujiwara regent. He studied cutting with the tester Yamano Kanjūrō Hisahide. Matsudaira Katamori gave one of his swords to Kondō Isami. [[wj-初代三善長道]]",
@@ -2138,7 +2353,13 @@
 "Mostly tachi in the late Kamakura shape, deep koshizori without the tip bending down. Tantō are extremely rare. [[wj-長光]]",
 "Well-packed ko-itame with standing midare-utsuri. [[wj-長光]]",
 "A wide range: gorgeous kawazu-no-ko and jūka-chōji (Daihannya, Tōtōmi Nagamitsu), shallow notare with his plump gunome-like chōji, or suguha-based work. [[wj-長光]]",
-"The bōshi notares slightly from the yokote, the “sansaku-bōshi” seen in his pupils too. [[wj-長光]]"
+"The bōshi notares slightly from the yokote, the “sansaku-bōshi” seen in his pupils too. [[wj-長光]]",
+"Sesko names Osafune Nagamitsu for shōbu-zukuri. [[sk:1164]]",
+"Sesko names Osafune Nagamitsu for an occasional maru-mune. [[sk:1208]]",
+"Sesko names Osafune Nagamitsu for bōhi ni tsurebi and futasuji-hi. [[sk:1237]]",
+"Sesko names Osafune Nagamitsu for a very bright nioiguchi. [[sk:1582]]",
+"Sesko names Osafune Nagamitsu for hints of kataochi-gunome. [[sk:1630]]",
+"Sesko names Osafune Nagamitsu for the sansaku-bōshi, named after the three Osafune masters Nagamitsu, Kagemitsu and Sanenaga. [[sk:1685]]"
 ],
 "p": [
 "Nagamitsu is said to be the son of Mitsutada and is one of the kotō smiths with the most surviving signed works: 6 Kokuhō, 28 jūyō-bunkazai and 36 jūyō-bijutsuhin. Dated blades run from Shōō 2 (1289) through Einin, Shōan and Kagen (1303–1306). [[wj-長光]]",
@@ -2150,6 +2371,12 @@
 "p": [
 "Blades signed “Junkei” were long held to be Nagamitsu's work after he took that Buddhist name. Because of the difference in style, they are now considered the work of a separate smith. The old idea of a second Nagamitsu, signing “Sakon Shōgen”, has also given way to the view of a single Nagamitsu. [[wj-長光]]"
 ]
+},
+"nagamori": {
+"k": [
+"Sesko names Chōgi Nagamori for shōbu-zukuri and unokubi-zukuri. [[sk:1164]]"
+],
+"p": []
 },
 "nagamori_takada": {
 "p": [
@@ -2168,7 +2395,9 @@
 "A particularly large koshiba, the Heianjō-koshiba, is a prominent feature. [[sk-y37]]",
 "Later midareba closely resembles Muramasa's, and the nakago tends toward tanagobara, though less than Muramasa's. Tantō nakago are exceptionally long. [[sk-y37]]",
 "Horimono are frequent, deep and skilful, with particularly long ken. They can resemble Nobukuni horimono but are somewhat inferior, and many are closer to Sue-Sōshū. [[sk-y37]]",
-"The jihada is ko-itame with masame and ji-nie, a little tighter than on Sanjō Yoshinori blades. [[sk-y37]]"
+"The jihada is ko-itame with masame and ji-nie, a little tighter than on Sanjō Yoshinori blades. [[sk-y37]]",
+"Sesko names Heianjō Nagayoshi for koshi-bi; gomabashi and naginata-hi. [[sk:1237]]",
+"Sesko names Heianjō Nagayoshi for ō-notare and yahazu-midare. [[sk:1630]]"
 ],
 "p": [
 "By tradition the Heianjō line runs from Nagamitsu through Mitsunaga and Yoshinaga to Nagayoshi. The first Nagayoshi is known only from an Ōseki Shō tang drawing signed “Kyōto-jūnin Sugawara Nagayoshi” and dated Ryakuō 3 (1340). [[sk-y36,sk-y37]]",
@@ -2183,7 +2412,9 @@
 },
 "nagayuki": {
 "k": [
-"Ō-chōji-midare recalling Bizen Ichimonji; also gunome and Sue-Bizen-style gunome-chōji. [[wj-多々良長幸]]"
+"Ō-chōji-midare recalling Bizen Ichimonji; also gunome and Sue-Bizen-style gunome-chōji. [[wj-多々良長幸]]",
+"Sesko names Tatara Nagayuki for midare-utsuri in the Bizen revival. [[sk:1563]]",
+"Sesko names Tatara Nagayuki for koshi-no-hiraita midare. [[sk:1630]]"
 ],
 "p": [
 "Tatara Nagayuki (Shirōbei) was from Kii, a pupil of Kawachi no Kami Yasunaga, and moved to Ōsaka, part of the Ōsaka Ishidō. He is rated shintō jōjō-saku and saijō ō-wazamono. Sesko notes that he continued the Sue-Bizen koshi-no-hiraita gunome. [[wj-多々良長幸,sk-laterbizen]]",
@@ -2203,7 +2434,12 @@
 },
 "naotane": {
 "k": [
-"Maru-dome hi, koshi-bi and saka-chōji. [[sk:1237,sk:1630]]"
+"Maru-dome hi, koshi-bi and saka-chōji. [[sk:1237,sk:1630]]",
+"Sesko names Taikei Naotane for katakiriha-zukuri. [[sk:1164]]",
+"Sesko names Taikei Naotane for a high shinogi. [[sk:1208]]",
+"Sesko names Taikei Naotane for bōhi ni soebi; bōhi ni tsurebi; futasuji-hi; gomabashi and naginata-hi. [[sk:1237]]",
+"Sesko names Taikei Naotane for midare-utsuri in the Bizen revival and nie-utsuri on some blades. [[sk:1563]]",
+"Sesko names Taikei Naotane for koshi-no-hiraita midare and suguha in nie-deki. [[sk:1630]]"
 ],
 "p": [
 "Taikei Naotane (1778–1857), Shōji Minobei, came from a Dewa family of blacksmiths. He studied with Masahide, was independent by 1801, and through Masahide entered Akimoto service. He became Chikuzen Daijō around 1821–22 and Mino no Suke in 1848. He could work in any style but focused on Bizen and Sōshū, travelled widely teaching local smiths, and married his daughter to his best pupil Jirō Tarō Naokatsu. [[sk:4071,wj-大慶直胤]]",
@@ -2219,7 +2455,8 @@
 "k": [
 "The Niji phase shows a magnificent sugata: wide, no noticeable taper, deep torii-zori and a compact ikubi-kissaki. [[sk-y16]]",
 "The hamon is ō-chōji-chō in ko-nie-deki with kawazu-no-ko chōji and gunome. It can suggest Fukuoka-Ichimonji, but it has too much ko-nie and ha-nie, and lacks the striking midare-utsuri over the whole blade that Fukuoka-Ichimonji would show. [[sk-y16]]",
-"In the Niji phase the three short inner strokes of 国 are pushed up into the upper left corner; later they spread out evenly. [[sk-y17]]"
+"In the Niji phase the three short inner strokes of 国 are pushed up into the upper left corner; later they spread out evenly. [[sk-y17]]",
+"Sesko names Niji Kunitoshi for occasional saka-chōji. [[sk:1630]]"
 ],
 "p": [
 "The earliest sword books, up to the mid-Muromachi period, list a single Kunitoshi. Two Kunitoshi appear from the late Muromachi to early Edo period: “Niji Kunitoshi”, who signed with two characters, and “Rai Kunitoshi”, who added the prefix Rai. The two-smith view dominated until the 1970s, when experts, Honma and Tanobe among them, came back to a single smith. [[sk-y16]]",
@@ -2230,6 +2467,12 @@
 "p": [
 "Signed tachi by Nobufusa are few. One, a Kokuhō signed “Nobufusa saku” now in the Chidō Museum, was given by Tokugawa Ieyasu to Sakai Tadatsugu as a reward after the Battle of Nagashino and was long treasured by the Shōnai Sakai. The gyobutsu meibutsu Jūmansoku is another signed Nobufusa tachi. [[wj-古備前派]]"
 ]
+},
+"nobuhide": {
+"k": [
+"Sesko names Kurihara Nobuhide for naginata-hi. [[sk:1237]]"
+],
+"p": []
 },
 "nobukuni_oei": {
 "k": [
@@ -2247,6 +2490,9 @@
 ]
 },
 "nobutaka": {
+"k": [
+"Sesko names Hōki no Kami Nobutaka for ō-notare and yahazu-midare. [[sk:1630]]"
+],
 "p": [
 "Hōki no Kami Nobutaka appears in Sesko's list of shintō ō-notare smiths. [[sk:1630]]",
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「伯耆守信高 (初二代)」 is listed as wazamono. [[wj-刀剣の業物一覧]]"
@@ -2275,12 +2521,20 @@
 "Norifusa was one of the leading mid-Kamakura Ichimonji masters with Yoshifusa and Sukezane, all known for their gorgeous chōji-midare. [[wj-吉房,wj-助真]]"
 ]
 },
+"norikatsu": {
+"k": [
+"Sesko names Katsumura Norikatsu for masame-hada. [[sk:1520]]",
+"Sesko names Katsumura Norikatsu for suguha in nie-deki. [[sk:1630]]"
+],
+"p": []
+},
 "norikuni": {
 "k": [
 "Tachi are harmonious and elegant, with a very dense ko-itame with chikei that reads as nashiji-hada. The hamon is a ko-nie-laden hoso-suguha-chō with shallow notare, ko-midare, ashi, yō and frequent kinsuji. [[sk-y10]]",
 "His work has a little more nie than that of his successors Kuniyoshi and Yoshimitsu. [[sk-y10]]",
 "Brief yaki-otoshi and a small koshibi recall his father Kunitomo. [[sk-y10]]",
-"On tantō, gomabashi set close to the mune on both sides is typical of Awataguchi. The mei on tantō is cut thicker than on tachi, and his “Kuni” is very close to his son Kuniyoshi's. [[sk-y10]]"
+"On tantō, gomabashi set close to the mune on both sides is typical of Awataguchi. The mei on tantō is cut thicker than on tachi, and his “Kuni” is very close to his son Kuniyoshi's. [[sk-y10]]",
+"Sesko names Awataguchi Norikuni for shōbu-hi (a futasuji-hi variant). [[sk:1237]]"
 ],
 "p": [
 "Norikuni, Kunitomo's son, used the name Tōmanosuke and belonged to the Oki goban-kaji group. He is traditionally dated around Jōkyū (1219–1222), sometimes Katei (1235–1238). He is the early Awataguchi master with the most surviving tantō. [[sk-y10]]",
@@ -2315,11 +2569,21 @@
 "Only five signed works survive: a gyobutsu presented to Emperor Meiji by the Asano; the Kokuhō at Hie Shrine, given by Tokugawa Tsunayoshi (by tradition at his first shrine visit as a child in 1646); jūyō-bunkazai in the Okayama Prefectural Museum and the Mitsui Memorial Museum; and a tokubetsu-jūyō. A leather-wrapped tachi-koshirae at the Atago Shrine holds a blade only “inscribed” Norimune. [[sk-norimune,wj-則宗]]"
 ]
 },
+"norinaga": {
+"k": [
+"Sesko names Shikkake Norinaga for shōbu-zukuri. [[sk:1164]]",
+"Sesko names Shikkake Norinaga for a nie-kuzure bōshi. [[sk:1685]]"
+],
+"p": []
+},
 "norishige": {
 "k": [
 "Dark, large itame mixed with mokume that stands out like layered pine bark: “Norishige's matsukawa-hada”. Thick, large ji-nie, rounded yubashiri, and chikei that run into the ha as kinsuji and inazuma. [[wj-則重]]",
 "Suguha with ko-notare; ara-nie on the habuchi with kinsuji, sunagashi and uchinoke, and a sunken nioiguchi that blurs the boundary. [[wj-則重]]",
-"Tantō of about 8 sun, thick and narrow with sharp, lean fukura: “takenoko-zori”. Furisode nakago. [[wj-則重]]"
+"Tantō of about 8 sun, thick and narrow with sharp, lean fukura: “takenoko-zori”. Furisode nakago. [[wj-則重]]",
+"Sesko names Norishige for unokubi-zukuri. [[sk:1164]]",
+"Sesko names Norishige for a high shinogi. [[sk:1208]]",
+"Sesko names Norishige for matsukawa-hada. [[sk:1520]]"
 ],
 "p": [
 "Norishige of Gofuku-gō in Etchū (Saeki Norishige) is rated kotō saijō-saku. He was long called one of Masamune's Ten Students, but his style and dates suggest a fellow or even senior student under Shintōgo or Yukimitsu. A tantō is dated 1314, and the Kōzan Oshigata records 1310. He is thought to be Gō Yoshihiro's teacher. [[wj-則重]]",
@@ -2328,7 +2592,8 @@
 },
 "nosada": {
 "k": [
-"Sesko lists Izumi no Kami Kanesada among the ō-notare and futasuji-hi makers, and Mino Kanesada (generation unspecified) for a low shinogi with a wide shinogi-ji. [[sk:1630,sk:1237,sk:1208]]"
+"Sesko lists Izumi no Kami Kanesada among the ō-notare and futasuji-hi makers, and Mino Kanesada (generation unspecified) for a low shinogi with a wide shinogi-ji. [[sk:1630,sk:1237,sk:1208]]",
+"Sesko names Izumi no Kami Kanesada (No-Sada) for gomabashi. [[sk:1237]]"
 ],
 "p": [
 "The second Kanesada, Izumi no Kami, is called No-Sada because he wrote the 定 of his name with a 之 under the roof. He is considered the finest smith of Mino in his time and shared fame with Magoroku Kanemoto. In the Edo period he was called “Senryō Kanesada” (thousand-ryō Kanesada). He is ranked saijō ō-wazamono. [[wj-和泉守兼定]]",
@@ -2350,7 +2615,9 @@
 "Sugata and jiba are close to Kunitoshi, but many tachi are slenderer, with a noticeable taper, deep sori and small kissaki. Some have a higher shinogi and iori-mune. [[sk-y24]]",
 "The ko-itame tends to nagare and shows some masame, with shirake or shirake-utsuri rather than the Rai main line's nie-utsuri. [[sk-y24]]",
 "The hamon is a little narrower and more subdued, with less nie than Kunitoshi's. When a “Kunitoshi” shows nagare-masame and shirake, consider the Rai side lines such as Ryōkai or Enju. [[sk-y24]]",
-"Next to Sadatoshi: Sadatoshi's koshizori is more pronounced and straightens toward the tip. [[sk-y24]]"
+"Next to Sadatoshi: Sadatoshi's koshizori is more pronounced and straightens toward the tip. [[sk-y24]]",
+"Sesko names Ryōkai for shōbu-zukuri and unokubi-zukuri. [[sk:1164]]",
+"Sesko names Ryōkai for suguha in nie-deki. [[sk:1630]]"
 ],
 "p": [
 "Tradition makes Ryōkai a very early son of Rai Kunitoshi, born when his father was 17. He became a priest at 16, taking the name Ryōkai, then returned to secular life to forge, reputedly also learning from Ayanokōji Sadatoshi. Other theories make him a Nara smith who came to study with Kunitoshi. [[sk-y24]]",
@@ -2373,7 +2640,9 @@
 },
 "sadakazu": {
 "k": [
-"Sesko lists Sadakazu for saka-chōji. [[sk:1630]]"
+"Sesko lists Sadakazu for saka-chōji. [[sk:1630]]",
+"Sesko names Gassan Sadakazu for naginata-hi. [[sk:1237]]",
+"Sesko names Gassan Sadakazu for koshi-no-hiraita midare and suguha in nie-deki. [[sk:1630]]"
 ],
 "p": [
 "Gassan Sadakazu (1836–1918) followed Sadayoshi, reviver of the Ōsaka Gassan, and was Sadaichi's grandfather and a noted smith. [[sk:489]]"
@@ -2390,12 +2659,23 @@
 "sadamune": {
 "k": [
 "Itame with abundant ji-nie and frequent chikei. A notare-based hamon with gunome, kinsuji and sunagashi, deep nioiguchi and ko-nie, bright and clear: like Masamune but calmer, with less chikei and kinsuji. [[wj-貞宗]]",
-"Tantō are slightly sunnobi, thin and with a little sori. Horimono such as Fudō and Yakushi bonji continue the Daishinbō and Shintōgo line and pass to the first Nobukuni. [[wj-貞宗]]"
+"Tantō are slightly sunnobi, thin and with a little sori. Horimono such as Fudō and Yakushi bonji continue the Daishinbō and Shintōgo line and pass to the first Nobukuni. [[wj-貞宗]]",
+"Sesko names Sadamune for katakiriha-zukuri and unokubi-zukuri. [[sk:1164]]",
+"Sesko names Sadamune for futasuji-hi and gomabashi. [[sk:1237]]",
+"Sesko names Sadamune for ō-itame. [[sk:1520]]",
+"Sesko names Sadamune for notare. [[sk:1630]]"
 ],
 "p": [
 "Sadamune is said to be Masamune's son or adopted son, Hikoshirō. The Nōami Hon Meizukushi (1483) calls him “Takagi Hikoshirō, living at Takagi in Gōshū, son of Gorō Nyūdō”. No signed work exists, so attributions rely on comparison with Masamune, Shintōgo, Akihiro and the first Nobukuni. [[wj-貞宗]]",
 "The Kikkō Sadamune (Tōkyō National Museum) and the Fushimi Sadamune tantō are among his Kokuhō. [[wj-貞宗]]"
 ]
+},
+"sadamune_takagi": {
+"k": [
+"Sesko names Takagi Sadamune for katakiriha-zukuri. [[sk:1164]]",
+"Sesko names Takagi Sadamune for shōbu-hi (a futasuji-hi variant). [[sk:1237]]"
+],
+"p": []
 },
 "sadanori_suzuki": {
 "k": [],
@@ -2441,6 +2721,9 @@
 ]
 },
 "sadayoshi_gassan": {
+"k": [
+"Sesko names Gassan Sadayoshi for koshi-no-hiraita midare. [[sk:1630]]"
+],
 "p": [
 "Gassan Sadayoshi (c. 1800–1870), son of Okuyama Sadachika of Dewa and a pupil of Suishinshi Masahide, moved to Ōsaka in 1833 and revived the Gassan school, taking Gassan as the family name. [[sk:489]]"
 ]
@@ -2464,10 +2747,22 @@
 ]
 },
 "sanemori": {
+"k": [
+"Sesko names Ko-Hōki Sanemori for ō-itame. [[sk:1520]]"
+],
 "p": [
 "Ōhara Sanemori is said to be Yasutsuna's son (Chōkyō Meizukushi). Tradition credits him with the Taira heirloom Nuke-maru, first called Kogarashi, which drew itself to save Taira no Tadamori; it disappeared in Muromachi. The 1661 Kokon Meizukushi says he made it for Emperor Saga, which Sesko rules out. Recent publications date him around Hōen (1135–1141), so a Nuke-maru for the Taira is possible on dates. [[wj-大原眞守,sk:251]]",
 "His Kokuhō tachi, signed “Sanemori tsukuru” with “Ōhara” on the mune, is unusual. The Tatewari Sanemori was given by Date Masamune to Katakura Kojūrō. [[sk:251,wj-大原眞守]]"
 ]
+},
+"sanenaga": {
+"k": [
+"Sesko names Osafune Sanenaga for shōbu-zukuri. [[sk:1164]]",
+"Sesko names Osafune Sanenaga for bōhi ni tsurebi. [[sk:1237]]",
+"Sesko names Osafune Sanenaga for suguha in nioi-deki. [[sk:1630]]",
+"Sesko names Osafune Sanenaga for the sansaku-bōshi, named after the three Osafune masters Nagamitsu, Kagemitsu and Sanenaga. [[sk:1685]]"
+],
+"p": []
 },
 "sanetsune": {
 "p": [
@@ -2475,6 +2770,11 @@
 ]
 },
 "shigekuni": {
+"k": [
+"Sesko names Nanki Shigekuni for a high shinogi. [[sk:1208]]",
+"Sesko names Nanki Shigekuni for an occasional bōhi ni tsurebi. [[sk:1237]]",
+"Sesko names Nanki Shigekuni for ō-notare and suguha in nie-deki. [[sk:1630]]"
+],
 "p": [
 "The first Nanki Shigekuni (Monju, Kurōsaburō), said to descend from the Yamato Tegai school, is reckoned among the greatest shintō smiths. Called by Ieyasu at Sunpu, he followed Tokugawa Yorinobu to Kishū; his line served the domain for eleven generations. Most of his work dates from Genna. Gō Yoshihiro was among the masters he copied. [[wj-南紀重国,wj-郷義弘]]",
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「南紀重国 (初代)」 is listed as yoki-wazamono. [[wj-刀剣の業物一覧]]"
@@ -2513,7 +2813,9 @@
 "shinkai": {
 "k": [
 "Suguha, rarely ō-notare gunome-midare, in some of the finest Ōsaka jigane, with thick ji-nie. [[wj-井上真改]]",
-"High-temperature hardening gives a bright nioiguchi and rich nie, but sometimes muranie below the bōshi and at the yakigashira, and hada showing at the habaki-moto. A hidden chisel mark runs vertically on the nakago-jiri. [[wj-井上真改]]"
+"High-temperature hardening gives a bright nioiguchi and rich nie, but sometimes muranie below the bōshi and at the yakigashira, and hada showing at the habaki-moto. A hidden chisel mark runs vertically on the nakago-jiri. [[wj-井上真改]]",
+"Sesko names Inoue Shinkai for a jihada tending to nashiji. [[sk:1520]]",
+"Sesko names Inoue Shinkai for ō-notare; suguha in nie-deki and suguha with a wide nioiguchi. [[sk:1630]]"
 ],
 "p": [
 "Inoue Shinkai (1631–1682), Inoue Hachirōbei Yoshitsugu, is called the “Ōsaka Masamune” and, with Tsuda Sukehiro, one of the twin pillars of Ōsaka shintō. He signed Kunisada until late in life, then Shinkai. One story says the Confucian Kumazawa Banzan chided him for a smith styling himself lord of a province. As an o-tome kaji he needed his lord's permission to take orders, so Shinkai-signed blades are few. [[wj-井上真改]]",
@@ -2524,7 +2826,10 @@
 "shintogo": {
 "k": [
 "Masamune's early tantō look just like his: fine ko-nie suguha with a ko-maru bōshi, easily confused unsigned with Shintōgo or Awataguchi Yoshimitsu. [[wj-正宗]]",
-"Sesko lists Shintōgo for nie-deki suguha and for koshi-bi. [[sk:1630,sk:1237]]"
+"Sesko lists Shintōgo for nie-deki suguha and for koshi-bi. [[sk:1630,sk:1237]]",
+"Sesko names Shintōgo Kunimitsu for unokubi-zukuri. [[sk:1164]]",
+"Sesko names Shintōgo Kunimitsu for a high shinogi. [[sk:1208]]",
+"Sesko names Shintōgo Kunimitsu for gomabashi. [[sk:1237]]"
 ],
 "p": [
 "Shintōgo Kunimitsu, Buddhist name Kōshin, has signed works dated from Einin 1 (1293) to Genkō 4 (1324) and is the effective founder of the Sōshū tradition. Tradition makes him a son of Awataguchi Kunitsuna born after his father went to Kamakura, or a son of Bizen Saburō Kunimune. He lived at Numahama in Yamanouchi, Kamakura, and grew up under the Yamashiro and Bizen smiths gathered there. He left mainly tantō. [[wj-新藤五国光]]",
@@ -2540,7 +2845,9 @@
 "k": [
 "Early work has long-ashi chōji, as in his adoptive father's and other Ōsaka smiths' work. Later he created the tōran-ba: large gunome read as waves, with tama in the ji. [[wj-津田越前守助広]]",
 "Mostly wakizashi and katana of about 2 shaku 3 sun, with funbari and sakizori, gentler than Kanbun shapes, often with an extended kissaki. [[wj-津田越前守助広]]",
-"Ōsaka-yakidashi; notare-midare often in five undulations; deep, bright nie and nioi. Sesko lists him for ō-notare and a low shinogi. [[wj-津田越前守助広,sk:1630,sk:1208]]"
+"Ōsaka-yakidashi; notare-midare often in five undulations; deep, bright nie and nioi. Sesko lists him for ō-notare and a low shinogi. [[wj-津田越前守助広,sk:1630,sk:1208]]",
+"Sesko names Tsuda Echizen no Kami Sukehiro for a jihada tending to nashiji. [[sk:1520]]",
+"Sesko names Tsuda Echizen no Kami Sukehiro for tōranba (said to go back to him); suguha in nie-deki and suguha with a wide nioiguchi. [[sk:1630]]"
 ],
 "p": [
 "Tsuda Echizen no Kami Sukehiro (1637–1682) was born at Uchide in Settsu, adopted by Soboro Sukehiro, and received his title in 1657, after which he served the Ōsaka castellan Aoyama Munetoshi. With Kotetsu of Edo he is called a yokozuna of shintō, and he is said to have made about 1,700 works. [[wj-津田越前守助広]]",
@@ -2575,13 +2882,17 @@
 ]
 },
 "sukemune_shimada": {
+"k": [
+"Sesko names Shimada Sukemune for osoraku-zukuri (it goes back to him). [[sk:1164]]"
+],
 "p": [
 "Shimada Sukemune is one of Sesko's representatives of the late Muromachi sugata. [[sk:1350]]"
 ]
 },
 "sukenao": {
 "k": [
-"Sesko lists him for ō-notare and a low shinogi. [[sk:1630,sk:1208]]"
+"Sesko lists him for ō-notare and a low shinogi. [[sk:1630,sk:1208]]",
+"Sesko names Ōmi no Kami Sukenao for suguha with a wide nioiguchi. [[sk:1630]]"
 ],
 "p": [
 "Ōmi no Kami Sukenao was Tsuda Sukehiro's brother-in-law and a noted master. [[wj-津田越前守助広]]",
@@ -2970,7 +3281,10 @@
 },
 "sukezane": {
 "k": [
-"Unlike most Bizen work, which is nioi-based, Sukezane's work is nie-dominant. Some separate the more Bizen-like blades (“Bizen-uchi”) from showier ones (“Kamakura-uchi”). [[wj-助真]]"
+"Unlike most Bizen work, which is nioi-based, Sukezane's work is nie-dominant. Some separate the more Bizen-like blades (“Bizen-uchi”) from showier ones (“Kamakura-uchi”). [[wj-助真]]",
+"Sesko names Ichimonji Sukezane for an occasional maru-mune. [[sk:1208]]",
+"Sesko names Ichimonji Sukezane for bōhi ni tsurebi. [[sk:1237]]",
+"Sesko names Ichimonji Sukezane for kawazu-no-ko chōji (especially typical). [[sk:1630]]"
 ],
 "p": [
 "Sukezane, also called Tōgenji Sukezane, is said to be Sukenari's son and belongs to the Fukuoka Ichimonji school. Tradition says that around 1266 he moved to the Yamanouchi area of Kamakura, at Numahama (present Zushi), when Prince Koreyasu became the seventh shōgun, and founded “Kamakura Ichimonji”. The Kanchi’in-bon Meizukushi lists him as father or teacher of Shintōgo Kunimitsu in one of its Sōshū genealogies. The scholar Ogasawara Nobuo doubts any real link to the Sōshū smiths, since his chōji is purely Bizen. [[wj-助真]]",
@@ -2993,7 +3307,10 @@
 ]
 },
 "tadamitsu": {
-"k": [],
+"k": [
+"Sesko names Tadamitsu for a high shinogi. [[sk:1208]]",
+"Sesko names Tadamitsu for suguha in nioi-deki. [[sk:1630]]"
+],
 "p": [
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「長船忠光」 is listed as yoki-wazamono. [[wj-刀剣の業物一覧]]"
 ]
@@ -3001,7 +3318,10 @@
 "tadatsuna": {
 "k": [
 "Early work has long-ashi chōji like his father's. From Genroku he made Sukehiro-style tōran-midare and Shinkai-style deep suguha. [[wj-一竿子忠綱]]",
-"Rich self-carved horimono (plum kurikara, carp climbing a waterfall), always marked “hori dōsaku” on the tang. Maru-dome hi. [[wj-一竿子忠綱,sk:1237]]"
+"Rich self-carved horimono (plum kurikara, carp climbing a waterfall), always marked “hori dōsaku” on the tang. Maru-dome hi. [[wj-一竿子忠綱,sk:1237]]",
+"Sesko names Ikkanshi Tadatsuna for bōhi ni tsurebi. [[sk:1237]]",
+"Sesko names Ikkanshi Tadatsuna for a jihada tending to nashiji. [[sk:1520]]",
+"Sesko names Ikkanshi Tadatsuna for suguha with a wide nioiguchi. [[sk:1630]]"
 ],
 "p": [
 "Ikkanshi Tadatsuna, the second Ōmi no Kami Tadatsuna, of the Genroku period, is rated shintō jōjō-saku and yoki-wazamono. His family claimed descent from Awataguchi Kunitsuna, and both father and son signed “Awataguchi Ōmi no Kami Tadatsuna”. “Ikkanshi” is a gō used mainly on carved blades of Genroku and Hōei. [[wj-一竿子忠綱]]",
@@ -3012,7 +3332,9 @@
 "k": [
 "Signature periods: “goji-Tada” (Hizen no Kuni Tadayoshi), Shūgan-mei (秀岸), jūnin-mei, and Tadahiro after his name change. [[wj-肥前忠吉_(初代)]]",
 "Sesko lists Hizen Tadayoshi among the shintō smiths known for notare. [[sk:1630]]",
-"Sesko lists the Hizen Tadayoshi school for koshi-bi. [[sk:1237]]"
+"Sesko lists the Hizen Tadayoshi school for koshi-bi. [[sk:1237]]",
+"Sesko names Hizen Tadayoshi (shodai) for gomabashi. [[sk:1237]]",
+"Sesko names Hizen Tadayoshi (shodai) for konuka (Hizen) hada. [[sk:1520]]"
 ],
 "p": [
 "The first Hizen Tadayoshi, Hashimoto Shinzaemon (born 1572), is rated shintō saijō-saku and saijō ō-wazamono. After his father and grandfather fell at Okitanawate (1584), the family took up swordmaking. He studied with Umetada Myōju in Kyōto from 1596, then returned to Saga in 1598, where Nabeshima Katsushige retained the family at 25 koku. [[wj-肥前忠吉_(初代)]]",
@@ -3178,14 +3500,18 @@
 ]
 },
 "tameyasu": {
-"k": [],
+"k": [
+"Sesko names Kishū Ishidō Tameyasu for midare-utsuri in the Bizen revival. [[sk:1563]]",
+"Sesko names Kishū Ishidō Tameyasu for koshi-no-hiraita midare. [[sk:1630]]"
+],
 "p": [
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「陸奥守為康 (初代)」 is listed as the mixed ō-/yoki-/wazamono group. [[wj-刀剣の業物一覧]]"
 ]
 },
 "teruhiro_higo": {
 "k": [
-"Sesko lists Teruhiro for notare, ō-notare and koshi-bi. [[sk:1630,sk:1237]]"
+"Sesko lists Teruhiro for notare, ō-notare and koshi-bi. [[sk:1630,sk:1237]]",
+"Sesko names Higo no Kami Teruhiro for yahazu-midare. [[sk:1630]]"
 ],
 "p": [
 "Higo no Kami Teruhiro is one of Sesko's representatives of the Momoyama/Keichō-shintō sugata. [[sk:1350]]",
@@ -3210,19 +3536,34 @@
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「高田輝行」 is listed as the mixed ō-/yoki-/wazamono group. [[wj-刀剣の業物一覧]]"
 ]
 },
+"tokurin": {
+"k": [
+"Sesko names Ichige Tokurin for masame-hada. [[sk:1520]]"
+],
+"p": []
+},
 "tomokuni_rai": {
 "k": [
-"Honma recalled the two signed tantō as narrow, with ko-midare close to Kunitoshi. Most unsigned attributions are wide Nanbokuchō ko-wakizashi with strong, sometimes zanguri jigane and ko-notare, which recall the Nobukuni school. [[sk-y20]]"
+"Honma recalled the two signed tantō as narrow, with ko-midare close to Kunitoshi. Most unsigned attributions are wide Nanbokuchō ko-wakizashi with strong, sometimes zanguri jigane and ko-notare, which recall the Nobukuni school. [[sk-y20]]",
+"Sesko names Rai Tomokuni for notare. [[sk:1630]]"
 ],
 "p": [
 "Rai Tomokuni is listed as Kunitoshi's fourth son. No long swords by him are known; only two signed tantō exist, one in hira-zukuri and one in kanmuri-otoshi-zukuri. None has a Bunkachō designation, and four have passed jūyō. [[sk-y20]]",
 "Like Kunizane, many attributed works look heyday Nanbokuchō, which suggests a second generation around Bunna (1352–1356). Unusually for the school he put “Kuni” second in his name, and he signed with a thick chisel. [[sk-y20]]"
 ]
 },
+"tomomitsu": {
+"k": [
+"Sesko names Osafune Tomomitsu for futasuji-hi. [[sk:1237]]",
+"Sesko names Osafune Tomomitsu for notare. [[sk:1630]]"
+],
+"p": []
+},
 "tomonari": {
 "k": [
 "The Uguisumaru has an open hada with thick ji-nie, midare-utsuri, and a suguha-based ko-midare with notare in the upper half. The Itsukushima tachi has a well-packed ko-itame and an even suguha. [[wj-友成]]",
-"Next to Munechika: Tomonari's ko-mokume stands out more, his ji-nie is less even, and some utsuri and jifu appear. His hamon tends more to nioi, with fuller ko-chōji and ko-midare, and his sugata is wider, with a stronger koshizori. [[sk-y1]]"
+"Next to Munechika: Tomonari's ko-mokume stands out more, his ji-nie is less even, and some utsuri and jifu appear. His hamon tends more to nioi, with fuller ko-chōji and ko-midare, and his sugata is wider, with a stronger koshizori. [[sk-y1]]",
+"Sesko names Ko-Bizen Tomonari for an occasional maru-mune. [[sk:1208]]"
 ],
 "p": [
 "Tomonari ranks with Masatsune as the representative master of Ko-Bizen. With his father Sanenari he is said to have forged a sword for Emperor Ichijō, and old texts place him around Ei’en (987–989). A blade carries an era of Katei (1235–1238), the signature styles differ, and name succession only became usual in Muromachi, so several smiths of the name are thought to have existed. [[wj-友成]]",
@@ -3272,7 +3613,8 @@
 },
 "tsuguhira": {
 "k": [
-"Sesko lists Ōmi no Kami Tsuguhira for koshi-bi. [[sk:1237]]"
+"Sesko lists Ōmi no Kami Tsuguhira for koshi-bi. [[sk:1237]]",
+"Sesko names Ōmi no Kami Tsuguhira for masame-hada. [[sk:1520]]"
 ],
 "p": []
 },
@@ -3305,7 +3647,9 @@
 },
 "tsunahiro": {
 "k": [
-"Ō-notare, hisaki-sagaru and futasuji-hi. [[sk:1630,sk:1237]]"
+"Ō-notare, hisaki-sagaru and futasuji-hi. [[sk:1630,sk:1237]]",
+"Sesko names Tsunahiro (Sue-Sōshū) for bōhi ni tsurebi. [[sk:1237]]",
+"Sesko names Tsunahiro (Sue-Sōshū) for yahazu-midare. [[sk:1630]]"
 ],
 "p": [
 "The Tsunahiro line of Sagami continued from late Muromachi into Edo. The tenth Tsunahiro signed as “Kamakura resident, descendant of Masamune” and taught the Sōshū tradition to Suishinshi Masahide around 1790–91. [[sk:1350,sk:873]]"
@@ -3319,7 +3663,9 @@
 },
 "tsunatoshi": {
 "k": [
-"Nioi-deki gunome-chōji with ashi; saka-chōji. [[wj-長運斎綱俊,sk:1630]]"
+"Nioi-deki gunome-chōji with ashi; saka-chōji. [[wj-長運斎綱俊,sk:1630]]",
+"Sesko names Chōunsai Tsunatoshi for midare-utsuri in the Bizen revival. [[sk:1563]]",
+"Sesko names Chōunsai Tsunatoshi for koshi-no-hiraita midare. [[sk:1630]]"
 ],
 "p": [
 "Chōunsai Tsunatoshi (1798–1863) studied with Suishinshi Masahide and Suzuki Harukuni and was called the foremost Bizen-den smith of his day. He passed the name Chōunsai to his son Koretoshi in 1856. His pupils included Koyama Munetsugu. [[wj-長運斎綱俊]]"
@@ -3332,6 +3678,9 @@
 ]
 },
 "tsunetsugu": {
+"k": [
+"Sesko names Ko-Aoe Tsunetsugu for suguha in nie-deki. [[sk:1630]]"
+],
 "p": [
 "Tsunetsugu is named as one of Go-Toba's Bitchū goban-kaji. The Tenka-goken Juzumaru, which belonged to Nichiren and is kept at Honkō-ji, has traditionally been called his work. Satō Kanzan suggested it was by the Bizen Tsunetsugu instead, and recent research (including the NBTHK) attributes it to the Ko-Bizen Sakon Shōgen Tsunetsugu. [[wj-青江派,wj-数珠丸]]"
 ]
@@ -3342,6 +3691,9 @@
 ]
 },
 "ujifusa_seki": {
+"k": [
+"Sesko names Ujifusa (Seki) for angular, box-shaped elements and ō-notare. [[sk:1630]]"
+],
 "p": [
 "Sesko lists the Sue-Seki Ujifusa, with Kanesada and Kanefusa, for angular hako-ba elements, and Wakasa no Kami Ujifusa for late Muromachi shapes and futasuji-hi. [[sk:1630,sk:1350,sk:1237]]",
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「若狭守氏房」 is listed as yoki-wazamono. [[wj-刀剣の業物一覧]]"
@@ -3353,13 +3705,17 @@
 ]
 },
 "unji": {
+"k": [
+"Sesko names Unrui Unji for unokubi-zukuri. [[sk:1164]]"
+],
 "p": [
 "Unji is the other leading Ukai smith. Old accounts made him Unshō's younger brother; Ishii Masakuni thought him more likely a son. Six signed Unji are jūyō-bunkazai. [[wj-鵜飼派]]"
 ]
 },
 "unsho": {
 "k": [
-"Kyō-zori and a Rai- or Aoe-like look, with a “spider-thread” hada, unlike mainstream Bizen. [[wj-鵜飼派]]"
+"Kyō-zori and a Rai- or Aoe-like look, with a “spider-thread” hada, unlike mainstream Bizen. [[wj-鵜飼派]]",
+"Sesko names Unrui Unsho for a wide shinogi-ji. [[sk:1208]]"
 ],
 "p": [
 "Unshō was the founder of the Ukai (Unrui) school. A blade inscribed “Kagen 2, aged 61” puts his birth in 1244. At least five signed Unshō blades are jūyō-bunkazai. [[wj-鵜飼派]]"
@@ -3378,7 +3734,11 @@
 ]
 },
 "yasumitsu": {
-"k": [],
+"k": [
+"Sesko names Ōei Bizen Yasumitsu for bōhi ni tsurebi. [[sk:1237]]",
+"Sesko names Ōei Bizen Yasumitsu for bō-utsuri. [[sk:1563]]",
+"Sesko names Ōei Bizen Yasumitsu for suguha in nioi-deki. [[sk:1630]]"
+],
 "p": [
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「長船康光」 is listed as ō-wazamono. [[wj-刀剣の業物一覧]]"
 ]
@@ -3391,7 +3751,8 @@
 },
 "yasusada": {
 "k": [
-"His work resembles Kotetsu's. Sesko lists him for notare and ō-notare, and for engraving myōgō. [[wj-大和守安定,sk:1630,sk:1278]]"
+"His work resembles Kotetsu's. Sesko lists him for notare and ō-notare, and for engraving myōgō. [[wj-大和守安定,sk:1630,sk:1278]]",
+"Sesko names Yamato no Kami Yasusada for some angular elements. [[sk:1630]]"
 ],
 "p": [
 "Yamato no Kami Yasusada (Tomita Sōbei) worked in Edo; his sharp blades were popular at the end of the Edo period. Many carry tameshi-mei, including one where Yamano Kaemon Nagahisa cut five bodies. Iba Hachirō and the Shinsengumi's Ōishi Kuwajirō and Okita Sōji are said to have used his swords. [[wj-大和守安定]]",
@@ -3405,10 +3766,19 @@
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「下原康重 (初代)」 is listed as the mixed ō-/yoki-/wazamono group. [[wj-刀剣の業物一覧]]"
 ]
 },
+"yasutomo": {
+"k": [
+"Sesko names Sendai Yasutomo for notare. [[sk:1630]]"
+],
+"p": []
+},
 "yasutsugu1": {
 "k": [
 "Seki-style itame, notare mixed with gunome, sunagashi. Fine horimono by the Kinai carvers of Echizen. [[wj-越前康継]]",
-"Sesko lists him for the Keichō-shintō sugata, maru-dome hi, koshi-bi and notare. [[sk:1350,sk:1237,sk:1630]]"
+"Sesko lists him for the Keichō-shintō sugata, maru-dome hi, koshi-bi and notare. [[sk:1350,sk:1237,sk:1630]]",
+"Sesko names Echizen Yasutsugu (shodai) for katakiriha-zukuri. [[sk:1164]]",
+"Sesko names Echizen Yasutsugu (shodai) for a high shinogi and a mitsu-mune. [[sk:1208]]",
+"Sesko names Echizen Yasutsugu (shodai) for ō-notare and suguha in nie-deki. [[sk:1630]]"
 ],
 "p": [
 "The first Echizen Yasutsugu (1554–1621), originally Shimosaka Ichizaemon, came from Shimosaka in Ōmi and is said to descend from the Akasaka Senjuin of Mino. He early signed “Higo Daijō Shimosaka”. In early Keichō he became smith to Yūki Hideyasu in Echizen, and on his recommendation was summoned by Ieyasu and Hidetada. He received a 50-person stipend, the character “Yasu” and the aoi crest, and alternated between Echizen and Edo. [[wj-越前康継]]",
@@ -3429,7 +3799,9 @@
 "yasutsuna": {
 "k": [
 "The 安 of his signature is smaller than 綱 and its lower part leans toward the edge of the tang, a personal habit. [[wj-安綱]]",
-"Dōjigiri: shinogi-zukuri, iori-mune, small kissaki, koshizori with funbari. Ko-itame with thick ji-nie, standing nie-utsuri and chikei. Ko-midare with ashi and kinsuji, the hardening ending just above the machi (yakiotoshi). [[wj-童子切]]"
+"Dōjigiri: shinogi-zukuri, iori-mune, small kissaki, koshizori with funbari. Ko-itame with thick ji-nie, standing nie-utsuri and chikei. Ko-midare with ashi and kinsuji, the hardening ending just above the machi (yakiotoshi). [[wj-童子切]]",
+"Sesko names Ko-Hōki Yasutsuna for a wide shinogi-ji. [[sk:1208]]",
+"Sesko names Ko-Hōki Yasutsuna for ō-itame. [[sk:1520]]"
 ],
 "p": [
 "Yasutsuna is the founder of the Ko-Hōki smiths and one of the earliest smiths with signed work. His Dōjigiri Yasutsuna (Kokuhō, Tōkyō National Museum) is one of the Tenka-goken. With Ō-Kanehira it is called one of the two yokozuna of Japanese swords. It takes its name from the legend that Minamoto no Raikō cut off the head of the oni Shuten-dōji of Mt. Ōe with it. [[wj-安綱,wj-童子切]]",
@@ -3438,7 +3810,8 @@
 },
 "yasuyo": {
 "k": [
-"Well-packed itame, hiro-suguha, ara-nie; showy. [[wj-一平安代]]"
+"Well-packed itame, hiro-suguha, ara-nie; showy. [[wj-一平安代]]",
+"Sesko names Ichi no Hira Yasuyo for notare and suguha in nie-deki. [[sk:1630]]"
 ],
 "p": [
 "Ichi no Hira Yasuyo (1680–1728) is rated shintō saijō-saku and ō-wazamono. Like Masakiyo, he forged in Edo in 1721 at Yoshimune's order and was allowed the aoi leaf, then became Shume no Kami. His jūyō-bunkazai katana from Miyasaka Shrine was taken by the US Army after the war and is lost. [[wj-一平安代]]",
@@ -3501,7 +3874,9 @@
 ]
 },
 "yoshikuni_onizuka": {
-"k": [],
+"k": [
+"Sesko names Onizuka Yoshikuni for katakiriha-zukuri. [[sk:1164]]"
+],
 "p": [
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「鬼塚吉国」 is listed as wazamono. [[wj-刀剣の業物一覧]]"
 ]
@@ -3530,7 +3905,10 @@
 "Nijūba-like yubashiri run parallel to the habuchi, but less obviously than with Kuniyoshi. [[sk-y12]]",
 "The ha often widens or narrows just before it enters the bōshi. [[sk-y12]]",
 "Nie increase in the bōshi and spill, frayed, into the ji: nie no kui-sagari. Do not confuse this with Shintōgo's okina-no-hige, fine kinsuji that stay mainly in the ha. [[sk-y12]]",
-"Two signature groups: a stiffer, thicker koguchi-mei (small 口 in 吉) and a rounder, thinner ōguchi-mei, thought to be late. Tanobe adds an intermediate group. [[sk-y12]]"
+"Two signature groups: a stiffer, thicker koguchi-mei (small 口 in 吉) and a rounder, thinner ōguchi-mei, thought to be late. Tanobe adds an intermediate group. [[sk-y12]]",
+"Sesko names Awataguchi Yoshimitsu for unokubi-zukuri. [[sk:1164]]",
+"Sesko names Awataguchi Yoshimitsu for gomabashi. [[sk:1237]]",
+"Sesko names Awataguchi Yoshimitsu for suguha in nie-deki. [[sk:1630]]"
 ],
 "p": [
 "Yoshimitsu, called Tōshirō, was Kuniyoshi's son or student; other theories make him a son of Norikuni, Kuniyasu or Shintōgo Kunimitsu. The meikan date him around Kōan (1278–1288) or Shōō (1288–1293), but no dated work is known. One theory has him from a well-placed family near Tsuruga in Echizen, trained in Guzei’in-ryū calligraphy, which experts see reflected in his carefully designed signatures. [[sk-y12]]",
@@ -3706,23 +4084,34 @@
 },
 "yoshisuke_shimada": {
 "k": [
-"Kaku-dome hi; long hira-zukuri ko-wakizashi. [[sk:1237,sk:1368]]"
+"Kaku-dome hi; long hira-zukuri ko-wakizashi. [[sk:1237,sk:1368]]",
+"Sesko names Shimada Yoshisuke for gomabashi. [[sk:1237]]"
 ],
 "p": [
 "Shimada Yoshisuke is one of Sesko's representatives of the late Muromachi sugata. [[sk:1350]]"
 ]
 },
 "yoshitsugu_aoe": {
+"k": [
+"Sesko names Aoe Yoshitsugu for suguha in nie-deki. [[sk:1630]]"
+],
 "p": [
 "Yoshitsugu is a representative Chū-Aoe smith. A tachi signed “Bitchū no Kuni-jū Uemon no Jō Taira no Yoshitsugu saku” survives, as does one signed “Bishū Manju-jū…”, naming the Manju estate. [[wj-青江派]]"
 ]
 },
 "yukihide": {
+"k": [
+"Sesko names Sa Yukihide for masame-hada. [[sk:1520]]",
+"Sesko names Sa Yukihide for suguha in nie-deki and suguha with a wide nioiguchi. [[sk:1630]]"
+],
 "p": [
 "Sa Yukihide (1813–1887), called “Tosa Masamune”, was born in Chikuzen, the second son of Itō Gozaemon, and called himself the 39th descendant of the Samonji school. He studied in Edo under Shimizu Hisayoshi, a Hosokawa Masayoshi pupil, went to Tosa in 1846, joined the domain smith Sekita Katsuhiro, and signed “Sa Yukihide” from about 1848. He worked from 1840 to 1870. [[wj-左行秀]]"
 ]
 },
 "yukihira": {
+"k": [
+"Sesko names Bungo Yukihira for suguha with a hazy, subdued nioiguchi. [[sk:1630]]"
+],
 "p": [
 "Bungo Yukihira's Jizō Yukihira, a tachi signed “Yukihira saku”, belonged to the Ashikaga shōgun Yoshinori and then to Hōjō Ujitsuna, in whose time a Jizō was carved near the habaki. Hosokawa Tadaoki presented it to his father-in-law Akechi Mitsuhide at a tea gathering at Miyazu Castle in 1581. [[wj-地蔵行平]]"
 ]
@@ -3734,6 +4123,10 @@
 ]
 },
 "yukimitsu": {
+"k": [
+"Sesko names Yukimitsu for gomabashi. [[sk:1237]]",
+"Sesko names Yukimitsu for suguha in nie-deki. [[sk:1630]]"
+],
 "p": [
 "Yukimitsu (Tōsaburō Nyūdō) appears in both Meizukushi genealogies as a pupil of Shintōgo Kunimitsu. The Takeya Rian book (1579) makes Masamune his son. Nobunaga loved the tantō Fudō Yukimitsu and, when drunk, would sing “Fudō Yukimitsu, Tsukumo-gami, and for men, there's Gorōza” (Niwa Nagahide). [[wj-新藤五国光,wj-正宗,wj-不動行光]]"
 ]
@@ -4563,6 +4956,10 @@
 "sk:2794": [
 "Markus Sesko, “Nidai Oku Motohira”, markussesko.com, 9 Dec 2016",
 "http://markussesko.com/2016/12/09/nidai-oku-motohira/"
+],
+"sk:3282": [
+"Markus Sesko, “KANTEI 4 – YAMASHIRO #36 – Heianjō (平安城) and Go-Sanjō (後三条) Schools 3”, markussesko.com, 18 Apr 2018",
+"http://markussesko.com/2018/04/18/kantei-4-yamashiro-36-heianjo-and-go-sanjo-schools-3/"
 ],
 "sk:3778": [
 "Markus Sesko, “Kajihei (鍛冶平)”, markussesko.com, 31 Dec 2019",

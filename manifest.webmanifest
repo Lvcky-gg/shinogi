@@ -1,7 +1,7 @@
 {
  "name": "Shinogi Nihonto Atlas",
  "short_name": "Shinogi",
- "description": "Kantei study, smiths and schools, lineage, practice and a market ledger for Japanese swords.",
+ "description": "Kantei study, smiths and schools, lineage, kata and a market ledger for Japanese swords.",
  "start_url": "./#kantei",
  "scope": "./",
  "display": "standalone",

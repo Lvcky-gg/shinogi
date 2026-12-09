@@ -6,7 +6,7 @@
 <title>Shinogi Nihonto Atlas</title>
 <link rel="artifact-thumbnail" href="thumb.png">
 <meta property="og:title" content="Shinogi Nihonto Atlas">
-<meta property="og:description" content="Kantei study for Japanese swords: an animated blade, a reasoned kantei sheet ranking over 600 smiths, lineage, practice and a market ledger.">
+<meta property="og:description" content="Kantei study for Japanese swords: an animated blade, a reasoned kantei sheet ranking over 600 smiths, lineage, kata and a market ledger.">
 <meta property="og:image" content="https://lvcky-gg.github.io/shinogi/thumb.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A dark, lacquer-black nihonto study app: the blade sits on a lit stage with the leading smith named and sealed in vermilion, their kanji ghosted large behind it. Pick sugata, blade type, measurements, jigane, hamon, bōshi, nakago and mei features and it draws them on an animated blade, writes a step-by-step kantei, ranks over 600 smiths and 78 schools, and suggests which features to check next. It also has kantei practice, school write-ups, a nengō date converter and mei kanji reader, a market ledger with dealer search links, and a library tracker of major and rare Japanese sword books.">
@@ -499,7 +499,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
   <div class="brand"><b>Shinogi</b><span><em>鎬</em> 日本刀</span></div>
   <button class="qjb" id="qjb" type="button" aria-label="Search everything (Ctrl K)">⌕ Search <kbd>Ctrl K</kbd></button>
   <nav aria-label="Sections"><i class="navbar" aria-hidden="true"></i>
-    <a href="#kantei">Kantei</a><a href="#practice">Practice</a><a href="#smiths">Smiths &amp; schools</a><a href="#lineage">Lineage</a><a href="#market">Market</a><a href="#library">Library</a><a href="#reference">Reference</a>
+    <a href="#kantei">Kantei</a><a href="#kata">Kata</a><a href="#smiths">Smiths &amp; schools</a><a href="#lineage">Lineage</a><a href="#market">Market</a><a href="#library">Library</a><a href="#reference">Reference</a>
   </nav>
 </header>
 
@@ -769,14 +769,17 @@ function chain(){
   return rows;
 }
 function discriminators(r){
-  const top=r.slice(0,6);if(top.length<3)return [];
-  const {all}=picks();const out=[];
+  /* the leaders that are still in play (within 15 points of the top), weighted by fit; a good check splits that weight
+     as evenly as possible between smiths it favours and smiths it counts against, whatever the order among them */
+  const top=r.slice(0,8).filter(x=>x.sc>=r[0].sc-.15);if(top.length<2)return [];
+  const {all}=picks();const out=[],tot=top.reduce((a,x)=>a+x.sc,0)||1;
   for(const c of Object.keys(FEAT)){
     if(all.includes(c)||FEAT[c].g==='Type & length')continue;
-    const v=top.map(x=>weight(x.s,c));const mean=v.slice(1).reduce((a,b)=>a+b,0)/(v.length-1);
-    const d=Math.abs(v[0]-mean);if(d<1.6)continue;
-    const fav=top.filter((x,i)=>v[i]>=2).map(x=>x.s.name),neg=top.filter((x,i)=>v[i]<=0).map(x=>x.s.name);
-    if(fav.length&&neg.length)out.push({c,d,fav,neg});
+    const v=top.map(x=>weight(x.s,c));
+    const fav=top.filter((x,i)=>v[i]>=2),neg=top.filter((x,i)=>v[i]<=0);if(!fav.length||!neg.length)continue;
+    const pf=fav.reduce((a,x)=>a+x.sc,0)/tot,pn=neg.reduce((a,x)=>a+x.sc,0)/tot;
+    const own=fav.some(x=>(x.s.own[c]||0)>=2)?.15:0;/* prefer checks backed by a smith's own recorded points */
+    out.push({c,d:Math.min(pf,pn)*2+own,fav:fav.map(x=>x.s.name),neg:neg.map(x=>x.s.name)});
   }
   return out.sort((a,b)=>b.d-a.d).slice(0,5);
 }
@@ -890,7 +893,7 @@ function update(){howtoSync();
   const ds=denScores(r),dmx=Math.max(.01,...Object.values(ds)),top=Object.entries(ds).sort((a,b)=>b[1]-a[1])[0][0];
   $('#dens').innerHTML=DENS.map(d=>`<div class="den${r.length&&d===top?' lead':''}"><i style="--h:${Math.round(ds[d]/dmx*100)}%"></i>${d}</div>`).join('');
   const dis=discriminators(r);$('#nextsec').style.display=dis.length?'':'none';
-  $('#next').innerHTML=dis.map(x=>`<li><button data-add="${x.c}">+ ${FEAT[x.c].n}</button><span class="note">favours ${esc(x.fav.slice(0,3).join(', '))}; against ${esc(x.neg.slice(0,3).join(', '))}</span></li>`).join('');
+  $('#next').innerHTML=dis.map(x=>`<li><button data-add="${x.c}">+ ${FEAT[x.c].n}</button><span class="note">if present: ${esc(x.fav.slice(0,3).join(', '))}${x.fav.length>3?' and others':''}; if absent: ${esc(x.neg.slice(0,3).join(', '))}${x.neg.length>3?' and others':''}</span> <a href="#feature/${x.c}" data-feat="${x.c}" class="note">what is it?</a></li>`).join('');
   const oldPos={},oldPct={};document.querySelectorAll('#cands>li>button').forEach(b=>{oldPos[b.dataset.id]=b.getBoundingClientRect().top;oldPct[b.dataset.id]=parseInt(b.querySelector('.pct')?.textContent)||0});
   $('#cands').innerHTML=r.length?r.slice(0,12).map((x,i)=>`<li class="cand"><button data-id="${x.s.id}" aria-expanded="${open===x.s.id}"><span class="rk" ${tie(r,i)?'title="Tied with neighbouring candidates"':''}>${rkl(r,i)}</span><span class="cn"><b>${esc(x.s.name)}</b> <span>${esc(x.s.jp)}</span><small>${esc(x.s.school)} · ${esc(x.s.yrs)} · ${x.hit.length} of ${x.hit.length+x.miss.length+x.anti.length} picks fit${x.anti.length?`, ${x.anti.length} against`:''}${Object.keys(x.s.own).length?'':' · <span class="sponly" title="No individual kantei points on record: this smith is scored on the school profile alone, so schoolmates will tie">school profile only</span>'}</small></span><span class="pct" title="Fit: how strongly this smith's known work shows your picks and measurements, where 100% means every one is a hallmark">${Math.round(x.sc*100)}%<div class="bar"><i style="width:${Math.round(x.sc*100)}%"></i></div></span></button>${open===x.s.id?`<div class="detail">${smithDetail(x)}${(o=>o?`<button class="btn sm" data-cmpab="${x.s.id}/${o.s.id}">Compare with ${esc(o.s.name)}</button>`:'')(r[i===0?1:0])}</div>`:''}</li>`).join(''):`<li class="empty">Nothing chosen yet. Pick what you see on the left, or start from an example:<div class="tags" style="margin-top:10px">${PRESETS.slice(0,4).map((p,i)=>`<button class="btn sm" data-preset="${i}">${esc(p[0])}</button>`).join('')}</div></li>`;
   R.set(target(r[0]?.s),blade);
@@ -1663,7 +1666,7 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
   document.addEventListener('click',e=>{
     const ft=e.target.closest('[data-feat]');if(ft&&!ft.closest('#qjr')){e.preventDefault();showFeature(ft.dataset.feat);return}
     const pf=e.target.closest('[data-pickf]');if(pf){const c=pf.dataset.pickf;sel.has(c)?sel.delete(c):sel.add(c);update();pf.textContent=sel.has(c)?'Remove from my picks':'Add to my kantei picks';toast(sel.has(c)?`Added ${FEAT[c].n} to your picks.`:`Removed ${FEAT[c].n} from your picks.`);return}
-    const qf=e.target.closest('[data-quizf]');if(qf){const c=qf.dataset.quizf;closeDlg();location.hash='#practice';setTimeout(()=>{newFQ(c);$('#featq').scrollIntoView({block:'start'})},80);return}
+    const qf=e.target.closest('[data-quizf]');if(qf){const c=qf.dataset.quizf;closeDlg();location.hash='#kata';setTimeout(()=>{newFQ(c);$('#featq').scrollIntoView({block:'start'})},80);return}
     const fa=e.target.closest('[data-fqa]');if(fa){answerFQ(fa.dataset.fqa);return}
     const sc=e.target.closest('[data-school]');if(sc){e.preventDefault();showSchool(SCH[sc.dataset.school]);return}
     const c=e.target.closest('[data-sid]');if(c&&!c.closest('#lsvg')){showSmith(BY[c.dataset.sid]);return}
@@ -1736,7 +1739,7 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
   $('#pdiff').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pd=+b.dataset.d;[...$('#pdiff').children].forEach(x=>x.setAttribute('aria-pressed',x===b));pq&&!pq.done?showQ():newQ()});
   ['#nq','#ny'].forEach(id=>$(id).addEventListener('input',nengo));$('#mei').addEventListener('input',meiRead);$('#pq').addEventListener('input',renderProv);$('#gq').addEventListener('input',renderGloss);
   window.addEventListener('hashchange',route);
-  /* shortcuts: / search · 1–7 sections · N next practice blade · ? this list; never while typing or with a modifier */
+  /* shortcuts: / search · 1–7 sections · N next kata blade · ? this list; never while typing or with a modifier */
   const SEARCH={kantei:'#fq',practice:'#pguess',smiths:'#sq',lineage:'#lsearch',market:'#mq',library:'#lq',reference:'#gq'};
   $('#qjb').onclick=quickJump;
   document.querySelectorAll('.bladebox').forEach(b=>{
@@ -1756,7 +1759,7 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
     if(e.key==='/'){const el=$(SEARCH[curView]);if(el){e.preventDefault();el.focus();el.select?.()}}
     else if(/^[1-7]$/.test(e.key)){location.hash=VIEWS[+e.key-1]}
     else if((e.key==='n'||e.key==='N')&&curView==='practice'){newQ()}
-    else if(e.key==='?'){e.preventDefault();openDlg('','Keyboard shortcuts','Anywhere outside a text box',`<dl class="dl"><dt><kbd>Ctrl</kbd> <kbd>K</kbd></dt><dd>Search smiths, schools and features anywhere</dd><dt><kbd>/</kbd></dt><dd>Search in this section</dd><dt><kbd>1</kbd>–<kbd>7</kbd></dt><dd>${VIEWS.map((v,i)=>`${i+1} ${v[0].toUpperCase()+v.slice(1)}`).join(' · ')}</dd><dt><kbd>N</kbd></dt><dd>Next practice blade</dd><dt><kbd>Enter</kbd></dt><dd>In the feature search, picks the only match</dd><dt><kbd>Esc</kbd></dt><dd>Clears a search, or closes a pop-up</dd><dt><kbd>?</kbd></dt><dd>This list</dd></dl>`)}
+    else if(e.key==='?'){e.preventDefault();openDlg('','Keyboard shortcuts','Anywhere outside a text box',`<dl class="dl"><dt><kbd>Ctrl</kbd> <kbd>K</kbd></dt><dd>Search smiths, schools and features anywhere</dd><dt><kbd>/</kbd></dt><dd>Search in this section</dd><dt><kbd>1</kbd>–<kbd>7</kbd></dt><dd>${VIEWS.map((v,i)=>`${i+1} ${v[0].toUpperCase()+v.slice(1)}`).join(' · ')}</dd><dt><kbd>N</kbd></dt><dd>Next kata blade</dd><dt><kbd>Enter</kbd></dt><dd>In the feature search, picks the only match</dd><dt><kbd>Esc</kbd></dt><dd>Clears a search, or closes a pop-up</dd><dt><kbd>?</kbd></dt><dd>This list</dd></dl>`)}
   });
   $('#bkexp').onclick=bkExport;dlApi();$('#bkimp').onclick=()=>$('#bkfile').click();$('#bkfile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)bkImport(f)};
 }
@@ -1775,12 +1778,12 @@ function route(){
   if(fm){if(!$('#v-'+curView).classList.contains('on'))showView(curView);if(FEAT[fm[1]]){showFeature(fm[1],true);return}history.replaceState(null,'','#'+curView);toast('That feature is not in the atlas.');return}
   if(dm){const it=dm[1]==='smith'?BY[dm[2]]:SCH[dm[2]];if(!$('#v-'+curView).classList.contains('on'))showView(curView);if(it){dm[1]==='smith'?showSmith(it,true):showSchool(it,true);return}if($('#dlg').open)$('#dlg').close();history.replaceState(null,'','#'+curView);toast('That smith or school is not in the atlas.');return}
   else if($('#dlg').open)$('#dlg').close();
-  showView(VIEWS.includes(h)?h:'kantei');
+  showView(h==='kata'?'practice':VIEWS.includes(h)?h:'kantei');
 }
 function showView(v){
   curView=v;
   VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
-  document.querySelectorAll('nav a').forEach(a=>{a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  document.querySelectorAll('nav a').forEach(a=>{a.getAttribute('href')==='#'+(v==='practice'?'kata':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   document.querySelector('nav a[aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});placeNav();
   requestAnimationFrame(()=>{
     if(v==='kantei')R.redraw(blade);

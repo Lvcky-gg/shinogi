@@ -45,8 +45,8 @@ nav a{flex:none;padding:10px 11px;min-height:44px;border-radius:8px;text-decorat
 nav a{transition:color .2s}nav a:hover{color:var(--ink)}nav a[aria-current=page]{color:var(--ink);background:linear-gradient(180deg,transparent,rgba(210,58,44,.12));box-shadow:inset 0 -2px 0 var(--shu)}
 .band{padding:clamp(18px,3vw,36px) max(4vw,16px)}
 .wrap{max-width:1320px;margin:0 auto}
-.view{display:none}.view.on{display:block}
-.bladebox{position:relative;height:clamp(230px,27vw,330px);background:radial-gradient(90% 120% at 55% 10%,#221d1b 0%,#0d0b0a 55%,#070606 100%);border-bottom:1px solid var(--line);overflow:hidden}
+.view{display:none}.view.on{display:block;animation:vin .38s ease-out}@keyframes vin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.view.on{animation:none}}@media print{.view.on{animation:none}}
+.bladebox{position:relative;height:clamp(230px,27vw,330px);background:radial-gradient(46% 62% at 56% -6%,rgba(255,196,150,.13),transparent 72%),radial-gradient(90% 120% at 55% 10%,#221d1b 0%,#0d0b0a 55%,#070606 100%);border-bottom:1px solid var(--line);overflow:hidden;box-shadow:inset 0 -40px 60px -30px #000}
 .bladebox svg{position:absolute;inset:0;width:100%;height:100%}
 .bladebox::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:22%;background:linear-gradient(100deg,transparent,rgba(255,250,240,.07) 45%,rgba(255,250,240,.12) 50%,rgba(255,250,240,.07) 55%,transparent);transform:translateX(-120%) skewX(-18deg);animation:sweep 9s 2s ease-in-out infinite;pointer-events:none}
 @keyframes sweep{0%{transform:translateX(-120%) skewX(-18deg)}22%,100%{transform:translateX(560%) skewX(-18deg)}}
@@ -70,7 +70,7 @@ nav a{transition:color .2s}nav a:hover{color:var(--ink)}nav a[aria-current=page]
 .chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 14px}
 .chip{min-height:36px;padding:6px 11px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--mute);font-size:14px;line-height:1.2;transition:background .15s,color .15s,border-color .15s}
 .chip:hover{color:var(--ink);border-color:var(--dim)}
-.chip[aria-pressed=true]{background:var(--shu2);border-color:var(--shu);color:#fff}
+.chip[aria-pressed=true]{background:linear-gradient(180deg,#b3301f,#7c1c13);border-color:#e0503f;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 12px rgba(210,58,44,.22)}
 .chip.der{border-style:dashed;color:var(--steel)}
 .meas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:0 16px 10px}
 .meas label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:3px}
@@ -109,6 +109,17 @@ kbd{font:13px/1.4 "Zen Kaku Gothic New",system-ui,sans-serif;border:1px solid va
 .verdict{position:relative;padding:18px 20px 14px;border-bottom:1px solid var(--line)}
 .seal{position:absolute;top:18px;right:20px;width:78px;height:78px;display:grid;place-items:center;background:var(--shu);color:#fbefe6;border-radius:6px;transform:rotate(-4deg);box-shadow:inset 0 0 0 3px var(--shu),inset 0 0 0 4.5px #fbefe6,0 6px 18px rgba(150,20,10,.25);font-family:"Shippori Mincho B1",serif;font-weight:800;line-height:1;opacity:.95}
 .seal span{writing-mode:vertical-rl;font-size:26px;max-height:2.15em;letter-spacing:.02em;display:block}.seal.c3 span{font-size:20px}.seal.c5 span{font-size:15px}
+.gseal{flex:none;width:92px;height:92px;display:grid;place-items:center;border-radius:8px;transform:rotate(-5deg);font-family:"Shippori Mincho B1",serif;font-weight:800;line-height:1}
+.gseal span{writing-mode:vertical-rl;font-size:34px;max-height:2.2em}.gseal.n2 span{font-size:27px}.gseal.n3 span{font-size:22px;max-height:3.3em}
+.gseal.ok{background:var(--shu);color:#fbefe6;box-shadow:inset 0 0 0 4px var(--shu),inset 0 0 0 6px #fbefe6,0 8px 22px rgba(160,24,12,.3)}
+.gseal.mid{color:var(--steel);box-shadow:inset 0 0 0 2px var(--steel),inset 0 0 0 5px transparent,inset 0 0 0 6px rgba(201,208,214,.5)}
+.gseal.no{color:var(--dim);box-shadow:inset 0 0 0 2px var(--dim)}
+.gseal.stamp{animation:gstamp .45s cubic-bezier(.2,1.6,.4,1)}@keyframes gstamp{0%{transform:rotate(-14deg) scale(1.7);opacity:0}100%{transform:rotate(-5deg) scale(1);opacity:1}}
+.pres{display:flex;gap:20px;align-items:center}.pres .big{margin:0}
+@media(prefers-reduced-motion:reduce){.gseal.stamp{animation:none}}
+.dhl{display:flex;gap:16px;align-items:center}
+#djp:empty{display:none}#djp{flex:none;writing-mode:vertical-rl;background:var(--shu);color:#fbefe6;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:17px;line-height:1.05;padding:8px 6px;border-radius:5px;max-height:4.6em;transform:rotate(-3deg);box-shadow:inset 0 0 0 2px var(--shu),inset 0 0 0 3.5px #fbefe6;letter-spacing:.02em}
+@media(max-width:600px){#djp{font-size:14px}.gseal{width:74px;height:74px}.gseal span{font-size:27px}.gseal.n2 span{font-size:22px}.gseal.n3 span{font-size:18px}}
 .seal.stamp{animation:stamp .42s cubic-bezier(.2,1.6,.4,1)}@keyframes stamp{0%{transform:rotate(-12deg) scale(1.6);opacity:0}100%{transform:rotate(-4deg) scale(1);opacity:.95}}
 .verdict.sealed h2,.verdict.sealed>p{padding-right:96px}.verdict.sealed>p+p,.verdict.sealed .note{padding-right:0}
 @media(prefers-reduced-motion:reduce){.seal.stamp{animation:none}}
@@ -468,7 +479,7 @@ summary.addbar{display:flex!important;align-items:center;gap:10px;cursor:pointer
 </div></div></section>
 </main>
 
-<dialog id="dlg"><div class="dh"><div><div class="jp" id="djp"></div><h2 id="dtitle" tabindex="-1"></h2><div class="note" id="dsub"></div></div><span class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn sm" id="dback" hidden>← Back</button><button class="btn sm" id="dlink" hidden title="Copy a link to this page">Copy link</button><button class="btn" id="dclose">Close</button></span></div><div id="dbody"></div></dialog>
+<dialog id="dlg"><div class="dh"><div class="dhl"><div id="djp" aria-hidden="true"></div><div><h2 id="dtitle" tabindex="-1"></h2><div class="note" id="dsub"></div></div></div><span class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn sm" id="dback" hidden>← Back</button><button class="btn sm" id="dlink" hidden title="Copy a link to this page">Copy link</button><button class="btn" id="dclose">Close</button></span></div><div id="dbody"></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastt"></span><button class="btn sm" id="toastu">Undo</button></div>
 
 <script>
@@ -1015,7 +1026,7 @@ function quickJump(){
     else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!bs.length)return;const j=(i+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs.forEach(b=>b.classList.remove('on'));bs[j].classList.add('on');bs[j].scrollIntoView({block:'nearest'})}});
 }
 function openDlg(jp,t,sub,html){
-  $('#dback').hidden=dlgDepth()<2;$('#dlink').hidden=!/^#(smith|school|compare)\//.test(location.hash);$('#djp').textContent=jp;$('#dtitle').textContent=t;$('#dsub').textContent=sub;$('#dbody').innerHTML=html;if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0;$('#dtitle').focus({preventScroll:true})}
+  $('#dback').hidden=dlgDepth()<2;$('#dlink').hidden=!/^#(smith|school|compare)\//.test(location.hash);$('#djp').textContent=(jp||'').replace(/\(.*?\)|（.*?）|\s/g,'').slice(0,8);$('#dtitle').textContent=t;$('#dsub').textContent=sub;$('#dbody').innerHTML=html;if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0;$('#dtitle').focus({preventScroll:true})}
 function showSmith(s,nav){
   if(!s)return;dlgNav('smith',s.id,nav);
   const x=last.find(y=>y.s.id===s.id)||{s,hit:null,miss:[],anti:[],m:[]};
@@ -1197,16 +1208,16 @@ function judge(g,id){
   if(pq.done)return;pq.done=true;
   let v,cls;
   pst.miss=pst.miss||[];pst.by=pst.by||{};
-  if(guess.id===s.id){v='Atari 当';cls='ok';pst.atari++;pst.streak++}
-  else if(guess.sid===s.sid){v='Dōzen 同然, same school';cls='ok';pst.dozen++;pst.streak++}
-  else if(guess.den===s.den&&guess.per.some(p=>s.per.includes(p))){v='Right tradition and period';cls='mid';pst.streak=0}
-  else if(guess.den===s.den){v='Jidai-chigai 時代違い';cls='mid';pst.streak=0}
-  else if(guess.per.some(p=>s.per.includes(p))){v='Kuni-chigai 国違い';cls='mid';pst.streak=0}
-  else{v='Hazure 外れ';cls='no';pst.streak=0}
+  let sk;if(guess.id===s.id){v='Atari 当';sk='当';cls='ok';pst.atari++;pst.streak++}
+  else if(guess.sid===s.sid){v='Dōzen 同然, same school';sk='同然';cls='ok';pst.dozen++;pst.streak++}
+  else if(guess.den===s.den&&guess.per.some(p=>s.per.includes(p))){v='Right tradition and period';sk='伝時代';cls='mid';pst.streak=0}
+  else if(guess.den===s.den){v='Jidai-chigai 時代違い';sk='時代違';cls='mid';pst.streak=0}
+  else if(guess.per.some(p=>s.per.includes(p))){v='Kuni-chigai 国違い';sk='国違';cls='mid';pst.streak=0}
+  else{v='Hazure 外れ';sk='外';cls='no';pst.streak=0}
   pst.n++;pst.by[v]=(pst.by[v]||0)+1;
   if(cls==='ok')pst.miss=pst.miss.filter(x=>x!==s.id);else if(!pst.miss.includes(s.id))pst.miss=[s.id,...pst.miss].slice(0,40);
   store.set('shinogi.prac',pst);
-  $('#presult').innerHTML=`<div class="big" style="color:${cls==='ok'?'#ffb3aa':cls==='mid'?'var(--steel)':'var(--mute)'}">${v}</div><p>The blade: <b>${esc(s.name)}</b> <span class="jp">${esc(s.jp)}</span>, ${esc(s.school)}, ${esc(s.prov)}, ${esc(s.yrs)}.</p><p class="note">${esc(s.note)}</p><button class="btn sm" data-sid="${s.id}">Open smith</button> <button class="btn sm" data-school="${s.sid}">Open school</button>`;
+  $('#presult').innerHTML=`<div class="pres"><div class="gseal ${cls} n${sk.length} stamp" aria-hidden="true"><span>${sk}</span></div><div class="big" style="color:${cls==='ok'?'#ffb3aa':cls==='mid'?'var(--steel)':'var(--mute)'}">${v}</div></div><p>The blade: <b>${esc(s.name)}</b> <span class="jp">${esc(s.jp)}</span>, ${esc(s.school)}, ${esc(s.prov)}, ${esc(s.yrs)}.</p><p class="note">${esc(s.note)}</p><button class="btn sm" data-sid="${s.id}">Open smith</button> <button class="btn sm" data-school="${s.sid}">Open school</button>`;
   renderPst();
 }
 /* mei quiz: the kanji of one smith's name, four romanised choices from the same tradition where possible */

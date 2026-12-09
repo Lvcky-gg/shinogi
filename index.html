@@ -484,6 +484,11 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
 .howto .hx:hover{color:var(--ink);background:rgba(255,255,255,.05)}
 .lnk{border:0;background:none;padding:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit}
 .chip,.stat{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.fh{font-size:18px;margin:16px 0 6px}.fh4{margin:14px 0 4px}
+.fsl{list-style:none;padding:0;margin:0;display:grid;gap:12px}.fsl>li>b{font-weight:600}
+.fdot{color:var(--shu);font-size:9px;letter-spacing:1px;margin-left:2px}
+#fqopts .btn{text-align:left;justify-content:flex-start;flex-direction:column;align-items:flex-start;padding:8px 14px}
+.sponly{border-bottom:1px dotted currentColor;cursor:help}
 .plegend{grid-column:1/-1;margin:2px 0 0;font-size:12.5px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -552,6 +557,8 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
       <div class="row" style="margin-top:10px"><span class="note rowlab">Difficulty</span><div class="seg2" id="pdiff"><button data-d="7" aria-pressed="true">Generous</button><button data-d="5" aria-pressed="false">Standard</button><button data-d="3" aria-pressed="false">Hard</button></div></div>
     </div>
     <div class="card"><div id="presult"><p class="note">Type the smith you think made this blade and press Submit vote. Stuck? Generous difficulty gives more hints, or try New blade.</p></div><div class="stats" id="pstats" style="margin-top:14px"></div></div>
+    <div class="card" id="featq" style="grid-column:1/-1"><div class="hd" style="margin-bottom:0"><div><h2>Which smith shows it?</h2><p class="note" style="margin:4px 0 0">Asked only from Sesko’s published smith lists, with the source after every answer. Open any feature card to practise just that feature.</p></div><span class="note" id="fqstat"></span></div>
+      <p id="fqq" style="margin:12px 0 0;font-size:16px"></p><div class="mq" id="fqopts"></div><p id="fqres" class="note" role="status" style="min-height:1.6em;margin:10px 0 6px"></p><div class="row"><button class="btn" id="fqnext">Next question</button><button class="btn gh" id="fqall" hidden>Any feature</button></div></div>
     <div class="card" id="meiq" style="grid-column:1/-1"><div class="hd" style="margin-bottom:0"><div><h2>Read the mei</h2><p class="note" style="margin:4px 0 0">Which smith signed this? Signatures are given as the kanji usually cut on the nakago, without generation marks.</p></div><span class="note" id="mstat"></span></div>
       <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start"><div class="meik" id="mk" lang="ja"></div><div><div class="mq" id="mqopts"></div><p id="mres" class="note" role="status" style="min-height:1.6em;margin:10px 0 6px"></p><button class="btn" id="mnext">Next mei</button></div></div></div>
   </div></div>
@@ -789,7 +796,7 @@ function summary(r){
   if(typeConflict())warn.push(typeConflict());
   if(a.anti.length)warn.push(`${a.s.name} normally contradicts: ${a.anti.map(c=>FEAT[c].n).join(', ')}.`);
   const pc0=Math.round(a.sc*100),tied=r.filter(x=>Math.round(x.sc*100)===pc0);
-  if(tied.length>1)warn.unshift(`${tied.length} smiths tie at ${pc0}%: ${tied.slice(0,4).map(x=>x.s.name).join(', ')}${tied.length>4?' and others':''}. Use Check next below to tell them apart.`);
+  if(tied.length>1)warn.unshift(`${tied.length} smiths tie at ${pc0}%: ${tied.slice(0,4).map(x=>x.s.name).join(', ')}${tied.length>4?' and others':''}. `+(tied.filter(x=>!Object.keys(x.s.own).length).length>1?`${tied.filter(x=>!Object.keys(x.s.own).length).length} of them have no individual points on record and are scored on their school profile alone, so only mei, date or provenance will separate those. `:'')+`Use Check next below to tell them apart.`);
   return {h:a.s.name,jp:a.s.jp,tie:tied.length>1,
     p:`Reads as ${PER[eTop[0][0]].n}${eTop[1][1]>eTop[0][1]*.7?' (or '+PER[eTop[1][0]].n+')':''}, ${dTop[0][0]}-den${nie&&!nioi?' with nie-based hataraki':nioi&&!nie?' in nioi':''}. ${tied.length>1?'Leading':'Atari'}: ${a.s.name} of ${a.s.school}, ${a.s.prov} (${conf}). ${same.length?'Dōzen for '+same.map(x=>x.s.name).join(', ')+'. ':'Dōzen for any '+a.s.school+' smith. '}Next: ${r.slice(1,4).map(x=>x.s.name).join(', ')}.`,warn};
 }
@@ -858,7 +865,7 @@ function smithDetail(x){
   const np=noteParts(s.note);
   return `<p>${esc(np.main)}</p>
   ${x.hit?`<h3 class="whyh">How ${esc(s.name)} fits your current picks</h3>`+whyBlock(x):''}
-  <div class="note">Key points: ${prof.slice(0,10).map(c=>FEAT[c].n).join(' · ')}</div>
+  <div class="note">Key points: ${prof.slice(0,10).map(fl).join(' · ')}</div>
   <div class="note" style="margin-top:4px">${esc(s.yrs)} · ${s.per.map(p=>PER[p].n).join(', ')} · ${esc(s.prov)} · ${DEN[s.den]} · <a href="#" data-school="${s.sid}">${esc(sc.n)} school</a></div>
   ${linBlock(s)}
   ${mk.length?`<div style="margin-top:10px"><b style="font-size:14px">In your ledger</b>${mk.slice(0,6).map(m=>`<div class="note">${esc(m.status)} · ${esc(m.title||'')} · ${esc(m.dealer||'')} ${m.price?'· '+esc(fmt(m.price,m.cur)):''}</div>`).join('')}</div>`:''}
@@ -885,7 +892,7 @@ function update(){howtoSync();
   const dis=discriminators(r);$('#nextsec').style.display=dis.length?'':'none';
   $('#next').innerHTML=dis.map(x=>`<li><button data-add="${x.c}">+ ${FEAT[x.c].n}</button><span class="note">favours ${esc(x.fav.slice(0,3).join(', '))}; against ${esc(x.neg.slice(0,3).join(', '))}</span></li>`).join('');
   const oldPos={},oldPct={};document.querySelectorAll('#cands>li>button').forEach(b=>{oldPos[b.dataset.id]=b.getBoundingClientRect().top;oldPct[b.dataset.id]=parseInt(b.querySelector('.pct')?.textContent)||0});
-  $('#cands').innerHTML=r.length?r.slice(0,12).map((x,i)=>`<li class="cand"><button data-id="${x.s.id}" aria-expanded="${open===x.s.id}"><span class="rk" ${tie(r,i)?'title="Tied with neighbouring candidates"':''}>${rkl(r,i)}</span><span class="cn"><b>${esc(x.s.name)}</b> <span>${esc(x.s.jp)}</span><small>${esc(x.s.school)} · ${esc(x.s.yrs)} · ${x.hit.length} of ${x.hit.length+x.miss.length+x.anti.length} picks fit${x.anti.length?`, ${x.anti.length} against`:''}</small></span><span class="pct" title="Fit: how strongly this smith's known work shows your picks and measurements, where 100% means every one is a hallmark">${Math.round(x.sc*100)}%<div class="bar"><i style="width:${Math.round(x.sc*100)}%"></i></div></span></button>${open===x.s.id?`<div class="detail">${smithDetail(x)}${(o=>o?`<button class="btn sm" data-cmpab="${x.s.id}/${o.s.id}">Compare with ${esc(o.s.name)}</button>`:'')(r[i===0?1:0])}</div>`:''}</li>`).join(''):`<li class="empty">Nothing chosen yet. Pick what you see on the left, or start from an example:<div class="tags" style="margin-top:10px">${PRESETS.slice(0,4).map((p,i)=>`<button class="btn sm" data-preset="${i}">${esc(p[0])}</button>`).join('')}</div></li>`;
+  $('#cands').innerHTML=r.length?r.slice(0,12).map((x,i)=>`<li class="cand"><button data-id="${x.s.id}" aria-expanded="${open===x.s.id}"><span class="rk" ${tie(r,i)?'title="Tied with neighbouring candidates"':''}>${rkl(r,i)}</span><span class="cn"><b>${esc(x.s.name)}</b> <span>${esc(x.s.jp)}</span><small>${esc(x.s.school)} · ${esc(x.s.yrs)} · ${x.hit.length} of ${x.hit.length+x.miss.length+x.anti.length} picks fit${x.anti.length?`, ${x.anti.length} against`:''}${Object.keys(x.s.own).length?'':' · <span class="sponly" title="No individual kantei points on record: this smith is scored on the school profile alone, so schoolmates will tie">school profile only</span>'}</small></span><span class="pct" title="Fit: how strongly this smith's known work shows your picks and measurements, where 100% means every one is a hallmark">${Math.round(x.sc*100)}%<div class="bar"><i style="width:${Math.round(x.sc*100)}%"></i></div></span></button>${open===x.s.id?`<div class="detail">${smithDetail(x)}${(o=>o?`<button class="btn sm" data-cmpab="${x.s.id}/${o.s.id}">Compare with ${esc(o.s.name)}</button>`:'')(r[i===0?1:0])}</div>`:''}</li>`).join(''):`<li class="empty">Nothing chosen yet. Pick what you see on the left, or start from an example:<div class="tags" style="margin-top:10px">${PRESETS.slice(0,4).map((p,i)=>`<button class="btn sm" data-preset="${i}">${esc(p[0])}</button>`).join('')}</div></li>`;
   R.set(target(r[0]?.s),blade);
   if(!RM&&Object.keys(oldPos).length)document.querySelectorAll('#cands>li>button').forEach(b=>{const id=b.dataset.id,li=b.parentNode;
     if(oldPos[id]!=null){const dy=oldPos[id]-b.getBoundingClientRect().top;if(Math.abs(dy)>2){li.style.transition='none';li.style.transform=`translateY(${dy}px)`;requestAnimationFrame(()=>{li.style.transition='transform .45s cubic-bezier(.3,.7,.2,1)';li.style.transform=''})}}
@@ -1205,7 +1212,7 @@ const dlgDepth=()=>history.state?.d||0;
 function dlgNav(kind,id,nav){if(nav)return;const d=$('#dlg').open?dlgDepth()+1:1;history.pushState({d},'','#'+kind+'/'+id)}
 function closeDlg(){
   if(!$('#dlg').open)return;$('#dlg').close();
-  if(!/^#(smith|school|compare)\//.test(location.hash))return;const d=dlgDepth();if(d)history.go(-d);else history.replaceState(null,'','#'+curView);
+  if(!/^#(smith|school|compare|feature)\//.test(location.hash))return;const d=dlgDepth();if(d)history.go(-d);else history.replaceState(null,'','#'+curView);
 }
 function quickJump(){
   openDlg('','Search','Smiths, schools and kantei features',`<input class="inp" id="qji" type="search" placeholder="Name, kanji, school or feature" aria-label="Search everything" style="width:100%" autocomplete="off"><ul class="qjr" id="qjr" role="listbox"></ul>`);
@@ -1216,7 +1223,7 @@ function quickJump(){
     const it=(k,a,t,sub)=>`<li><button ${a}><span class="k">${k}</span><span>${t}<small>${sub}</small></span></button></li>`;
     $('#qjr').innerHTML=sm.map(x=>it('Smith',`data-qs="${x.id}"`,`${esc(x.name)} <span class="jp">${esc(x.jp)}</span>`,`${esc(x.school)} · ${esc(x.yrs)}`)).join('')
       +sc.map(x=>it('School',`data-qc="${x.id}"`,`${esc(x.n)} <span class="jp">${esc(x.jp||'')}</span>`,`${x.den} · ${esc(x.yrs)}`)).join('')
-      +ft.map(([c,f])=>it('Feature',`data-qf="${esc(f.n)}"`,esc(f.n),`${esc(f.g)} · find it in Kantei`)).join('')||'<li class="note" style="padding:8px 10px">Nothing matches.</li>';
+      +ft.map(([c,f])=>it('Feature',`data-qf="${esc(f.n)}" data-qfc="${c}"`,esc(f.n),`${esc(f.g)} · open its card`)).join('')||'<li class="note" style="padding:8px 10px">Nothing matches.</li>';
     $('#qjr button')?.classList.add('on')};
   $('#qji').addEventListener('input',run);run();$('#qji').focus();
   $('#qji').addEventListener('keydown',e=>{const bs=[...document.querySelectorAll('#qjr button')],i=bs.findIndex(b=>b.classList.contains('on'));
@@ -1224,7 +1231,7 @@ function quickJump(){
     else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!bs.length)return;const j=(i+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs.forEach(b=>b.classList.remove('on'));bs[j].classList.add('on');bs[j].scrollIntoView({block:'nearest'})}});
 }
 function openDlg(jp,t,sub,html){
-  $('#dback').hidden=dlgDepth()<2;$('#dlink').hidden=!/^#(smith|school|compare)\//.test(location.hash);$('#djp').textContent=(jp||'').replace(/\(.*?\)|（.*?）|\s/g,'').slice(0,8);{const gk=$('#djp').textContent.slice(0,3),dh=$('.dh');if(gk)dh.dataset.gk=gk;else delete dh.dataset.gk}$('#dtitle').textContent=t;$('#dsub').textContent=sub;$('#dbody').innerHTML=html;if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0;$('#dtitle').focus({preventScroll:true})}
+  $('#dback').hidden=dlgDepth()<2;$('#dlink').hidden=!/^#(smith|school|compare|feature)\//.test(location.hash);$('#djp').textContent=(jp||'').replace(/\(.*?\)|（.*?）|\s/g,'').slice(0,8);{const gk=$('#djp').textContent.slice(0,3),dh=$('.dh');if(gk)dh.dataset.gk=gk;else delete dh.dataset.gk}$('#dtitle').textContent=t;$('#dsub').textContent=sub;$('#dbody').innerHTML=html;if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0;$('#dtitle').focus({preventScroll:true})}
 /* sourced stories: data/stories.json, loaded on first pop-up; every sentence carries [[source]] refs */
 let STORY=null;
 function storyData(){return STORY||(STORY=fetch('data/stories.json').then(r=>r.ok?r.json():null).catch(()=>null))}
@@ -1251,7 +1258,7 @@ function showCompare(a,b,nav){
   const diff=rows.filter(([,x,y])=>Math.abs(x-y)>=2);
   const lin=closure(a.id).has(b.id)?'<p class="note">They are in the same lineage.</p>':'';
   const cg='<colgroup><col style="width:34%"><col style="width:33%"><col style="width:33%"></colgroup>',hd=`<thead><tr><th></th><th>${esc(a.name)}</th><th>${esc(b.name)}</th></tr></thead>`;
-  const same=rows.filter(([,x,y])=>Math.abs(x-y)<2),tr=([c,x,y])=>`<tr class="${Math.abs(x-y)>=2?'d':''}"><th title="${esc(FEAT[c].d)}">${FEAT[c].n}</th><td class="w">${dots(x)}</td><td class="w">${dots(y)}</td></tr>`;
+  const same=rows.filter(([,x,y])=>Math.abs(x-y)<2),tr=([c,x,y])=>`<tr class="${Math.abs(x-y)>=2?'d':''}"><th title="${esc(FEAT[c].d)}">${fl(c)}</th><td class="w">${dots(x)}</td><td class="w">${dots(y)}</td></tr>`;
   openDlg('','Compare',`${a.name} and ${b.name}`,`${lin}<table class="cmp">${cg}<thead><tr><th></th><th><a href="#" data-sid="${a.id}">${esc(a.name)}</a></th><th><a href="#" data-sid="${b.id}">${esc(b.name)}</a></th></tr></thead><tbody>
     <tr><th>Dates</th><td>${esc(a.yrs)}</td><td>${esc(b.yrs)}</td></tr><tr><th>School</th><td>${esc(a.school)}</td><td>${esc(b.school)}</td></tr><tr><th>Tradition</th><td>${a.den}</td><td>${b.den}</td></tr><tr><th>Province</th><td>${esc(a.prov)}</td><td>${esc(b.prov)}</td></tr></tbody></table>
     <p class="note" style="margin:14px 0 0">● to ●●● is how typical a feature is for each smith, from their own points and their school's; “rare” means it counts against them.</p>
@@ -1267,10 +1274,55 @@ function showSchool(sc,nav){
    <dl class="dl"><dt>Sugata</dt><dd>${esc(sc.sugata)}</dd><dt>Jigane</dt><dd>${esc(sc.jigane)}</dd><dt>Hamon</dt><dd>${esc(sc.hamon)}</dd><dt>Bōshi</dt><dd>${esc(sc.boshi)}</dd><dt>Nakago</dt><dd>${esc(sc.nakago)}</dd><dt>Mei</dt><dd>${esc(sc.mei)}</dd></dl>
    <h3 style="font-size:19px;margin-top:10px">Kantei points</h3><ul class="pts">${sc.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
    <h3 style="font-size:19px">Telling it apart</h3><p>${esc(sc.vs)}</p>
-   <div class="note">Profile: ${prof.slice(0,14).map(c=>FEAT[c].n).join(' · ')}${sc.xs.length?' · rarely: '+sc.xs.filter(c=>FEAT[c]).map(c=>FEAT[c].n).join(', '):''}</div>
+   <div class="note">Profile: ${prof.slice(0,14).map(fl).join(' · ')}${sc.xs.length?' · rarely: '+sc.xs.filter(c=>FEAT[c]).map(c=>FEAT[c].n).join(', '):''}</div>
    <h3 style="font-size:19px;margin-top:14px">Smiths</h3><p class="note">${esc(sc.mem)}</p><div class="tags">${mem.map(s=>`<button class="chip" data-sid="${s.id}">${esc(s.name)}</button>`).join('')}</div>
    ${linkBlock(sc.n,sc.pers)}
    <div class="tools" style="margin-top:14px"><button class="btn pri" data-loadschool="${sc.id}">Load school profile into kantei</button></div>`);fillStory('school',sc.id);
+}
+/* feature cards (#feature/<code>): what it is, a blade drawn with it, who shows it, and Sesko's cited lists */
+const fl=c=>FEAT[c]?`<a href="#feature/${c}" data-feat="${c}">${FEAT[c].n}</a>`:'';
+const dots3=w=>'<span class="fdot" aria-label="weight '+w+'">'+'●'.repeat(Math.min(3,w))+'</span>';
+function showFeature(c,nav){
+  const f=FEAT[c];if(!f)return;dlgNav('feature',c,nav);
+  const own=S.filter(s=>(s.own[c]||0)>=2).sort((a,b)=>b.own[c]-a.own[c]||yr(a)-yr(b));
+  const sch=SCHOOLS.filter(sc=>(sc.fm[c]||0)>=2).sort((a,b)=>b.fm[c]-a.fm[c]||a.n.localeCompare(b.n));
+  const rare=SCHOOLS.filter(sc=>sc.xs.includes(c));
+  const era=f.era?`<p class="note">Most typical in: ${f.era.map(p=>PER[p].n).join(', ')}.</p>`:'';
+  const pk=sel.has(c);
+  openDlg('',f.n,`${f.g} · kantei feature`,`<figure class="oshi"><svg id="dblade" role="img" aria-label="Blade drawn with ${esc(f.n)}"></svg><figcaption><span>例</span> A blade drawn with ${esc(f.n)}; the drawing is schematic</figcaption></figure>
+   <p>${esc(f.d)}</p>${era}<div id="dfeat"><p class="note">Loading sources…</p></div>
+   ${sch.length?`<h3 class="fh">Schools whose profile shows it</h3><div class="tags">${sch.map(sc=>`<button class="chip" data-school="${sc.id}">${esc(sc.n)} ${dots3(sc.fm[c])}</button>`).join('')}</div>`:''}
+   ${rare.length?`<p class="note" style="margin-top:8px">Counts against: ${rare.map(sc=>`<a href="#" data-school="${sc.id}">${esc(sc.n)}</a>`).join(', ')}.</p>`:''}
+   ${own.length?`<h3 class="fh">Smiths with it in their own points</h3><div class="tags">${own.slice(0,48).map(s=>`<button class="chip" data-sid="${s.id}">${esc(s.name)} ${dots3(s.own[c])}</button>`).join('')}</div>${own.length>48?`<p class="note">And ${own.length-48} more.</p>`:''}`:''}
+   <p class="note" style="margin-top:10px">● to ●●● is how characteristic it is: ●●● a trademark, ●● typical.</p>
+   <div class="tools" style="margin-top:14px"><button class="btn pri" data-pickf="${c}">${pk?'Remove from my picks':'Add to my kantei picks'}</button><button class="btn" data-quizf="${c}">Practise this feature</button></div>`);
+  storyData().then(D=>{const el=$('#dfeat');if(!el||$('#dtitle').textContent!==f.n)return;const L=D&&D.feat&&D.feat[c];
+    if(!L){el.innerHTML='<p class="note">No smith-by-smith source list for this feature yet; the schools and smiths below come from the school profiles and smith notes.</p>';return}
+    const order=[],num=k=>{let i=order.indexOf(k);if(i<0){order.push(k);i=order.length-1}return i+1};
+    el.innerHTML=`<h3 class="fh">Who Sesko names for it</h3><ul class="fsl">${L.map(l=>{const n=num(l.s);return `<li><b>${esc(l.l[0].toUpperCase()+l.l.slice(1))}<sup class="cite"><button type="button" data-cite="${n}" title="${esc(D.src[l.s][0])}">${n}</button></sup></b><div class="tags">${l.ids.filter(i=>BY[i]).map(i=>`<button class="chip" data-sid="${i}">${esc(BY[i].name)}</button>`).join('')}</div>${l.x.length?`<p class="note">Also named, not linked (not in the atlas, or the name fits more than one smith): ${l.x.map(esc).join(', ')}.</p>`:''}</li>`}).join('')}</ul>
+      <h4 class="fh4">Sources</h4><ol class="srcs">${order.map((k,i)=>{const[t,u]=D.src[k];return `<li id="cite-${i+1}">${esc(t)}${u?` · <a href="${esc(u)}" target="_blank" rel="noopener">link ↗</a>`:''}</li>`}).join('')}</ol>`});
+  requestAnimationFrame(()=>{const sv=$('#dblade');if(!sv)return;R.cur.delete(sv);R.set(target(null,new Set([c])),sv)});
+}
+/* practice: which smith does Sesko name for a feature? Only cited pairs are asked */
+let fqz=null;
+async function newFQ(only){
+  const D=await storyData();const pool=[];
+  const BROAD=new Set(['h_notare','h_onotare','h_suguha','j_oitame','j_itamasa','a_nie','e_wide','e_dull','e_bright','r_soebi']);
+  for(const[c,ls]of Object.entries(D&&D.feat||{}))if(FEAT[c]&&(only?c===only:!BROAD.has(c)))for(const l of ls)if(l.w>=2)for(const id of l.ids)if(BY[id])pool.push({c,id,l});
+  if(!pool.length){$('#fqq').innerHTML='<p class="note">No cited smiths for that feature yet.</p>';$('#fqopts').innerHTML='';return}
+  const e=pool[Math.floor(Math.random()*pool.length)],s=BY[e.id];
+  const named=new Set((D.feat[e.c]||[]).flatMap(l=>l.ids)),nsch=new Set([...named].map(i=>BY[i]&&BY[i].sid));
+  const near=x=>(x.den===s.den?2:0)+(x.per.some(p=>s.per.includes(p))?2:0)+Math.random()*2.5;
+  const opts=[s];for(const x of S.filter(x=>!named.has(x.id)&&!nsch.has(x.sid)&&!(x.f[e.c]>0)&&!x.x.includes(e.c)&&x.name!==s.name).sort((a,b)=>near(b)-near(a))){if(opts.length>=4)break;if(!opts.some(o=>o.sid===x.sid))opts.push(x)}
+  opts.sort(()=>Math.random()-.5);fqz={e,s,opts,done:false,only};
+  $('#fqq').innerHTML=`Which of these smiths is on Sesko’s list for <b>${fl(e.c)}</b>?`;$('#fqres').innerHTML='';
+  $('#fqopts').innerHTML=opts.map(o=>`<button class="btn" data-fqa="${o.id}">${esc(o.name)}<small class="note" style="display:block">${esc(o.school)} · ${esc(o.yrs)}</small></button>`).join('');
+}
+function answerFQ(id){
+  if(!fqz||fqz.done)return;fqz.done=true;const ok=id===fqz.s.id,st=pst.feat=pst.feat||{n:0,ok:0};st.n++;if(ok)st.ok++;store.set('shinogi.prac',pst);
+  $('#fqopts').querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.dataset.fqa===fqz.s.id)b.classList.add('ok');else if(b.dataset.fqa===id)b.classList.add('bad')});
+  storyData().then(D=>{const[t,u]=D.src[fqz.e.l.s];$('#fqres').innerHTML=`${ok?'Right.':'Not quite.'} Sesko names <a href="#" data-sid="${fqz.s.id}">${esc(fqz.s.name)}</a> for ${esc(fqz.e.l.l)}. Source: ${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`:esc(t)}. The other three are not on that list and have no profile weight for it.`});
+  $('#fqstat').textContent=`${st.ok} of ${st.n} right`+(fqz.only?` · only ${FEAT[fqz.only].n}`:'');$('#fqnext').focus();
 }
 function loadProfile(f){sel=new Set(Object.entries(f).filter(([c])=>FEAT[c]&&!c.startsWith('t_')).sort((a,b)=>b[1]-a[1]).slice(0,9).map(x=>x[0]));M.forEach(k=>meas[k]='');syncMeas();if($('#dlg').open)$('#dlg').close();if(location.hash!=='#kantei')location.hash='kantei';update()}
 
@@ -1502,7 +1554,7 @@ function renderPmap(){
     return `<button style="grid-column:${c+1};grid-row:${r+1};${k?`background:rgba(210,58,44,${a.toFixed(2)});color:#fff`:''}" data-prov="${esc(p[0])}" title="${esc(p[0])} ${p[1]}: ${k} smith${k===1?'':'s'}. ${esc(p[3])}"><span>${esc(p[0])}</span>${k?`<b>${k}</b>`:''}</button>`}).join('');
 }
 function renderProv(){const q=$('#pq').value.toLowerCase();$('#prov').innerHTML=REF.provinces.filter(p=>!q||p.join(' ').toLowerCase().includes(q)).map(p=>`<tr><td><b>${p[0]}</b> <span class="jp">${p[1]}</span></td><td>${p[2]}</td><td>${esc(p[3])}</td></tr>`).join('')}
-function renderGloss(){const q=$('#gq').value.toLowerCase();$('#gloss').innerHTML=Object.values(FEAT).filter(f=>!q||(f.n+f.d+f.g).toLowerCase().includes(q)).map(f=>`<div><b>${f.n}</b> <span class="note">${f.g}</span><br><span>${esc(f.d)}</span></div>`).join('')}
+function renderGloss(){const q=$('#gq').value.toLowerCase();$('#gloss').innerHTML=Object.values(FEAT).filter(f=>!q||(f.n+f.d+f.g).toLowerCase().includes(q)).map(f=>`<div><b>${fl(f.c)}</b> <span class="note">${f.g}</span><br><span>${esc(f.d)}</span></div>`).join('')}
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const periodOf=y=>{const p=PERK.map(k=>PER[k]).find(p=>y>=p.a&&y<p.b);return p?p.n:''};
 function nengo(){
@@ -1601,6 +1653,7 @@ function bind(){
   const snap=()=>({sel:new Set(sel),meas:{...meas}});
   const restore=x=>{sel=x.sel;meas=x.meas;syncMeas();update()};
   $('#howx').onclick=()=>{store.set('shinogi.howto','off');howtoSync()};$('#howclr').onclick=()=>$('#bReset').click();
+$('#fqnext').onclick=()=>{newFQ(fqz&&fqz.only);$('#fqall').hidden=!(fqz&&fqz.only)};$('#fqall').onclick=()=>{newFQ(null);$('#fqall').hidden=true};
 $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const was=snap();sel.clear();M.forEach(k=>meas[k]='');syncMeas();update();toast(`Cleared ${was.sel.size} feature${was.sel.size===1?'':'s'} and the measurements.`,()=>restore(was))};
   $('#preset').innerHTML+=PRESETS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
   $('#preset').onchange=e=>{if(e.target.value==='')return;const p=PRESETS[+e.target.value],was=snap();sel=new Set(p[1]);meas={...p[2]};syncMeas();e.target.value='';update();if(was.sel.size)toast(`Loaded preset: ${p[0]}.`,()=>restore(was))};
@@ -1608,6 +1661,10 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
   $('#next').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b){sel.add(b.dataset.add);update()}});
   $('#cands').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;open=open===b.dataset.id?null:b.dataset.id;update()});
   document.addEventListener('click',e=>{
+    const ft=e.target.closest('[data-feat]');if(ft&&!ft.closest('#qjr')){e.preventDefault();showFeature(ft.dataset.feat);return}
+    const pf=e.target.closest('[data-pickf]');if(pf){const c=pf.dataset.pickf;sel.has(c)?sel.delete(c):sel.add(c);update();pf.textContent=sel.has(c)?'Remove from my picks':'Add to my kantei picks';toast(sel.has(c)?`Added ${FEAT[c].n} to your picks.`:`Removed ${FEAT[c].n} from your picks.`);return}
+    const qf=e.target.closest('[data-quizf]');if(qf){const c=qf.dataset.quizf;closeDlg();location.hash='#practice';setTimeout(()=>{newFQ(c);$('#featq').scrollIntoView({block:'start'})},80);return}
+    const fa=e.target.closest('[data-fqa]');if(fa){answerFQ(fa.dataset.fqa);return}
     const sc=e.target.closest('[data-school]');if(sc){e.preventDefault();showSchool(SCH[sc.dataset.school]);return}
     const c=e.target.closest('[data-sid]');if(c&&!c.closest('#lsvg')){showSmith(BY[c.dataset.sid]);return}
     const pv=e.target.closest('[data-prov]');if(pv){smode='smiths';[...$('#smode').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.m==='smiths'));$('#sq').value=pv.dataset.prov;$('#sden').value='';$('#sper').value='';smShow=60;location.hash='smiths';return}
@@ -1691,7 +1748,7 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
   if(!RM){let tk=0;addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;document.querySelectorAll('.bladebox').forEach(b=>{const h=b.offsetHeight||1;b.style.setProperty('--sy',Math.min(1,Math.max(0,scrollY/h)).toFixed(3))})})},{passive:true})}
   document.addEventListener('click',e=>{const a=e.target.closest('[data-qs],[data-qc],[data-qf]');if(!a||!a.closest('#qjr'))return;
     if(a.dataset.qs)showSmith(BY[a.dataset.qs]);else if(a.dataset.qc)showSchool(SCH[a.dataset.qc]);
-    else{closeDlg();location.hash='#kantei';setTimeout(()=>{$('#fq').value=a.dataset.qf;$('#fq').dispatchEvent(new Event('input'));$('#fq').focus()},50)}});
+    else showFeature(a.dataset.qc2||a.dataset.qfc)});
   document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&(e.key==='k'||e.key==='K')){e.preventDefault();quickJump()}});
   document.addEventListener('keydown',e=>{
     if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,textarea,select,[contenteditable]'))return;
@@ -1713,8 +1770,9 @@ function kOpen(qs){
 }
 function route(){
   if(location.hash.startsWith('#kantei?')){kOpen(location.hash.slice(8));showView('kantei');return}
-  const h=decodeURIComponent(location.hash.slice(1)),dm=h.match(/^(smith|school)\/(.+)$/),cm=h.match(/^compare\/([^/]+)\/([^/]+)$/);
+  const h=decodeURIComponent(location.hash.slice(1)),dm=h.match(/^(smith|school)\/(.+)$/),fm=h.match(/^feature\/(.+)$/),cm=h.match(/^compare\/([^/]+)\/([^/]+)$/);
   if(cm&&BY[cm[1]]&&BY[cm[2]]){if(!$('#v-'+curView).classList.contains('on'))showView(curView);showCompare(BY[cm[1]],BY[cm[2]],true);return}
+  if(fm){if(!$('#v-'+curView).classList.contains('on'))showView(curView);if(FEAT[fm[1]]){showFeature(fm[1],true);return}history.replaceState(null,'','#'+curView);toast('That feature is not in the atlas.');return}
   if(dm){const it=dm[1]==='smith'?BY[dm[2]]:SCH[dm[2]];if(!$('#v-'+curView).classList.contains('on'))showView(curView);if(it){dm[1]==='smith'?showSmith(it,true):showSchool(it,true);return}if($('#dlg').open)$('#dlg').close();history.replaceState(null,'','#'+curView);toast('That smith or school is not in the atlas.');return}
   else if($('#dlg').open)$('#dlg').close();
   showView(VIEWS.includes(h)?h:'kantei');
@@ -1726,7 +1784,7 @@ function showView(v){
   document.querySelector('nav a[aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});placeNav();
   requestAnimationFrame(()=>{
     if(v==='kantei')R.redraw(blade);
-    if(v==='practice'){if(!pq)newQ();else R.redraw(pblade);renderPst();if(!mq)newMei();const st=pst.mei;if(st)$('#mstat').textContent=`${st.ok} of ${st.n} read`}
+    if(v==='practice'){if(!pq)newQ();else R.redraw(pblade);renderPst();if(!mq)newMei();if(!fqz)newFQ(null);const st=pst.mei;if(st)$('#mstat').textContent=`${st.ok} of ${st.n} read`}
     if(v==='lineage')renderLineage();if(v==='library')renderLib();if(v==='market')renderMarket();if(v==='smiths')renderSmiths();
   });
 }

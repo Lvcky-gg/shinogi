@@ -1,4 +1,1019 @@
 {
+"feat": {
+"a_kinsuji": [
+{
+"ids": [
+"kagemitsu"
+],
+"l": "ginsuji (in old publications)",
+"s": "sk:1582",
+"w": 1,
+"x": []
+}
+],
+"b_niekuzure": [
+{
+"ids": [
+"norinaga"
+],
+"l": "a nie-kuzure bōshi",
+"s": "sk:1685",
+"w": 2,
+"x": []
+}
+],
+"b_sansaku": [
+{
+"ids": [
+"nagamitsu",
+"kagemitsu",
+"sanenaga"
+],
+"l": "the sansaku-bōshi named after him",
+"s": "sk:1685",
+"w": 3,
+"x": []
+}
+],
+"b_togari": [
+{
+"ids": [
+"kanemitsu"
+],
+"l": "a rōsoku-style togari-bōshi",
+"s": "sk:1685",
+"w": 2,
+"x": []
+},
+{
+"ids": [
+"chogi"
+],
+"l": "the Chōgi-bōshi (pointed, nie-rich, long kaeri)",
+"s": "sk:1685",
+"w": 3,
+"x": []
+}
+],
+"e_bright": [
+{
+"ids": [
+"nagamitsu",
+"kagemitsu",
+"kotetsu"
+],
+"l": "a very bright nioiguchi",
+"s": "sk:1582",
+"w": 2,
+"x": []
+}
+],
+"e_dull": [
+{
+"ids": [
+"yukihira",
+"jitsua"
+],
+"l": "suguha with a hazy, subdued nioiguchi",
+"s": "sk:1630",
+"w": 2,
+"x": [
+"Sairen (西蓮)"
+]
+}
+],
+"e_wide": [
+{
+"ids": [
+"go",
+"shinkai",
+"sukehiro",
+"sukenao",
+"tadatsuna",
+"yukihide"
+],
+"l": "suguha with a wide nioiguchi",
+"s": "sk:1630",
+"w": 2,
+"x": []
+}
+],
+"h_choji": [
+{
+"ids": [
+"kanefusa"
+],
+"l": "kenbō-midare, the large chōji-midare named after him",
+"s": "sk:1630",
+"w": 2,
+"x": []
+}
+],
+"h_hako": [
+{
+"ids": [
+"muramasa",
+"masashige_sengo",
+"kanefusa",
+"ujifusa_seki",
+"kanewaka"
+],
+"l": "angular, box-shaped elements",
+"s": "sk:1630",
+"w": 2,
+"x": [
+"Takahira (高平)",
+"Masanori (正則)"
+]
+},
+{
+"ids": [
+"yasusada"
+],
+"l": "some angular elements",
+"s": "sk:1630",
+"w": 1,
+"x": []
+}
+],
+"h_juzuba": [
+{
+"ids": [
+"kotetsu"
+],
+"l": "juzu-ba (especially typical)",
+"s": "sk:1630",
+"w": 3,
+"x": []
+}
+],
+"h_katachi": [
+{
+"ids": [
+"kagemitsu"
+],
+"l": "kataochi-gunome (said to be introduced by him)",
+"s": "sk:1630",
+"w": 3,
+"x": []
+},
+{
+"ids": [
+"nagamitsu"
+],
+"l": "hints of kataochi-gunome",
+"s": "sk:1630",
+"w": 1,
+"x": []
+}
+],
+"h_kawazuko": [
+{
+"ids": [
+"mitsutada",
+"moriie",
+"sukezane"
+],
+"l": "kawazu-no-ko chōji (especially typical)",
+"s": "sk:1630",
+"w": 3,
+"x": []
+}
+],
+"h_kobushi": [
+{
+"ids": [
+"kunisuke2"
+],
+"l": "kobushigata-chōji (introduced by him)",
+"s": "sk:1630",
+"w": 3,
+"x": []
+}
+],
+"h_koshinohiraita": [
+{
+"ids": [
+"kiyomitsu_kaga",
+"tameyasu",
+"nagayuki",
+"naotane",
+"munetsugu",
+"tsunatoshi",
+"sadayoshi_gassan",
+"sadakazu"
+],
+"l": "koshi-no-hiraita midare",
+"s": "sk:1630",
+"w": 2,
+"x": [
+"Hōki Hiroyoshi (広賀)"
+]
+}
+],
+"h_mimigata": [
+{
+"ids": [
+"chogi"
+],
+"l": "mimigata (mostly seen on his blades)",
+"s": "sk:1630",
+"w": 3,
+"x": []
+}
+],
+"h_notare": [
+{
+"ids": [
+"sadamune",
+"tomokuni_rai",
+"kanemitsu2",
+"tomomitsu",
+"masamitsu",
+"morikage",
+"yasutsugu1",
+"kotetsu",
+"okimasa",
+"yasusada",
+"yasutomo",
+"masatsune_owari",
+"teruhiro_higo",
+"tadayoshi1",
+"yasuyo"
+],
+"l": "notare",
+"s": "sk:1630",
+"w": 2,
+"x": [
+"Yoshikage (義景)"
+]
+}
+],
+"h_onotare": [
+{
+"ids": [
+"nagayoshi_kyo",
+"nosada",
+"ujifusa_seki",
+"muramasa",
+"tsunahiro",
+"myoju",
+"masatoshi",
+"shinkai",
+"sukehiro",
+"sukenao",
+"shigekuni",
+"yasutsugu1",
+"yasusada",
+"sadakuni_echizen",
+"masatsune_owari",
+"nobutaka",
+"teruhiro_higo"
+],
+"l": "ō-notare",
+"s": "sk:1630",
+"w": 2,
+"x": [
+"Fuyuhiro (冬広)"
+]
+}
+],
+"h_sakachoji": [
+{
+"ids": [
+"tsugunao",
+"tsuguyoshi",
+"naotane",
+"tsunatoshi",
+"munetsugu",
+"tomotaka",
+"sadakazu"
+],
+"l": "saka-chōji",
+"s": "sk:1630",
+"w": 2,
+"x": [
+"Chū-Aoe Moritsugu (守次)"
+]
+},
+{
+"ids": [
+"nijikunitoshi"
+],
+"l": "occasional saka-chōji",
+"s": "sk:1630",
+"w": 1,
+"x": []
+}
+],
+"h_sudare": [
+{
+"ids": [],
+"l": "sudareba (introduced by him)",
+"s": "sk:1630",
+"w": 3,
+"x": [
+"Tanba no Kami Yoshimichi (丹波守吉道)"
+]
+}
+],
+"h_suguha": [
+{
+"ids": [
+"kuniyoshi",
+"yoshimitsu",
+"kunitoshi_rai",
+"kunimitsu_rai",
+"mitsukane",
+"kunizane",
+"kuninaga_rai",
+"ryokai",
+"shintogo",
+"kunihiro_shinto",
+"yukimitsu",
+"yoshitsugu_aoe",
+"tsunetsugu",
+"kunimura",
+"kunitoki_enju",
+"shinkai",
+"sukehiro",
+"shigekuni",
+"yasutsugu1",
+"kunikane",
+"kunikiyo_yamashiro",
+"yasuyo",
+"masahide",
+"naotane",
+"kiyondo",
+"norikatsu",
+"sadakazu",
+"kanesada_aizu",
+"yukihide"
+],
+"l": "suguha in nie-deki",
+"s": "sk:1630",
+"w": 2,
+"x": [
+"Ko-Aoe Suketsugu (助次)",
+"Kagenaga (景長)",
+"Enju Kuniyasu (国康)",
+"Enju Kunisuke (国資)",
+"Ogasawara Nagamune (小笠原長旨)",
+"Naminohira Yasuchika (波平安周)"
+]
+},
+{
+"ids": [
+"kagemitsu",
+"sanenaga",
+"kagemasa",
+"chikakage",
+"morimitsu",
+"yasumitsu",
+"tadamitsu",
+"tsugunao",
+"tsuguyoshi",
+"kaneyoshi_zenjo",
+"kanetsune"
+],
+"l": "suguha in nioi-deki",
+"s": "sk:1630",
+"w": 2,
+"x": [
+"Chū-Aoe Moritsugu (盛次)"
+]
+}
+],
+"h_toranba": [
+{
+"ids": [
+"sukehiro"
+],
+"l": "tōranba (said to go back to him)",
+"s": "sk:1630",
+"w": 3,
+"x": []
+}
+],
+"h_yahazu": [
+{
+"ids": [
+"kanetsune",
+"muramasa",
+"nagayoshi_kyo",
+"tsunahiro",
+"kanewaka",
+"nobutaka",
+"teruhiro_higo"
+],
+"l": "yahazu-midare",
+"s": "sk:1630",
+"w": 2,
+"x": []
+},
+{
+"ids": [],
+"l": "kata-yahazu (characteristic)",
+"s": "sk:1630",
+"w": 3,
+"x": [
+"Higashiyama Yoshihira (東山美平)"
+]
+}
+],
+"j_ayasugi": [
+{
+"ids": [
+"jitsua"
+],
+"l": "ayasugi tendencies",
+"s": "sk:1520",
+"w": 2,
+"x": [
+"Gunshō (軍勝)",
+"Sairen (西蓮)",
+"Momokawa Nagayoshi (桃川長吉)"
+]
+}
+],
+"j_itamasa": [
+{
+"ids": [
+"jitsua"
+],
+"l": "itame-nagare",
+"s": "sk:1520",
+"w": 2,
+"x": []
+},
+{
+"ids": [
+"kaneuji",
+"kinju"
+],
+"l": "itame mixed with masame (early Mino)",
+"s": "sk:1520",
+"w": 2,
+"x": [
+"Kaneyuki (金行)"
+]
+}
+],
+"j_konuka": [
+{
+"ids": [
+"tadayoshi1"
+],
+"l": "konuka (Hizen) hada",
+"s": "sk:1520",
+"w": 3,
+"x": []
+}
+],
+"j_masame": [
+{
+"ids": [
+"kunikane"
+],
+"l": "a conspicuous masame (the Sendai Kunikane lineage)",
+"s": "sk:1520",
+"w": 3,
+"x": []
+},
+{
+"ids": [
+"tokurin",
+"norikatsu",
+"yukihide",
+"kunimichi",
+"masatoshi",
+"tsuguhira",
+"kanewaka"
+],
+"l": "masame-hada",
+"s": "sk:1520",
+"w": 2,
+"x": [
+"Ogasawara Nagamune (小笠原長旨)"
+]
+}
+],
+"j_matsukawa": [
+{
+"ids": [
+"norishige"
+],
+"l": "matsukawa-hada",
+"s": "sk:1520",
+"w": 3,
+"x": []
+},
+{
+"ids": [],
+"l": "matsukawa-hada, after Norishige",
+"s": "sk:1520",
+"w": 2,
+"x": [
+"Kashū Sanekage (加州真景)",
+"Nakayama Shigehiro (中山重弘)",
+"Mito Noritoshi (則利)"
+]
+}
+],
+"j_nashiji": [
+{
+"ids": [
+"sukehiro",
+"tadatsuna",
+"shinkai"
+],
+"l": "a jihada tending to nashiji",
+"s": "sk:1520",
+"w": 2,
+"x": []
+}
+],
+"j_oitame": [
+{
+"ids": [
+"masamune",
+"sadamune",
+"hiromitsu",
+"akihiro",
+"yasutsuna",
+"sanemori"
+],
+"l": "ō-itame",
+"s": "sk:1520",
+"w": 2,
+"x": []
+}
+],
+"j_sumigane": [
+{
+"ids": [
+"motoshige"
+],
+"l": "sumigane",
+"s": "sk:1456",
+"w": 2,
+"x": [
+"Chiyozuru Kuniyasu (千代鶴国安)",
+"Hashizume Kunitsugu (橋爪国次)"
+]
+}
+],
+"m_maru": [
+{
+"ids": [
+"masatsune_kobizen",
+"tomonari",
+"kanehira",
+"nagamitsu",
+"sukezane"
+],
+"l": "an occasional maru-mune",
+"s": "sk:1208",
+"w": 1,
+"x": [
+"Kaga Shirō Sukemasa (加賀四郎資正)",
+"Fuyuhiro (冬広)",
+"Bizen Shirō Kuniyasu (備前四郎国安)"
+]
+}
+],
+"m_mitsu": [
+{
+"ids": [
+"myoju",
+"yasutsugu1"
+],
+"l": "a mitsu-mune",
+"s": "sk:1208",
+"w": 2,
+"x": []
+}
+],
+"p_highshinogi": [
+{
+"ids": [
+"shintogo",
+"norishige",
+"tadamitsu",
+"shigekuni",
+"kunikane",
+"chogi",
+"yasutsugu1",
+"kiyomaro",
+"naotane"
+],
+"l": "a high shinogi",
+"s": "sk:1208",
+"w": 2,
+"x": [
+"Tadasada (忠貞)",
+"Mino Kanemitsu (兼光)",
+"Kozori Tsuneie (経家)"
+]
+}
+],
+"p_wideshinogiji": [
+{
+"ids": [
+"kanetsugu_naoe",
+"mitsutada",
+"unsho",
+"masatsune_aoe",
+"yasutsuna",
+"morikage",
+"kotetsu"
+],
+"l": "a wide shinogi-ji",
+"s": "sk:1208",
+"w": 2,
+"x": [
+"Kozori Tsuneie (経家)",
+"Hidemitsu (秀光)",
+"Sanetada (真忠)"
+]
+}
+],
+"r_bohi": [
+{
+"ids": [
+"mitsuyo",
+"mitsutada",
+"sadakuni_echizen"
+],
+"l": "a conspicuously wide bōhi",
+"s": "sk:1237",
+"w": 2,
+"x": []
+}
+],
+"r_futasuji": [
+{
+"ids": [
+"kuninaga_rai",
+"sadamune",
+"tsunahiro",
+"kaneuji",
+"kinju",
+"nosada",
+"muramasa",
+"masazane",
+"tomoshige",
+"nagamitsu",
+"chogi",
+"tomomitsu",
+"kanemitsu",
+"morikage",
+"kunimichi",
+"masatoshi",
+"nagamichi",
+"kanewaka",
+"masakiyo",
+"naotane",
+"kiyomaro",
+"motohira"
+],
+"l": "futasuji-hi",
+"s": "sk:1237",
+"w": 2,
+"x": [
+"Nobukuni (信国)",
+"Wakasa no Kami Ujifusa (若狭守氏房)",
+"Inshū Kanenaga (因州兼長)",
+"Osafune Yoshimitsu (義光)",
+"Aizu Kanesada (兼定)",
+"Oku Mototake (奥元武)"
+]
+},
+{
+"ids": [
+"kunimitsu_rai",
+"norikuni",
+"akihiro",
+"hiromitsu",
+"sadamune_takagi"
+],
+"l": "shōbu-hi (a futasuji-hi variant)",
+"s": "sk:1237",
+"w": 2,
+"x": []
+}
+],
+"r_gomabashi": [
+{
+"ids": [
+"kuniyoshi",
+"yoshimitsu",
+"kunitoshi_rai",
+"kunimitsu_rai",
+"nagayoshi_kyo",
+"shintogo",
+"yukimitsu",
+"sadamune",
+"kagemitsu",
+"nosada",
+"yoshisuke_shimada",
+"tadayoshi1",
+"masahide",
+"naotane"
+],
+"l": "gomabashi",
+"s": "sk:1237",
+"w": 2,
+"x": [
+"Nobukuni (信国)",
+"Sanjō Yoshinori (三条吉則)"
+]
+}
+],
+"r_koshibi": [
+{
+"ids": [
+"nagayoshi_kyo",
+"shintogo",
+"myoju",
+"yasutsugu1",
+"tsuguhira",
+"masatsune_owari",
+"sadakuni_echizen",
+"kanenori_echizen",
+"teruhiro_higo",
+"masahide",
+"naotane"
+],
+"l": "koshi-bi",
+"s": "sk:1237",
+"w": 2,
+"x": [
+"Nobukuni (信国)",
+"Sanjō Yoshinori (三条吉則)",
+"Ujishige (氏重)"
+]
+}
+],
+"r_naginatahi": [
+{
+"ids": [
+"nagayoshi_kyo",
+"sairen",
+"nagamichi",
+"masahide",
+"naotane",
+"nobuhide",
+"sadakazu"
+],
+"l": "naginata-hi",
+"s": "sk:1237",
+"w": 2,
+"x": [
+"Nobukuni (信国)",
+"Sanjō Yoshinori (三条吉則)",
+"Hōjōji Kunimitsu (法城寺国光)",
+"Aizu Michitoki (道辰)"
+]
+}
+],
+"r_soebi": [
+{
+"ids": [
+"kunihiro",
+"kunimichi",
+"nagamichi",
+"masanaga_oshu",
+"kanenori_echizen",
+"kunikiyo_yamashiro",
+"naotane"
+],
+"l": "bōhi ni soebi",
+"s": "sk:1237",
+"w": 2,
+"x": [
+"Nobukuni (信国)",
+"Sanjō Yoshinori (三条吉則)"
+]
+},
+{
+"ids": [
+"kuniyuki_rai",
+"kunitoshi_rai",
+"sukezane",
+"mitsutada",
+"nagamitsu",
+"kagemitsu",
+"sanenaga",
+"kanemitsu",
+"morimitsu",
+"yasumitsu",
+"tsunahiro",
+"tadatsuna",
+"masahide",
+"naotane",
+"munetsugu"
+],
+"l": "bōhi ni tsurebi",
+"s": "sk:1237",
+"w": 2,
+"x": [
+"Nobukuni (信国)",
+"Norimitsu (則光)"
+]
+},
+{
+"ids": [
+"shigekuni",
+"kunikane"
+],
+"l": "an occasional bōhi ni tsurebi",
+"s": "sk:1237",
+"w": 1,
+"x": []
+}
+],
+"u_bo": [
+{
+"ids": [
+"kagemitsu",
+"kanemitsu",
+"morimitsu",
+"yasumitsu",
+"moromitsu"
+],
+"l": "bō-utsuri",
+"s": "sk:1563",
+"w": 2,
+"x": []
+}
+],
+"u_midare": [
+{
+"ids": [
+"nagayuki",
+"tameyasu",
+"mitsuhira_ishido",
+"korekazu",
+"koretsugu",
+"moritsugu_fukuoka",
+"naotane",
+"munetsugu",
+"tsunatoshi"
+],
+"l": "midare-utsuri in the Bizen revival",
+"s": "sk:1563",
+"w": 2,
+"x": [
+"Tsunemitsu (常光)",
+"Tairyūsai Sōkan (泰龍斎宗寛)"
+]
+}
+],
+"u_nie": [
+{
+"ids": [
+"kunihiro",
+"kunimichi"
+],
+"l": "nie-utsuri",
+"s": "sk:1563",
+"w": 2,
+"x": []
+},
+{
+"ids": [
+"naotane"
+],
+"l": "nie-utsuri on some blades",
+"s": "sk:1563",
+"w": 1,
+"x": []
+}
+],
+"u_shirake": [
+{
+"ids": [
+"kiyotsuna_nio"
+],
+"l": "Niō herakage (shirake utsuri patches)",
+"s": "sk:1563",
+"w": 2,
+"x": []
+},
+{
+"ids": [],
+"l": "shirake-utsuri",
+"s": "sk:1563",
+"w": 2,
+"x": [
+"Tsukushi Ryōkai (筑紫了戒)"
+]
+}
+],
+"z_katakiriha": [
+{
+"ids": [
+"kunitoshi_rai",
+"kagemitsu",
+"sadamune",
+"akihiro",
+"hirotsugu_soshu",
+"sadamune_takagi",
+"yasutsugu1",
+"yoshikuni_onizuka",
+"naotane"
+],
+"l": "katakiriha-zukuri",
+"s": "sk:1164",
+"w": 2,
+"x": []
+}
+],
+"z_moroha": [
+{
+"ids": [],
+"l": "moroha-zukuri tantō",
+"s": "sk:1164",
+"w": 2,
+"x": [
+"Kaga Shirō (加賀四郎)",
+"Fuyuhiro (冬広)"
+]
+}
+],
+"z_osoraku": [
+{
+"ids": [
+"sukemune_shimada"
+],
+"l": "osoraku-zukuri (it goes back to him)",
+"s": "sk:1164",
+"w": 3,
+"x": []
+}
+],
+"z_shobu": [
+{
+"ids": [
+"kunimitsu_rai",
+"ryokai",
+"norinaga",
+"nagamitsu",
+"sanenaga",
+"morikage",
+"chikakage",
+"nagamori",
+"motoshige",
+"chogi"
+],
+"l": "shōbu-zukuri",
+"s": "sk:1164",
+"w": 2,
+"x": [
+"Nobukuni (信国)",
+"Tegai Kaneuji (包氏)",
+"Aritoshi (有俊)",
+"Kanetoshi (包利)",
+"Kanenobu (兼信)",
+"Nobunaga (信長)",
+"Yoshikage (義景)",
+"Akikuni (顕国)",
+"Sairen (西蓮)"
+]
+}
+],
+"z_unokubi": [
+{
+"ids": [
+"kunitoshi_rai",
+"kunitsugu_rai",
+"kunimitsu_rai",
+"ryokai",
+"yoshimitsu",
+"sadamune",
+"shintogo",
+"norishige",
+"unji",
+"nagamori",
+"chogi",
+"masamitsu",
+"morikage",
+"jumyo"
+],
+"l": "unokubi-zukuri",
+"s": "sk:1164",
+"w": 2,
+"x": [
+"Kokubunji Sukekuni (国分寺助国)",
+"Sukeyoshi (助吉)",
+"Osafune Yoshimitsu (義光)",
+"Tametō (為遠)",
+"Morikage (守景)"
+]
+}
+]
+},
 "school": {
 "aizu": {
 "p": [

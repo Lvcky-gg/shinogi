@@ -2387,6 +2387,881 @@
 ]
 }
 },
+"named": [
+{
+"d": "Kokuhō",
+"h": "Fukuyama Museum of Art",
+"id": "shintogo",
+"jp": "会津新藤五",
+"n": "Aizu Shintōgo",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"a": 1,
+"d": "Gyobutsu (Imperial collection)",
+"id": "masamune",
+"jp": "会津正宗",
+"n": "Aizu Masamune",
+"s": "wj-日本刀一覧",
+"t": "katana"
+},
+{
+"d": "Kokuhō",
+"h": "Japanese Sword Museum",
+"id": "kuniyuki_rai",
+"jp": "明石国行",
+"n": "Akashi Kuniyuki",
+"s": "wj-日本刀一覧",
+"t": "tachi"
+},
+{
+"d": "Jūyō Bunkazai",
+"h": "Kyoto National Museum",
+"id": "yoshimitsu",
+"jp": "秋田藤四郎",
+"n": "Akita Tōshirō",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"d": "Kokuhō",
+"h": "Tokyo National Museum",
+"id": "yoshimitsu",
+"jp": "厚藤四郎",
+"n": "Atsushi Tōshirō",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"d": "Jūyō Bunkazai",
+"id": "kunimitsu_rai",
+"jp": "新身来国光",
+"n": "Arami Rai Kunimitsu",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"a": 1,
+"d": "Jūyō Bunkazai",
+"h": "Tokyo National Museum",
+"id": "sadamune",
+"jp": "石田貞宗",
+"n": "Ishida Sadamune",
+"s": "wj-日本刀一覧",
+"t": "wakizashi"
+},
+{
+"a": 1,
+"d": "Jūyō Bunkazai",
+"h": "Tokyo National Museum",
+"id": "masamune",
+"jp": "石田正宗",
+"n": "Ishida Masamune",
+"s": "wj-日本刀一覧",
+"t": "katana"
+},
+{
+"h": "private collection",
+"id": "kotetsu",
+"jp": "石灯篭切虎徹",
+"n": "Ishidōrōgiri Kotetsu",
+"s": "wj-日本刀一覧",
+"t": "katana"
+},
+{
+"a": 1,
+"d": "Jūyō Bunkazai",
+"h": "Tokugawa Art Museum",
+"id": "masamune",
+"jp": "一庵正宗",
+"n": "Ichian Masamune",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"d": "Gyobutsu (Imperial collection)",
+"id": "yoshimitsu",
+"jp": "一期一振",
+"n": "Ichigo Hitofuri",
+"s": "wj-日本刀一覧",
+"t": "tachi"
+},
+{
+"id": "muramasa",
+"jp": "一胴七度",
+"n": "Ichi no Dō Shichido",
+"s": "wj-日本刀一覧",
+"t": "katana"
+},
+{
+"d": "Jūyō Bunkazai",
+"h": "Kōchi Castle Museum of History",
+"id": "kanemitsu",
+"jp": "一国兼光",
+"n": "Ikkoku Kanemitsu",
+"s": "wj-日本刀一覧",
+"t": "tachi"
+},
+{
+"d": "Kokuhō",
+"h": "Iwakuni Art Museum",
+"id": "go",
+"jp": "稲葉江",
+"n": "Inaba Gō",
+"s": "wj-日本刀一覧",
+"t": "katana"
+},
+{
+"d": "Jūyō Bunkazai",
+"h": "private collection",
+"id": "kaneuji",
+"jp": "稲葉志津",
+"n": "Inaba Shizu",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"d": "Gyobutsu (Imperial collection)",
+"id": "tomonari",
+"jp": "鶯丸",
+"n": "Uguisumaru",
+"s": "wj-日本刀一覧",
+"t": "tachi"
+},
+{
+"d": "Kokuhō",
+"id": "kunimitsu_rai",
+"jp": "有楽来国光",
+"n": "Uraku Rai Kunimitsu",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"h": "private collection",
+"id": "kotetsu",
+"jp": "浦島虎徹",
+"n": "Urashima Kotetsu",
+"s": "wj-日本刀一覧",
+"t": "wakizashi"
+},
+{
+"d": "Kokuhō",
+"h": "Tokyo National Museum",
+"id": "kanehira",
+"jp": "大包平",
+"n": "Ō-Kanehira",
+"s": "wj-日本刀一覧",
+"t": "tachi"
+},
+{
+"d": "Jūyō Bunkazai",
+"h": "Sano Art Museum",
+"id": "kanemitsu",
+"jp": "大兼光",
+"n": "Ō-Kanemitsu",
+"s": "wj-日本刀一覧",
+"t": "katana"
+},
+{
+"a": 1,
+"d": "Jūyō Bijutsuhin",
+"h": "private collection",
+"id": "hiromitsu",
+"jp": "大倶利伽羅広光",
+"n": "Ō-Kurikara Hiromitsu",
+"s": "wj-日本刀一覧",
+"t": "katana"
+},
+{
+"id": "chogi",
+"jp": "大坂長義",
+"n": "Ōsaka Chōgi",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"d": "Kokuhō",
+"h": "Maeda Ikutokukai",
+"id": "mitsuyo",
+"jp": "大典太光世",
+"n": "Ōdenta Mitsuyo",
+"s": "wj-日本刀一覧",
+"t": "tachi"
+},
+{
+"d": "Jūyō Bunkazai",
+"h": "Tokyo National Museum",
+"id": "sadayoshi_hosho",
+"jp": "大保昌",
+"n": "Ō-Hōshō",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"d": "Kokuhō",
+"h": "Tokyo National Museum",
+"id": "yoshifusa",
+"jp": "岡田切吉房",
+"n": "Okadagiri Yoshifusa",
+"s": "wj-日本刀一覧",
+"t": "tachi"
+},
+{
+"id": "yoshisuke_shimada",
+"jp": "御手杵",
+"lost": 1,
+"n": "Otegine",
+"s": "wj-日本刀一覧",
+"t": "yari"
+},
+{
+"a": 1,
+"d": "Jūyō Bunkazai",
+"h": "Kitano Tenmangū",
+"id": "yasutsuna",
+"jp": "鬼切丸",
+"n": "Onikirimaru (Higekiri)",
+"s": "wj-日本刀一覧",
+"t": "tachi"
+},
+{
+"d": "Gyobutsu (Imperial collection)",
+"id": "kunitsuna",
+"jp": "鬼丸国綱",
+"n": "Onimaru Kunitsuna",
+"s": "wj-日本刀一覧",
+"t": "tachi"
+},
+{
+"h": "Eisei Bunko",
+"id": "nosada",
+"jp": "歌仙兼定",
+"n": "Kasen Kanesada",
+"s": "wj-日本刀一覧",
+"t": "katana"
+},
+{
+"d": "Jūyō Bijutsuhin",
+"h": "private collection",
+"id": "kuninobu_hasebe",
+"jp": "唐柏",
+"n": "Karakashiwa",
+"s": "wj-日本刀一覧",
+"t": "tachi"
+},
+{
+"a": 1,
+"d": "Kokuhō",
+"h": "Tokyo National Museum",
+"id": "masamune",
+"jp": "観世正宗",
+"n": "Kanze Masamune",
+"s": "wj-日本刀一覧",
+"t": "katana"
+},
+{
+"a": 1,
+"h": "Fukuoka City Museum",
+"id": "kanemitsu",
+"jp": "城井兼光",
+"n": "Kii Kanemitsu",
+"s": "wj-日本刀一覧",
+"t": "katana"
+},
+{
+"h": "Sannomaru Shōzōkan",
+"id": "masamune",
+"jp": "京極正宗",
+"n": "Kyōgoku Masamune",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"d": "Kokuhō",
+"h": "Kikkawa Historical Museum",
+"id": "tametsugu",
+"jp": "狐ケ崎",
+"n": "Kitsunegasaki",
+"s": "wj-日本刀一覧",
+"t": "tachi"
+},
+{
+"a": 1,
+"d": "Kokuhō",
+"h": "Tokyo National Museum",
+"id": "sadamune",
+"jp": "亀甲貞宗",
+"n": "Kikkō Sadamune",
+"s": "wj-日本刀一覧",
+"t": "katana"
+},
+{
+"a": 1,
+"d": "Kokuhō",
+"h": "Hayashibara Museum of Art",
+"id": "masamune",
+"jp": "九鬼正宗",
+"n": "Kuki Masamune",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"d": "Jūyō Bunkazai",
+"h": "Kyoto National Museum",
+"id": "go",
+"jp": "桑名江",
+"n": "Kuwana Gō",
+"s": "wj-日本刀一覧",
+"t": "katana"
+},
+{
+"d": "Kokuhō",
+"h": "private collection",
+"id": "sadayoshi_hosho",
+"jp": "桑山保昌",
+"n": "Kuwayama Hōshō",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"d": "Kokuhō",
+"h": "Saitama Prefectural Museum of History and Folklore",
+"id": "kagemitsu",
+"jp": "謙信景光",
+"n": "Kenshin Kagemitsu",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"d": "Jūyō Bunkazai",
+"h": "Matsugasaki Jinja",
+"id": "sukemune",
+"jp": "謙信助宗",
+"n": "Kenshin Sukemune",
+"s": "wj-日本刀一覧",
+"t": "tachi"
+},
+{
+"d": "Kokuhō",
+"h": "Fukuyama Museum of Art",
+"id": "samonji",
+"jp": "江雪左文字",
+"n": "Kōsetsu Samonji",
+"s": "wj-日本刀一覧",
+"t": "tachi"
+},
+{
+"a": 1,
+"h": "Seikadō Bunko",
+"id": "kanemitsu",
+"jp": "後家兼光",
+"n": "Goke Kanemitsu",
+"s": "wj-日本刀一覧",
+"t": "katana"
+},
+{
+"d": "Jūyō Bijutsuhin",
+"h": "private collection",
+"id": "yoshimitsu",
+"jp": "五虎退",
+"n": "Gokotai",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"d": "Kokuhō",
+"h": "Eisei Bunko",
+"id": "yukihira",
+"jp": "古今伝授行平",
+"n": "Kokin Denju Yukihira",
+"s": "wj-日本刀一覧",
+"t": "tachi"
+},
+{
+"a": 1,
+"h": "Kurokawa Institute of Ancient Cultures",
+"id": "go",
+"jp": "籠手切郷",
+"n": "Kotegiri Gō",
+"s": "wj-日本刀一覧",
+"t": "wakizashi"
+},
+{
+"d": "Kokuhō",
+"h": "Tokugawa Art Museum",
+"id": "yoshimitsu",
+"jp": "後藤藤四郎",
+"n": "Gotō Tōshirō",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"h": "Tokugawa Museum",
+"id": "kanenaga_tegai",
+"jp": "児手柏包永",
+"n": "Konotegashiwa Kanenaga",
+"s": "wj-日本刀一覧",
+"t": "tachi"
+},
+{
+"d": "Kokuhō",
+"h": "Tokyo National Museum",
+"id": "kagemitsu",
+"jp": "小竜景光",
+"n": "Koryū Kagemitsu",
+"s": "wj-日本刀一覧",
+"t": "tachi"
+},
+{
+"a": 1,
+"d": "Jūyō Bunkazai",
+"h": "Tokugawa Art Museum",
+"id": "go",
+"jp": "五月雨江",
+"n": "Samidare Gō",
+"s": "wj-日本刀一覧",
+"t": "katana"
+},
+{
+"d": "Jūyō Bunkazai",
+"id": "samonji",
+"jp": "小夜左文字",
+"n": "Sayo Samonji",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"d": "Jūyō Bunkazai",
+"h": "Chidō Museum",
+"id": "yoshimitsu",
+"jp": "信濃藤四郎",
+"n": "Shinano Tōshirō",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"d": "Jūyō Bunkazai",
+"h": "Fukuyama Museum of Art",
+"id": "sadamune",
+"jp": "朱判貞宗",
+"n": "Shuhan Sadamune",
+"s": "wj-日本刀一覧",
+"t": "wakizashi"
+},
+{
+"d": "Kokuhō",
+"h": "Tokyo National Museum",
+"id": "masamune",
+"jp": "城和泉正宗",
+"n": "Jō Izumi Masamune",
+"s": "wj-日本刀一覧",
+"t": "katana"
+},
+{
+"d": "Jūyō Bijutsuhin",
+"id": "kanemitsu",
+"jp": "水神切兼光",
+"n": "Suijinkiri Kanemitsu",
+"s": "wj-日本刀一覧",
+"t": "katana"
+},
+{
+"a": 1,
+"d": "Jūyō Bunkazai",
+"h": "private collection",
+"id": "sadamune",
+"jp": "太鼓鐘貞宗",
+"n": "Taikogane Sadamune",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"d": "Kokuhō",
+"h": "Tokyo National Museum",
+"id": "nagamitsu",
+"jp": "大般若長光",
+"n": "Daihannya Nagamitsu",
+"s": "wj-日本刀一覧",
+"t": "tachi"
+},
+{
+"id": "munechika",
+"jp": "鷹の巣宗近",
+"lost": 1,
+"n": "Takanosu Munechika",
+"s": "wj-日本刀一覧"
+},
+{
+"id": "kanemitsu",
+"jp": "太郎坊兼光",
+"lost": 1,
+"n": "Tarōbō Kanemitsu",
+"s": "wj-日本刀一覧",
+"t": "tachi"
+},
+{
+"d": "Kokuhō",
+"h": "Tokugawa Art Museum",
+"id": "nagamitsu",
+"jp": "津田遠江長光",
+"n": "Tsuda Tōtōmi Nagamitsu",
+"s": "wj-日本刀一覧"
+},
+{
+"d": "Gyobutsu (Imperial collection)",
+"id": "kuninaga_gojo",
+"jp": "鶴丸",
+"n": "Tsurumaru",
+"s": "wj-日本刀一覧",
+"t": "tachi"
+},
+{
+"d": "Kokuhō",
+"h": "Agency for Cultural Affairs",
+"id": "sadamune",
+"jp": "寺沢貞宗",
+"n": "Terasawa Sadamune",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"d": "Jūyō Bijutsuhin",
+"h": "Tsuboi Hachimangū",
+"id": "yasutsuna",
+"jp": "天光丸",
+"n": "Tenkōmaru",
+"s": "wj-日本刀一覧",
+"t": "tachi"
+},
+{
+"d": "Kokuhō",
+"h": "Tokyo National Museum",
+"id": "yasutsuna",
+"jp": "童子切安綱",
+"n": "Dōjigiri Yasutsuna",
+"s": "wj-日本刀一覧",
+"t": "tachi"
+},
+{
+"d": "Kokuhō",
+"h": "Mitsui Memorial Museum",
+"id": "sadamune",
+"jp": "徳善院貞宗",
+"n": "Tokuzen'in Sadamune",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"id": "masazane",
+"jp": "蜻蛉切",
+"n": "Tonbokiri",
+"s": "wj-日本刀一覧",
+"t": "yari"
+},
+{
+"d": "Kokuhō",
+"h": "Agency for Cultural Affairs",
+"id": "masamune",
+"jp": "中務正宗",
+"n": "Nakatsukasa Masamune",
+"s": "wj-日本刀一覧",
+"t": "katana"
+},
+{
+"d": "Jūyō Bunkazai",
+"h": "Tokyo National Museum",
+"id": "kuniyoshi",
+"jp": "鳴狐",
+"n": "Nakigitsune",
+"s": "wj-日本刀一覧",
+"t": "wakizashi"
+},
+{
+"h": "Tokugawa Art Museum",
+"id": "yoshimitsu",
+"jp": "鯰尾藤四郎",
+"n": "Namazuo Tōshirō",
+"s": "wj-日本刀一覧",
+"t": "wakizashi"
+},
+{
+"d": "Jūyō Bijutsuhin",
+"id": "kanemitsu",
+"jp": "波游ぎ兼光",
+"n": "Namioyogi Kanemitsu",
+"s": "wj-日本刀一覧",
+"t": "katana"
+},
+{
+"id": "kiyotsuna_nio",
+"jp": "二王清綱",
+"n": "Niō Kiyotsuna",
+"s": "wj-日本刀一覧",
+"t": "wakizashi"
+},
+{
+"d": "Kokuhō",
+"h": "Nikkō Tōshōgū",
+"id": "sukezane",
+"jp": "日光助真",
+"n": "Nikkō Sukezane",
+"s": "wj-日本刀一覧",
+"t": "tachi"
+},
+{
+"d": "Kokuhō",
+"h": "Eisei Bunko",
+"id": "norishige",
+"jp": "日本一則重",
+"n": "Nihon-ichi Norishige",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"id": "nosada",
+"jp": "人間無骨",
+"n": "Ningen Mukotsu",
+"s": "wj-日本刀一覧",
+"t": "yari"
+},
+{
+"d": "Jūyō Bunkazai",
+"h": "Agency for Cultural Affairs",
+"id": "yoshimitsu",
+"jp": "博多藤四郎",
+"n": "Hakata Tōshirō",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"a": 1,
+"d": "Kokuhō",
+"h": "Mitsui Memorial Museum",
+"id": "masamune",
+"jp": "日向正宗",
+"n": "Hyūga Masamune",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"d": "Gyobutsu (Imperial collection)",
+"id": "yoshimitsu",
+"jp": "平野藤四郎",
+"n": "Hirano Tōshirō",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"d": "Kokuhō",
+"h": "Kurokawa Institute of Ancient Cultures",
+"id": "sadamune",
+"jp": "伏見貞宗",
+"n": "Fushimi Sadamune",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"d": "Jūyō Bunkazai",
+"h": "Tokyo National Museum",
+"id": "kanemitsu",
+"jp": "福島兼光",
+"n": "Fukushima Kanemitsu",
+"s": "wj-日本刀一覧",
+"t": "tachi"
+},
+{
+"a": 1,
+"d": "Jūyō Bunkazai",
+"h": "Atago Jinja",
+"id": "norimune",
+"jp": "二つ銘則宗",
+"n": "Futatsu-mei Norimune",
+"s": "wj-日本刀一覧",
+"t": "tachi"
+},
+{
+"h": "private collection",
+"id": "yukimitsu",
+"jp": "不動行光",
+"n": "Fudō Yukimitsu",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"d": "Jūyō Bunkazai",
+"h": "Seikadō Bunko",
+"id": "yasuyoshi_sa",
+"jp": "日置安吉",
+"n": "Heki Yasuyoshi",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"a": 1,
+"d": "Kokuhō",
+"h": "Fukuoka City Museum",
+"id": "kunishige_hasebe",
+"jp": "へし切長谷部",
+"n": "Heshikiri Hasebe",
+"s": "wj-日本刀一覧,wj-へし切長谷部",
+"t": "katana"
+},
+{
+"d": "Kokuhō",
+"h": "three blades: Tokugawa Art Museum, Eisei Bunko and a foundation",
+"id": "masamune",
+"jp": "庖丁正宗",
+"n": "Hōchō Masamune",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"d": "Jūyō Bijutsuhin",
+"h": "Tokugawa Art Museum",
+"id": "yoshimitsu",
+"jp": "庖丁藤四郎",
+"n": "Hōchō Tōshirō",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"id": "kunitoshi_rai",
+"jp": "蛍丸",
+"lost": 1,
+"n": "Hotarumaru",
+"s": "wj-日本刀一覧",
+"t": "ōdachi"
+},
+{
+"a": 1,
+"d": "Jūyō Bunkazai",
+"h": "Kyoto National Museum",
+"id": "yoshimitsu",
+"jp": "骨喰藤四郎",
+"n": "Honebami Tōshirō",
+"s": "wj-日本刀一覧",
+"t": "wakizashi"
+},
+{
+"a": 1,
+"h": "Tokugawa Art Museum",
+"id": "chogi",
+"jp": "本作長義",
+"n": "Honsaku Chōgi",
+"s": "wj-日本刀一覧",
+"t": "katana"
+},
+{
+"d": "Jūyō Bunkazai",
+"h": "Maeda Ikutokukai",
+"id": "yoshimitsu",
+"jp": "前田藤四郎",
+"n": "Maeda Tōshirō",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"d": "Kokuhō",
+"h": "Tokyo National Museum",
+"id": "munechika",
+"jp": "三日月宗近",
+"n": "Mikazuki Munechika",
+"s": "wj-日本刀一覧",
+"t": "tachi"
+},
+{
+"d": "Jūyō Bijutsuhin",
+"id": "shintogo",
+"jp": "乱新藤五",
+"n": "Midare Shintōgo",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"d": "Jūyō Tōken",
+"id": "yoshimitsu",
+"jp": "乱藤四郎",
+"n": "Midare Tōshirō",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"d": "Jūyō Bunkazai",
+"h": "Japanese Sword Museum",
+"id": "mitsukane",
+"jp": "乱光包",
+"n": "Midare Mitsukane",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"h": "Kyoto National Museum",
+"id": "yoshiyuki_mutsu",
+"jp": "陸奥守吉行",
+"n": "Mutsu no Kami Yoshiyuki",
+"s": "wj-日本刀一覧",
+"t": "katana"
+},
+{
+"h": "Tokyo National Museum",
+"id": "yoshimitsu",
+"jp": "毛利藤四郎",
+"n": "Mōri Tōshirō",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"a": 1,
+"d": "Jūyō Bunkazai",
+"h": "Tokugawa Art Museum",
+"id": "sadamune",
+"jp": "物吉貞宗",
+"n": "Monoyoshi Sadamune",
+"s": "wj-日本刀一覧",
+"t": "wakizashi"
+},
+{
+"id": "yoshimitsu",
+"jp": "薬研藤四郎",
+"lost": 1,
+"n": "Yagen Tōshirō",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"d": "Jūyō Bunkazai",
+"id": "kunihiro",
+"jp": "山姥切国広",
+"n": "Yamanbagiri Kunihiro",
+"s": "wj-日本刀一覧",
+"t": "katana"
+},
+{
+"d": "Jūyō Bunkazai",
+"id": "kunihiro",
+"jp": "山伏国広",
+"n": "Yamabushi Kunihiro",
+"s": "wj-日本刀一覧",
+"t": "tachi"
+},
+{
+"id": "kanemitsu",
+"jp": "吉田兼光",
+"n": "Yoshida Kanemitsu",
+"s": "wj-日本刀一覧",
+"t": "tantō"
+},
+{
+"d": "Jūyō Bunkazai",
+"h": "Kenkun Jinja",
+"id": "samonji",
+"jp": "義元左文字",
+"n": "Yoshimoto Samonji",
+"s": "wj-日本刀一覧",
+"t": "katana"
+}
+],
 "school": {
 "aizu": {
 "p": [
@@ -7401,6 +8276,10 @@
 "Wikipedia (Japanese), “にっかり青江”, retrieved 9 Dec 2026",
 "https://ja.wikipedia.org/wiki/%E3%81%AB%E3%81%A3%E3%81%8B%E3%82%8A%E9%9D%92%E6%B1%9F"
 ],
+"wj-へし切長谷部": [
+"Wikipedia (Japanese), “へし切長谷部”, retrieved 9 Dec 2026",
+"https://ja.wikipedia.org/wiki/%E3%81%B8%E3%81%97%E5%88%87%E9%95%B7%E8%B0%B7%E9%83%A8"
+],
 "wj-ソボロ助広": [
 "Wikipedia (Japanese), “ソボロ助広”, retrieved 9 Dec 2026",
 "https://ja.wikipedia.org/wiki/%E3%82%BD%E3%83%9C%E3%83%AD%E5%8A%A9%E5%BA%83"
@@ -7656,6 +8535,10 @@
 "wj-新藤五国光": [
 "Wikipedia (Japanese), “新藤五国光”, retrieved 9 Dec 2026",
 "https://ja.wikipedia.org/wiki/%E6%96%B0%E8%97%A4%E4%BA%94%E5%9B%BD%E5%85%89"
+],
+"wj-日本刀一覧": [
+"Wikipedia (Japanese), “日本刀一覧”, retrieved 9 Dec 2026",
+"https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E5%88%80%E4%B8%80%E8%A6%A7"
 ],
 "wj-景光": [
 "Wikipedia (Japanese), “景光”, retrieved 9 Dec 2026",

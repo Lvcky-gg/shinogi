@@ -1220,15 +1220,18 @@ function closeDlg(){
   if(!$('#dlg').open)return;$('#dlg').close();
   if(!/^#(smith|school|compare|feature)\//.test(location.hash))return;const d=dlgDepth();if(d)history.go(-d);else history.replaceState(null,'','#'+curView);
 }
-function quickJump(){
-  openDlg('','Search','Smiths, schools and kantei features',`<input class="inp" id="qji" type="search" placeholder="Name, kanji, school or feature" aria-label="Search everything" style="width:100%" autocomplete="off"><ul class="qjr" id="qjr" role="listbox"></ul>`);
+let NAMED=null;
+function quickJump(){storyData().then(D=>{if(D&&D.named&&!NAMED){NAMED=D.named;$('#qji')&&$('#qji').dispatchEvent(new Event('input'))}});
+  openDlg('','Search','Smiths, schools, named swords and kantei features',`<input class="inp" id="qji" type="search" placeholder="Name, kanji, school, sword or feature" aria-label="Search everything" style="width:100%" autocomplete="off"><ul class="qjr" id="qjr" role="listbox"></ul>`);
   const run=()=>{const q=fold($('#qji').value.trim());if(!q){$('#qjr').innerHTML='<li class="note" style="padding:8px 10px">Type to search 610 smiths, 78 schools and every kantei feature. Enter opens the first.</li>';return}
     const sm=S.filter(x=>fold(x.name+' '+x.jp).includes(q)).sort((a,b)=>fold(a.name).indexOf(q)-fold(b.name).indexOf(q)||a.name.length-b.name.length).slice(0,8);
     const sc=SCHOOLS.filter(x=>fold(x.n+' '+(x.jp||'')).includes(q)).slice(0,4);
     const ft=Object.entries(FEAT).filter(([c,f])=>!c.startsWith('mei_')&&fold(f.n+' '+(f.d||'')).includes(q)).sort((a,b)=>fold(a[1].n).includes(q)?-1:1).slice(0,5);
+    const nw=(NAMED||[]).filter(x=>BY[x.id]&&fold(x.n+' '+x.jp).includes(q)).slice(0,5);
     const it=(k,a,t,sub)=>`<li><button ${a}><span class="k">${k}</span><span>${t}<small>${sub}</small></span></button></li>`;
     $('#qjr').innerHTML=sm.map(x=>it('Smith',`data-qs="${x.id}"`,`${esc(x.name)} <span class="jp">${esc(x.jp)}</span>`,`${esc(x.school)} · ${esc(x.yrs)}`)).join('')
       +sc.map(x=>it('School',`data-qc="${x.id}"`,`${esc(x.n)} <span class="jp">${esc(x.jp||'')}</span>`,`${x.den} · ${esc(x.yrs)}`)).join('')
+      +nw.map(x=>it('Sword',`data-qs="${x.id}"`,`${esc(x.n)} <span class="jp">${esc(x.jp)}</span>`,`named sword · ${esc(BY[x.id].name)}${x.d?' · '+esc(x.d):''}`)).join('')
       +ft.map(([c,f])=>it('Feature',`data-qf="${esc(f.n)}" data-qfc="${c}"`,esc(f.n),`${esc(f.g)} · open its card`)).join('')||'<li class="note" style="padding:8px 10px">Nothing matches.</li>';
     $('#qjr button')?.classList.add('on')};
   $('#qji').addEventListener('input',run);run();$('#qji').focus();
@@ -1242,12 +1245,13 @@ function openDlg(jp,t,sub,html){
 let STORY=null;
 function storyData(){return STORY||(STORY=fetch('data/stories.json').then(r=>r.ok?r.json():null).catch(()=>null))}
 function storyHTML(D,kind,id){
-  const e0=D&&D[kind]&&D[kind][id],mm=kind==='smith'&&D&&D.mei&&D.mei[id];if(!e0&&!mm)return '';const e=e0||{p:[],k:[]};
+  const e0=D&&D[kind]&&D[kind][id],mm=kind==='smith'&&D&&D.mei&&D.mei[id],nm=kind==='smith'&&D&&D.named?D.named.filter(x=>x.id===id):[];if(!e0&&!mm&&!nm.length)return '';const e=e0||{p:[],k:[]};
   const order=[],num=k=>{let i=order.indexOf(k);if(i<0){order.push(k);i=order.length-1}return i+1};
   const cite=t=>esc(t).replace(/\s*\[\[([^\]]+)\]\]/g,(m,ks)=>'<sup class="cite">'+ks.split(',').map(k=>{const n=num(k.trim());return `<button type="button" data-cite="${n}" title="${esc(D.src[k.trim()][0])}">${n}</button>`}).join('')+'</sup>');
   const mei=mm?`<h4>Mei on record</h4><ul class="meil">${mm.m.map(([k,r])=>`<li><span lang="ja">${esc(k)}</span> <span class="note">${esc(r)}</span></li>`).join('')}</ul>${cite(' [[nc-'+mm.h+']]')}`:'';
+  const nms=nm.length?`<h4>Named swords${cite(' [['+[...new Set(nm.flatMap(x=>x.s.split(',')))].join(',')+']]')}</h4><ul class="meil nml">${nm.map(x=>`<li id="named-${esc(x.jp)}"><b>${esc(x.n)}</b> <span lang="ja">${esc(x.jp)}</span> <span class="note">${[x.t,x.d,x.h,x.a?'unsigned or attributed':'',x.lost?'lost or whereabouts unknown':''].filter(Boolean).map(esc).join(' · ')}</span></li>`).join('')}</ul>`:'';
   const p=(e.p||[]).map(t=>`<p>${cite(t)}</p>`).join(''),k=(e.k||[]).length?`<h4>Kantei notes from the sources</h4><ul class="pts">${e.k.map(t=>`<li>${cite(t)}</li>`).join('')}</ul>`:'';
-  return `<section class="story"><h3><span lang="ja">由来</span> The story</h3>${p}${k}${mei}<h4>Sources</h4><ol class="srcs">${order.map((k,i)=>{const[t,u]=D.src[k];return `<li id="cite-${i+1}">${esc(t)}${u?` · <a href="${esc(u)}" target="_blank" rel="noopener">link ↗</a>`:''}</li>`}).join('')}</ol></section>`;
+  return `<section class="story"><h3><span lang="ja">由来</span> The story</h3>${p}${k}${nms}${mei}<h4>Sources</h4><ol class="srcs">${order.map((k,i)=>{const[t,u]=D.src[k];return `<li id="cite-${i+1}">${esc(t)}${u?` · <a href="${esc(u)}" target="_blank" rel="noopener">link ↗</a>`:''}</li>`}).join('')}</ol></section>`;
 }
 function fillStory(kind,id){storyData().then(D=>{const el=$('#dstory');if(el&&el.dataset.k===kind+'/'+id){el.innerHTML=storyHTML(D,kind,id)}})}
 function showSmith(s,nav){

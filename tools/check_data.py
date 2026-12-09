@@ -36,7 +36,30 @@ for o, n in A.items():
 names = collections.defaultdict(list)
 for r in S: names[(r[1], r[3])].append(r[0])
 warn += [f'same name and school: {v}' for v in names.values() if len(v) > 1]
+# works photos (data/images.json): known smith, credit fields, free licence, no duplicates
+FREE = ('CC0', 'CC BY', 'Public domain', 'CC BY-SA', 'CC BY-NC')
+try: IM = json.load(open('data/images.json'))
+except FileNotFoundError: IM = {}
+seen = {}
+for sid, ws in IM.items():
+    if sid not in ids: err.append(f'images: unknown smith {sid}')
+    for w in ws:
+        miss = [k for k in ('c', 'u', 'f', 'lic', 'src') if not w.get(k)]
+        if miss: err.append(f'images {sid}: missing {miss}')
+        if not str(w.get('lic', '')).startswith(FREE): err.append(f'images {sid}: licence not recognised: {w.get("lic")}')
+        for k in ('u', 'f'):
+            if not str(w.get(k, '')).startswith('https://'): err.append(f'images {sid}: {k} is not https')
+        if w.get('u') in seen: warn.append(f'images: same photo on {seen[w["u"]]} and {sid}')
+        seen[w.get('u')] = sid
+if '--links' in sys.argv:  # slow: fetch every image once
+    import urllib.request, time
+    for u, sid in seen.items():
+        try:
+            r = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'shinogi-research/1.0 (personal study app)'}), timeout=30)
+            if not r.headers.get('Content-Type', '').startswith('image'): err.append(f'images {sid}: not an image {u}')
+        except Exception as e: err.append(f'images {sid}: {e} {u}')
+        time.sleep(.4)
 for w in warn: print('warn:', w)
 for e in err: print('ERROR:', e)
-print(f'{len(S)} smiths, {len(C)} schools, {len(L["edges"])} edges: {len(err)} errors, {len(warn)} warnings')
+print(f'{len(S)} smiths, {len(C)} schools, {len(L["edges"])} edges, {len(seen)} photos: {len(err)} errors, {len(warn)} warnings')
 sys.exit(1 if err else 0)

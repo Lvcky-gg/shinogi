@@ -411,7 +411,7 @@ button.tlrow:hover,button.tlrow[aria-pressed=true]{background:#221c1b}button.tlr
 .qjb{margin-left:auto;margin-right:8px;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line2);color:var(--mute);border-radius:9px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}.qjb:hover{color:var(--ink)}.qjb kbd{font-size:11px}
 .qjr{list-style:none;margin:10px 0 0;padding:0}.qjr li button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;width:100%;padding:9px 10px;border-radius:8px;cursor:pointer}
 .qjr li button:hover,.qjr li button.on,.qjr li button:focus-visible{background:var(--bg2)}.qjr .k{color:var(--mute);font-size:12px;padding-top:2px}.qjr small{display:block;color:var(--mute);font-size:12px}
-@media(max-width:600px){#sq{flex:1 1 100%}#sden,#sper,#ssort{flex:1 1 40%}.qjb kbd{display:none}.brand{width:auto!important;flex:1}}.dh .btn{white-space:nowrap}@media(max-width:600px){.dh .btn{padding:7px 10px;min-height:38px;font-size:14px}}
+@media(max-width:600px){#sq{flex:1 1 100%}#sden,#sper,#ssort{flex:1 1 40%}.qjb kbd{display:none}.brand{width:auto!important;flex:1}}.dhl{min-width:0}.dh h2{overflow-wrap:anywhere}.dha{display:flex;gap:6px;flex:none}.dha .btn{white-space:nowrap;min-height:38px;padding:6px 14px;font-size:14px;line-height:1.2}@media(max-width:600px){.dh{flex-wrap:wrap}.dha{order:-1;width:100%;justify-content:flex-end}.dha .btn{padding:6px 12px}.dh[data-gk]::before{top:auto;bottom:-.18em}}
 .whyh{font-size:15px;font-family:inherit;font-weight:600;margin:14px 0 6px;color:var(--ink)}
 body:has(dialog[open]) .kbar{display:none}
 @media(max-width:600px){.dh{padding:12px 14px}.dh h2{font-size:23px}#dsub{font-size:12px}#dlg{max-height:94vh}}
@@ -626,7 +626,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
 </div></div></section>
 </main>
 
-<dialog id="dlg"><div class="dh"><div class="dhl"><div id="djp" aria-hidden="true"></div><div><h2 id="dtitle" tabindex="-1"></h2><div class="note" id="dsub"></div></div></div><span class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn sm" id="dback" hidden>← Back</button><button class="btn sm" id="dlink" hidden title="Copy a link to this page">Copy link</button><button class="btn" id="dclose">Close</button></span></div><div id="dbody"></div></dialog>
+<dialog id="dlg"><div class="dh"><div class="dhl"><div id="djp" aria-hidden="true"></div><div><h2 id="dtitle" tabindex="-1"></h2><div class="note" id="dsub"></div></div></div><span class="dha"><button class="btn sm" id="dback" hidden>← Back</button><button class="btn sm" id="dlink" hidden title="Copy a link to this page">Copy link</button><button class="btn sm" id="dclose">Close</button></span></div><div id="dbody"></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastt"></span><button class="btn sm" id="toastu">Undo</button></div>
 
 <script>

@@ -503,6 +503,8 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
 .nml li{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}.nthumb{flex:0 0 auto;margin-right:6px}.nthumb img{width:72px;height:40px;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:block;background:#0d0b0a}
 .cmpw{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.cmpw figure{margin:0;background:var(--bg2);border:1px solid var(--line);border-radius:10px;overflow:hidden}.cmpw img{width:100%;height:150px;object-fit:contain;background:#0d0b0a;display:block}.cmpw figcaption{padding:6px 10px;display:flex;flex-direction:column;gap:2px;font-size:13px}
 .linkbtn{background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;text-decoration-color:var(--shu);text-underline-offset:3px;font:inherit;font-size:12px;cursor:pointer;align-self:flex-start}
+.nmb{font-size:15px;font-weight:700;text-decoration-color:var(--line2)}
+.srsbox{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px}.srsfront{display:flex;flex-direction:column;gap:6px;align-items:flex-start;min-height:90px}.srsbig{font-size:26px;font-family:'Shippori Mincho B1',serif;font-weight:700}.srsmei{font-size:34px;letter-spacing:.08em}.srsimg{width:100%;max-height:260px;object-fit:contain;background:#0d0b0a;border-radius:8px}.srsback{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
 .phmark{color:var(--shu);font-size:.85em}
 .srh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .fsh{font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--mute);margin:14px 0 6px;font-weight:600;font-family:inherit}
@@ -581,6 +583,10 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
       <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start"><div class="meik" id="mk" lang="ja"></div><div><div class="mq" id="mqopts"></div><p id="mres" class="note" role="status" style="min-height:1.6em;margin:10px 0 6px"></p><button class="btn" id="mnext">Next mei</button></div></div></div>
     <div class="card" id="photoq" style="grid-column:1/-1"><div class="hd" style="margin-bottom:0"><div><h2>Whose blade?</h2><p class="note" style="margin:4px 0 0">A museum photograph of a signed or attributed work. Pick the smith; the catalogue record and credit appear after you answer.</p></div><span class="note" id="phstat"></span></div>
       <div class="phq"><figure class="phimg"><img id="phimg" alt="Museum photograph of a Japanese blade; the maker is hidden until you answer" referrerpolicy="no-referrer"></figure><div><div class="mq" id="phopts"></div><p id="phres" class="note" role="status" style="min-height:1.6em;margin:10px 0 6px"></p><button class="btn" id="phnext">Next photo</button></div></div></div>
+    <div class="card" id="srsq" style="grid-column:1/-1"><div class="hd" style="margin-bottom:0"><div><h2>Daily review</h2><p class="note" style="margin:4px 0 0">Spaced repetition: recall, reveal, then say how it went. Cards you know come back after longer gaps (1, 3, 7, 16, 35, 80 days); misses come back tomorrow. Up to 10 new cards a day.</p></div><span class="note" id="srsstat"></span></div>
+      <div class="row" style="margin:10px 0"><div class="seg2" id="srsdeck" role="group" aria-label="Deck"><button data-deck="all" aria-pressed="true">All</button><button data-deck="feat" aria-pressed="false">Features</button><button data-deck="mei" aria-pressed="false">Mei</button><button data-deck="photo" aria-pressed="false">Photos</button></div></div>
+      <div class="srsbox"><div id="srsfront" class="srsfront"></div><div id="srsback" class="srsback" hidden></div>
+      <div class="row" id="srsbtns" style="margin-top:12px"><button class="btn pri" id="srsshow">Show answer</button><span id="srsgrade" hidden><button class="btn" data-g="0">Again</button> <button class="btn" data-g="1">Good</button> <button class="btn" data-g="2">Easy</button></span></div></div></div>
   </div></div>
 </section>
 
@@ -1246,7 +1252,7 @@ const dlgDepth=()=>history.state?.d||0;
 function dlgNav(kind,id,nav){if(nav)return;const d=$('#dlg').open?dlgDepth()+1:1;history.pushState({d},'','#'+kind+'/'+id)}
 function closeDlg(){
   if(!$('#dlg').open)return;$('#dlg').close();
-  if(!/^#(smith|school|compare|feature|province|fitting)\//.test(location.hash))return;const d=dlgDepth();if(d)history.go(-d);else history.replaceState(null,'','#'+curView);
+  if(!/^#(smith|school|compare|feature|province|fitting|sword)\//.test(location.hash))return;const d=dlgDepth();if(d)history.go(-d);else history.replaceState(null,'','#'+curView);
 }
 let NAMED=null;
 function quickJump(){fitData();if(!WK)worksData().then(()=>{$('#qji')&&$('#qji').dispatchEvent(new Event('input'))});storyData().then(D=>{if(D&&D.named&&!NAMED){NAMED=D.named;$('#qji')&&$('#qji').dispatchEvent(new Event('input'))}});
@@ -1260,7 +1266,7 @@ function quickJump(){fitData();if(!WK)worksData().then(()=>{$('#qji')&&$('#qji')
     const it=(k,a,t,sub)=>`<li><button ${a}><span class="k">${k}</span><span>${t}<small>${sub}</small></span></button></li>`;
     $('#qjr').innerHTML=sm.map(x=>it('Smith',`data-qs="${x.id}"`,`${esc(x.name)} <span class="jp">${esc(x.jp)}</span>`,`${esc(x.school)} · ${esc(x.yrs)}${nPh(x.id)?' · '+nPh(x.id)+' photo'+(nPh(x.id)>1?'s':''):''}`)).join('')
       +sc.map(x=>it('School',`data-qc="${x.id}"`,`${esc(x.n)} <span class="jp">${esc(x.jp||'')}</span>`,`${x.den} · ${esc(x.yrs)}`)).join('')
-      +nw.map(x=>it('Sword',`data-qs="${x.id}"`,`${esc(x.n)} <span class="jp">${esc(x.jp)}</span>`,`named sword · ${esc(BY[x.id].name)}${x.d?' · '+esc(x.d):''}${namedPhoto(x)?' · photo':''}`)).join('')
+      +nw.map(x=>it('Sword',`data-sword="${esc(x.jp)}"`,`${esc(x.n)} <span class="jp">${esc(x.jp)}</span>`,`named sword · ${esc(BY[x.id].name)}${x.d?' · '+esc(x.d):''}${namedPhoto(x)?' · photo':''}`)).join('')
       +fw.map(x=>it('Fittings',`data-fit="${x.id}"`,`${esc(x.n)} <span class="jp">${esc(x.jp)}</span>`,`${esc(x.era)} · ${esc(x.mat)}`)).join('')
       +ft.map(([c,f])=>it('Feature',`data-qf="${esc(f.n)}" data-qfc="${c}"`,esc(f.n),`${esc(f.g)} · open its card`)).join('')||'<li class="note" style="padding:8px 10px">Nothing matches.</li>';
     $('#qjr button')?.classList.add('on')};
@@ -1270,7 +1276,7 @@ function quickJump(){fitData();if(!WK)worksData().then(()=>{$('#qji')&&$('#qji')
     else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!bs.length)return;const j=(i+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs.forEach(b=>b.classList.remove('on'));bs[j].classList.add('on');bs[j].scrollIntoView({block:'nearest'})}});
 }
 function openDlg(jp,t,sub,html){
-  $('#dback').hidden=dlgDepth()<2;$('#dlink').hidden=!/^#(smith|school|compare|feature|province|fitting)\//.test(location.hash);$('#djp').textContent=(jp||'').replace(/\(.*?\)|（.*?）|\s/g,'').slice(0,8);{const gk=$('#djp').textContent.slice(0,3),dh=$('.dh');if(gk)dh.dataset.gk=gk;else delete dh.dataset.gk}$('#dtitle').textContent=t;$('#dsub').textContent=sub;$('#dbody').innerHTML=html;if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0;$('#dtitle').focus({preventScroll:true})}
+  $('#dback').hidden=dlgDepth()<2;$('#dlink').hidden=!/^#(smith|school|compare|feature|province|fitting|sword)\//.test(location.hash);$('#djp').textContent=(jp||'').replace(/\(.*?\)|（.*?）|\s/g,'').slice(0,8);{const gk=$('#djp').textContent.slice(0,3),dh=$('.dh');if(gk)dh.dataset.gk=gk;else delete dh.dataset.gk}$('#dtitle').textContent=t;$('#dsub').textContent=sub;$('#dbody').innerHTML=html;if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0;$('#dtitle').focus({preventScroll:true})}
 /* sourced stories: data/stories.json, loaded on first pop-up; every sentence carries [[source]] refs */
 let STORY=null;
 function storyData(){return STORY||(STORY=fetch('data/stories.json').then(r=>r.ok?r.json():null).catch(()=>null))}
@@ -1279,7 +1285,7 @@ function storyHTML(D,kind,id){
   const order=[],num=k=>{let i=order.indexOf(k);if(i<0){order.push(k);i=order.length-1}return i+1};
   const cite=t=>esc(t).replace(/\s*\[\[([^\]]+)\]\]/g,(m,ks)=>'<sup class="cite">'+ks.split(',').map(k=>{const n=num(k.trim());return `<button type="button" data-cite="${n}" title="${esc(D.src[k.trim()][0])}">${n}</button>`}).join('')+'</sup>');
   const mei=mm?`<h4>Mei on record</h4><ul class="meil">${mm.m.map(([k,r])=>`<li><span lang="ja">${esc(k)}</span> <span class="note">${esc(r)}</span></li>`).join('')}</ul>${cite(' [[nc-'+mm.h+']]')}`:'';
-  const nms=nm.length?`<h4>Named swords${cite(' [['+[...new Set(nm.flatMap(x=>x.s.split(',')))].join(',')+']]')}</h4><ul class="meil nml">${nm.map(x=>`<li id="named-${esc(x.jp)}"><b>${esc(x.n)}</b> <span lang="ja">${esc(x.jp)}</span> <span class="note">${[x.t,x.d,x.h,x.a?'unsigned or attributed':'',x.lost?'lost or whereabouts unknown':''].filter(Boolean).map(esc).join(' · ')}</span></li>`).join('')}</ul>`:'';
+  const nms=nm.length?`<h4>Named swords${cite(' [['+[...new Set(nm.flatMap(x=>x.s.split(',')))].join(',')+']]')}</h4><ul class="meil nml">${nm.map(x=>`<li id="named-${esc(x.jp)}"><button type="button" class="linkbtn nmb" data-sword="${esc(x.jp)}">${esc(x.n)}</button> <span lang="ja">${esc(x.jp)}</span> <span class="note">${[x.t,x.d,x.h,x.a?'unsigned or attributed':'',x.lost?'lost or whereabouts unknown':''].filter(Boolean).map(esc).join(' · ')}</span></li>`).join('')}</ul>`:'';
   const p=(e.p||[]).map(t=>`<p>${cite(t)}</p>`).join(''),k=(e.k||[]).length?`<h4>Kantei notes from the sources</h4><ul class="pts">${e.k.map(t=>`<li>${cite(t)}</li>`).join('')}</ul>`:'';
   return `<section class="story"><h3><span lang="ja">由来</span> The story</h3>${p}${k}${nms}${mei}<h4>Sources</h4><ol class="srcs">${order.map((k,i)=>{const[t,u]=D.src[k];return `<li id="cite-${i+1}">${esc(t)}${u?` · <a href="${esc(u)}" target="_blank" rel="noopener">link ↗</a>`:''}</li>`}).join('')}</ol></section>`;
 }
@@ -1333,8 +1339,26 @@ function showProvince(p,nav){
   openDlg(row?row[1]:'',p,`${row?row[2]+' · ':''}${scs.length} school${scs.length===1?'':'s'} · ${sm.length} smith${sm.length===1?'':'s'}`,
    `${row?`<p>${esc(row[3])}</p>`:''}${scs.length?`<h3 style="font-size:19px">Schools</h3><div class="tags">${scs.map(s=>`<button class="chip" data-school="${s.id}">${esc(s.n)} <span class="note">${esc(s.yrs)}</span></button>`).join('')}</div>`:''}
    ${sm.length?`<h3 style="font-size:19px;margin-top:14px">Smiths by period</h3><p class="note">Smiths are placed by their school’s province, so a few who trained away from home, or moved, appear here rather than where they were born.</p>${PERK.filter(k=>by[k]).map(k=>`<h4>${esc(PER[k].n)}</h4><div class="tags">${by[k].map(s=>`<button class="chip" data-sid="${s.id}">${esc(s.name)} <span class="note">${esc(s.yrs)}</span></button>`).join('')}</div>`).join('')}`:'<p class="note">No smiths from this province are in the atlas yet.</p>'}
-   ${nm.length?`<h3 style="font-size:19px;margin-top:14px">Named swords by its smiths</h3><div class="tags">${nm.map(x=>`<button class="chip" data-sid="${x.id}">${namedPhoto(x)?'<span class="phmark" title="Photo on the smith’s card">◉</span> ':''}${esc(x.n)} <span class="note">${esc(BY[x.id].name)}</span></button>`).join('')}</div>`:''}
+   ${nm.length?`<h3 style="font-size:19px;margin-top:14px">Named swords by its smiths</h3><div class="tags">${nm.map(x=>`<button class="chip" data-sword="${esc(x.jp)}">${namedPhoto(x)?'<span class="phmark" title="Photo on the smith’s card">◉</span> ':''}${esc(x.n)} <span class="note">${esc(BY[x.id].name)}</span></button>`).join('')}</div>`:''}
    <div class="tools" style="margin-top:14px"><button class="btn" data-provlist="${esc(p)}">Show in the smith list</button></div>`);
+  return true;
+}
+/* named swords: #sword/<kanji name>, from stories.json named[] with photos from images.json */
+function showSword(jp,nav){
+  const x=(NAMED||[]).find(n=>n.jp===jp);if(!x||!BY[x.id])return false;dlgNav('sword',jp,nav);const s=BY[x.id];
+  Promise.all([storyData(),worksData()]).then(([D,W])=>{const el=$('#dsword');if(!el||el.dataset.k!==jp)return;
+    const order=[],num=k=>{let i=order.indexOf(k);if(i<0){order.push(k);i=order.length-1}return i+1};
+    const cite=t=>esc(t).replace(/\s*\[\[([^\]]+)\]\]/g,(m,ks)=>'<sup class="cite">'+ks.split(',').map(k=>`<span>${num(k.trim())}</span>`).join('')+'</sup>');
+    const ph=(W&&W[x.id]||[]).filter(w=>w.c.includes(x.n));
+    const st=D&&D.smith&&D.smith[x.id]?(D.smith[x.id].p||[]).filter(p=>p.includes(x.n)||p.includes(x.jp)):[];
+    x.s.split(',').forEach(k=>num(k.trim()));
+    const others=(NAMED||[]).filter(n=>n.id===x.id&&n.jp!==jp);
+    el.innerHTML=(ph.length?`<div class="wgal">${ph.map(w=>`<figure><a href="${esc(w.f)}" target="_blank" rel="noopener"><img src="${esc(w.u)}" alt="${esc(w.c)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption><b>${esc(w.c)}</b>${w.m?`<span>${esc(w.m)}</span>`:''}<span class="note">${esc(w.by?w.by+' · ':'')}${esc(w.lic)} · <a href="${esc(w.f)}" target="_blank" rel="noopener">${esc(w.src)} ↗</a></span></figcaption></figure>`).join('')}</div>`:'<p class="note">No openly licensed photograph of this sword has been found yet.</p>')
+     +`<table class="cmp" style="margin-top:10px"><tbody><tr><th>Type</th><td>${esc(x.t||'—')}</td></tr><tr><th>Smith</th><td><a href="#" data-sid="${s.id}">${esc(s.name)}</a> <span class="note">${esc(s.school)} · ${esc(s.yrs)}</span></td></tr>${x.d?`<tr><th>Designation</th><td>${esc(x.d)}</td></tr>`:''}${x.h?`<tr><th>Held by</th><td>${esc(x.h)}</td></tr>`:''}<tr><th>Signature</th><td>${x.a?'Unsigned or attributed':'Signed'}</td></tr>${x.lost?'<tr><th>Status</th><td>Lost, or whereabouts unknown</td></tr>':''}</tbody></table><p class="note">${cite(' [['+x.s+']]')} Listed in the sources below.</p>`
+     +(st.length?`<h3 class="fsh">From ${esc(s.name)}’s story</h3>${st.map(p=>`<p>${cite(p)}</p>`).join('')}`:'')
+     +(others.length?`<h3 class="fsh">Other named swords by ${esc(s.name)}</h3><div class="tags">${others.map(n=>`<button class="chip" data-sword="${esc(n.jp)}">${esc(n.n)} <span class="note">${esc(n.t||'')}</span></button>`).join('')}</div>`:'')
+     +`<h3 class="fsh">Sources</h3><ol class="srcs">${order.map((k,i)=>{const r=D.src[k]||[k,''];return `<li>${esc(r[0])}${r[1]?` · <a href="${esc(r[1])}" target="_blank" rel="noopener">link ↗</a>`:''}</li>`}).join('')}</ol>`});
+  openDlg(jp,x.n,`${x.t?x.t+' · ':''}${s.name}`,`<div id="dsword" data-k="${esc(jp)}"><p class="note">Loading…</p></div><div class="tools" style="margin-top:14px"><button class="btn" data-sid="${s.id}">Open ${esc(s.name)}</button></div>`);
   return true;
 }
 /* fittings: data/fittings.json, every sentence carries [[source]] refs like the stories */
@@ -1593,6 +1617,28 @@ function answerMei(id){
   $('#mres').innerHTML=`${ok?'Right.':'Not quite.'} ${esc(meiOf(mq.s))} is <a href="#" data-sid="${mq.s.id}">${esc(mq.s.name)}</a>, ${esc(mq.s.school)}, ${esc(mq.s.yrs)}.`;
   $('#mstat').textContent=`${st.ok} of ${st.n} read`;$('#mnext').focus();
 }
+/* daily review: Leitner boxes kept in shinogi.srs as {key:[box,dueDay]}; day = local days since epoch */
+const SRSI=[1,3,7,16,35,80];let srs=store.get('shinogi.srs',{}),srsDeck='all',srsCur=null;
+const srsDay=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+function srsCards(){const out=[];
+  if(srsDeck==='all'||srsDeck==='feat')for(const [c,f] of Object.entries(FEAT))if(!c.startsWith('mei_')&&f.d)out.push('f:'+c);
+  if(srsDeck==='all'||srsDeck==='mei')for(const s of S)if(/[\u4e00-\u9fff]{2,}/.test(meiOf(s))&&!/[（(]/.test(s.jp))out.push('m:'+s.id);
+  if((srsDeck==='all'||srsDeck==='photo')&&WK)for(const [sid,v] of Object.entries(WK))if(BY[sid])v.forEach((w,i)=>out.push('p:'+sid+':'+i));
+  return out}
+function srsNext(){const t=srsDay(),cards=srsCards(),seen=cards.filter(k=>srs[k]),due=seen.filter(k=>srs[k][1]<=t);
+  const newToday=Object.values(srs).filter(v=>v[2]===t).length,fresh=cards.filter(k=>!srs[k]);
+  const pool=due.length?due:(newToday<10?fresh:[]);
+  $('#srsstat').textContent=`${due.length} due · ${Math.max(0,10-newToday)} new left today · ${seen.length} learned`;
+  $('#srsback').hidden=true;$('#srsgrade').hidden=true;$('#srsshow').hidden=false;
+  if(!pool.length){srsCur=null;$('#srsfront').innerHTML='<p class="note">All caught up. Come back tomorrow, or switch decks.</p>';$('#srsshow').hidden=true;return}
+  srsCur=pool[Math.floor(Math.random()*Math.min(pool.length,due.length?pool.length:40))];srsRender()}
+function srsRender(){const k=srsCur,[ty,a,b]=k.split(':');let f='',bk='';
+  if(ty==='f'){const x=FEAT[a];f=`<span class="note">${esc(x.g||'Feature')}</span><b class="srsbig">${esc(x.n)}</b><span class="note">What is it?</span>`;bk=`<p>${esc(x.d)}</p><a href="#" data-feat="${a}" class="note">Open its card</a>`}
+  else if(ty==='m'){const s=BY[a];f=`<span class="note">Whose signature?</span><b class="srsbig srsmei" lang="ja">${esc(meiOf(s))}</b>`;bk=`<p><a href="#" data-sid="${s.id}">${esc(s.name)}</a> · ${esc(s.school)} · ${esc(s.yrs)}</p>`}
+  else{const w=(WK[a]||[])[+b],s=BY[a];if(!w){delete srs[k];return srsNext()}f=`<span class="note">Whose blade?</span><img class="srsimg" src="${esc(w.u)}" alt="Museum photograph of a blade; maker hidden" referrerpolicy="no-referrer">`;bk=`<p><a href="#" data-sid="${s.id}">${esc(s.name)}</a> · ${esc(s.school)} · ${esc(s.yrs)}</p><p class="note">${esc(w.c)}${w.m?': '+esc(w.m):''} · ${esc(w.lic)} · <a href="${esc(w.f)}" target="_blank" rel="noopener">${esc(w.src)} ↗</a></p>`}
+  $('#srsfront').innerHTML=f;$('#srsback').innerHTML=bk}
+function srsGrade(g){if(!srsCur)return;const t=srsDay(),o=srs[srsCur],box=o?o[0]:-1;
+  const nb=g===0?0:Math.min(SRSI.length-1,box+(g===2?2:1));srs[srsCur]=[nb,t+(g===0?1:SRSI[nb]),o?o[2]:t];store.set('shinogi.srs',srs);srsNext()}
 let phq=null;
 function newPhoto(){worksData().then(W=>{if(!W)return;
   const pool=[];for(const [sid,v] of Object.entries(W))if(BY[sid])v.forEach(w=>pool.push([sid,w]));if(!pool.length)return;
@@ -1696,11 +1742,11 @@ async function connect(){
 
 
 /* ---------- backup ---------- */
-const BKEYS=['shinogi.market','shinogi.lib','shinogi.custom','shinogi.prac','shinogi.sel','shinogi.meas','shinogi.openg'];
+const BKEYS=['shinogi.market','shinogi.lib','shinogi.custom','shinogi.prac','shinogi.srs','shinogi.sel','shinogi.meas','shinogi.openg'];
 function bkSnap(){const d={};BKEYS.forEach(k=>{const v=store.get(k,null);if(v!==null)d[k]=v});return d}
 function bkApply(d){
   BKEYS.forEach(k=>{if(k in d)store.set(k,d[k])});
-  market=store.get('shinogi.market',[]);lib=store.get('shinogi.lib',{});custom=store.get('shinogi.custom',[]);pst=store.get('shinogi.prac',pst);
+  market=store.get('shinogi.market',[]);lib=store.get('shinogi.lib',{});custom=store.get('shinogi.custom',[]);pst=store.get('shinogi.prac',pst);srs=store.get('shinogi.srs',{});
   sel=new Set(store.get('shinogi.sel',[]).filter(c=>FEAT[c]));meas=store.get('shinogi.meas',meas);
   market.forEach(m=>{if(ALIAS[m.smithId])m.smithId=ALIAS[m.smithId];saveMarket(m)});Object.keys(lib).forEach(id=>saveLib(id,custom.find(c=>c.id===id)));
   syncMeas();update();renderMarket();renderLib();renderPst();
@@ -1771,6 +1817,7 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
     const sc=e.target.closest('[data-school]');if(sc){e.preventDefault();showSchool(SCH[sc.dataset.school]);return}
     const c=e.target.closest('[data-sid]');if(c&&!c.closest('#lsvg')){showSmith(BY[c.dataset.sid]);return}
     const ftb=e.target.closest('[data-fit]');if(ftb){showFitting(ftb.dataset.fit);return}
+    const swb=e.target.closest('[data-sword]');if(swb){e.preventDefault();showSword(swb.dataset.sword);return}
     if(e.target.closest('[data-fitback]')){e.preventDefault();closeDlg();setTimeout(()=>{location.hash='#fittings'},30);return}
     const fsc=e.target.closest('[data-fsrc]');if(fsc){const el=document.getElementById(($('#dlg').open?'fdsrc-':'fsrc-')+fsc.dataset.fsrc);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1200)}return}
     const pv0=e.target.closest('[data-prov]');if(pv0){showProvince(pv0.dataset.prov);return}
@@ -1838,6 +1885,9 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
   $('#pskip').onclick=newQ;
   $('#mqopts').addEventListener('click',e=>{const b=e.target.closest('[data-mei]');if(b)answerMei(b.dataset.mei)});$('#mnext').onclick=newMei;
   document.addEventListener('click',e=>{const b=e.target.closest('[data-readmei]');if(!b)return;e.preventDefault();const t=b.dataset.readmei;if($('#dlg').open)closeDlg();location.hash='#reference';setTimeout(()=>{const i=$('#mei');if(!i)return;i.value=t;meiRead();i.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})},120)});
+  $('#srsshow').onclick=()=>{$('#srsback').hidden=false;$('#srsshow').hidden=true;$('#srsgrade').hidden=false;$('#srsgrade [data-g="1"]').focus()};
+  $('#srsgrade').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)srsGrade(+b.dataset.g)});
+  $('#srsdeck').addEventListener('click',e=>{const b=e.target.closest('[data-deck]');if(!b)return;srsDeck=b.dataset.deck;$('#srsdeck').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));srsNext()});
   $('#phopts').addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(b)answerPhoto(b.dataset.ph)});$('#phnext').onclick=newPhoto;
   $('#pfden').innerHTML='<option value="">Any tradition</option>'+DENS.map(d=>`<option>${d}</option>`).join('');
   $('#pfper').innerHTML='<option value="">Any period</option>'+PERK.map(k=>`<option value="${k}">${PER[k].n}</option>`).join('');
@@ -1879,8 +1929,9 @@ function kOpen(qs){
 }
 function route(){
   if(location.hash.startsWith('#kantei?')){kOpen(location.hash.slice(8));showView('kantei');return}
-  const h=decodeURIComponent(location.hash.slice(1)),dm=h.match(/^(smith|school)\/(.+)$/),pm=h.match(/^province\/(.+)$/),ftm=h.match(/^fitting\/(.+)$/),fm=h.match(/^feature\/(.+)$/),cm=h.match(/^compare\/([^/]+)\/([^/]+)$/);
+  const h=decodeURIComponent(location.hash.slice(1)),dm=h.match(/^(smith|school)\/(.+)$/),pm=h.match(/^province\/(.+)$/),ftm=h.match(/^fitting\/(.+)$/),swm=h.match(/^sword\/(.+)$/),fm=h.match(/^feature\/(.+)$/),cm=h.match(/^compare\/([^/]+)\/([^/]+)$/);
   if(cm&&BY[cm[1]]&&BY[cm[2]]){if(!$('#v-'+curView).classList.contains('on'))showView(curView);showCompare(BY[cm[1]],BY[cm[2]],true);return}
+  if(swm){if(!$('#v-'+curView).classList.contains('on'))showView(curView);storyData().then(D=>{if(D&&D.named&&!NAMED)NAMED=D.named;if(!showSword(swm[1],true)){history.replaceState(null,'','#'+curView);toast('That named sword is not in the atlas.')}});return}
   if(ftm){if(!$('#v-'+curView).classList.contains('on'))showView(curView);fitData().then(()=>{if(!showFitting(ftm[1],true)){history.replaceState(null,'','#'+curView);toast('That fittings school is not in the atlas.')}});return}
   if(pm){if(!$('#v-'+curView).classList.contains('on'))showView(curView);if(showProvince(pm[1],true))return;history.replaceState(null,'','#'+curView);toast('That province is not in the atlas.');return}
   if(fm){if(!$('#v-'+curView).classList.contains('on'))showView(curView);if(FEAT[fm[1]]){showFeature(fm[1],true);return}history.replaceState(null,'','#'+curView);toast('That feature is not in the atlas.');return}
@@ -1895,7 +1946,7 @@ function showView(v){
   document.querySelector('nav a[aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});placeNav();
   requestAnimationFrame(()=>{
     if(v==='kantei')R.redraw(blade);
-    if(v==='practice'){if(!pq)newQ();else R.redraw(pblade);renderPst();if(!mq)newMei();if(!phq)newPhoto();if(!fqz)newFQ(null);if(!$('#pairs').innerHTML)$('#pairs').innerHTML=PAIRS.filter(([a,b])=>BY[a]&&BY[b]).map(([a,b,t])=>`<button class="pairb" data-cmpab="${a}/${b}"><b>${esc(BY[a].name)} · ${esc(BY[b].name)}</b><span class="note">${esc(t)}</span></button>`).join('');const st=pst.mei;if(st)$('#mstat').textContent=`${st.ok} of ${st.n} read`}
+    if(v==='practice'){if(!pq)newQ();else R.redraw(pblade);renderPst();if(!mq)newMei();if(!phq)newPhoto();if(!srsCur)worksData().then(srsNext);if(!fqz)newFQ(null);if(!$('#pairs').innerHTML)$('#pairs').innerHTML=PAIRS.filter(([a,b])=>BY[a]&&BY[b]).map(([a,b,t])=>`<button class="pairb" data-cmpab="${a}/${b}"><b>${esc(BY[a].name)} · ${esc(BY[b].name)}</b><span class="note">${esc(t)}</span></button>`).join('');const st=pst.mei;if(st)$('#mstat').textContent=`${st.ok} of ${st.n} read`}
     if(v==='fittings'&&!$('#fera').innerHTML)renderFittings();if(v==='lineage')renderLineage();if(v==='library')renderLib();if(v==='market')renderMarket();if(v==='smiths')renderSmiths();
   });
 }

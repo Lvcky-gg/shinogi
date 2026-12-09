@@ -494,6 +494,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
 .fera{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.fera>div{border-left:2px solid var(--shu);padding:2px 0 2px 12px}.fera h3{font-size:17px;margin:0 0 2px}.fera p{margin:6px 0;font-size:14px;line-height:1.55}
 .fparts{display:grid;gap:8px}.fparts>div{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline}.fparts .jp{font-family:"Shippori Mincho B1",serif;font-size:19px;grid-row:span 2;min-width:3.2em}.fparts p{margin:0;font-size:14px;line-height:1.5;color:var(--mute)}
 .smgrid#fsch{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.works{margin-top:14px}.wgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:8px 0}.wgal figure{margin:0;background:var(--bg2);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}.wgal img{width:100%;height:180px;object-fit:contain;background:#0d0b0a;display:block}.wgal figcaption{padding:8px 10px;display:flex;flex-direction:column;gap:3px;font-size:13px;line-height:1.4}
 .plegend{grid-column:1/-1;margin:2px 0 0;font-size:12.5px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -1268,12 +1269,17 @@ function storyHTML(D,kind,id){
   const p=(e.p||[]).map(t=>`<p>${cite(t)}</p>`).join(''),k=(e.k||[]).length?`<h4>Kantei notes from the sources</h4><ul class="pts">${e.k.map(t=>`<li>${cite(t)}</li>`).join('')}</ul>`:'';
   return `<section class="story"><h3><span lang="ja">由来</span> The story</h3>${p}${k}${nms}${mei}<h4>Sources</h4><ol class="srcs">${order.map((k,i)=>{const[t,u]=D.src[k];return `<li id="cite-${i+1}">${esc(t)}${u?` · <a href="${esc(u)}" target="_blank" rel="noopener">link ↗</a>`:''}</li>`}).join('')}</ol></section>`;
 }
+/* works: data/images.json, openly licensed photos (Wikimedia Commons, The Met open access), hotlinked with credit */
+let WORKS=null;
+function worksData(){return WORKS||(WORKS=fetch('data/images.json').then(r=>r.ok?r.json():null).catch(()=>null))}
+function fillWorks(id){worksData().then(W=>{const el=$('#dworks');if(!el||el.dataset.k!==id||!W||!W[id])return;
+  el.innerHTML=`<section class="works"><h4>Works on record</h4><div class="wgal">${W[id].map(w=>`<figure><a href="${esc(w.f)}" target="_blank" rel="noopener"><img src="${esc(w.u)}" alt="${esc(w.c)}" loading="lazy" referrerpolicy="no-referrer"></a><figcaption><b>${esc(w.c)}</b>${w.m?`<span>${esc(w.m)}</span>`:''}<span class="note">${esc(w.by?w.by+' · ':'')}${esc(w.lic)} · <a href="${esc(w.f)}" target="_blank" rel="noopener">${esc(w.src)} ↗</a></span></figcaption></figure>`).join('')}</div><p class="note">Photos are openly licensed and shown from their source; click one for the full record. Attributions follow the source’s own catalogue.</p></section>`})}
 function fillStory(kind,id){storyData().then(D=>{const el=$('#dstory');if(el&&el.dataset.k===kind+'/'+id){el.innerHTML=storyHTML(D,kind,id)}})}
 function showSmith(s,nav){
   if(!s)return;dlgNav('smith',s.id,nav);
   const x=last.find(y=>y.s.id===s.id)||{s,hit:null,miss:[],anti:[],m:[]};
-  openDlg(s.jp,s.name,`${s.school} · ${s.prov} · ${s.yrs}`,`<figure class="oshi"><svg id="dblade" role="img" aria-label="Oshigata-style drawing of a typical blade by ${esc(s.name)}"></svg><figcaption><span>押形</span> Oshigata · a typical blade drawn from ${esc(s.name)}’s kantei points</figcaption></figure>`+smithDetail(x).replace('</p>',`</p><div id="dstory" data-k="smith/${s.id}"></div>`)+`<div class="tools" style="margin-top:14px"><button class="btn pri" data-load="${s.id}">Load this profile into kantei</button><input class="inp" id="cmpq" list="smithlist" placeholder="Compare with…" aria-label="Compare with another smith" style="flex:1 1 180px"><button class="btn" data-cmp="${s.id}">Compare</button></div>`);
-  fillStory('smith',s.id);requestAnimationFrame(()=>{const sv=$('#dblade');if(!sv)return;const f=new Set(Object.entries(s.f).filter(([,w])=>w>=2).map(([c])=>c));R.cur.delete(sv);R.set(target(null,f),sv)});
+  openDlg(s.jp,s.name,`${s.school} · ${s.prov} · ${s.yrs}`,`<figure class="oshi"><svg id="dblade" role="img" aria-label="Oshigata-style drawing of a typical blade by ${esc(s.name)}"></svg><figcaption><span>押形</span> Oshigata · a typical blade drawn from ${esc(s.name)}’s kantei points</figcaption></figure>`+smithDetail(x).replace('</p>',`</p><div id="dstory" data-k="smith/${s.id}"></div><div id="dworks" data-k="${s.id}"></div>`)+`<div class="tools" style="margin-top:14px"><button class="btn pri" data-load="${s.id}">Load this profile into kantei</button><input class="inp" id="cmpq" list="smithlist" placeholder="Compare with…" aria-label="Compare with another smith" style="flex:1 1 180px"><button class="btn" data-cmp="${s.id}">Compare</button></div>`);
+  fillStory('smith',s.id);fillWorks(s.id);requestAnimationFrame(()=>{const sv=$('#dblade');if(!sv)return;const f=new Set(Object.entries(s.f).filter(([,w])=>w>=2).map(([c])=>c));R.cur.delete(sv);R.set(target(null,f),sv)});
 }
 /* two smiths side by side: every feature either is known for, with the ones that tell them apart first */
 function showCompare(a,b,nav){

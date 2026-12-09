@@ -512,6 +512,18 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
 .fsh{font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--mute);margin:14px 0 6px;font-weight:600;font-family:inherit}
 .sitefoot{text-align:center;padding:28px 16px 40px;color:var(--mute);font-size:13px}.sitefoot a{color:var(--ink);text-decoration-color:var(--shu);text-underline-offset:3px}
 @media print{.sitefoot{display:none}}
+.weakg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px}.weakg h3{font-size:15px;font-family:inherit;font-weight:600;margin:0 0 6px;letter-spacing:0}.weaksp{width:100%;height:56px;display:block;margin:2px 0 4px}
+.mine{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;margin:12px 0}.mine details{flex:1 1 260px}.mine summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:32px;display:flex;align-items:center;gap:6px}.mine textarea{width:100%;min-height:76px;resize:vertical;font:inherit;margin-top:6px;box-sizing:border-box}
+.cmpx{overflow-x:auto;-webkit-overflow-scrolling:touch}.cmpx .cmp th a{overflow-wrap:anywhere}
+.cmpw3{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.cmpw3 figcaption .note{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cmpown{margin:4px 0 0;padding-left:18px}.cmpown li{margin:3px 0}.cmprm{color:var(--mute);margin-left:4px;min-width:24px;min-height:24px}
+.whow{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.whow h3{font-size:16px;margin:0 0 4px}.whow .chip{font-size:13px}
+#pblank{display:none}
+@media print{body.blankprint>*:not(#pblank){display:none!important}body.blankprint #pblank{display:block!important;color:#000;font:7.9pt/1.24 system-ui,sans-serif}
+  #pblank header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.6pt solid #8f2219;padding-bottom:2mm;margin-bottom:2mm}#pblank header b{font:700 18pt "Shippori Mincho B1",serif}#pblank header span{color:#8f2219;letter-spacing:.15em;font-size:9pt}
+  .pbf{display:flex;gap:5mm;margin:0 0 2.5mm}.pbf span{flex:1;border-bottom:.5pt solid #999;padding:3.5mm 0 .8mm;color:#444}
+  .pwg{columns:5;column-gap:4mm;margin-top:2mm}.pwg section{break-inside:avoid;margin:0 0 2.6mm}.pwg h3{font:600 9pt system-ui,sans-serif;margin:0 0 .8mm;color:#8f2219}.pwg ul{list-style:none;margin:0;padding:0}.pwg li{padding:.1mm 0}
+  .pbn{height:24mm;border:.5pt solid #999;border-radius:2mm;margin:2.5mm 0;padding:2mm;color:#444;break-inside:avoid}}
 .plegend{grid-column:1/-1;margin:2px 0 0;font-size:12.5px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -535,7 +547,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
       <div class="tools ktools">
         <input class="inp" id="fq" type="search" placeholder="⌕  Find a feature…" aria-label="Find a feature" aria-describedby="fqhint" style="flex:1 1 220px">
         <select class="inp" id="preset" aria-label="Load a study preset" style="flex:1 1 210px"><option value="">Load a study preset…</option></select>
-        <div class="tacts"><button class="btn gh" id="bReset">Clear all</button><button class="btn gh" id="fall">Open all</button><span class="tsep" aria-hidden="true"></span><button class="btn gh" id="kshare" title="Copy a link that opens these picks and measurements">Share</button><button class="btn gh" id="kprint" title="Print the kantei sheet">Print</button></div>
+        <div class="tacts"><button class="btn gh" id="bReset">Clear all</button><button class="btn gh" id="fall">Open all</button><span class="tsep" aria-hidden="true"></span><button class="btn gh" id="kshare" title="Copy a link that opens these picks and measurements">Share</button><button class="btn gh" id="kprint" title="Print the kantei sheet">Print</button><button class="btn gh" id="kblank" title="Print a blank worksheet to fill in by hand">Blank sheet</button></div>
       </div>
       <p class="sr" id="fqhint">Type to show only matching features. Enter picks the match when there is just one; Escape clears.</p>
       <div class="picks" id="picks" aria-label="Your picks"></div>
@@ -587,8 +599,9 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
       <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start"><div class="meik" id="mk" lang="ja"></div><div><div class="mq" id="mqopts"></div><p id="mres" class="note" role="status" style="min-height:1.6em;margin:10px 0 6px"></p><button class="btn" id="mnext">Next mei</button></div></div></div>
     <div class="card" id="photoq" style="grid-column:1/-1"><div class="hd" style="margin-bottom:0"><div><h2>Whose blade?</h2><p class="note" style="margin:4px 0 0">A museum photograph of a signed or attributed work. Pick the smith; the catalogue record and credit appear after you answer.</p></div><span class="note" id="phstat"></span></div>
       <div class="phq"><figure class="phimg"><img id="phimg" alt="Museum photograph of a Japanese blade; the maker is hidden until you answer" referrerpolicy="no-referrer"></figure><div><div class="mq" id="phopts"></div><p id="phres" class="note" role="status" style="min-height:1.6em;margin:10px 0 6px"></p><button class="btn" id="phnext">Next photo</button></div></div></div>
+    <div class="card" id="weakq" style="grid-column:1/-1"><div class="hd" style="margin-bottom:0"><div><h2>Your weak spots</h2><p class="note" style="margin:4px 0 0">From your own answers on this device: the blades you miss in the kantei vote, the features shown on them, and review cards you keep forgetting.</p></div></div><div id="weakb"></div></div>
     <div class="card" id="srsq" style="grid-column:1/-1"><div class="hd" style="margin-bottom:0"><div><h2>Daily review</h2><p class="note" style="margin:4px 0 0">Spaced repetition: recall, reveal, then say how it went. Cards you know come back after longer gaps (1, 3, 7, 16, 35, 80 days); misses come back tomorrow. Up to 10 new cards a day.</p></div><span class="note" id="srsstat"></span></div>
-      <div class="row" style="margin:10px 0"><div class="seg2" id="srsdeck" role="group" aria-label="Deck"><button data-deck="all" aria-pressed="true">All</button><button data-deck="feat" aria-pressed="false">Features</button><button data-deck="mei" aria-pressed="false">Mei</button><button data-deck="photo" aria-pressed="false">Photos</button></div></div>
+      <div class="row" style="margin:10px 0"><div class="seg2" id="srsdeck" role="group" aria-label="Deck"><button data-deck="all" aria-pressed="true">All</button><button data-deck="feat" aria-pressed="false">Features</button><button data-deck="mei" aria-pressed="false">Mei</button><button data-deck="photo" aria-pressed="false">Photos</button><button data-deck="weak" aria-pressed="false">Weak spots</button></div><button class="btn sm gh" id="srsanki" title="Download this deck as a file Anki can import">Export for Anki</button></div>
       <div class="srsbox"><div id="srsfront" class="srsfront"></div><div id="srsback" class="srsback" hidden></div>
       <div class="row" id="srsbtns" style="margin-top:12px"><button class="btn pri" id="srsshow">Show answer</button><span id="srsgrade" hidden><button class="btn" data-g="0">Again</button> <button class="btn" data-g="1">Good</button> <button class="btn" data-g="2">Easy</button></span></div></div></div>
   </div></div>
@@ -596,7 +609,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
 
 <section id="v-smiths" class="view"><div class="band" data-gk="刀工"><div class="wrap">
   <div class="hd"><div><h1>Smiths &amp; schools<span class="hk" aria-hidden="true">刀工</span></h1><p id="smintro"></p></div>
-  <div class="row"><div class="seg2" id="smode"><button data-m="schools" aria-pressed="true">Schools</button><button data-m="smiths" aria-pressed="false">Smiths</button></div><input class="inp" id="sq" type="search" placeholder="Search name, school, province" aria-label="Search"><select class="inp" id="sden" aria-label="Tradition"></select><select class="inp" id="sper" aria-label="Period"></select><select class="inp" id="ssort" aria-label="Sort smiths" hidden><option value="name">A–Z</option><option value="date">Oldest first</option><option value="school">By school</option><option value="own">Best documented first</option><option value="photo">With photos</option></select></div></div>
+  <div class="row"><div class="seg2" id="smode"><button data-m="schools" aria-pressed="true">Schools</button><button data-m="smiths" aria-pressed="false">Smiths</button></div><input class="inp" id="sq" type="search" placeholder="Search name, school, province" aria-label="Search"><select class="inp" id="sden" aria-label="Tradition"></select><select class="inp" id="sper" aria-label="Period"></select><select class="inp" id="ssort" aria-label="Sort smiths" hidden><option value="name">A–Z</option><option value="date">Oldest first</option><option value="school">By school</option><option value="own">Best documented first</option><option value="photo">With photos</option><option value="mine">My smiths</option></select></div></div>
   <div class="smgrid" id="smlist"></div>
 </div></div></section>
 
@@ -689,6 +702,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
 <footer class="sitefoot"><p>Recommendations, bugs or questions: <a href="mailto:mail@johnodonnell.xyz?subject=Shinogi">mail@johnodonnell.xyz</a></p></footer>
 
 <dialog id="dlg" aria-labelledby="dtitle"><div class="dh"><div class="dhl"><div id="djp" aria-hidden="true"></div><div><h2 id="dtitle" tabindex="-1"></h2><div class="note" id="dsub"></div></div></div><span class="dha"><button class="btn sm" id="dback" hidden>← Back</button><button class="btn sm" id="dlink" hidden title="Copy a link to this page">Copy link</button><button class="btn sm" id="dclose">Close</button></span></div><div id="dbody"></div></dialog>
+<div id="pblank" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastt"></span><button class="btn sm" id="toastu">Undo</button></div>
 
 <script>
@@ -1242,12 +1256,13 @@ function renderSmiths(){
     const xs=SCHOOLS.filter(s=>(!d||s.den===d)&&(!p||s.pers.includes(p))&&(!q||fold(s.n+' '+s.jp+' '+s.prov+' '+s.hist+' '+s.mem).includes(q)));
     $('#smlist').innerHTML=xs.map(s=>`<button class="smc" data-school="${s.id}"><span class="jp">${esc(s.jp)}</span><b style="font-size:18px">${esc(s.n)}</b><span class="note">${s.den===s.prov?s.den:s.den+' · '+esc(s.prov)} · ${esc(s.yrs)}</span><span style="font-size:14px;color:#cfc7bf">${esc(s.hist.slice(0,150))}…</span><span class="note">${(n=>n+(n===1?' smith':' smiths'))(S.filter(x=>x.sid===s.id).length)} in database</span></button>`).join('')||'<p class="empty">No school matches.</p>';
   }else{
-    const so=$('#ssort').value,cmp={name:(a,b)=>fold(a.name).localeCompare(fold(b.name)),date:(a,b)=>yr(a)-yr(b),school:(a,b)=>a.school.localeCompare(b.school)||yr(a)-yr(b),own:(a,b)=>Object.keys(b.own).length-Object.keys(a.own).length||yr(a)-yr(b),photo:(a,b)=>yr(a)-yr(b)}[so];
+    const so=$('#ssort').value,cmp={name:(a,b)=>fold(a.name).localeCompare(fold(b.name)),date:(a,b)=>yr(a)-yr(b),school:(a,b)=>a.school.localeCompare(b.school)||yr(a)-yr(b),own:(a,b)=>Object.keys(b.own).length-Object.keys(a.own).length||yr(a)-yr(b),photo:(a,b)=>yr(a)-yr(b),mine:(a,b)=>yr(a)-yr(b)}[so];
     if(so==='photo'&&!WK){worksData().then(renderSmiths);}
-    const xs=S.filter(s=>(!d||s.den===d)&&(!p||s.per.includes(p))&&(so!=='photo'||nPh(s.id))&&(!q||fold(s.name+' '+s.school+' '+s.prov+' '+s.jp+' '+s.note).includes(q))).sort(cmp);
+    const xs=S.filter(s=>(!d||s.den===d)&&(!p||s.per.includes(p))&&(so!=='photo'||nPh(s.id))&&(so!=='mine'||isMine(s.id))&&(!q||fold(s.name+' '+s.school+' '+s.prov+' '+s.jp+' '+s.note).includes(q))).sort(cmp);
     const hk=so==='date'?s=>PERK.find(k=>yr(s)<PER[k].b)||PERK[PERK.length-1]:so==='school'?s=>s.sid:null,hn=so==='date'?k=>`${PER[k].n}<small>${PER[k].r}</small>`:k=>`${esc(SCH[k].n)}<small>${esc(SCH[k].jp||'')}</small>`;let prevK=null;
     const head=s=>{if(!hk)return '';const k=hk(s);if(k===prevK)return '';prevK=k;return `<h3 class="smh">${hn(k)}</h3>`};
-    $('#smlist').innerHTML=(xs.slice(0,smShow).map(s=>head(s)+`<button class="smc" data-sid="${s.id}"><span class="jp">${esc(s.jp)}</span><b style="font-size:18px">${esc(s.name)}</b><span class="note">${esc(s.school)} · ${esc(s.prov)} · ${esc(s.yrs)}${nPh(s.id)?` · <span class="phmark">◉</span> ${nPh(s.id)} photo${nPh(s.id)>1?'s':''}`:''}</span><span style="font-size:14px;color:#cfc7bf">${esc(noteParts(s.note).main)}</span></button>`).join('')+(xs.length>smShow?`<div class="more"><span class="note">Showing ${smShow} of ${xs.length}</span><button class="btn" id="smmore">Show ${Math.min(60,xs.length-smShow)} more</button></div>`:xs.length>12?`<p class="note more">All ${xs.length} shown.</p>`:''))||'<p class="empty">No smith matches.</p>';
+    $('#smlist').innerHTML=(xs.slice(0,smShow).map(s=>head(s)+`<button class="smc" data-sid="${s.id}"><span class="jp">${esc(s.jp)}</span><b style="font-size:18px">${esc(s.name)}</b><span class="note">${esc(s.school)} · ${esc(s.prov)} · ${esc(s.yrs)}${nPh(s.id)?` · <span class="phmark">◉</span> ${nPh(s.id)} photo${nPh(s.id)>1?'s':''}`:''}${mine[s.id]?.s?' · <span class="phmark" aria-label="starred">★</span>':''}${mine[s.id]?.n?' · ✎ your note':''}</span><span style="font-size:14px;color:#cfc7bf">${esc(noteParts(s.note).main)}</span></button>`).join('')+(xs.length>smShow?`<div class="more"><span class="note">Showing ${smShow} of ${xs.length}</span><button class="btn" id="smmore">Show ${Math.min(60,xs.length-smShow)} more</button></div>`:xs.length>12?`<p class="note more">All ${xs.length} shown.</p>`:''))||'<p class="empty">No smith matches.</p>';
+    if(so==='mine'&&!xs.length)$('#smlist').innerHTML='<p class="empty">No smiths of yours yet. Open a smith and press ☆ Star, or write a note on the card.</p>';
   }
   $('#smintro').textContent=`${SCHOOLS.length} schools with full kantei write-ups and ${S.length} smiths. Open any card for points, lineage, market search and references.`;
 }
@@ -1308,31 +1323,46 @@ const nPh=id=>WK&&WK[id]?WK[id].length:0;
 function fillWorks(id){worksData().then(W=>{decorNamed(id);const el=$('#dworks');if(!el||el.dataset.k!==id||!W||!W[id])return;
   el.innerHTML=`<section class="works"><h4>Works on record</h4><div class="wgal">${W[id].map(w=>`<figure><a href="${esc(w.f)}" target="_blank" rel="noopener"><img src="${esc(w.u)}" alt="${esc(w.c)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption><b>${esc(w.c)}</b>${w.m?`<span>${esc(w.m)}</span>`:''}${meiText(w.m)?`<button type="button" class="linkbtn" data-readmei="${esc(meiText(w.m))}">Read this mei</button>`:''}<span class="note">${esc(w.by?w.by+' · ':'')}${esc(w.lic)} · <a href="${esc(w.f)}" target="_blank" rel="noopener">${esc(w.src)} ↗</a></span></figcaption></figure>`).join('')}</div><p class="note">Photos are openly licensed and shown from their source; click one for the full record. Attributions follow the source’s own catalogue.</p></section>`})}
 function fillStory(kind,id){storyData().then(D=>{if(D&&D.named&&!NAMED)NAMED=D.named;const el=$('#dstory');if(el&&el.dataset.k===kind+'/'+id){el.innerHTML=storyHTML(D,kind,id);if(kind==='smith')decorNamed(id)}})}
+let mine=store.get('shinogi.mine',{});
+const isMine=id=>!!(mine[id]&&(mine[id].s||mine[id].n));
+function saveMine(id){const m=mine[id];if(m&&!m.s&&!m.n)delete mine[id];store.set('shinogi.mine',mine)}
+function mineHTML(s){const m=mine[s.id]||{};return `<div class="mine"><button class="btn sm" data-star="${s.id}" aria-pressed="${!!m.s}">${m.s?'★ Starred':'☆ Star'}</button><details${m.n?' open':''}><summary>Your notes <span class="note">kept on this device</span></summary><textarea class="inp" id="mynote" data-id="${s.id}" rows="3" placeholder="What you noticed, where you saw a blade, what to check next time…" aria-label="Your notes on ${esc(s.name)}">${esc(m.n||'')}</textarea></details></div>`}
 function showSmith(s,nav){
   if(!s)return;dlgNav('smith',s.id,nav);
   const x=last.find(y=>y.s.id===s.id)||{s,hit:null,miss:[],anti:[],m:[]};
   openDlg(s.jp,s.name,`${s.school} · ${s.prov} · ${s.yrs}`,`<figure class="oshi"><svg id="dblade" role="img" aria-label="Oshigata-style drawing of a typical blade by ${esc(s.name)}"></svg><figcaption><span>押形</span> Oshigata · a typical blade drawn from ${esc(s.name)}’s kantei points</figcaption></figure>`+smithDetail(x).replace('</p>',`</p><div id="dstory" data-k="smith/${s.id}"></div><div id="dworks" data-k="${s.id}"></div>`)+`<div class="tools" style="margin-top:14px"><button class="btn pri" data-load="${s.id}">Load this profile into kantei</button><input class="inp" id="cmpq" list="smithlist" placeholder="Compare with…" aria-label="Compare with another smith" style="flex:1 1 180px"><button class="btn" data-cmp="${s.id}">Compare</button></div>`);
+  $('#dbody .oshi')?.insertAdjacentHTML('afterend',mineHTML(s));
   fillStory('smith',s.id);fillWorks(s.id);requestAnimationFrame(()=>{const sv=$('#dblade');if(!sv)return;const f=new Set(Object.entries(s.f).filter(([,w])=>w>=2).map(([c])=>c));R.cur.delete(sv);R.set(target(null,f),sv)});
 }
-/* two smiths side by side: every feature either is known for, with the ones that tell them apart first */
-function showCompare(a,b,nav){
-  if(!a||!b)return;dlgNav('compare',a.id+'/'+b.id,nav);
-  const codes=[...new Set([...Object.keys(a.f),...Object.keys(b.f),...a.x,...b.x])].filter(c=>FEAT[c]&&!c.startsWith('mei_'));
+/* two to four smiths side by side: every feature any is known for, with the ones that tell them apart first */
+function showCompare(a,b,nav,more){
+  const L=[a,b,...(more||[])].filter(Boolean).filter((s,i,arr)=>arr.findIndex(t=>t.id===s.id)===i).slice(0,4);if(L.length<2)return;
+  const key=L.map(s=>s.id).join('/');dlgNav('compare',key,nav);
+  const codes=[...new Set(L.flatMap(s=>[...Object.keys(s.f),...s.x]))].filter(c=>FEAT[c]&&!c.startsWith('mei_'));
   const wv=(s,c)=>s.x.includes(c)?-1:(s.f[c]||0),dots=w=>w<0?'<span class="note">rare</span>':'●'.repeat(w)||'<span class="note">·</span>';
-  const rows=codes.map(c=>[c,wv(a,c),wv(b,c)]).filter(([,x,y])=>Math.max(x,y)>=2||x<0||y<0).sort((p,q)=>Math.abs(q[1]-q[2])-Math.abs(p[1]-p[2])||(q[1]+q[2])-(p[1]+p[2]));
-  const diff=rows.filter(([,x,y])=>Math.abs(x-y)>=2);
-  const lin=closure(a.id).has(b.id)?'<p class="note">They are in the same lineage.</p>':'';
-  const cg='<colgroup><col style="width:34%"><col style="width:33%"><col style="width:33%"></colgroup>',hd=`<thead><tr><th><span class="srh">Feature</span></th><th>${esc(a.name)}</th><th>${esc(b.name)}</th></tr></thead>`;
-  const same=rows.filter(([,x,y])=>Math.abs(x-y)<2),tr=([c,x,y])=>`<tr class="${Math.abs(x-y)>=2?'d':''}"><th title="${esc(FEAT[c].d)}">${fl(c)}</th><td class="w">${dots(x)}</td><td class="w">${dots(y)}</td></tr>`;
-  openDlg('','Compare',`${a.name} and ${b.name}`,`${lin}<table class="cmp">${cg}<thead><tr><th><span class="srh">Detail</span></th><th><a href="#" data-sid="${a.id}">${esc(a.name)}</a></th><th><a href="#" data-sid="${b.id}">${esc(b.name)}</a></th></tr></thead><tbody>
-    <tr><th>Dates</th><td>${esc(a.yrs)}</td><td>${esc(b.yrs)}</td></tr><tr><th>School</th><td>${esc(a.school)}</td><td>${esc(b.school)}</td></tr><tr><th>Tradition</th><td>${a.den}</td><td>${b.den}</td></tr><tr><th>Province</th><td>${esc(a.prov)}</td><td>${esc(b.prov)}</td></tr></tbody></table><div id="cmpw" data-k="${a.id}/${b.id}"></div>
-    <p class="note" style="margin:14px 0 0">● to ●●● is how typical a feature is for each smith, from their own points and their school's; “rare” means it counts against them.</p>
-    <h3 style="font-size:19px;margin:12px 0 4px">${diff.length?'What tells them apart':'They look alike'}</h3>
-    ${diff.length?`<table class="cmp">${cg}${hd}<tbody>${diff.map(tr).join('')}</tbody></table>`:''}
-    ${same.length?`<h3 style="font-size:17px;margin:16px 0 4px">Much the same</h3><table class="cmp">${cg}${hd}<tbody>${same.map(tr).join('')}</tbody></table>`:''}`);
-  worksData().then(W=>{const el=$('#cmpw');if(!el||el.dataset.k!==a.id+'/'+b.id||!W||(!W[a.id]&&!W[b.id]))return;
+  const spread=ws=>Math.max(...ws)-Math.min(...ws),tot=ws=>ws.reduce((x,y)=>x+y,0);
+  const rows=codes.map(c=>[c,L.map(s=>wv(s,c))]).filter(([,ws])=>Math.max(...ws)>=2||ws.some(w=>w<0)).sort((p,q)=>spread(q[1])-spread(p[1])||tot(q[1])-tot(p[1]));
+  const diff=rows.filter(([,ws])=>spread(ws)>=2),same=rows.filter(([,ws])=>spread(ws)<2);
+  const pairs=[];for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)if(closure(L[i].id).has(L[j].id))pairs.push(L[i].name+' and '+L[j].name);
+  const lin=pairs.length?(L.length===2?'<p class="note">They are in the same lineage.</p>':`<p class="note">Same lineage: ${esc(pairs.join('; '))}.</p>`):'';
+  const mw=L.length>2?` style="min-width:${130+L.length*120}px"`:'',c1=L.length===2?34:26,cg=`<colgroup><col style="width:${c1}%">${L.map(()=>`<col style="width:${((100-c1)/L.length).toFixed(1)}%">`).join('')}</colgroup>`,hd=`<thead><tr><th><span class="srh">Feature</span></th>${L.map(s=>`<th>${esc(s.name)}</th>`).join('')}</tr></thead>`;
+  const tr=([c,ws])=>`<tr class="${spread(ws)>=2?'d':''}"><th title="${esc(FEAT[c].d)}">${fl(c)}</th>${ws.map(w=>`<td class="w">${dots(w)}</td>`).join('')}</tr>`;
+  const info=(lab,f)=>`<tr><th>${lab}</th>${L.map(s=>`<td>${f(s)}</td>`).join('')}</tr>`;
+  const nm=s=>`<a href="#" data-sid="${s.id}">${esc(s.name)}</a>${L.length>2?`<button class="linkbtn cmprm" data-cmprm="${s.id}" aria-label="Remove ${esc(s.name)} from the comparison">×</button>`:''}`;
+  let sum='';
+  if(L.length>2){const shared=rows.filter(([,ws])=>ws.every(w=>w>=2)).map(([c])=>c),own=L.map((s,i)=>[s,rows.filter(([,ws])=>ws[i]>=2&&ws.every((w,j)=>j===i||w<=0)).map(([c])=>c)]);
+    sum=`<h3 style="font-size:19px;margin:12px 0 4px">What they share</h3><div class="tags">${shared.length?shared.map(c=>`<span class="tag">${FEAT[c].n}</span>`).join(''):'<span class="note">No feature is typical of all of them.</span>'}</div><h3 style="font-size:19px;margin:12px 0 4px">What sets each apart</h3><ul class="cmpown">${own.map(([s,cs])=>`<li><b>${esc(s.name)}</b>: ${cs.length?cs.map(c=>FEAT[c].n).join(', '):'<span class="note">nothing the others lack</span>'}</li>`).join('')}</ul>`}
+  const add=L.length<4?`<div class="tools" style="margin-top:12px"><input class="inp" id="cmpadd" list="smithlist" placeholder="Add a smith (up to four)…" aria-label="Add another smith to the comparison" style="flex:1 1 180px"><button class="btn" data-cmpadd="${key}">Add</button></div>`:'';
+  const names=L.map(s=>s.name),title=names.length===2?names.join(' and '):names.slice(0,-1).join(', ')+' and '+names.at(-1);
+  openDlg('','Compare',title,`${lin}<div class="cmpx"><table class="cmp"${mw}>${cg}<thead><tr><th><span class="srh">Detail</span></th>${L.map(s=>`<th>${nm(s)}</th>`).join('')}</tr></thead><tbody>
+    ${info('Dates',s=>esc(s.yrs))}${info('School',s=>esc(s.school))}${info('Tradition',s=>s.den)}${info('Province',s=>esc(s.prov))}</tbody></table></div>${add}<div id="cmpw" data-k="${key}"></div>
+    <p class="note" style="margin:14px 0 0">● to ●●● is how typical a feature is for each smith, from their own points and their school's; “rare” means it counts against them.</p>${sum}
+    <h3 style="font-size:19px;margin:12px 0 4px">${diff.length?(L.length===2?'What tells them apart':'Where they differ'):'They look alike'}</h3>
+    ${diff.length?`<div class="cmpx"><table class="cmp"${mw}>${cg}${hd}<tbody>${diff.map(tr).join('')}</tbody></table></div>`:''}
+    ${same.length?`<h3 style="font-size:17px;margin:16px 0 4px">Much the same</h3><div class="cmpx"><table class="cmp"${mw}>${cg}${hd}<tbody>${same.map(tr).join('')}</tbody></table></div>`:''}`);
+  worksData().then(W=>{const el=$('#cmpw');if(!el||el.dataset.k!==key||!W||!L.some(s=>W[s.id]))return;
     const one=(s)=>{const w=(W[s.id]||[])[0];return w?`<figure><a href="${esc(w.f)}" target="_blank" rel="noopener"><img src="${esc(w.u)}" alt="${esc(w.c)} by ${esc(s.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption><b>${esc(w.c)}</b><span class="note">${esc(w.m)}</span><span class="note">${esc(w.lic)} · ${esc(w.src)}</span></figcaption></figure>`:`<p class="note">No openly licensed photo of ${esc(s.name)}’s work yet.</p>`};
-    el.innerHTML=`<div class="cmpw"><div>${one(a)}</div><div>${one(b)}</div></div>`});
+    el.innerHTML=`<div class="cmpw${L.length>2?' cmpw3':''}">${L.map(s=>`<div>${one(s)}</div>`).join('')}</div>`});
 }
 function provOf(x){return String(x.prov).split(/\s*\/\s*/)}
 function showProvince(p,nav){
@@ -1437,7 +1467,7 @@ async function newFQ(only){
   $('#fqopts').innerHTML=opts.map(o=>`<button class="btn" data-fqa="${o.id}">${esc(o.name)}<small class="note" style="display:block">${esc(o.school)} · ${esc(o.yrs)}</small></button>`).join('');
 }
 function answerFQ(id){
-  if(!fqz||fqz.done)return;fqz.done=true;const ok=id===fqz.s.id,st=pst.feat=pst.feat||{n:0,ok:0};st.n++;if(ok)st.ok++;store.set('shinogi.prac',pst);
+  if(!fqz||fqz.done)return;fqz.done=true;const ok=id===fqz.s.id,st=pst.feat=pst.feat||{n:0,ok:0};st.n++;if(ok)st.ok++;logDay(ok);store.set('shinogi.prac',pst);
   $('#fqopts').querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.dataset.fqa===fqz.s.id)b.classList.add('ok');else if(b.dataset.fqa===id)b.classList.add('bad')});
   storyData().then(D=>{const[t,u]=D.src[fqz.e.l.s];$('#fqres').innerHTML=`${ok?'Right.':'Not quite.'} Sesko names <a href="#" data-sid="${fqz.s.id}">${esc(fqz.s.name)}</a> for ${esc(fqz.e.l.l)}. Source: ${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`:esc(t)}. The other three are not on that list and have no profile weight for it.`});
   $('#fqstat').textContent=`${st.ok} of ${st.n} right`+(fqz.only?` · only ${FEAT[fqz.only].n}`:'');$('#fqnext').focus();
@@ -1602,6 +1632,7 @@ function judge(g,id){
   else if(guess.per.some(p=>s.per.includes(p))){v='Kuni-chigai 国違い';sk='国違';cls='mid';pst.streak=0}
   else{v='Hazure 外れ';sk='外';cls='no';pst.streak=0}
   pst.n++;pst.by[v]=(pst.by[v]||0)+1;
+  pst.fs=pst.fs||{};for(const c of pq.feats||[]){const r=pst.fs[c]||[0,0];r[0]++;if(cls==='ok')r[1]++;pst.fs[c]=r}logDay(cls==='ok');
   if(cls==='ok')pst.miss=pst.miss.filter(x=>x!==s.id);else if(!pst.miss.includes(s.id))pst.miss=[s.id,...pst.miss].slice(0,40);
   store.set('shinogi.prac',pst);
   {const hk=(s.jp||'').replace(/\(.*?\)|（.*?）|\s/g,'').slice(0,4),g=$('#pghost');
@@ -1609,7 +1640,7 @@ function judge(g,id){
    g.classList.add('swap');setTimeout(()=>{g.textContent=hk;g.dataset.n=[...hk].length;g.classList.remove('swap');if(cls==='ok'&&!RM){g.classList.remove('hot');void g.offsetWidth;g.classList.add('hot')}},RM?0:260)}
   if(cls==='ok'){setTimeout(()=>sparks($('#pcall .hs')),140);try{navigator.vibrate?.([16,50,28])}catch(e){}}
   $('#presult').innerHTML=`<div class="pres"><div class="gseal ${cls} n${sk.length} stamp" aria-hidden="true"><span>${sk}</span></div><div class="big" style="color:${cls==='ok'?'#ffb3aa':cls==='mid'?'var(--steel)':'var(--mute)'}">${v}</div></div><p>The blade: <b>${esc(s.name)}</b> <span class="jp">${esc(s.jp)}</span>, ${esc(s.school)}, ${esc(s.prov)}, ${esc(s.yrs)}.</p><p class="note">${esc(s.note)}</p><button class="btn sm" data-sid="${s.id}">Open smith</button> <button class="btn sm" data-school="${s.sid}">Open school</button>`;
-  renderPst();
+  renderPst();renderWeak();
 }
 /* mei quiz: the kanji of one smith's name, four romanised choices from the same tradition where possible */
 let mq=null;const meiOf=s=>s.jp.replace(/[（(].*?[)）]/g,'').replace(/[\s・/]/g,'');
@@ -1623,25 +1654,52 @@ function newMei(){
   $('#mqopts').innerHTML=opts.map(o=>`<button class="btn" data-mei="${o.id}">${esc(meiLabel(o.name))}</button>`).join('');
 }
 function answerMei(id){
-  if(!mq||mq.done)return;mq.done=true;const ok=id===mq.s.id,st=pst.mei=pst.mei||{n:0,ok:0};st.n++;if(ok)st.ok++;store.set('shinogi.prac',pst);
+  if(!mq||mq.done)return;mq.done=true;const ok=id===mq.s.id,st=pst.mei=pst.mei||{n:0,ok:0};st.n++;if(ok)st.ok++;logDay(ok);store.set('shinogi.prac',pst);
   $('#mqopts').querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.dataset.mei===mq.s.id)b.classList.add('ok');else if(b.dataset.mei===id)b.classList.add('bad')});
   $('#mres').innerHTML=`${ok?'Right.':'Not quite.'} ${esc(meiOf(mq.s))} is <a href="#" data-sid="${mq.s.id}">${esc(mq.s.name)}</a>, ${esc(mq.s.school)}, ${esc(mq.s.yrs)}.`;
   $('#mstat').textContent=`${st.ok} of ${st.n} read`;$('#mnext').focus();
 }
+/* the current review deck as a tab-separated file Anki imports (File › Import); photo cards show their image when online */
+async function srsAnki(){if(!WK)await worksData();
+  const cell=s=>String(s).replace(/[\t\r\n]+/g,' '),sub=t=>`<div style="font-size:.75em;color:#888">${t}</div>`;
+  const rows=srsCards().map(k=>{const[ty,a,b]=k.split(':');
+    if(ty==='f'){const x=FEAT[a];return x&&[sub(esc(x.g))+esc(x.n),esc(x.d)+sub('Shinogi · kantei feature'),'shinogi feature']}
+    if(ty==='m'){const s=BY[a];return s&&[`<div style="font-size:2em" lang="ja">${esc(meiOf(s))}</div>`+sub('Whose signature?'),`${esc(s.name)} · ${esc(s.school)} · ${esc(s.yrs)}`,'shinogi mei']}
+    const w=(WK[a]||[])[+b],s=BY[a];return w&&s&&[`<img src="${esc(w.u)}" style="max-width:100%">`+sub('Whose blade?'),`${esc(s.name)} · ${esc(s.school)} · ${esc(s.yrs)}<br>${esc(w.c)}${w.m?': '+esc(w.m):''}`+sub(`${esc(w.lic)}${w.by?' · '+esc(w.by):''} · <a href="${esc(w.f)}">${esc(w.src)}</a>`),'shinogi photo']}).filter(Boolean);
+  if(!rows.length){toast('This deck has no cards to export yet.');return}
+  const text='#separator:tab\n#html:true\n#tags column:3\n'+rows.map(r=>r.map(cell).join('\t')).join('\n')+'\n',filename=`shinogi-${srsDeck}-${new Date().toISOString().slice(0,10)}.txt`;
+  if(window.claude?.use){const api=await dlApi();if(!api){toast('Saving files is not available here.');return}try{await api.save({filename,data:text})}catch{toast('The file was not saved.');return}}
+  else{const el=document.createElement('a');el.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));el.download=filename;document.body.append(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(el.href),4000)}
+  toast(`Saved ${rows.length} cards as ${filename}. In Anki: File › Import.`)}
 /* daily review: Leitner boxes kept in shinogi.srs as {key:[box,dueDay]}; day = local days since epoch */
 const SRSI=[1,3,7,16,35,80];let srs=store.get('shinogi.srs',{}),srsDeck='all',srsCur=null;
 const srsDay=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+/* answers per local day, for the progress line; the last 120 days are kept */
+function logDay(ok){const d=srsDay(),L=pst.days=pst.days||{},v=L[d]||[0,0];v[0]++;if(ok)v[1]++;L[d]=v;const ks=Object.keys(L).map(Number).sort((a,b)=>a-b);while(ks.length>120)delete L[ks.shift()];renderWeak()}
+function weakFeats(){return Object.entries(pst.fs||{}).filter(([c,[n,ok]])=>FEAT[c]&&n>=3&&ok/n<=.5).sort((a,b)=>a[1][1]/a[1][0]-b[1][1]/b[1][0]||b[1][0]-a[1][0]).slice(0,10).map(([c])=>c)}
+function weakSmiths(){return (pst.miss||[]).filter(id=>BY[id]).slice(0,10)}
+function weakCards(){return Object.entries(srs).filter(([,v])=>(v[3]||0)>=2).map(([k])=>k)}
+function renderWeak(){const el=$('#weakb');if(!el)return;const ws=weakSmiths(),wf=weakFeats(),wc=weakCards(),D=pst.days||{},t=srsDay();
+  const days=[...Array(30)].map((_,i)=>t-29+i),vals=days.map(d=>D[d]||[0,0]);
+  const sum=(a,b)=>vals.slice(a,b).reduce((s,v)=>[s[0]+v[0],s[1]+v[1]],[0,0]),w1=sum(23,30),w0=sum(16,23),pc=v=>v[0]?Math.round(100*v[1]/v[0])+'%':'–';
+  if(!ws.length&&!wf.length&&!wc.length&&!vals.some(v=>v[0])){el.innerHTML='<p class="note" style="margin-top:10px">Nothing yet. Vote on a few blades above and use the Daily review below; your weak spots gather here.</p>';return}
+  const bars=vals.map((v,i)=>{const hh=v[0]?Math.max(2,Math.round(40*v[1]/v[0])):0;return v[0]?`<rect x="${i*10+1}" y="${44-hh}" width="8" height="${hh}" rx="1.5" fill="var(--shu)" opacity="${Math.min(1,.35+v[0]/20).toFixed(2)}"><title>${new Date(days[i]*864e5).toISOString().slice(5,10)}: ${v[1]} of ${v[0]} right</title></rect>`:''}).join('');
+  el.innerHTML=`<div class="weakg"><div><h3>Smiths you miss</h3>${ws.length?`<div class="tags">${ws.map(id=>`<button class="chip" data-sid="${id}">${esc(BY[id].name)}</button>`).join('')}</div>`:'<p class="note">None right now.</p>'}</div>
+    <div><h3>Features on blades you miss</h3>${wf.length?`<div class="tags">${wf.map(c=>`<button class="chip" data-feat="${c}" title="Right on ${pst.fs[c][1]} of ${pst.fs[c][0]} blades that showed it">${FEAT[c].n} <span class="note">${pst.fs[c][1]}/${pst.fs[c][0]}</span></button>`).join('')}</div>`:'<p class="note">A feature shows here once it has been on three or more of your blades and you missed half of them.</p>'}</div>
+    <div><h3>Last 30 days</h3><svg class="weaksp" viewBox="0 0 300 46" preserveAspectRatio="none" role="img" aria-label="Share of right answers each day for 30 days. Last 7 days ${pc(w1)} of ${w1[0]}; the 7 before ${pc(w0)} of ${w0[0]}."><line x1="0" y1="44.5" x2="300" y2="44.5" stroke="var(--line2)"/>${bars}</svg><p class="note" style="margin:0">Last 7 days <b>${pc(w1)}</b> right of ${w1[0]} · the 7 before ${pc(w0)} of ${w0[0]}${wc.length?` · ${wc.length} review card${wc.length>1?'s':''} forgotten twice or more`:''}</p></div></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="weakdrill">Drill these in Daily review</button></div>`}
 function srsCards(){const out=[];
+  if(srsDeck==='weak'){const ok=s=>s&&/[\u4e00-\u9fff]{2,}/.test(meiOf(s))&&!/[（(]/.test(s.jp);return [...new Set([...weakFeats().filter(c=>FEAT[c].d).map(c=>'f:'+c),...weakSmiths().filter(id=>ok(BY[id])).map(id=>'m:'+id),...weakCards().filter(k=>!k.startsWith('p:')||WK)])]}
   if(srsDeck==='all'||srsDeck==='feat')for(const [c,f] of Object.entries(FEAT))if(!c.startsWith('mei_')&&f.d)out.push('f:'+c);
   if(srsDeck==='all'||srsDeck==='mei')for(const s of S)if(/[\u4e00-\u9fff]{2,}/.test(meiOf(s))&&!/[（(]/.test(s.jp))out.push('m:'+s.id);
   if((srsDeck==='all'||srsDeck==='photo')&&WK)for(const [sid,v] of Object.entries(WK))if(BY[sid])v.forEach((w,i)=>out.push('p:'+sid+':'+i));
   return out}
 function srsNext(){const t=srsDay(),cards=srsCards(),seen=cards.filter(k=>srs[k]),due=seen.filter(k=>srs[k][1]<=t);
   const newToday=Object.values(srs).filter(v=>v[2]===t).length,fresh=cards.filter(k=>!srs[k]);
-  const pool=due.length?due:(newToday<10?fresh:[]);
+  const pool=due.length?due:(newToday<10||srsDeck==='weak'?fresh:[]);
   $('#srsstat').textContent=`${due.length} due · ${Math.max(0,10-newToday)} new left today · ${seen.length} learned`;
   $('#srsback').hidden=true;$('#srsgrade').hidden=true;$('#srsshow').hidden=false;
-  if(!pool.length){srsCur=null;$('#srsfront').innerHTML='<p class="note">All caught up. Come back tomorrow, or switch decks.</p>';$('#srsshow').hidden=true;return}
+  if(!pool.length){srsCur=null;$('#srsfront').innerHTML=srsDeck==='weak'&&!cards.length?'<p class="note">No weak spots yet. They come from blades you miss in the kantei vote and review cards you forget.</p>':'<p class="note">All caught up. Come back tomorrow, or switch decks.</p>';$('#srsshow').hidden=true;return}
   srsCur=pool[Math.floor(Math.random()*Math.min(pool.length,due.length?pool.length:40))];srsRender()}
 function srsRender(){const k=srsCur,[ty,a,b]=k.split(':');let f='',bk='';
   if(ty==='f'){const x=FEAT[a];f=`<span class="note">${esc(x.g||'Feature')}</span><b class="srsbig">${esc(x.n)}</b><span class="note">What is it?</span>`;bk=`<p>${esc(x.d)}</p><a href="#" data-feat="${a}" class="note">Open its card</a>`}
@@ -1649,7 +1707,7 @@ function srsRender(){const k=srsCur,[ty,a,b]=k.split(':');let f='',bk='';
   else{const w=(WK[a]||[])[+b],s=BY[a];if(!w){delete srs[k];return srsNext()}f=`<span class="note">Whose blade?</span><img class="srsimg" src="${esc(w.u)}" alt="Museum photograph of a blade; maker hidden" referrerpolicy="no-referrer">`;bk=`<p><a href="#" data-sid="${s.id}">${esc(s.name)}</a> · ${esc(s.school)} · ${esc(s.yrs)}</p><p class="note">${esc(w.c)}${w.m?': '+esc(w.m):''} · ${esc(w.lic)} · <a href="${esc(w.f)}" target="_blank" rel="noopener">${esc(w.src)} ↗</a></p>`}
   $('#srsfront').innerHTML=f;$('#srsback').innerHTML=bk}
 function srsGrade(g){if(!srsCur)return;const t=srsDay(),o=srs[srsCur],box=o?o[0]:-1;
-  const nb=g===0?0:Math.min(SRSI.length-1,box+(g===2?2:1));srs[srsCur]=[nb,t+(g===0?1:SRSI[nb]),o?o[2]:t];store.set('shinogi.srs',srs);srsNext()}
+  const nb=g===0?0:Math.min(SRSI.length-1,box+(g===2?2:1));srs[srsCur]=[nb,t+(g===0?1:SRSI[nb]),o?o[2]:t,(o?.[3]||0)+(g===0&&o?1:0)];store.set('shinogi.srs',srs);logDay(g>0);store.set('shinogi.prac',pst);srsNext()}
 let phq=null;
 function newPhoto(){worksData().then(W=>{if(!W)return;
   const pool=[];for(const [sid,v] of Object.entries(W))if(BY[sid])v.forEach(w=>pool.push([sid,w]));if(!pool.length)return;
@@ -1660,7 +1718,7 @@ function newPhoto(){worksData().then(W=>{if(!W)return;
   const im=$('#phimg');im.onerror=()=>{if(phq&&phq.w===w)newPhoto()};im.src=w.u;$('#phres').textContent='';
   $('#phopts').innerHTML=opts.map(o=>`<button class="btn" data-ph="${o.id}">${esc(o.name)} <span class="note">${esc(o.yrs)}</span></button>`).join('');})}
 function answerPhoto(id){
-  if(!phq||phq.done)return;phq.done=true;const ok=id===phq.s.id,st=pst.photo=pst.photo||{n:0,ok:0};st.n++;if(ok)st.ok++;store.set('shinogi.prac',pst);
+  if(!phq||phq.done)return;phq.done=true;const ok=id===phq.s.id,st=pst.photo=pst.photo||{n:0,ok:0};st.n++;if(ok)st.ok++;logDay(ok);store.set('shinogi.prac',pst);
   $('#phopts').querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.dataset.ph===phq.s.id)b.classList.add('ok');else if(b.dataset.ph===id)b.classList.add('bad')});
   const w=phq.w;$('#phres').innerHTML=`${ok?'Right.':'Not quite.'} <a href="#" data-sid="${phq.s.id}">${esc(phq.s.name)}</a>, ${esc(phq.s.school)}, ${esc(phq.s.yrs)}. ${esc(w.c)}${w.m?': '+esc(w.m):''}. <span class="note">${esc(w.lic)} · <a href="${esc(w.f)}" target="_blank" rel="noopener">${esc(w.src)} ↗</a></span>`;
   $('#phstat').textContent=`${st.ok} of ${st.n} right`;$('#phnext').focus();
@@ -1717,13 +1775,26 @@ function renderProv(){const q=$('#pq').value.toLowerCase();$('#prov').innerHTML=
 function renderGloss(){const q=$('#gq').value.toLowerCase();$('#gloss').innerHTML=Object.values(FEAT).filter(f=>!q||(f.n+f.d+f.g).toLowerCase().includes(q)).map(f=>`<div><b>${fl(f.c)}</b> <span class="note">${f.g}</span><br><span>${esc(f.d)}</span></div>`).join('')}
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const periodOf=y=>{const p=PERK.map(k=>PER[k]).find(p=>y>=p.a&&y<p.b);return p?p.n:''};
+/* a smith's dates as a span: working range, a single date (±10 years), or life dates */
+function yrsSpan(s){const t=String(s.yrs).trim();let m;
+  if(m=t.match(/^c\.\s*(\d{3,4})\s*–\s*(\d{3,4})$/))return['work',+m[1],+m[2]];
+  if(m=t.match(/^c\.\s*(\d{3,4})\s*–$/))return['from',+m[1],new Date().getFullYear()];
+  if(m=t.match(/^c\.\s*(\d{3,4})$/))return['near',+m[1]-10,+m[1]+10];
+  if(m=t.match(/^(\d{3,4})\s*–\s*(\d{3,4})$/))return['life',+m[1],+m[2]];
+  if(m=t.match(/^b\.\s*(\d{3,4})$/))return['life',+m[1],new Date().getFullYear()];
+  return null}
+function whoWorking(Y){if(!(Y>=800&&Y<=2100))return '';const g={work:[],near:[],from:[],life:[]};for(const s of S){const sp=yrsSpan(s);if(sp&&sp[1]<=Y&&Y<=sp[2])g[sp[0]].push(s)}
+  const lab={work:`Working dates include ${Y}`,near:`Dated within ten years of ${Y}`,from:`Working since before ${Y}`,life:`Alive in ${Y} (life dates)`},n=Object.values(g).reduce((a,x)=>a+x.length,0);
+  if(!n)return `<div class="whow"><p class="note">No smith in the atlas has dates around ${Y}.</p></div>`;
+  return `<div class="whow"><h3>Smiths around ${Y} <span class="note">${n}</span></h3>${Object.entries(g).filter(([,x])=>x.length).map(([k,x])=>`<p class="note" style="margin:8px 0 4px">${lab[k]}</p><div class="tags">${x.sort((a,b)=>a.school.localeCompare(b.school)||yr(a)-yr(b)).map(s=>`<button class="chip" data-sid="${s.id}">${esc(s.name)} <span class="note">${esc(s.yrs)}</span></button>`).join('')}</div>`).join('')}</div>`}
 function nengo(){
   const q=$('#nq').value.trim(),y=+$('#ny').value||0,N=REF.nengo;let html='';
   if(/^\d{3,4}$/.test(q)){const yr=+q;const hits=N.filter((n,k)=>n[2]<=yr&&(!N[k+1]||N[k+1][2]>yr||(N[k+1][2]>yr-1&&n[1].includes('(S)'))));html=hits.length?hits.slice(-3).map(n=>`<div><span class="big">${n[0]}</span> ${esc(n[1])} ${yr-n[2]+1} <span class="note">(era began ${n[2]}; ${periodOf(yr)})</span></div>`).join(''):'<p class="note">No era found.</p>'}
   else if(q){const qq=norm(q);const hits=N.map((n,i)=>({n,i})).filter(({n})=>n[0].includes(q)||(qq&&norm(n[1]).startsWith(qq)));
     html=hits.slice(0,6).map(({n,i})=>{const end=N[i+1]?N[i+1][2]:2026;return `<div style="margin-bottom:8px"><span class="big">${n[0]}</span> <b>${esc(n[1])}</b> · ${n[2]}–${end}${y?` · year ${y} = <b style="color:#ffb3aa">${n[2]+y-1}</b>${n[2]+y-1>end?' <span class="note">(past the era end; check)</span>':''}`:''} <span class="note">${periodOf(n[2])}</span></div>`}).join('')||'<p class="note">No era matches.</p>'}
-  else html='<p class="note">Type an era in kanji or rōmaji, or a western year. Add the year of the era to get the date; gan-nen (元年) is year 1.</p>';
-  $('#nout').innerHTML=html;
+  else html='<p class="note">Type an era in kanji or rōmaji, or a western year. Add the year of the era to get the date; gan-nen (元年) is year 1. A date also lists the smiths working then.</p>';
+  let Y=0;if(/^\d{3,4}$/.test(q))Y=+q;else if(q&&y){const qq=norm(q),k=N.findIndex(n=>n[0].includes(q)||(qq&&norm(n[1]).startsWith(qq)));if(k>=0)Y=N[k][2]+y-1}
+  $('#nout').innerHTML=html+(Y?whoWorking(Y):'');
 }
 let MEIDICT=null;
 function meiRead(){
@@ -1753,14 +1824,14 @@ async function connect(){
 
 
 /* ---------- backup ---------- */
-const BKEYS=['shinogi.market','shinogi.lib','shinogi.custom','shinogi.prac','shinogi.srs','shinogi.sel','shinogi.meas','shinogi.openg'];
+const BKEYS=['shinogi.mine','shinogi.market','shinogi.lib','shinogi.custom','shinogi.prac','shinogi.srs','shinogi.sel','shinogi.meas','shinogi.openg'];
 function bkSnap(){const d={};BKEYS.forEach(k=>{const v=store.get(k,null);if(v!==null)d[k]=v});return d}
 function bkApply(d){
   BKEYS.forEach(k=>{if(k in d)store.set(k,d[k])});
-  market=store.get('shinogi.market',[]);lib=store.get('shinogi.lib',{});custom=store.get('shinogi.custom',[]);pst=store.get('shinogi.prac',pst);srs=store.get('shinogi.srs',{});
+  market=store.get('shinogi.market',[]);lib=store.get('shinogi.lib',{});custom=store.get('shinogi.custom',[]);pst=store.get('shinogi.prac',pst);srs=store.get('shinogi.srs',{});mine=store.get('shinogi.mine',{});
   sel=new Set(store.get('shinogi.sel',[]).filter(c=>FEAT[c]));meas=store.get('shinogi.meas',meas);
   market.forEach(m=>{if(ALIAS[m.smithId])m.smithId=ALIAS[m.smithId];saveMarket(m)});Object.keys(lib).forEach(id=>saveLib(id,custom.find(c=>c.id===id)));
-  syncMeas();update();renderMarket();renderLib();renderPst();
+  syncMeas();update();renderMarket();renderLib();renderPst();renderWeak();
 }
 /* inside Claude the page cannot download by itself, so it asks the host to save the file; elsewhere a plain download */
 let dlP=null;const dlApi=()=>dlP??=(window.claude?.use?window.claude.use('downloads').catch(()=>null):Promise.resolve(null));
@@ -1806,6 +1877,7 @@ function bind(){
   $('#fq').addEventListener('input',()=>renderPicker());
   $('#fq').addEventListener('keydown',e=>{if(e.key==='Escape'&&e.target.value){e.target.value='';renderPicker()}else if(e.key==='Enter'){e.preventDefault();const cs=[...$('#picker').querySelectorAll('.chip')];if(cs.length===1){toggleFeat(cs[0].dataset.c);e.target.value='';update()}}});
   $('#kshare').onclick=()=>{const u=kLink();(navigator.clipboard?.writeText(u)??Promise.reject()).then(()=>toast('Link to this kantei copied.'),()=>toast('Copy this address: '+u))};
+  $('#kblank').onclick=printBlank;$('#srsanki').onclick=srsAnki;
   $('#kprint').onclick=()=>{try{window.print()}catch{toast('Printing is not available here; use your browser\'s Print.')}};
   $('#fall').onclick=()=>{const all=GROUPS.every(g=>openG.has(g.g));openG=new Set(all?[]:GROUPS.map(g=>g.g));store.set('shinogi.openg',[...openG]);renderPicker()};
   $('#picker').addEventListener('toggle',e=>{if($('#fq').value.trim())return;const d=e.target.closest&&e.target.closest('details[data-g]');if(!d)return;d.open?openG.add(d.dataset.g):openG.delete(d.dataset.g);store.set('shinogi.openg',[...openG])},true);
@@ -1821,6 +1893,10 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
   $('#next').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b){sel.add(b.dataset.add);update()}});
   $('#cands').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;open=open===b.dataset.id?null:b.dataset.id;update()});
   document.addEventListener('click',e=>{
+    const stb=e.target.closest('[data-star]');if(stb){const id=stb.dataset.star,m=mine[id]=mine[id]||{};m.s=!m.s;saveMine(id);stb.setAttribute('aria-pressed',!!m.s);stb.textContent=m.s?'★ Starred':'☆ Star';if(curView==='smiths')renderSmiths();return}
+    if(e.target.closest('#weakdrill')){$('#srsdeck [data-deck="weak"]').click();$('#srsq').scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});return}
+    const cad=e.target.closest('[data-cmpadd]');if(cad){const ids=cad.dataset.cmpadd.split('/'),hs=findSmiths($('#cmpadd')?.value||'').filter(x=>!ids.includes(x.id));if(hs.length===1){const L=ids.map(i=>BY[i]);showCompare(L[0],L[1],false,[...L.slice(2),hs[0]])}else toast(hs.length?'Several smiths match; type more of the name.':'No smith matches that name.');return}
+    const crm=e.target.closest('[data-cmprm]');if(crm){e.preventDefault();const ids=($('#cmpw')?.dataset.k||'').split('/').filter(i=>i!==crm.dataset.cmprm).map(i=>BY[i]).filter(Boolean);if(ids.length>=2)showCompare(ids[0],ids[1],false,ids.slice(2));return}
     const ft=e.target.closest('[data-feat]');if(ft&&!ft.closest('#qjr')){e.preventDefault();showFeature(ft.dataset.feat);return}
     const pf=e.target.closest('[data-pickf]');if(pf){const c=pf.dataset.pickf;sel.has(c)?sel.delete(c):sel.add(c);update();pf.textContent=sel.has(c)?'Remove from my picks':'Add to my kantei picks';toast(sel.has(c)?`Added ${FEAT[c].n} to your picks.`:`Removed ${FEAT[c].n} from your picks.`);return}
     const qf=e.target.closest('[data-quizf]');if(qf){const c=qf.dataset.quizf;closeDlg();location.hash='#kata';setTimeout(()=>{newFQ(c);$('#featq').scrollIntoView({block:'start'})},80);return}
@@ -1843,6 +1919,8 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
   $('#dback').onclick=()=>history.back();
   $('#dlink').onclick=()=>{const u=location.href;(navigator.clipboard?.writeText(u)??Promise.reject()).then(()=>toast('Link copied.'),()=>toast('Copy this address: '+u))};
   /* closing by ✕, Esc or the backdrop steps back past the pop-up addresses; if a link inside the pop-up already moved to a page, leave history alone */
+  let mineT=0;document.addEventListener('input',e=>{if(e.target.id!=='mynote')return;const id=e.target.dataset.id,m=mine[id]=mine[id]||{};m.n=e.target.value.trim()?e.target.value:'';clearTimeout(mineT);mineT=setTimeout(()=>{saveMine(id);if(curView==='smiths')renderSmiths()},400)});
+  document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='cmpadd'){e.preventDefault();$('#dlg [data-cmpadd]')?.click()}});
   $('#dlg').addEventListener('cancel',e=>{e.preventDefault();closeDlg()});
   $('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))closeDlg();const c=e.target.closest('[data-cite]');if(c){const li=$('#cite-'+c.dataset.cite);if(li){li.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});li.classList.remove('hl');void li.offsetWidth;li.classList.add('hl')}}});
   document.addEventListener('click',e=>{const l=e.target.closest('[data-lin]');if(!l)return;if($('#dlg').open)$('#dlg').close();lfocus=l.dataset.lin;lmode='tree';[...$('#lmode').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.m==='tree'));if(location.hash==='#lineage')renderLineage();else location.hash='lineage'});
@@ -1931,6 +2009,11 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
   $('#bkexp').onclick=bkExport;dlApi();$('#bkimp').onclick=()=>$('#bkfile').click();$('#bkfile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)bkImport(f)};
 }
 const VIEWS=['kantei','practice','smiths','lineage','market','library','fittings','reference'];
+/* a blank worksheet to fill in by hand: every feature group with tick boxes, measurements and votes */
+function printBlank(){const fs=Object.values(FEAT).filter(f=>!f.c.startsWith('mei_')),G=[...new Set(fs.map(f=>f.g))];
+  $('#pblank').innerHTML=`<header><b>Kantei worksheet</b><span>鑑定 · SHINOGI</span></header><div class="pbf"><span>Date</span><span>Blade / lot</span><span>Session</span></div><div class="pbf"><span>Nagasa ______ cm</span><span>Sori ______ cm</span><span>Moto-haba ______</span><span>Saki-haba ______</span><span>Kasane ______</span></div><div class="pwg">${G.map(g=>`<section><h3>${esc(g)}</h3><ul>${fs.filter(f=>f.g===g).map(f=>`<li>☐ ${esc(f.n)}</li>`).join('')}</ul></section>`).join('')}</div><div class="pbn">Notes</div><div class="pbf"><span>First vote</span><span>Second vote</span><span>Answer</span></div>`;
+  document.body.classList.add('blankprint');const done=()=>{document.body.classList.remove('blankprint');removeEventListener('afterprint',done)};addEventListener('afterprint',done);
+  try{window.print()}catch{done();toast('Printing is not available here; use your browser\'s Print.')}}
 /* a shared kantei travels in the address: #kantei?f=code.code…&m=nagasa,sori,moto,saki,kasane */
 function kLink(){const m=M.map(k=>blank(meas[k])?'':meas[k]).join(',');return location.href.split('#')[0]+'#kantei?f='+[...sel].join('.')+(m.replace(/,/g,'')?'&m='+m:'')}
 function kOpen(qs){
@@ -1940,8 +2023,8 @@ function kOpen(qs){
 }
 function route(){
   if(location.hash.startsWith('#kantei?')){kOpen(location.hash.slice(8));showView('kantei');return}
-  const h=decodeURIComponent(location.hash.slice(1)),dm=h.match(/^(smith|school)\/(.+)$/),pm=h.match(/^province\/(.+)$/),ftm=h.match(/^fitting\/(.+)$/),swm=h.match(/^sword\/(.+)$/),fm=h.match(/^feature\/(.+)$/),cm=h.match(/^compare\/([^/]+)\/([^/]+)$/);
-  if(cm&&BY[cm[1]]&&BY[cm[2]]){if(!$('#v-'+curView).classList.contains('on'))showView(curView);showCompare(BY[cm[1]],BY[cm[2]],true);return}
+  const h=decodeURIComponent(location.hash.slice(1)),dm=h.match(/^(smith|school)\/(.+)$/),pm=h.match(/^province\/(.+)$/),ftm=h.match(/^fitting\/(.+)$/),swm=h.match(/^sword\/(.+)$/),fm=h.match(/^feature\/(.+)$/),cm=h.match(/^compare\/(.+)$/),cL=cm?cm[1].split('/').map(i=>BY[i]).filter(Boolean):[];
+  if(cL.length>=2){if(!$('#v-'+curView).classList.contains('on'))showView(curView);showCompare(cL[0],cL[1],true,cL.slice(2));return}
   if(swm){if(!$('#v-'+curView).classList.contains('on'))showView(curView);storyData().then(D=>{if(D&&D.named&&!NAMED)NAMED=D.named;if(!showSword(swm[1],true)){history.replaceState(null,'','#'+curView);toast('That named sword is not in the atlas.')}});return}
   if(ftm){if(!$('#v-'+curView).classList.contains('on'))showView(curView);fitData().then(()=>{if(!showFitting(ftm[1],true)){history.replaceState(null,'','#'+curView);toast('That fittings school is not in the atlas.')}});return}
   if(pm){if(!$('#v-'+curView).classList.contains('on'))showView(curView);if(showProvince(pm[1],true))return;history.replaceState(null,'','#'+curView);toast('That province is not in the atlas.');return}
@@ -1957,7 +2040,7 @@ function showView(v){
   document.querySelector('nav a[aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});placeNav();
   requestAnimationFrame(()=>{
     if(v==='kantei')R.redraw(blade);
-    if(v==='practice'){if(!pq)newQ();else R.redraw(pblade);renderPst();if(!mq)newMei();if(!phq)newPhoto();if(!srsCur)worksData().then(srsNext);if(!fqz)newFQ(null);if(!$('#pairs').innerHTML)$('#pairs').innerHTML=PAIRS.filter(([a,b])=>BY[a]&&BY[b]).map(([a,b,t])=>`<button class="pairb" data-cmpab="${a}/${b}"><b>${esc(BY[a].name)} · ${esc(BY[b].name)}</b><span class="note">${esc(t)}</span></button>`).join('');const st=pst.mei;if(st)$('#mstat').textContent=`${st.ok} of ${st.n} read`}
+    if(v==='practice'){if(!pq)newQ();else R.redraw(pblade);renderPst();renderWeak();if(!mq)newMei();if(!phq)newPhoto();if(!srsCur)worksData().then(srsNext);if(!fqz)newFQ(null);if(!$('#pairs').innerHTML)$('#pairs').innerHTML=PAIRS.filter(([a,b])=>BY[a]&&BY[b]).map(([a,b,t])=>`<button class="pairb" data-cmpab="${a}/${b}"><b>${esc(BY[a].name)} · ${esc(BY[b].name)}</b><span class="note">${esc(t)}</span></button>`).join('');const st=pst.mei;if(st)$('#mstat').textContent=`${st.ok} of ${st.n} read`}
     if(v==='fittings'&&!$('#fera').innerHTML)renderFittings();if(v==='lineage')renderLineage();if(v==='library')renderLib();if(v==='market')renderMarket();if(v==='smiths')renderSmiths();
   });
 }

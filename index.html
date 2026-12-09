@@ -24,13 +24,13 @@
    TYPE Shippori Mincho B1 display + Zen Kaku Gothic New text
    LAYOUT blade full width under a slim bar; measurements and features left, kantei sheet right; phone stacks blade, verdict, inputs
    DETAIL a shu seal stamps the leading smith like an origami certificate; section kanji in shu; fine steel grain on the lacquer */
-:root{color-scheme:dark;--bg:#0a0908;--bg2:#121010;--panel:#171413;--line:#2b2624;--line2:#3a3330;--ink:#eee8e1;--mute:#a39990;--dim:#908680;--shu:#d23a2c;--shu2:#8f2219;--steel:#c9d0d6}
+:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");color-scheme:dark;--bg:#0a0908;--bg2:#121010;--panel:#171413;--line:#2b2624;--line2:#3a3330;--ink:#eee8e1;--mute:#a39990;--dim:#908680;--shu:#d23a2c;--shu2:#8f2219;--steel:#c9d0d6}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 /* no visible scrollbars anywhere; areas still scroll by wheel, trackpad, touch, keys and (lineage) drag */
 *{scrollbar-width:none}*::-webkit-scrollbar{display:none;width:0;height:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font:16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+body{font:16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;background-image:var(--grain);background-attachment:fixed}
 h1,h2,h3{font-family:"Shippori Mincho B1",Georgia,serif;font-weight:700;letter-spacing:-.015em;line-height:1.08;margin:0}
 a{color:var(--ink);text-decoration-color:var(--shu);text-underline-offset:3px}
 button,select,input,textarea{font:inherit;color:inherit}
@@ -48,6 +48,7 @@ nav a{transition:color .2s}nav a:hover{color:var(--ink)}nav a[aria-current=page]
 .view{display:none}.view.on{display:block;animation:vin .38s ease-out}@keyframes vin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.view.on{animation:none}}@media print{.view.on{animation:none}}
 .bladebox{position:relative;height:clamp(230px,27vw,330px);background:radial-gradient(46% 62% at 56% -6%,rgba(255,196,150,.13),transparent 72%),radial-gradient(90% 120% at 55% 10%,#221d1b 0%,#0d0b0a 55%,#070606 100%);border-bottom:1px solid var(--line);overflow:hidden;box-shadow:inset 0 -40px 60px -30px #000}
 .bladebox svg{position:absolute;inset:0;width:100%;height:100%}
+.plight{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(260px 170px at var(--mx,50%) var(--my,50%),rgba(255,238,220,.2),rgba(255,238,220,.07) 42%,transparent 72%)}.bladebox:hover .plight{opacity:1}@media(hover:none),(prefers-reduced-motion:reduce){.plight{display:none}}@media print{.plight{display:none}}
 .bladebox::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:22%;background:linear-gradient(100deg,transparent,rgba(255,250,240,.07) 45%,rgba(255,250,240,.12) 50%,rgba(255,250,240,.07) 55%,transparent);transform:translateX(-120%) skewX(-18deg);animation:sweep 9s 2s ease-in-out infinite;pointer-events:none}
 @keyframes sweep{0%{transform:translateX(-120%) skewX(-18deg)}22%,100%{transform:translateX(560%) skewX(-18deg)}}
 @media(prefers-reduced-motion:reduce){.bladebox::after{display:none}}
@@ -77,7 +78,7 @@ nav a{transition:color .2s}nav a:hover{color:var(--ink)}nav a[aria-current=page]
 .meas input{min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line2);background:var(--bg2);font-size:16px;width:100%}
 .dernote{padding:0 16px 14px;font-size:13.5px;color:var(--mute)}
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
-@media(min-width:900px){.ktools{position:sticky;top:61px;z-index:6;background:var(--bg);padding:8px 0;margin-top:-8px}}
+@media(min-width:900px){.ktools{position:sticky;top:61px;z-index:6;background:var(--bg) var(--grain);background-attachment:fixed;padding:8px 0;margin-top:-8px}}
 kbd{font:13px/1.4 "Zen Kaku Gothic New",system-ui,sans-serif;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--ink)}
 .more{grid-column:1/-1;display:flex;gap:12px;align-items:center;justify-content:center;padding:8px 0}
 .picks{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-4px 0 14px;font-size:13px;color:var(--mute)}
@@ -235,7 +236,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tier.rare,.tier.archival{background:#2a1715;color:#ffb3aa}
 .smgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
 .smc{padding:14px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line);text-align:left;color:inherit;display:flex;flex-direction:column;gap:4px;min-height:44px}
-.smc{transition:transform .2s,border-color .2s;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}.smc:hover{border-color:#6d3a33;transform:translateY(-2px)}@media(prefers-reduced-motion:reduce){.smc{transition:none}.smc:hover{transform:none}}
+.smc .jp{font-family:"Shippori Mincho B1",serif;font-size:21px;line-height:1.15;letter-spacing:.04em}.smc{transition:transform .2s,border-color .2s;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}.smc:hover{border-color:#6d3a33;transform:translateY(-2px)}@media(prefers-reduced-motion:reduce){.smc{transition:none}.smc:hover{transform:none}}
 .jp{color:var(--shu);font-family:"Shippori Mincho B1",serif}
 .note{font-size:13px;color:var(--dim)}
 .seg2{display:flex;gap:4px;flex-wrap:wrap}
@@ -265,7 +266,7 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
 .big{font-family:"Shippori Mincho B1",serif;font-size:clamp(28px,4vw,40px)}
 .prac{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 .loading{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:50}
-.loading div{width:min(320px,80vw)}
+.loading div{width:min(320px,80vw)}.loading .ls{display:grid;place-items:center;width:58px;height:58px;margin-bottom:14px;background:var(--shu);color:#fbefe6;border-radius:6px;transform:rotate(-4deg);box-shadow:inset 0 0 0 3px var(--shu),inset 0 0 0 4.5px #fbefe6;font:800 30px/1 "Shippori Mincho B1",serif}
 .loading i{display:block;height:3px;background:var(--line);margin-top:10px;border-radius:2px;overflow:hidden}
 .loading i b{display:block;height:100%;width:0;background:var(--shu);transition:width .2s}
 .lwrap{overflow:auto;border-radius:14px;background:radial-gradient(120% 90% at 50% 0%,#1c1816,#0c0a09);border:1px solid var(--line);max-height:78vh;overscroll-behavior:contain}
@@ -327,7 +328,7 @@ summary.addbar{display:flex!important;align-items:center;gap:10px;cursor:pointer
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<div class="loading" id="loading"><div><b style="font-family:'Shippori Mincho B1',serif;font-size:22px">Shinogi</b><div class="note" id="ldtxt">Loading smiths and schools…</div><i><b id="ldbar"></b></i></div></div>
+<div class="loading" id="loading"><div><span class="ls" aria-hidden="true">鎬</span><b style="font-family:'Shippori Mincho B1',serif;font-size:22px">Shinogi</b><div class="note" id="ldtxt">Loading smiths and schools…</div><i><b id="ldbar"></b></i></div></div>
 <header class="top">
   <div class="brand"><b>Shinogi</b><span>鎬 日本刀</span></div>
   <button class="qjb" id="qjb" type="button" aria-label="Search everything (Ctrl K)">⌕ Search <kbd>Ctrl K</kbd></button>
@@ -338,7 +339,7 @@ summary.addbar{display:flex!important;align-items:center;gap:10px;cursor:pointer
 
 <main>
 <section id="v-kantei" class="view">
-  <div class="bladebox"><svg id="blade" role="img" aria-label="Animated drawing of a blade showing the chosen shape, hamon, bōshi, hada and nakago"></svg><div class="scale" id="scale"></div><div class="reading" id="reading"></div></div>
+  <div class="bladebox" id="kbox"><i class="plight" aria-hidden="true"></i><svg id="blade" role="img" aria-label="Animated drawing of a blade showing the chosen shape, hamon, bōshi, hada and nakago"></svg><div class="scale" id="scale"></div><div class="reading" id="reading"></div></div>
   <div class="band"><div class="wrap kgrid">
     <div>
       <div class="tools ktools">
@@ -720,8 +721,13 @@ function update(){
   $('#dens').innerHTML=DENS.map(d=>`<div class="den${r.length&&d===top?' lead':''}"><i style="--h:${Math.round(ds[d]/dmx*100)}%"></i>${d}</div>`).join('');
   const dis=discriminators(r);$('#nextsec').style.display=dis.length?'':'none';
   $('#next').innerHTML=dis.map(x=>`<li><button data-add="${x.c}">+ ${FEAT[x.c].n}</button><span class="note">favours ${esc(x.fav.slice(0,3).join(', '))}; against ${esc(x.neg.slice(0,3).join(', '))}</span></li>`).join('');
+  const oldPos={},oldPct={};document.querySelectorAll('#cands>li>button').forEach(b=>{oldPos[b.dataset.id]=b.getBoundingClientRect().top;oldPct[b.dataset.id]=parseInt(b.querySelector('.pct')?.textContent)||0});
   $('#cands').innerHTML=r.length?r.slice(0,12).map((x,i)=>`<li class="cand"><button data-id="${x.s.id}" aria-expanded="${open===x.s.id}"><span class="rk" ${tie(r,i)?'title="Tied with neighbouring candidates"':''}>${rkl(r,i)}</span><span class="cn"><b>${esc(x.s.name)}</b> <span>${esc(x.s.jp)}</span><small>${esc(x.s.school)} · ${esc(x.s.yrs)} · ${x.hit.length} of ${x.hit.length+x.miss.length+x.anti.length} picks fit${x.anti.length?`, ${x.anti.length} against`:''}</small></span><span class="pct" title="Fit: how strongly this smith's known work shows your picks and measurements, where 100% means every one is a hallmark">${Math.round(x.sc*100)}%<div class="bar"><i style="width:${Math.round(x.sc*100)}%"></i></div></span></button>${open===x.s.id?`<div class="detail">${smithDetail(x)}${(o=>o?`<button class="btn sm" data-cmpab="${x.s.id}/${o.s.id}">Compare with ${esc(o.s.name)}</button>`:'')(r[i===0?1:0])}</div>`:''}</li>`).join(''):`<li class="empty">Nothing chosen yet. Pick what you see on the left, or start from an example:<div class="tags" style="margin-top:10px">${PRESETS.slice(0,4).map((p,i)=>`<button class="btn sm" data-preset="${i}">${esc(p[0])}</button>`).join('')}</div></li>`;
   R.set(target(r[0]?.s),blade);
+  if(!RM&&Object.keys(oldPos).length)document.querySelectorAll('#cands>li>button').forEach(b=>{const id=b.dataset.id,li=b.parentNode;
+    if(oldPos[id]!=null){const dy=oldPos[id]-b.getBoundingClientRect().top;if(Math.abs(dy)>2){li.style.transition='none';li.style.transform=`translateY(${dy}px)`;requestAnimationFrame(()=>{li.style.transition='transform .45s cubic-bezier(.3,.7,.2,1)';li.style.transform=''})}}
+    else{li.style.opacity=0;requestAnimationFrame(()=>{li.style.transition='opacity .4s';li.style.opacity=1})}
+    const pe=b.querySelector('.pct'),to=parseInt(pe?.textContent),fr=oldPct[id];if(pe&&fr!=null&&fr!==to&&pe.firstChild?.nodeType===3){const t0=performance.now(),tn=pe.firstChild;const st=now=>{const k=Math.min(1,(now-t0)/450);tn.textContent=Math.round(fr+(to-fr)*(1-(1-k)**3))+'%';if(k<1)requestAnimationFrame(st)};tn.textContent=fr+'%';requestAnimationFrame(st)}});
   $('#ksheet').classList.toggle('blank',!r.length);
   $('#kbar').innerHTML=r.length?`<span class="mseal" aria-hidden="true">${esc((r[0].s.jp||'').replace(/\(.*?\)|\s/g,'').slice(0,2))}</span><span class="note">Leading</span> <b>${esc(r[0].s.name)}</b><span class="pc">${Math.round(r[0].sc*100)}% ↓</span>`:'<span class="note">Pick features to see a ranking</span>';
   refocus(fk);
@@ -886,6 +892,7 @@ function draw(svg,P,phase){
   return {g,hp,bpt,nk};
 }
 function decor(svg,P,D){
+  {const hg=svg.querySelector('[data-k="hglow"]'),hl=svg.querySelector('[data-k="hline"]');if(hg&&hl)hg.setAttribute('d',hl.getAttribute('d')||'')}
   const {g,hp,bpt,nk}=D;const {x0,xN,xY,yb,wid,Y}=g;
   const nIn=(x,k)=>{const [a,b]=nk(x);return [a[0],a[1]+(b[1]-a[1])*k]};const has=c=>P.has.includes(c);
   const j=['j_masame','j_itamasa','j_ayasugi','j_mokume','j_muji','j_konuka','j_nashiji','j_oitame','j_matsukawa','j_koitame','j_zanguri','j_chirimen','j_itame'].find(has)||'j_itame';
@@ -952,6 +959,7 @@ function skeleton(svg){
     <path data-k="yak" fill="url(#${id}yb)" filter="url(#sf)"/>
     <path data-k="kiss" fill="url(#${id}yb)" filter="url(#sf)"/>
     <g data-k="deco2" class="fade"></g>
+    <g class="fade"><path data-k="hglow" stroke="#eef4ff" stroke-width="12" fill="none" opacity=".3" filter="url(#hz)"/></g>
     <path data-k="hline" stroke="#fff" stroke-width="1.2" fill="none" opacity=".8" filter="url(#sf)"/>
     <path data-k="shin" stroke="#aab2b8" stroke-width="1" fill="none"/>
     <path data-k="yok" stroke="#dfe4e8" stroke-width="1"/>
@@ -1463,6 +1471,7 @@ function bind(){
   /* shortcuts: / search · 1–7 sections · N next practice blade · ? this list; never while typing or with a modifier */
   const SEARCH={kantei:'#fq',practice:'#pguess',smiths:'#sq',lineage:'#lsearch',market:'#mq',library:'#lq',reference:'#gq'};
   $('#qjb').onclick=quickJump;
+  {const kb=$('#kbox');kb.addEventListener('pointermove',e=>{const r=kb.getBoundingClientRect();kb.style.setProperty('--mx',(e.clientX-r.left)+'px');kb.style.setProperty('--my',(e.clientY-r.top)+'px')})}
   document.addEventListener('click',e=>{const a=e.target.closest('[data-qs],[data-qc],[data-qf]');if(!a||!a.closest('#qjr'))return;
     if(a.dataset.qs)showSmith(BY[a.dataset.qs]);else if(a.dataset.qc)showSchool(SCH[a.dataset.qc]);
     else{closeDlg();location.hash='#kantei';setTimeout(()=>{$('#fq').value=a.dataset.qf;$('#fq').dispatchEvent(new Event('input'));$('#fq').focus()},50)}});

@@ -420,7 +420,8 @@ button.tlrow:hover,button.tlrow[aria-pressed=true]{background:#221c1b}button.tlr
 @media(max-width:600px){#sq{flex:1 1 100%}#sden,#sper,#ssort{flex:1 1 40%}.qjb kbd{display:none}.brand{width:auto!important;flex:1}}.dhl{min-width:0}.dh h2{overflow-wrap:anywhere}.dha{display:flex;gap:6px;flex:none}.dha .btn{white-space:nowrap;min-height:38px;padding:6px 14px;font-size:14px;line-height:1.2}@media(max-width:600px){.dh{flex-wrap:wrap}.dha{order:-1;width:100%;justify-content:flex-end}.dha .btn{padding:6px 12px}.dh[data-gk]::before{top:auto;bottom:-.18em}}
 .whyh{font-size:15px;font-family:inherit;font-weight:600;margin:14px 0 6px;color:var(--ink)}
 body:has(dialog[open]) .kbar{display:none}
-@media(max-width:600px){.dh{padding:12px 14px}.dh h2{font-size:23px}#dsub{font-size:12px}#dlg{max-height:94vh}}
+@media(max-width:600px){.dh{padding:12px 14px}.dh h2{font-size:23px}#dsub{font-size:12px}#dlg{max-height:94vh;max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+@media(max-width:640px){#dlg{max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));margin:auto}}}
 .llist{display:none}
 @media(max-width:600px){#v-lineage.istree:not(.lchart) figure{display:none}#v-lineage.istree .llist{display:block}}
 .llist h3{font-size:15px;font-family:inherit;font-weight:600;margin:14px 0 6px}.llist ul{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}

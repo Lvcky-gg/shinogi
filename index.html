@@ -1441,7 +1441,12 @@ function answerFQ(id){
   storyData().then(D=>{const[t,u]=D.src[fqz.e.l.s];$('#fqres').innerHTML=`${ok?'Right.':'Not quite.'} Sesko names <a href="#" data-sid="${fqz.s.id}">${esc(fqz.s.name)}</a> for ${esc(fqz.e.l.l)}. Source: ${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`:esc(t)}. The other three are not on that list and have no profile weight for it.`});
   $('#fqstat').textContent=`${st.ok} of ${st.n} right`+(fqz.only?` · only ${FEAT[fqz.only].n}`:'');$('#fqnext').focus();
 }
-function loadProfile(f){sel=new Set(Object.entries(f).filter(([c])=>FEAT[c]&&!c.startsWith('t_')).sort((a,b)=>b[1]-a[1]).slice(0,9).map(x=>x[0]));M.forEach(k=>meas[k]='');syncMeas();if($('#dlg').open)$('#dlg').close();if(location.hash!=='#kantei')location.hash='kantei';update()}
+/* the sugata chip a blade of this period would show; Kamakura shapes vary too much for one chip */
+function periodChip(per,y){const p=(per||[])[0];if(!p)return null;
+  if(p==='SH')return y<1640?'s_keicho':y<1685?'s_kanbun':'s_genroku';
+  return {H:'s_heian',KE:'s_heian',NB:'s_nanboku',MO:'s_oei',ML:'s_uchigatana',SS:'s_shinshinto',GD:'s_gendai'}[p]||null}
+function loadProfile(f,per,y){const pc=periodChip(per,y),own=Object.entries(f).filter(([c])=>FEAT[c]&&!c.startsWith('t_')).sort((a,b)=>b[1]-a[1]),hasP=own.slice(0,9).some(([c])=>FEAT[c].g==='Sugata & period');
+  sel=new Set(own.slice(0,pc&&!hasP&&FEAT[pc]?8:9).map(x=>x[0]));if(pc&&!hasP&&FEAT[pc])sel.add(pc);M.forEach(k=>meas[k]='');syncMeas();if($('#dlg').open)$('#dlg').close();if(location.hash!=='#kantei')location.hash='kantei';update()}
 
 /* ---------- lineage ---------- */
 const KL={f:'Family line',s:'Teacher → student',t:'Traditional, debated',i:'Stylistic influence'};
@@ -1829,8 +1834,8 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
     const pv=e.target.closest('[data-provlist]');if(pv){closeDlg();smode='smiths';[...$('#smode').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.m==='smiths'));$('#sq').value=pv.dataset.provlist;$('#sden').value='';$('#sper').value='';smShow=60;location.hash='smiths';return}
     const cab=e.target.closest('[data-cmpab]');if(cab){const[x,y]=cab.dataset.cmpab.split('/');showCompare(BY[x],BY[y]);return}
     const cp=e.target.closest('[data-cmp]');if(cp){const t=$('#cmpq')?.value||'',h=findSmiths(t).filter(x=>x.id!==cp.dataset.cmp);if(h.length===1)showCompare(BY[cp.dataset.cmp],h[0]);else toast(h.length?`${h.length} smiths match; type more of the name.`:'Type a smith to compare with.');return}
-    const ld=e.target.closest('[data-load]');if(ld){loadProfile(BY[ld.dataset.load].f);return}
-    const ls=e.target.closest('[data-loadschool]');if(ls){loadProfile(SCH[ls.dataset.loadschool].fm);return}
+    const ld=e.target.closest('[data-load]');if(ld){const s=BY[ld.dataset.load];loadProfile(s.f,s.per,yr(s));return}
+    const ls=e.target.closest('[data-loadschool]');if(ls){const sc=SCH[ls.dataset.loadschool];loadProfile(sc.fm,sc.pers,yr(sc));return}
     const bk=e.target.closest('[data-book]');if(bk){$('#lq').value=BOOKS.find(b=>b.id===bk.dataset.book)?.t||'';if($('#dlg').open)$('#dlg').close()}
   });
   $('#dclose').onclick=closeDlg;

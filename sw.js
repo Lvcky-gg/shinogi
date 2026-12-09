@@ -1,13 +1,23 @@
 /* Offline copy for the GitHub Pages site. Pages and data: network first, so updates show at once,
-   falling back to the cached copy offline. Fonts and icons: cache first. Bump VERSION to drop old caches. */
-const VERSION = 'shinogi-v15';
+   falling back to the cached copy offline. Fonts and icons: cache first. Bump VERSION to drop old caches.
+   Museum photos: network first, with a copy kept for offline use in a separate cache that survives
+   version bumps, capped at IMG_MAX. Most museum hosts send no CORS headers, so those copies are opaque. */
+const VERSION = 'shinogi-v16', IMG = 'shinogi-img', IMG_MAX = 160;
+const PHOTO_HOST = /(^|\.)(wikimedia\.org|metmuseum\.org|colbase\.nich\.go\.jp|fujibi\.or\.jp)$/;
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   ...['features', 'schools', 'smiths', 'books', 'ref', 'lineage', 'aliases', 'stories', 'fittings', 'images'].map(f => `data/${f}.json`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
-self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== IMG).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
   const u = new URL(r.url), font = /fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
+  if (PHOTO_HOST.test(u.hostname) && r.destination === 'image') {
+    e.respondWith(fetch(r).then(res => {
+      if (res.ok || res.type === 'opaque') { const c = res.clone(); e.waitUntil(caches.open(IMG).then(k => k.put(r, c).then(() => k.keys()).then(ks => Promise.all(ks.slice(0, Math.max(0, ks.length - IMG_MAX)).map(q => k.delete(q)))))) }
+      return res;
+    }).catch(() => caches.match(r, { cacheName: IMG }).then(hit => hit || Response.error())));
+    return;
+  }
   if (u.origin !== location.origin && !font) return;
   if (font || u.pathname.includes('/icons/')) {
     e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(res => { const c = res.clone(); caches.open(VERSION).then(k => k.put(r, c)); return res })));

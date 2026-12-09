@@ -338,6 +338,9 @@ dialog[open]::backdrop{backdrop-filter:blur(7px) saturate(.7);animation:bdin .45
 .dl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:6px 16px;margin:10px 0;font-size:15px}
 .dl dt{color:var(--mute)}.dl dd{margin:0}
 .pts{margin:6px 0 12px;padding-left:18px}
+.story{margin:14px 0 6px;padding:14px 0 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.story h3{font-size:19px;margin:0 0 8px}.story h3 span{color:var(--parch);font-family:"Shippori Mincho B1",serif;margin-right:6px}.story h4{font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--mute);margin:14px 0 6px;font-weight:600}.story p{line-height:1.65;margin:0 0 10px}
+.cite{line-height:0;margin-left:1px}.cite button{all:unset;cursor:pointer;font-size:11px;color:var(--parch);padding:0 2px;border-radius:3px}.cite button:hover,.cite button:focus-visible{color:var(--ink);background:rgba(255,255,255,.08);outline:1px solid var(--line2)}
+.srcs{margin:0;padding-left:22px;font-size:13px;color:var(--mute);line-height:1.5}.srcs li{margin:3px 0;overflow-wrap:anywhere;border-radius:4px}.srcs li.hl{animation:citehl 1.6s ease}@keyframes citehl{0%,40%{background:rgba(205,185,164,.16)}100%{background:transparent}}
 .refgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .card{padding:16px;border-radius:12px;background:linear-gradient(180deg,#1b1816,#151211 120px);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.045)}
 .card h2{font-size:26px;margin-bottom:8px}
@@ -1199,11 +1202,22 @@ function quickJump(){
 }
 function openDlg(jp,t,sub,html){
   $('#dback').hidden=dlgDepth()<2;$('#dlink').hidden=!/^#(smith|school|compare)\//.test(location.hash);$('#djp').textContent=(jp||'').replace(/\(.*?\)|（.*?）|\s/g,'').slice(0,8);{const gk=$('#djp').textContent.slice(0,3),dh=$('.dh');if(gk)dh.dataset.gk=gk;else delete dh.dataset.gk}$('#dtitle').textContent=t;$('#dsub').textContent=sub;$('#dbody').innerHTML=html;if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0;$('#dtitle').focus({preventScroll:true})}
+/* sourced stories: data/stories.json, loaded on first pop-up; every sentence carries [[source]] refs */
+let STORY=null;
+function storyData(){return STORY||(STORY=fetch('data/stories.json').then(r=>r.ok?r.json():null).catch(()=>null))}
+function storyHTML(D,kind,id){
+  const e=D&&D[kind]&&D[kind][id];if(!e)return '';
+  const order=[],num=k=>{let i=order.indexOf(k);if(i<0){order.push(k);i=order.length-1}return i+1};
+  const cite=t=>esc(t).replace(/\s*\[\[([^\]]+)\]\]/g,(m,ks)=>'<sup class="cite">'+ks.split(',').map(k=>{const n=num(k.trim());return `<button type="button" data-cite="${n}" title="${esc(D.src[k.trim()][0])}">${n}</button>`}).join('')+'</sup>');
+  const p=(e.p||[]).map(t=>`<p>${cite(t)}</p>`).join(''),k=(e.k||[]).length?`<h4>Kantei notes from the sources</h4><ul class="pts">${e.k.map(t=>`<li>${cite(t)}</li>`).join('')}</ul>`:'';
+  return `<section class="story"><h3><span lang="ja">由来</span> The story</h3>${p}${k}<h4>Sources</h4><ol class="srcs">${order.map((k,i)=>{const[t,u]=D.src[k];return `<li id="cite-${i+1}">${esc(t)}${u?` · <a href="${esc(u)}" target="_blank" rel="noopener">link ↗</a>`:''}</li>`}).join('')}</ol></section>`;
+}
+function fillStory(kind,id){storyData().then(D=>{const el=$('#dstory');if(el&&el.dataset.k===kind+'/'+id){el.innerHTML=storyHTML(D,kind,id)}})}
 function showSmith(s,nav){
   if(!s)return;dlgNav('smith',s.id,nav);
   const x=last.find(y=>y.s.id===s.id)||{s,hit:null,miss:[],anti:[],m:[]};
-  openDlg(s.jp,s.name,`${s.school} · ${s.prov} · ${s.yrs}`,`<figure class="oshi"><svg id="dblade" role="img" aria-label="Oshigata-style drawing of a typical blade by ${esc(s.name)}"></svg><figcaption><span>押形</span> Oshigata · a typical blade drawn from ${esc(s.name)}’s kantei points</figcaption></figure>`+smithDetail(x)+`<div class="tools" style="margin-top:14px"><button class="btn pri" data-load="${s.id}">Load this profile into kantei</button><input class="inp" id="cmpq" list="smithlist" placeholder="Compare with…" aria-label="Compare with another smith" style="flex:1 1 180px"><button class="btn" data-cmp="${s.id}">Compare</button></div>`);
-  requestAnimationFrame(()=>{const sv=$('#dblade');if(!sv)return;const f=new Set(Object.entries(s.f).filter(([,w])=>w>=2).map(([c])=>c));R.cur.delete(sv);R.set(target(null,f),sv)});
+  openDlg(s.jp,s.name,`${s.school} · ${s.prov} · ${s.yrs}`,`<figure class="oshi"><svg id="dblade" role="img" aria-label="Oshigata-style drawing of a typical blade by ${esc(s.name)}"></svg><figcaption><span>押形</span> Oshigata · a typical blade drawn from ${esc(s.name)}’s kantei points</figcaption></figure>`+smithDetail(x).replace('</p>',`</p><div id="dstory" data-k="smith/${s.id}"></div>`)+`<div class="tools" style="margin-top:14px"><button class="btn pri" data-load="${s.id}">Load this profile into kantei</button><input class="inp" id="cmpq" list="smithlist" placeholder="Compare with…" aria-label="Compare with another smith" style="flex:1 1 180px"><button class="btn" data-cmp="${s.id}">Compare</button></div>`);
+  fillStory('smith',s.id);requestAnimationFrame(()=>{const sv=$('#dblade');if(!sv)return;const f=new Set(Object.entries(s.f).filter(([,w])=>w>=2).map(([c])=>c));R.cur.delete(sv);R.set(target(null,f),sv)});
 }
 /* two smiths side by side: every feature either is known for, with the ones that tell them apart first */
 function showCompare(a,b,nav){
@@ -1226,14 +1240,14 @@ function showSchool(sc,nav){
   if(!sc)return;dlgNav('school',sc.id,nav);
   const mem=S.filter(s=>s.sid===sc.id);
   const prof=Object.entries(sc.fm).sort((a,b)=>b[1]-a[1]).map(([c])=>c).filter(c=>FEAT[c]);
-  openDlg(sc.jp,sc.n,`${DEN[sc.den]} ${sc.den} · ${sc.prov} · ${sc.yrs}`,`<p>${esc(sc.hist)}</p>
+  openDlg(sc.jp,sc.n,`${DEN[sc.den]} ${sc.den} · ${sc.prov} · ${sc.yrs}`,`<p>${esc(sc.hist)}</p><div id="dstory" data-k="school/${sc.id}"></div>
    <dl class="dl"><dt>Sugata</dt><dd>${esc(sc.sugata)}</dd><dt>Jigane</dt><dd>${esc(sc.jigane)}</dd><dt>Hamon</dt><dd>${esc(sc.hamon)}</dd><dt>Bōshi</dt><dd>${esc(sc.boshi)}</dd><dt>Nakago</dt><dd>${esc(sc.nakago)}</dd><dt>Mei</dt><dd>${esc(sc.mei)}</dd></dl>
    <h3 style="font-size:19px;margin-top:10px">Kantei points</h3><ul class="pts">${sc.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
    <h3 style="font-size:19px">Telling it apart</h3><p>${esc(sc.vs)}</p>
    <div class="note">Profile: ${prof.slice(0,14).map(c=>FEAT[c].n).join(' · ')}${sc.xs.length?' · rarely: '+sc.xs.filter(c=>FEAT[c]).map(c=>FEAT[c].n).join(', '):''}</div>
    <h3 style="font-size:19px;margin-top:14px">Smiths</h3><p class="note">${esc(sc.mem)}</p><div class="tags">${mem.map(s=>`<button class="chip" data-sid="${s.id}">${esc(s.name)}</button>`).join('')}</div>
    ${linkBlock(sc.n,sc.pers)}
-   <div class="tools" style="margin-top:14px"><button class="btn pri" data-loadschool="${sc.id}">Load school profile into kantei</button></div>`);
+   <div class="tools" style="margin-top:14px"><button class="btn pri" data-loadschool="${sc.id}">Load school profile into kantei</button></div>`);fillStory('school',sc.id);
 }
 function loadProfile(f){sel=new Set(Object.entries(f).filter(([c])=>FEAT[c]&&!c.startsWith('t_')).sort((a,b)=>b[1]-a[1]).slice(0,9).map(x=>x[0]));M.forEach(k=>meas[k]='');syncMeas();if($('#dlg').open)$('#dlg').close();if(location.hash!=='#kantei')location.hash='kantei';update()}
 
@@ -1584,7 +1598,7 @@ function bind(){
   $('#dlink').onclick=()=>{const u=location.href;(navigator.clipboard?.writeText(u)??Promise.reject()).then(()=>toast('Link copied.'),()=>toast('Copy this address: '+u))};
   /* closing by ✕, Esc or the backdrop steps back past the pop-up addresses; if a link inside the pop-up already moved to a page, leave history alone */
   $('#dlg').addEventListener('cancel',e=>{e.preventDefault();closeDlg()});
-  $('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))closeDlg()});
+  $('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))closeDlg();const c=e.target.closest('[data-cite]');if(c){const li=$('#cite-'+c.dataset.cite);if(li){li.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});li.classList.remove('hl');void li.offsetWidth;li.classList.add('hl')}}});
   document.addEventListener('click',e=>{const l=e.target.closest('[data-lin]');if(!l)return;if($('#dlg').open)$('#dlg').close();lfocus=l.dataset.lin;lmode='tree';[...$('#lmode').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.m==='tree'));if(location.hash==='#lineage')renderLineage();else location.hash='lineage'});
   $('#lsvg').addEventListener('click',e=>{const mo=e.target.closest('[data-more]');if(mo){lexp.add(mo.dataset.more);renderTree();return}const n=e.target.closest('.lnode');if(n){if(n.dataset.sid!==lfocus)focusLineage(n.dataset.sid);return}const m=e.target.closest('.mdot');if(m){const id=m.dataset.mid;if(mapHL===id&&(LIN.up[id]||LIN.down[id]))focusLineage(id);else mapHighlight(id);return}if(lmode==='map'){mapHL=null;$('#lsvg').classList.remove('dimall');$('#lsvg').querySelectorAll('.hl,.foc').forEach(n=>n.classList.remove('hl','foc'))}});
   /* drag to pan the lineage chart with a mouse or pen; touch already scrolls natively.

@@ -409,13 +409,52 @@ body:has(dialog[open]) .kbar{display:none}
 .llist button:focus-visible{outline:2px solid var(--shu);outline-offset:-2px}.llist b{font-weight:500}.llist .jp{font-size:13px}.llist small{grid-column:1/-1;color:var(--mute);font-size:12px}
 .llist .k{color:var(--shu);font-size:12px;text-align:right}
 summary.addbar{display:flex!important;align-items:center;gap:10px;cursor:pointer}summary.addbar::-webkit-details-marker{display:none}summary.addbar .plus{font-size:18px;line-height:1;color:var(--shu)}summary.addbar .chev{margin-left:auto;transition:transform .2s;color:var(--mute)}details[open]>summary.addbar .chev{transform:rotate(180deg)}
+
+/* ── Premium restraint: vermilion only for the seal and the leading result; quiet labels; slower motion ── */
+@media screen{
+:root{--kin:#c8a76a;--parch:#cdb9a4}
+.chip[aria-pressed=true]{background:linear-gradient(180deg,#2b2523,#1e1a18);border-color:#a99d91;color:#f4ede6;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.chip[aria-pressed=true]::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--shu);margin-right:7px;vertical-align:.12em;box-shadow:0 0 6px rgba(255,90,60,.55)}
+.chip[aria-pressed=true]:hover{border-color:#d8cdc2}
+.stat::before{display:none}
+.bar i{background:linear-gradient(90deg,rgba(200,206,212,.3),rgba(230,234,238,.7))}
+.cand:first-child .bar i{background:linear-gradient(90deg,var(--shu2),var(--shu) 70%,#ff8a6e)}
+.navbar{height:1.5px;background:linear-gradient(90deg,transparent,#d9d0c6 22%,#fff 50%,#d9d0c6 78%,transparent);box-shadow:none;transition:transform .7s cubic-bezier(.2,.8,.2,1),width .7s cubic-bezier(.2,.8,.2,1)}
+nav a[aria-current=page]{background:none}
+.brand span{color:var(--dim);letter-spacing:.06em}.brand span em{font-style:normal;color:var(--shu)}
+.hd h1 .hk{color:var(--dim)}
+#pfeat .tag{background:rgba(255,255,255,.035);color:#e6ddd4;border:1px solid var(--line2)}
+input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
+.jp,.smc .jp{color:var(--parch)}
+.lnode .jj{fill:var(--parch)}
+.links .dlr i{color:var(--dim)}.links .dlr:hover i{color:var(--ink)}
+.band[data-gk]::before{color:rgba(240,228,214,.035)}
+.btn.pri{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 8px rgba(0,0,0,.35)}
+.btn,.inp,select{border-radius:8px}
+.bladebox::after{animation:none}
+.cand:first-child>button::after{display:none}
+[data-k="hglow"]{animation-duration:9s}
+.motes i{animation-duration:calc(var(--d) * 1.8)}
+.chip:active{transform:scale(.97)}
+.view.on{animation:vin .7s cubic-bezier(.2,.8,.2,1)}
+.hcall .hs .burst.b2{display:none}
+.verdict .lab,.sec h4,.sec2>summary h4,.hcall small,.stat span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--dim)}
+.sec h4 .note{text-transform:none;letter-spacing:0;font-size:12px;font-weight:400}
+.pct{font-family:"Shippori Mincho B1",serif;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.stat b{font-weight:600}
+}
+@keyframes breathe{0%,100%{opacity:.24}50%{opacity:.36}}
+@keyframes mote{0%{transform:translate(0,0);opacity:0}20%{opacity:.45}80%{opacity:.3}100%{transform:translate(var(--dx),-170px);opacity:0}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .smc{transform:perspective(900px) rotateX(calc(var(--rx,0deg) * .45)) rotateY(calc(var(--ry,0deg) * .45));transition:transform .7s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .5s}
+ .smc:hover{transform:perspective(900px) rotateX(calc(var(--rx,0deg) * .45)) rotateY(calc(var(--ry,0deg) * .45)) translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 14px 30px rgba(0,0,0,.45)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <div class="loading" id="loading"><div><svg class="lsv" viewBox="0 0 200 200" aria-hidden="true"><text x="100" y="160" text-anchor="middle">鎬</text></svg><b class="wm">Shinogi</b><span class="wmj" aria-hidden="true">日本刀の鑑定</span><div class="note" id="ldtxt">Loading smiths and schools…</div><i><b id="ldbar"></b></i></div></div>
 <header class="top">
-  <div class="brand"><b>Shinogi</b><span>鎬 日本刀</span></div>
+  <div class="brand"><b>Shinogi</b><span><em>鎬</em> 日本刀</span></div>
   <button class="qjb" id="qjb" type="button" aria-label="Search everything (Ctrl K)">⌕ Search <kbd>Ctrl K</kbd></button>
   <nav aria-label="Sections"><i class="navbar" aria-hidden="true"></i>
     <a href="#kantei">Kantei</a><a href="#practice">Practice</a><a href="#smiths">Smiths &amp; schools</a><a href="#lineage">Lineage</a><a href="#market">Market</a><a href="#library">Library</a><a href="#reference">Reference</a>
@@ -977,7 +1016,7 @@ function draw(svg,P,phase){
   const gl=svg.querySelector('[data-k="glint"]');if(gl){if(phase!=null){gl.setAttribute('transform',`translate(${lerp(x0-160,xT+160,phase).toFixed(1)},0) skewX(-24)`);gl.setAttribute('opacity',Math.sin(Math.PI*phase).toFixed(2))}else gl.setAttribute('opacity',0)}
   return {g,hp,bpt,nk};
 }
-function sparks(el,n=38){if(RM||!el)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+function sparks(el,n=22){if(RM||!el)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
   for(let i=0;i<n;i++){const d=document.createElement('i');d.className='spark';d.style.left=cx+'px';d.style.top=cy+'px';document.body.append(d);
     const a=Math.random()*Math.PI*2,v=70+Math.random()*190,dx=Math.cos(a)*v,dy=Math.sin(a)*v*.8-40,rot=a*180/Math.PI+90,du=650+Math.random()*700;
     d.animate([{transform:`translate(0,0) rotate(${rot}deg) scale(1)`,opacity:1},{transform:`translate(${dx*.65}px,${dy*.65}px) rotate(${rot}deg) scale(1)`,opacity:1,offset:.45},{transform:`translate(${dx}px,${dy+90}px) rotate(${rot+40}deg) scale(.2)`,opacity:0}],{duration:du,easing:'cubic-bezier(.15,.8,.35,1)'}).onfinish=()=>d.remove()}}
@@ -1478,7 +1517,7 @@ const PRESETS=[
 /* ---------- wiring ---------- */
 function syncMeas(){M.forEach(k=>{$('#m_'+k).value=blank(meas[k])?'':meas[k]})}
 function bind(){
-  $('#picker').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;infoC=b.dataset.c;toggleFeat(b.dataset.c);update();if(e.clientX)inkRipple(e.clientX,e.clientY,sel.has(b.dataset.c))});
+  $('#picker').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;infoC=b.dataset.c;toggleFeat(b.dataset.c);update()});
   if(!RM&&matchMedia('(hover:hover) and (pointer:fine)').matches){document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.smc');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--ry',((x-.5)*7).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-y)*6).toFixed(2)+'deg');c.style.setProperty('--gx',(x*100).toFixed(1)+'%');c.style.setProperty('--gy',(y*100).toFixed(1)+'%')});document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.smc');if(c&&!c.contains(e.relatedTarget)){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}})}
   ['mouseover','focusin'].forEach(t=>$('#picker').addEventListener(t,e=>{const b=e.target.closest&&e.target.closest('.chip');if(b)showInfo(b)}));
   $('#picks').addEventListener('click',e=>{const b=e.target.closest('[data-unpick]');if(!b)return;const c=b.dataset.unpick,nx=b.nextElementSibling?.dataset.unpick||b.previousElementSibling?.dataset?.unpick;sel.delete(c);update();(nx&&$(`[data-unpick="${nx}"]`)||$('#fq')).focus()});
@@ -1573,7 +1612,7 @@ function bind(){
   $('#qjb').onclick=quickJump;
   document.querySelectorAll('.bladebox').forEach(b=>{
     if(!RM){const m=document.createElement('div');m.className='motes';m.setAttribute('aria-hidden','true');
-      for(let i=0;i<24;i++){const d=document.createElement('i');d.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;top:${(25+Math.random()*75).toFixed(1)}%;--s:${(1+Math.random()*2.4).toFixed(1)}px;--d:${(10+Math.random()*14).toFixed(1)}s;--dl:-${(Math.random()*24).toFixed(1)}s;--dx:${Math.round(Math.random()*80-40)}px`;m.append(d)}
+      for(let i=0;i<12;i++){const d=document.createElement('i');d.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;top:${(25+Math.random()*75).toFixed(1)}%;--s:${(1+Math.random()*2.4).toFixed(1)}px;--d:${(10+Math.random()*14).toFixed(1)}s;--dl:-${(Math.random()*24).toFixed(1)}s;--dx:${Math.round(Math.random()*80-40)}px`;m.append(d)}
       b.prepend(m)}
     b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;{const sv=b.querySelector('svg'),sp=sv&&sv.querySelector('.spec');if(sp&&e.pointerType==='mouse'){const q=sv.getBoundingClientRect();sp.setAttribute('transform',`translate(${(e.clientX-q.left+.404*(e.clientY-q.top)).toFixed(0)},0) skewX(-22)`);sp.setAttribute('opacity','.75')}}b.style.setProperty('--mx',x+'px');b.style.setProperty('--my',y+'px');b.style.setProperty('--px',(x/r.width*2-1).toFixed(3));b.style.setProperty('--py',(y/r.height*2-1).toFixed(3))});
     b.addEventListener('pointerleave',()=>{b.style.setProperty('--px',0);b.style.setProperty('--py',0);b.querySelector('.spec')?.setAttribute('opacity','0')})});

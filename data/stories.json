@@ -1014,6 +1014,1379 @@
 }
 ]
 },
+"mei": {
+"kanesada_bizen_eikyo": {
+"h": "KAN274",
+"m": [
+[
+"備前國包貞",
+"bizen kuni kanesada"
+]
+]
+},
+"kanesada_bizen_kyoroku": {
+"h": "KAN275",
+"m": [
+[
+"備州長船包貞",
+"bishū osafune kanesada"
+]
+]
+},
+"kanesada_bungo_tensho": {
+"h": "KAN534",
+"m": [
+[
+"高田金貞",
+"takata kanesada"
+]
+]
+},
+"kanesada_echizen_enpo": {
+"h": "KAN2010",
+"m": [
+[
+"上野守藤原兼定",
+"kozuke no kami fujiwara kanesada"
+]
+]
+},
+"kanesada_mino_bunmei": {
+"h": "KAN2083",
+"m": [
+[
+"兼貞",
+"kanesada"
+]
+]
+},
+"kanesada_mino_eiroku": {
+"h": "KAN2044",
+"m": [
+[
+"赤坂住兼定",
+"akasaka ju kanesada"
+]
+]
+},
+"kanesada_mino_eiroku_kan2025": {
+"h": "KAN2025",
+"m": [
+[
+"奥州住兼定",
+"ōshū ju kanesada"
+]
+]
+},
+"kanesada_mino_eisho": {
+"h": "KAN2086",
+"m": [
+[
+"兼貞",
+"kanesada"
+]
+]
+},
+"kanesada_mino_izumi_no_kami": {
+"h": "KAN2022",
+"m": [
+[
+"濃州關住兼定",
+"nōshū seki ju kanesada"
+],
+[
+"兼定作",
+"kanesada saku"
+],
+[
+"和泉守藤原兼定",
+"izumi no kami fujiwara kanesada"
+],
+[
+"信濃守藤原兼定",
+"shinano no kami fujiwara kanesada"
+]
+]
+},
+"kanesada_mino_izumi_no_kami_kan2041": {
+"h": "KAN2041",
+"m": [
+[
+"濃州清水住和泉守兼定",
+"nōshū shimizu ju izumi no kami kanesada"
+],
+[
+"濃州関住兼定作",
+"nōshū seki ju kanesada saku"
+],
+[
+"濃州関住兼定三品角左衛門尉作之",
+"nōshū seki ju kanesada mishina kadosaemonjō saku kore"
+]
+]
+},
+"kanesada_mino_izumi_no_kami_kan2049": {
+"h": "KAN2049",
+"m": [
+[
+"濃州清水住兼定",
+"nōshū shimizu ju kanesada"
+],
+[
+"濃州清水住和泉守兼定",
+"nōshū shimizu ju izumi no kami kanesada"
+]
+]
+},
+"kanesada_mino_izumi_no_kami_kan2088": {
+"h": "KAN2088",
+"m": [
+[
+"和泉守兼貞作",
+"izumi no kami kanesada saku"
+],
+[
+"関兼貞作",
+"seki kanesada saku"
+],
+[
+"濃州住兼貞",
+"nōshū ju kanesada"
+],
+[
+"美濃國住人右衛門尉兼貞",
+"mino kuni junin uemonjō kanesada"
+]
+]
+},
+"kanesada_mino_kanei": {
+"h": "KAN2094",
+"m": [
+[
+"濃州関住兼貞",
+"nōshū seki ju kanesada"
+]
+]
+},
+"kanesada_mino_kyoho": {
+"h": "KAN533",
+"m": [
+[
+"野田五郎藤原金定",
+"nodagorō fujiwara kanesada"
+]
+]
+},
+"kanesada_mino_taiei": {
+"h": "KAN2087",
+"m": [
+[
+"濃州住兼貞",
+"nōshū ju kanesada"
+]
+]
+},
+"kanesada_mino_tenmon": {
+"h": "KAN279",
+"m": [
+[
+"濃州関住包貞",
+"nōshū seki ju kanesada"
+]
+]
+},
+"kanesada_mino_tenmon_kan2040": {
+"h": "KAN2040",
+"m": [
+[
+"濃州關住兼定",
+"nōshū seki ju kanesada"
+]
+]
+},
+"kanesada_mino_uemon": {
+"h": "KAN2080",
+"m": [
+[
+"美濃國住人右衛門尉兼貞",
+"mino kuni junin uemonjō kanesada"
+]
+]
+},
+"kanesada_mutsu_izumo_no_kami": {
+"h": "KAN2036",
+"m": [
+[
+"会津住古河出雲守守兼定",
+"aizu ju furukawa izumo no kami kanesada"
+],
+[
+"陸奥会津住兼定",
+"mutsu aizu ju kanesada"
+],
+[
+"奥州住兼定",
+"ōshū ju kanesada"
+]
+]
+},
+"kanesada_mutsu_kanei": {
+"h": "KAN2028",
+"m": [
+[
+"奥州会津住兼定作",
+"ōshū aizu ju kanesada saku"
+]
+]
+},
+"kanesada_mutsu_omi_daijo": {
+"h": "KAN2027",
+"m": [
+[
+"奥州会津住兼定",
+"ōshū aizu ju kanesada"
+],
+[
+"近江大掾藤原兼定",
+"omi daijō fujiwara kanesada"
+]
+]
+},
+"kanesada_mutsu_omi_daijo_kan2030": {
+"h": "KAN2030",
+"m": [
+[
+"奥州会津住近江大掾藤原兼定入道",
+"oshu aizu ju omi daijo fujiwara kanesada nyudo"
+],
+[
+"近江大掾藤原兼定",
+"omi daijo fujiwara kanesada"
+],
+[
+"奥州住兼定",
+"oshu ju kanesada"
+]
+]
+},
+"kanesada_settsu_echigo_no_kami": {
+"h": "KAN280",
+"m": [
+[
+"越後守藤原包貞",
+"echigo no kami fujiwara kanesada"
+],
+[
+"攝州大阪住越後守包貞",
+"sesshū osaka ju echigo no kami kanesada"
+],
+[
+"攝州住藤原包貞",
+"sesshū ju fujiwara kanesada"
+]
+]
+},
+"kanesada_settsu_echigo_no_kami_kan281": {
+"h": "KAN281",
+"m": [
+[
+"越後守包貞",
+"echigo no kami kanesada"
+]
+]
+},
+"kanesada_settsu_echigo_no_kami_kan282": {
+"h": "KAN282",
+"m": [
+[
+"越後守包貞",
+"echigo no kami kanesada"
+]
+]
+},
+"kanesada_yamato_bunmei": {
+"h": "KAN286",
+"m": [
+[
+"南都住藤原包貞",
+"nanto ju fujiwara kanesada"
+],
+[
+"大和國藤原包貞",
+"yamato kuni fujiwara kanesada"
+]
+]
+},
+"kanesada_yamato_eisho": {
+"h": "KAN269",
+"m": [
+[
+"大和國南都住藤原包定",
+"yamato kuni nanto ju fujiwara kanesada"
+],
+[
+"和州住包定",
+"washū ju kanesada"
+]
+]
+},
+"kanesada_yamato_genko": {
+"h": "KAN284",
+"m": [
+[
+"大和國住包貞",
+"yamato kuni ju kanesada"
+]
+]
+},
+"kanesada_yamato_kakitsu": {
+"h": "KAN267",
+"m": [
+[
+"大和住包定作",
+"yamato ju kanesada saku"
+]
+]
+},
+"kunihiro_aomori_showa": {
+"h": "KUN180",
+"m": [
+[
+"津輕住國廣",
+"tsugaru ju kunihiro"
+]
+]
+},
+"kunihiro_chikuzen_kenmu": {
+"h": "KUN169",
+"m": [
+[
+"筑前住國弘",
+"chikuzen ju kunihiro"
+]
+]
+},
+"kunihiro_echizen_enpo": {
+"h": "KUN239",
+"m": [
+[
+"越前住下坂國博",
+"echizen ju shimosaka kunihiro"
+]
+]
+},
+"kunihiro_echizen_yamashiro_no_kami": {
+"h": "KUN187",
+"m": [
+[
+"山城守藤原國廣",
+"yamashiro no kami fujiwara kunihiro"
+]
+]
+},
+"kunihiro_etchu_oei": {
+"h": "KUN172",
+"m": [
+[
+"宇多國弘",
+"uda kunihiro"
+]
+]
+},
+"kunihiro_fukuoka_showa": {
+"h": "KUN189",
+"m": [
+[
+"柳川住國廣作",
+"yonegawa ju kunihiro saku"
+]
+]
+},
+"kunihiro_hizen_shoho": {
+"h": "KUN195",
+"m": [
+[
+"肥前國住藤原國廣",
+"hizen kuni ju fujiwara kunihiro"
+]
+]
+},
+"kunihiro_sagami_genko": {
+"h": "KUN220",
+"m": [
+[
+"相模國鎌倉住人長谷部國廣",
+"sagami kuni kamakura junin hasebe kunihiro"
+]
+]
+},
+"kunihiro_sagami_showa": {
+"h": "KUN219",
+"m": [
+[
+"江間藤源次太夫國廣",
+"ema tōgenjutayū kunihiro"
+]
+]
+},
+"sukesada_bizen_anei": {
+"h": "SUK932",
+"m": [
+[
+"備前國長船住祐定",
+"bizen kuni osafune ju sukesada"
+],
+[
+"備州國長船住祐定",
+"bishū kuni osafune ju sukesada"
+]
+]
+},
+"sukesada_bizen_ansei_suk945": {
+"h": "SUK945",
+"m": [
+[
+"備前長船住祐定",
+"bizen osafune ju sukesada"
+]
+]
+},
+"sukesada_bizen_bunka": {
+"h": "SUK940",
+"m": [
+[
+"備前國長船住祐定",
+"bizen kuni osafune ju sukesada"
+]
+]
+},
+"sukesada_bizen_bunka_suk942": {
+"h": "SUK942",
+"m": [
+[
+"備前國長船住祐定",
+"bizen kuni osafune ju sukesada"
+]
+]
+},
+"sukesada_bizen_choroku": {
+"h": "SUK781",
+"m": [
+[
+"備州長船住祐定",
+"bishū osafune ju sukesada"
+],
+[
+"備前國住長船祐定",
+"bizen kuni ju osafune sukesada"
+]
+]
+},
+"sukesada_bizen_chunoshin": {
+"h": "SUK921",
+"m": [
+[
+"備前國長船住忠之進藤原祐定",
+"bizen kuni osafune ju chu-no-shin fujiwara sukesada"
+]
+]
+},
+"sukesada_bizen_genbei": {
+"h": "SUK882",
+"m": [
+[
+"備前國住長船住源兵衛尉祐定",
+"bizen kuni ju osafune ju genbeijō sukesada"
+]
+]
+},
+"sukesada_bizen_genbei_suk903": {
+"h": "SUK903",
+"m": [
+[
+"備州長船住人横山源兵衛尉祐定",
+"bishū osafune junin yokoyama genbeijō sukesada"
+]
+]
+},
+"sukesada_bizen_gennoshin": {
+"h": "SUK918",
+"m": [
+[
+"備前長船住横山源之進祐定",
+"bizen osafune ju yokoyama gen-no-shin sukesada"
+],
+[
+"備前國長船住横山源左衛門祐定",
+"bizen kuni osafune ju yokoyama gensaemon sukesada"
+],
+[
+"備州長船住横山源之進藤原祐定",
+"bishū osafune ju yokoyama gen-no-shin fujiwara sukesada"
+]
+]
+},
+"sukesada_bizen_genpachiro": {
+"h": "SUK912",
+"m": [
+[
+"備前國長船住横山源八郎藤原祐定作",
+"bizen kuni osafune ju yokoyama genhachirō fujiwara sukesada saku"
+],
+[
+"備前國住横山祐定",
+"bizen kuni ju yokoyama sukesada"
+]
+]
+},
+"sukesada_bizen_genpachiro_suk913": {
+"h": "SUK913",
+"m": [
+[
+"備前國住横山源八郎祐定",
+"bizen kuni ju yokoyama genhachirō sukesada"
+]
+]
+},
+"sukesada_bizen_genzaemon": {
+"h": "SUK885",
+"m": [
+[
+"備前國長船住源左衛門尉祐定作",
+"bizen kuni osafune ju gensaemonjō sukesada saku"
+],
+[
+"備州長船住横山源左衛門尉祐定",
+"bishū osafune ju yokoyama gensaemonjō sukesada"
+],
+[
+"備前國長船住祐定",
+"bizen kuni osafune ju sukesada"
+]
+]
+},
+"sukesada_bizen_gorozaemon": {
+"h": "SUK805",
+"m": [
+[
+"備前國長船住五郎左衛門尉祐定",
+"bizen kuni osafune ju gorōsaemonjō sukesada"
+],
+[
+"備州長船祐定",
+"bishū osafune sukesada"
+]
+]
+},
+"sukesada_bizen_hachiro": {
+"h": "SUK818",
+"m": [
+[
+"備前國福岡八郎尉祐定作",
+"bizen kuni fukuoka hachirōjō sukesada saku"
+]
+]
+},
+"sukesada_bizen_hachiroemon": {
+"h": "SUK916",
+"m": [
+[
+"備前國長船住祐定",
+"bizen kuni osafune ju sukesada"
+],
+[
+"横山八郎右衛門尉祐定",
+"yokoyama hachirōuemonjō sukesada"
+]
+]
+},
+"sukesada_bizen_hachirojiro": {
+"h": "SUK806",
+"m": [
+[
+"備前國住長船八郎次郎祐定作",
+"bizen kuni ju osafune hachirōjirō sukesada saku"
+],
+[
+"備前國住長船祐定",
+"bizen kuni ju osafune sukesada"
+]
+]
+},
+"sukesada_bizen_heizaemon": {
+"h": "SUK892",
+"m": [
+[
+"備前國長船住横山平左衛門祐定",
+"bizen kuni osafune ju yokoyama heisaemon fujiwara sukesada"
+]
+]
+},
+"sukesada_bizen_hikobei": {
+"h": "SUK827",
+"m": [
+[
+"備前國住長船彦兵衛尉祐定",
+"bizen kuni ju osafune hikobeijō sukesada"
+],
+[
+"備前國住長船祐定",
+"bizen kuni ju osafune sukesada"
+],
+[
+"備州長船祐定",
+"bishū osafune sukesada"
+]
+]
+},
+"sukesada_bizen_hikobei_suk860": {
+"h": "SUK860",
+"m": [
+[
+"備前國住長船彦兵衛尉祐定於阿州三好郡作之",
+"bizen kuni ju osafune hikobeijō sukesada oite ashū miyoshi-gōri saku kore"
+]
+]
+},
+"sukesada_bizen_horeki": {
+"h": "SUK920",
+"m": [
+[
+"備前國長船住人祐定",
+"bizen kuni osafune junin sukesada"
+],
+[
+"備前國長船住祐定",
+"bizen kuni osafune ju sukesada"
+],
+[
+"備前國長船住藤原祐定",
+"bizen kuni osafune ju fujiwara sukesada"
+]
+]
+},
+"sukesada_bizen_horeki_suk926": {
+"h": "SUK926",
+"m": [
+[
+"備州長船住祐定",
+"bishū osafune ju sukesada"
+]
+]
+},
+"sukesada_bizen_horeki_suk927": {
+"h": "SUK927",
+"m": [
+[
+"備前國長船住祐定",
+"bizen kuni osafune ju sukesada"
+]
+]
+},
+"sukesada_bizen_jinzaburo": {
+"h": "SUK813",
+"m": [
+[
+"備前國住長船神三郎祐定作",
+"bizen kuni ju osafune shinsaburō sukesada saku"
+],
+[
+"備前國住長船祐定",
+"bizen kuni ju osafune sukesada"
+]
+]
+},
+"sukesada_bizen_jirokuro": {
+"h": "SUK808",
+"m": [
+[
+"備前國長船次郎九郎祐定作",
+"bizen kuni osafune jirōkurō sukesada saku"
+],
+[
+"備前國長船祐定",
+"bizen kuni osafune sukesada"
+],
+[
+"備州長船祐定",
+"bishū osafune sukesada"
+]
+]
+},
+"sukesada_bizen_jirokuro_suk859": {
+"h": "SUK859",
+"m": [
+[
+"備前國長船祐定次郎九郎作之",
+"bizen kuni osafune sukesada jirōkurō saku kore"
+],
+[
+"備州長船祐定",
+"bishū osafune sukesada"
+]
+]
+},
+"sukesada_bizen_jirosaburo": {
+"h": "SUK871",
+"m": [
+[
+"備前國長船住次郎三郎源祐定",
+"bizen kuni osafune ju jirōsaburō minamoto sukesada"
+],
+[
+"備前國住人長船源次郎三郎尉祐定作",
+"bizen kuni junin osafune genjirōsaburōjō sukesada saku"
+]
+]
+},
+"sukesada_bizen_jirosaburo_suk875": {
+"h": "SUK875",
+"m": [
+[
+"備前國住人長船源次郎三郎尉祐定作",
+"bizen kuni junin osafune genjirōsaburōjō sukesada saku"
+]
+]
+},
+"sukesada_bizen_kawachi_no_kami": {
+"h": "SUK899",
+"m": [
+[
+"河内守源祐定",
+"kawachi no kami minamoto sukesada"
+],
+[
+"備前國住長船河内守源祐定",
+"bizen kuni ju osafune kawachi no kami minamoto sukesada"
+]
+]
+},
+"sukesada_bizen_kawachi_no_kami_suk902": {
+"h": "SUK902",
+"m": [
+[
+"河内守源祐定",
+"kawachi no kami minamoto sukesada"
+]
+]
+},
+"sukesada_bizen_kawachi_no_kami_suk919": {
+"h": "SUK919",
+"m": [
+[
+"河内守祐定備前國長船住",
+"kawachi no kami sukesada bizen kuni osafune ju"
+]
+]
+},
+"sukesada_bizen_kencho": {
+"h": "SUK437",
+"m": [
+[
+"助貞",
+"sukesada"
+]
+]
+},
+"sukesada_bizen_kozuke_daijo": {
+"h": "SUK893",
+"m": [
+[
+"備前國長船住横山上野大掾藤原祐定",
+"bizen kuni osafune ju yokoyama kodzuke daijō fujiwara sukesada"
+],
+[
+"横山上野大掾藤原祐定",
+"yokoyama kodzuke daijō fujiwara sukesada"
+],
+[
+"備前國長船住横山藤原祐定",
+"bizen kuni osafune ju yokoyama fujiwara sukesada"
+],
+[
+"備前國長船住上野大掾祐定",
+"bizen kuni osafune ju kodzuke daijō sukesada"
+],
+[
+"備前國長船住祐定",
+"bizen kuni osafune ju sukesada"
+],
+[
+"横山上野守藤原祐定",
+"yokoyama kodzuke no kami fujiwara sukesada"
+]
+]
+},
+"sukesada_bizen_meitoku": {
+"h": "SUK779",
+"m": [
+[
+"備前國住長船藤原祐定",
+"bizen kuni ju osafune fujiwara sukesada"
+],
+[
+"備州長船祐定",
+"bishū osafune sukesada"
+]
+]
+},
+"sukesada_bizen_oei": {
+"h": "SUK780",
+"m": [
+[
+"備前國住長船藤原祐定",
+"bizen kuni ju osafune fujiwara sukesada"
+],
+[
+"備州長船祐定",
+"bishū osafune sukesada"
+]
+]
+},
+"sukesada_bizen_sanzaemon": {
+"h": "SUK799",
+"m": [
+[
+"備前國住長船三左衛門尉祐定",
+"bizen kuni ju osafune sansaemonjō sukesada"
+]
+]
+},
+"sukesada_bizen_sanzaemon_suk800": {
+"h": "SUK800",
+"m": [
+[
+"備州長船三左衛門尉祐定",
+"bishū osafune sansaemonjō sukesada"
+],
+[
+"備前國住長船左衛門尉祐定",
+"bizen kuni ju osafune saemonjō sukesada"
+],
+[
+"備前國住長船祐定",
+"bizen kuni ju osafune sukesada"
+],
+[
+"備州長船祐定",
+"bishū osafune sukesada"
+],
+[
+"備前國住長船三左衛門尉祐定",
+"bizen kuni ju osafune sansaemonjō sukesada"
+]
+]
+},
+"sukesada_bizen_senryushi": {
+"h": "SUK946",
+"m": [
+[
+"備前長船潜龍子祐定",
+"bizen osafune senryūshi sukesada"
+],
+[
+"備陽長船鍛冶正統横山元之進祐定",
+"biyo osafune kaji seitō yokoyama gon-no-shin sukesada saku"
+]
+]
+},
+"sukesada_bizen_shichibei": {
+"h": "SUK814",
+"m": [
+[
+"備前國長船高木七兵衛尉祐定",
+"bizen kuni osafune takaki hichibejō sukesada"
+]
+]
+},
+"sukesada_bizen_shichibei_suk879": {
+"h": "SUK879",
+"m": [
+[
+"備前國住長船七兵衛尉祐定作",
+"bizen kuni ju osafune hichibejō sukesada saku"
+]
+]
+},
+"sukesada_bizen_shichibei_suk887": {
+"h": "SUK887",
+"m": [
+[
+"備前國長船住七兵衛尉祐定作",
+"bizen kuni osafune ju hichibejō sukesada saku"
+],
+[
+"備前國住長船七兵衛尉祐定作",
+"bizen kuni ju osafune hichibejō sukesada saku"
+],
+[
+"備前國住長船祐定作",
+"bizen kuni ju osafune sukesada saku"
+],
+[
+"備前國長船住横山七兵衛尉祐定",
+"bizen kuni osafune ju yokoyama hichibejō sukesada"
+],
+[
+"備州長船住四郎嫡子七兵衛尉祐定作",
+"bishū osafune ju shirōchakushi hichibejō sukesada saku"
+]
+]
+},
+"sukesada_bizen_shichibei_suk924": {
+"h": "SUK924",
+"m": [
+[
+"備前國長船住横山祐定",
+"bizen kuni osafune ju yokoyama sukesada"
+],
+[
+"備州長船住横山七兵衛祐定",
+"bishū osafune ju yokoyama hichibe sukesada"
+]
+]
+},
+"sukesada_bizen_shichibei_suk944": {
+"h": "SUK944",
+"m": [
+[
+"備前國長船住七兵衛祐定",
+"bizen kuni osafune ju hichibei sukesada"
+]
+]
+},
+"sukesada_bizen_shichiroemon": {
+"h": "SUK844",
+"m": [
+[
+"備前國住長船七郎衛門尉祐定作",
+"bizen kuni ju osafune hichirōemonjō sukesada saku"
+],
+[
+"備前國住長船祐定",
+"bizen kuni ju osafune sukesada"
+],
+[
+"備前國長船中川七郎衛門尉祐定作",
+"bizen kuni osafune nakagawa hichirōemonjō sukesada saku"
+]
+]
+},
+"sukesada_bizen_shichiroemon_suk846": {
+"h": "SUK846",
+"m": [
+[
+"備前國住長船七郎右衛門尉祐定",
+"bizen kuni ju osafune hichirōuemonjō sukesada"
+],
+[
+"備前國住長船祐定",
+"bizen kuni ju osafune sukesada"
+]
+]
+},
+"sukesada_bizen_shinjuro": {
+"h": "SUK847",
+"m": [
+[
+"備前國住長船新十郎祐定",
+"bizen kuni ju osafune shinjurō sukesada"
+],
+[
+"備州長船新十郎祐定作",
+"bishū osafune shinjurō sukesada saku"
+]
+]
+},
+"sukesada_bizen_toshiro": {
+"h": "SUK848",
+"m": [
+[
+"備前國長船藤四郎祐定",
+"bizen kuni osafune tōshirō sukesada"
+],
+[
+"備前國住長船祐定",
+"bizen kuni ju osafune sukesada"
+],
+[
+"備州長船祐定",
+"bishū osafune sukesada"
+]
+]
+},
+"sukesada_bizen_yamato_daijo": {
+"h": "SUK910",
+"m": [
+[
+"大和大掾藤原祐定",
+"yamato daijō fujiwara sukesada"
+],
+[
+"備前國長船住祐定",
+"bizen kuni osafune ju sukesada"
+],
+[
+"備前國長船住鍛冶正統大和大掾藤原祐定",
+"bizen kuni osafune ju kaji seito yamato daijō fujiwara sukesada"
+]
+]
+},
+"sukesada_bizen_yasujiro": {
+"h": "SUK933",
+"m": [
+[
+"備前國住横山安次郎藤原祐定",
+"bizen kuni ju yokoyama anjirō fujiwara sukesada"
+]
+]
+},
+"sukesada_bizen_yasunoshin": {
+"h": "SUK936",
+"m": [
+[
+"備前國長船住安之進祐定",
+"bizen kuni osafune ju an-no-shin sukesada"
+]
+]
+},
+"sukesada_bizen_yosozaemon": {
+"h": "SUK843",
+"m": [
+[
+"備前國住長船輿三左衛門尉祐定",
+"bizen kuni ju osafune yosazaemonjō sukesada"
+]
+]
+},
+"sukesada_bizen_yosozaemon_suk851": {
+"h": "SUK851",
+"m": [
+[
+"備前國長船住輿三左衛門尉祐定",
+"bizen kuni osafune ju yosazaemonjō sukesada"
+]
+]
+},
+"sukesada_bizen_yozaemon": {
+"h": "SUK835",
+"m": [
+[
+"備前國住長船輿左衛門尉祐定",
+"bizen kuni ju osafune yozaemonjo sukesada"
+],
+[
+"備前國住長船祐定",
+"bizen kuni ju osafune sukesada"
+],
+[
+"備州長船祐定",
+"bishū osafune sukesada"
+]
+]
+},
+"tadayoshi_bizen_koji": {
+"h": "TAD281",
+"m": [
+[
+"備州長船忠吉",
+"bishū osafune tadayoshi"
+]
+]
+},
+"tadayoshi_bizen_koji_tad282": {
+"h": "TAD282",
+"m": [
+[
+"備州長船忠吉",
+"bishū osafune tadayoshi"
+]
+]
+},
+"tadayoshi_buzen_bunka": {
+"h": "TAD307",
+"m": [
+[
+"忠恕水心子",
+"tadayoshi suishinshi"
+]
+]
+},
+"tadayoshi_hizen_omi_daijo": {
+"h": "TAD294",
+"m": [
+[
+"近江大掾忠吉",
+"omi daijō tadayoshi"
+],
+[
+"近江守忠吉",
+"omi kami tadayoshi"
+],
+[
+"肥前國忠吉",
+"hizen kuni tadayoshi"
+]
+]
+},
+"tadayoshi_hizen_omi_no_kami": {
+"h": "TAD293",
+"m": [
+[
+"肥前國忠吉",
+"hizen kuni tadayoshi"
+],
+[
+"肥前國住近江守藤原忠吉",
+"hizen kuni ju omi kami fujiwara tadayoshi"
+],
+[
+"近江守忠吉",
+"omi kami tadayoshi"
+]
+]
+},
+"tadayoshi_hizen_shogen": {
+"h": "TAD291",
+"m": [
+[
+"肥前國将監忠吉",
+"hizen kuni shōgen tadayoshi"
+]
+]
+},
+"tadayoshi_izumo_showa": {
+"h": "TAD305",
+"m": [
+[
+"出雲國三成住川島忠善作",
+"izumo kuni mitsinari ju kawashima tadayoshi saku"
+]
+]
+},
+"tadayoshi_izumo_showa_tad303": {
+"h": "TAD303",
+"m": [
+[
+"雲州川島忠善造之",
+"unshū kawajima tadayoshi tsukuru kore"
+]
+]
+},
+"tadayoshi_izumo_showa_tad306": {
+"h": "TAD306",
+"m": [
+[
+"雲州忠善鍛造之",
+"unshū tadayoshi seitan tsukuru kore"
+]
+]
+},
+"tadayoshi_mino_wakasa_no_kami": {
+"h": "TAD304",
+"m": [
+[
+"若狭守藤原忠善於尾州作之",
+"wakasa no kami fujiwara tadayoshi oite bishū saku kore"
+]
+]
+},
+"tadayoshi_mutsu_tenpo": {
+"h": "TAD302",
+"m": [
+[
+"陸州住藤原忠良",
+"oshu ju fujiwara tadayoshi"
+],
+[
+"白石住忠良",
+"shiraishi ju tadayoshi"
+]
+]
+},
+"tadayoshi_owari_wakasa_no_kami": {
+"h": "TAD312",
+"m": [
+[
+"若狭守藤原忠義於尾州作之",
+"wakasa no kami fujiwara tadayoshi oite bishū saku kore"
+]
+]
+},
+"yoshimitsu_buzen": {
+"h": "YOS418",
+"m": [
+[
+"信國吉光作",
+"nobukuni yoshimitsu saku"
+]
+]
+},
+"yoshimitsu_echizen": {
+"h": "YOS422",
+"m": [
+[
+"越前國住吉光",
+"echizen kuni ju yoshimitsu"
+]
+]
+},
+"yoshimitsu_fukuda": {
+"h": "YOS438",
+"m": [
+[
+"肥前國吉光",
+"hizen kuni yoshimitsu"
+],
+[
+"肥前國吉光作之",
+"hizen kuni yoshimitsu saku kore"
+]
+]
+},
+"yoshimitsu_heianjo": {
+"h": "YOS466",
+"m": [
+[
+"信國吉光作",
+"nobukuni yoshimitsu saku"
+],
+[
+"平安城吉光",
+"heianjō yoshimitsu"
+]
+]
+},
+"yoshimitsu_hizen": {
+"h": "YOS424",
+"m": [
+[
+"肥前國吉光",
+"hizen kuni yoshimitsu"
+]
+]
+},
+"yoshimitsu_ichimonji": {
+"h": "YOS412",
+"m": [
+[
+"吉光",
+"yoshimitsu"
+]
+]
+},
+"yoshimitsu_kozori1": {
+"h": "YOS413",
+"m": [
+[
+"備州長船吉光",
+"bishū osafune yoshimitsu"
+],
+[
+"備前國住人吉光",
+"bizen kuni junin yoshimitsu"
+]
+]
+},
+"yoshimitsu_kozori2": {
+"h": "YOS414",
+"m": [
+[
+"備州長船吉光",
+"bishū osafune yoshimitsu"
+]
+]
+},
+"yoshimitsu_kozori3": {
+"h": "YOS415",
+"m": [
+[
+"備州長船吉光",
+"bishū osafune yoshimitsu"
+]
+]
+},
+"yoshimitsu_osafune4": {
+"h": "YOS416",
+"m": [
+[
+"備州長船吉光",
+"bishū osafune yoshimitsu"
+]
+]
+},
+"yoshimitsu_osafune5": {
+"h": "YOS417",
+"m": [
+[
+"備州長船吉光",
+"bishū osafune yoshimitsu"
+]
+]
+},
+"yoshimitsu_settsu": {
+"h": "YOS444",
+"m": [
+[
+"攝州住藤原吉光",
+"sesshū ju fujiwara yoshimitsu"
+]
+]
+},
+"yoshimitsu_tanaka": {
+"h": "YOS437",
+"m": [
+[
+"於坂城伊那谷吉光作",
+"oite sakaki inatani yoshimitsu saku"
+],
+[
+"田中吉光",
+"tanaka yoshimitsu"
+]
+]
+},
+"yoshimitsu_tosa2": {
+"h": "YOS447",
+"m": [
+[
+"土佐國蒲原住藤原五郎左衛門尉吉光",
+"tosa kuni kambara ju fujiwara gorōsaemonjō yoshimitsu"
+],
+[
+"土佐吉光",
+"tosa yoshimitsu"
+]
+]
+},
+"yoshimitsu_tosa5": {
+"h": "YOS450",
+"m": [
+[
+"土州吉光",
+"toshū yoshimitsu"
+]
+]
+},
+"yoshimitsu_yamato2": {
+"h": "YOS473",
+"m": [
+[
+"大和國住吉光",
+"yamato kuni ju yoshimitsu"
+]
+]
+},
+"yoshimitsu_yamato_ryakuo": {
+"h": "YOS472",
+"m": [
+[
+"大和國住吉光",
+"yamato kuni ju yoshimitsu"
+]
+]
+}
+},
 "school": {
 "aizu": {
 "p": [
@@ -2146,25 +3519,25 @@
 "kanesada_bizen_eikyo": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KAN274) records Bizen Kanesada (包貞, Eikyō) of Bizen. Ratings: Hawley 20 points. Signatures recorded there include 「備前國包貞」. Its note: “1430-67.” [[nc-KAN274]]"
+"Nihonto Club's Hawley-based index (ID KAN274) records Bizen Kanesada (包貞, Eikyō) of Bizen. Ratings: Hawley 20 points. Its note: “1430-67.” [[nc-KAN274]]"
 ]
 },
 "kanesada_bizen_kyoroku": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KAN275) records Bizen Kanesada (包貞, Kyōroku) of Bizen, era Kyōroku (1528-1532). Ratings: Hawley 15 points. Signatures recorded there include 「備州長船包貞」. [[nc-KAN275]]"
+"Nihonto Club's Hawley-based index (ID KAN275) records Bizen Kanesada (包貞, Kyōroku) of Bizen, era Kyōroku (1528-1532). Ratings: Hawley 15 points. [[nc-KAN275]]"
 ]
 },
 "kanesada_bungo_tensho": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KAN534) records Bungo Kanesada (金貞) of Bungo, era Tensho (1573-1592), active 1574-1592, Takada. Ratings: Hawley 15 points. Signatures recorded there include 「高田金貞」. [[nc-KAN534]]"
+"Nihonto Club's Hawley-based index (ID KAN534) records Bungo Kanesada (金貞) of Bungo, era Tensho (1573-1592), active 1574-1592, Takada. Ratings: Hawley 15 points. [[nc-KAN534]]"
 ]
 },
 "kanesada_echizen_enpo": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KAN2010) records Echizen Kanesada (兼定) of Echizen, era Enpō (1673-1681). Ratings: Fujishiro Chu-jo saku; Tōkō Taikan ¥1.8M; Hawley 15 points. Signatures recorded there include 「上野守藤原兼定」. Its note: “Kazusa no Kami title.” [[nc-KAN2010]]"
+"Nihonto Club's Hawley-based index (ID KAN2010) records Echizen Kanesada (兼定) of Echizen, era Enpō (1673-1681). Ratings: Fujishiro Chu-jo saku; Tōkō Taikan ¥1.8M; Hawley 15 points. Its note: “Kazusa no Kami title.” [[nc-KAN2010]]"
 ]
 },
 "kanesada_hachiya": {
@@ -2176,79 +3549,79 @@
 "kanesada_mino_bunmei": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KAN2083) records Mino Kanesada (兼貞, Bunmei) of Mino, era Bunmei (1469-1487), Hachiya. Ratings: Tōkō Taikan ¥3.5M; Hawley 20 points. Signatures recorded there include 「兼貞」. [[nc-KAN2083]]"
+"Nihonto Club's Hawley-based index (ID KAN2083) records Mino Kanesada (兼貞, Bunmei) of Mino, era Bunmei (1469-1487), Hachiya. Ratings: Tōkō Taikan ¥3.5M; Hawley 20 points. [[nc-KAN2083]]"
 ]
 },
 "kanesada_mino_eiroku": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KAN2044) records Mino Kanesada (Eiroku) (兼定) of Mino, era Eiroku (1558-1570). Ratings: Tōkō Taikan ¥2M; Hawley 15 points. Signatures recorded there include 「赤坂住兼定」. [[nc-KAN2044]]"
+"Nihonto Club's Hawley-based index (ID KAN2044) records Mino Kanesada (Eiroku) (兼定) of Mino, era Eiroku (1558-1570). Ratings: Tōkō Taikan ¥2M; Hawley 15 points. [[nc-KAN2044]]"
 ]
 },
 "kanesada_mino_eiroku_kan2025": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KAN2025) records Ōshū Kanesada (Eiroku) (兼定) of Mino, also resident in Iwashiro, era Eiroku (1558-1570), active 1560-1570, Ōshū Aizu group. Ratings: Hawley 15 points. Signatures recorded there include 「奥州住兼定」. Its note: “Joined Ōshū Aizu group.” [[nc-KAN2025]]"
+"Nihonto Club's Hawley-based index (ID KAN2025) records Ōshū Kanesada (Eiroku) (兼定) of Mino, also resident in Iwashiro, era Eiroku (1558-1570), active 1560-1570, Ōshū Aizu group. Ratings: Hawley 15 points. Its note: “Joined Ōshū Aizu group.” [[nc-KAN2025]]"
 ]
 },
 "kanesada_mino_eisho": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KAN2086) records Mino Kanesada (兼貞, Eishō) of Mino, era Eishō (1504-1521). Ratings: Hawley 15 points. Signatures recorded there include 「兼貞」. [[nc-KAN2086]]"
+"Nihonto Club's Hawley-based index (ID KAN2086) records Mino Kanesada (兼貞, Eishō) of Mino, era Eishō (1504-1521). Ratings: Hawley 15 points. [[nc-KAN2086]]"
 ]
 },
 "kanesada_mino_izumi_no_kami": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KAN2022) records Kanesada (1st, Oya-Kanesada) (兼定) of Mino, era Bunmei (1469-1487), Kanesada School. Ratings: Fujishiro Jo saku; Tōkō Taikan ¥5M; Hawley 80 points. Signatures recorded there include 「濃州關住兼定」, 「兼定作」, 「和泉守藤原兼定」. Its note: “Founder of the Kanesada school.” [[nc-KAN2022]]"
+"Nihonto Club's Hawley-based index (ID KAN2022) records Kanesada (1st, Oya-Kanesada) (兼定) of Mino, era Bunmei (1469-1487), Kanesada School. Ratings: Fujishiro Jo saku; Tōkō Taikan ¥5M; Hawley 80 points. Its note: “Founder of the Kanesada school.” [[nc-KAN2022]]"
 ]
 },
 "kanesada_mino_izumi_no_kami_kan2041": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KAN2041) records Mino Kanesada (Izumi no Kami) (兼定) of Mino. Ratings: Tōkō Taikan ¥3M; Hawley 15 points. Signatures recorded there include 「濃州清水住和泉守兼定」, 「濃州関住兼定作」, 「濃州関住兼定三品角左衛門尉作之」. Its note: “Served Lord Ashina.” [[nc-KAN2041]]"
+"Nihonto Club's Hawley-based index (ID KAN2041) records Mino Kanesada (Izumi no Kami) (兼定) of Mino. Ratings: Tōkō Taikan ¥3M; Hawley 15 points. Its note: “Served Lord Ashina.” [[nc-KAN2041]]"
 ]
 },
 "kanesada_mino_izumi_no_kami_kan2049": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KAN2049) records Mino Kanesada (Izumi no Kami, KAN2049) (兼定) of Mino. Ratings: Tōkō Taikan ¥2M; Hawley 15 points. Signatures recorded there include 「濃州清水住兼定」, 「濃州清水住和泉守兼定」. [[nc-KAN2049]]"
+"Nihonto Club's Hawley-based index (ID KAN2049) records Mino Kanesada (Izumi no Kami, KAN2049) (兼定) of Mino. Ratings: Tōkō Taikan ¥2M; Hawley 15 points. [[nc-KAN2049]]"
 ]
 },
 "kanesada_mino_izumi_no_kami_kan2088": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KAN2088) records Mino Kanesada (兼貞, Izumi no Kami) of Mino. Ratings: Tōkō Taikan ¥3M; Hawley 15 points. Signatures recorded there include 「和泉守兼貞作」, 「関兼貞作」, 「濃州住兼貞」. Its note: “Late Seki style.” [[nc-KAN2088]]"
+"Nihonto Club's Hawley-based index (ID KAN2088) records Mino Kanesada (兼貞, Izumi no Kami) of Mino. Ratings: Tōkō Taikan ¥3M; Hawley 15 points. Its note: “Late Seki style.” [[nc-KAN2088]]"
 ]
 },
 "kanesada_mino_kanei": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KAN2094) records Mino Kanesada (兼貞, Kanei) of Mino, era Kanei (1624-1644). Ratings: Tōkō Taikan ¥2M; Hawley 15 points. Signatures recorded there include 「濃州関住兼貞」. Its note: “Itame, suguba-midare.” [[nc-KAN2094]]"
+"Nihonto Club's Hawley-based index (ID KAN2094) records Mino Kanesada (兼貞, Kanei) of Mino, era Kanei (1624-1644). Ratings: Tōkō Taikan ¥2M; Hawley 15 points. Its note: “Itame, suguba-midare.” [[nc-KAN2094]]"
 ]
 },
 "kanesada_mino_kyoho": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KAN533) records Mino Kanesada (金定) of Mino, era Kyōhō (1716-1736). Ratings: Hawley 15 points. Signatures recorded there include 「野田五郎藤原金定」. Its note: “Same as Kinmichi KIN41.” [[nc-KAN533]]"
+"Nihonto Club's Hawley-based index (ID KAN533) records Mino Kanesada (金定) of Mino, era Kyōhō (1716-1736). Ratings: Hawley 15 points. Its note: “Same as Kinmichi KIN41.” [[nc-KAN533]]"
 ]
 },
 "kanesada_mino_taiei": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KAN2087) records Mino Kanesada (兼貞, Taiei) of Mino, era Taiei (1521-1528). Ratings: Tōkō Taikan ¥3.5M; Hawley 15 points. Signatures recorded there include 「濃州住兼貞」. [[nc-KAN2087]]"
+"Nihonto Club's Hawley-based index (ID KAN2087) records Mino Kanesada (兼貞, Taiei) of Mino, era Taiei (1521-1528). Ratings: Tōkō Taikan ¥3.5M; Hawley 15 points. [[nc-KAN2087]]"
 ]
 },
 "kanesada_mino_tenmon": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KAN279) records Mino Kanesada (包貞) of Mino, era Tenmon (1532-1555). Ratings: Hawley 15 points. Signatures recorded there include 「濃州関住包貞」. [[nc-KAN279]]"
+"Nihonto Club's Hawley-based index (ID KAN279) records Mino Kanesada (包貞) of Mino, era Tenmon (1532-1555). Ratings: Hawley 15 points. [[nc-KAN279]]"
 ]
 },
 "kanesada_mino_tenmon_kan2040": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KAN2040) records Mino Kanesada (Tenmon) (兼定) of Mino, era Tenmon (1532-1555). Ratings: Fujishiro Jo-jo saku; Hawley 15 points. Signatures recorded there include 「濃州關住兼定」. Its note: “Same as Toshitaka 利隆.” [[nc-KAN2040]]"
+"Nihonto Club's Hawley-based index (ID KAN2040) records Mino Kanesada (Tenmon) (兼定) of Mino, era Tenmon (1532-1555). Ratings: Fujishiro Jo-jo saku; Hawley 15 points. Its note: “Same as Toshitaka 利隆.” [[nc-KAN2040]]"
 ]
 },
 "kanesada_mino_tensho": {
@@ -2260,49 +3633,49 @@
 "kanesada_mino_uemon": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KAN2080) records Mino Kanesada (兼貞, Uemon) of Mino, Hachiya. Ratings: Tōkō Taikan ¥3.5M; Hawley 50 points. Signatures recorded there include 「美濃國住人右衛門尉兼貞」. Its note: “Founder of Hachiya group. Buddhist name is Joami . Mokume-masame, gunome, suguba.” [[nc-KAN2080]]"
+"Nihonto Club's Hawley-based index (ID KAN2080) records Mino Kanesada (兼貞, Uemon) of Mino, Hachiya. Ratings: Tōkō Taikan ¥3.5M; Hawley 50 points. Its note: “Founder of Hachiya group. Buddhist name is Joami . Mokume-masame, gunome, suguba.” [[nc-KAN2080]]"
 ]
 },
 "kanesada_mutsu_izumo_no_kami": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KAN2036) records Aizu Kanesada (Izumo no Kami) (兼定) of Iwashiro. Ratings: Fujishiro Jo saku; Tōkō Taikan ¥3.8M; Hawley 10 points. Signatures recorded there include 「会津住古河出雲守守兼定」, 「陸奥会津住兼定」, 「奥州住兼定」. [[nc-KAN2036]]"
+"Nihonto Club's Hawley-based index (ID KAN2036) records Aizu Kanesada (Izumo no Kami) (兼定) of Iwashiro. Ratings: Fujishiro Jo saku; Tōkō Taikan ¥3.8M; Hawley 10 points. [[nc-KAN2036]]"
 ]
 },
 "kanesada_mutsu_kanei": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KAN2028) records Aizu Kanesada (Kan’ei) (兼定) of Iwashiro, era Kanei (1624-1644), active 1627-1644. Ratings: Hawley 25 points. Signatures recorded there include 「奥州会津住兼定作」. Its note: “Omi no Kami title.” [[nc-KAN2028]]"
+"Nihonto Club's Hawley-based index (ID KAN2028) records Aizu Kanesada (Kan’ei) (兼定) of Iwashiro, era Kanei (1624-1644), active 1627-1644. Ratings: Hawley 25 points. Its note: “Omi no Kami title.” [[nc-KAN2028]]"
 ]
 },
 "kanesada_mutsu_omi_daijo": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KAN2027) records Aizu Kanesada (Ōmi Daijō) (兼定) of Iwashiro, era Kanei (1624-1644). Ratings: Tōkō Taikan ¥2M; Hawley 15 points. Signatures recorded there include 「奥州会津住兼定」, 「近江大掾藤原兼定」. [[nc-KAN2027]]"
+"Nihonto Club's Hawley-based index (ID KAN2027) records Aizu Kanesada (Ōmi Daijō) (兼定) of Iwashiro, era Kanei (1624-1644). Ratings: Tōkō Taikan ¥2M; Hawley 15 points. [[nc-KAN2027]]"
 ]
 },
 "kanesada_mutsu_omi_daijo_kan2030": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KAN2030) records Aizu Kanesada (Ōmi Daijō nyūdō) (兼定) of Iwashiro, Seki. Ratings: Fujishiro Chu-jo saku; Tōkō Taikan ¥2.5M; Hawley 50 points. Signatures recorded there include 「奥州会津住近江大掾藤原兼定入道」, 「近江大掾藤原兼定」, 「奥州住兼定」. [[nc-KAN2030]]"
+"Nihonto Club's Hawley-based index (ID KAN2030) records Aizu Kanesada (Ōmi Daijō nyūdō) (兼定) of Iwashiro, Seki. Ratings: Fujishiro Chu-jo saku; Tōkō Taikan ¥2.5M; Hawley 50 points. [[nc-KAN2030]]"
 ]
 },
 "kanesada_settsu_echigo_no_kami": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KAN280) records Settsu Kanesada (包貞, Echigo no Kami) of Settsu. Ratings: Tōkō Taikan ¥4M; Hawley 35 points. Signatures recorded there include 「越後守藤原包貞」, 「攝州大阪住越後守包貞」, 「攝州住藤原包貞」. [[nc-KAN280]]"
+"Nihonto Club's Hawley-based index (ID KAN280) records Settsu Kanesada (包貞, Echigo no Kami) of Settsu. Ratings: Tōkō Taikan ¥4M; Hawley 35 points. [[nc-KAN280]]"
 ]
 },
 "kanesada_settsu_echigo_no_kami_kan281": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KAN281) records Settsu Kanesada (包貞, Echigo no Kami, KAN281) of Settsu. Ratings: Tōkō Taikan ¥8.5M; Hawley 80 points. Signatures recorded there include 「越後守包貞」. [[nc-KAN281]]"
+"Nihonto Club's Hawley-based index (ID KAN281) records Settsu Kanesada (包貞, Echigo no Kami, KAN281) of Settsu. Ratings: Tōkō Taikan ¥8.5M; Hawley 80 points. [[nc-KAN281]]"
 ]
 },
 "kanesada_settsu_echigo_no_kami_kan282": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KAN282) records Settsu Kanesada (包貞, Echigo no Kami, KAN282) of Settsu, era Jokyō (1684-1688). Ratings: Hawley 15 points. Signatures recorded there include 「越後守包貞」. [[nc-KAN282]]"
+"Nihonto Club's Hawley-based index (ID KAN282) records Settsu Kanesada (包貞, Echigo no Kami, KAN282) of Settsu, era Jokyō (1684-1688). Ratings: Hawley 15 points. [[nc-KAN282]]"
 ]
 },
 "kanesada_tegai": {
@@ -2314,7 +3687,7 @@
 "kanesada_yamato_bunmei": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KAN286) records Yamato Kanesada (包貞, Bunmei) of Yamato, Tegai. Ratings: Fujishiro Jo saku; Hawley 20 points. Signatures recorded there include 「南都住藤原包貞」, 「大和國藤原包貞」. Its note: “Suguha-gunome.” [[nc-KAN286]]"
+"Nihonto Club's Hawley-based index (ID KAN286) records Yamato Kanesada (包貞, Bunmei) of Yamato, Tegai. Ratings: Fujishiro Jo saku; Hawley 20 points. Its note: “Suguha-gunome.” [[nc-KAN286]]"
 ]
 },
 "kanesada_yamato_choroku": {
@@ -2326,7 +3699,7 @@
 "kanesada_yamato_eisho": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KAN269) records Yamato Kanesada (包定, Eishō) of Yamato, era Eishō (1504-1521), Tegai. Ratings: Tōkō Taikan ¥3.5M; Hawley 15 points. Signatures recorded there include 「大和國南都住藤原包定」, 「和州住包定」. [[nc-KAN269]]"
+"Nihonto Club's Hawley-based index (ID KAN269) records Yamato Kanesada (包定, Eishō) of Yamato, era Eishō (1504-1521), Tegai. Ratings: Tōkō Taikan ¥3.5M; Hawley 15 points. [[nc-KAN269]]"
 ]
 },
 "kanesada_yamato_eitoku": {
@@ -2338,13 +3711,13 @@
 "kanesada_yamato_genko": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KAN284) records Yamato Kanesada (包貞, Genkō) of Yamato, Tegai. Ratings: Tōkō Taikan ¥5.5M; Hawley 40 points. Signatures recorded there include 「大和國住包貞」. Its note: “mokume-masame, suguha/ashi” [[nc-KAN284]]"
+"Nihonto Club's Hawley-based index (ID KAN284) records Yamato Kanesada (包貞, Genkō) of Yamato, Tegai. Ratings: Tōkō Taikan ¥5.5M; Hawley 40 points. Its note: “mokume-masame, suguha/ashi” [[nc-KAN284]]"
 ]
 },
 "kanesada_yamato_kakitsu": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KAN267) records Yamato Kanesada (包定, Kakitsu) of Yamato, era Kakitsu (1441-1444), Tegai. Ratings: Hawley 20 points. Signatures recorded there include 「大和住包定作」. [[nc-KAN267]]"
+"Nihonto Club's Hawley-based index (ID KAN267) records Yamato Kanesada (包定, Kakitsu) of Yamato, era Kakitsu (1441-1444), Tegai. Ratings: Hawley 20 points. [[nc-KAN267]]"
 ]
 },
 "kanesada_yamato_oei": {
@@ -2585,43 +3958,43 @@
 "kunihiro_aomori_showa": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KUN180) records Aomori Kunihiro (國廣) of Aomori, era Shōwa (1926-1989), active 1960-1989. Ratings: Hawley 8 points. Signatures recorded there include 「津輕住國廣」. [[nc-KUN180]]"
+"Nihonto Club's Hawley-based index (ID KUN180) records Aomori Kunihiro (國廣) of Aomori, era Shōwa (1926-1989), active 1960-1989. Ratings: Hawley 8 points. [[nc-KUN180]]"
 ]
 },
 "kunihiro_chikuzen_kenmu": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KUN169) records Chikuzen Kunihiro (國弘) of Chikuzen, era Kenmu (1334-1338). Ratings: Hawley 100 points. Signatures recorded there include 「筑前住國弘」. Its note: “Notare of nie.” [[nc-KUN169]]"
+"Nihonto Club's Hawley-based index (ID KUN169) records Chikuzen Kunihiro (國弘) of Chikuzen, era Kenmu (1334-1338). Ratings: Hawley 100 points. Its note: “Notare of nie.” [[nc-KUN169]]"
 ]
 },
 "kunihiro_echizen_enpo": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KUN239) records Echizen Kunihiro (國博) of Echizen, era Enpō (1673-1681). Ratings: Tōkō Taikan ¥2M; Hawley 239 points. Signatures recorded there include 「越前住下坂國博」. [[nc-KUN239]]"
+"Nihonto Club's Hawley-based index (ID KUN239) records Echizen Kunihiro (國博) of Echizen, era Enpō (1673-1681). Ratings: Tōkō Taikan ¥2M; Hawley 239 points. [[nc-KUN239]]"
 ]
 },
 "kunihiro_echizen_yamashiro_no_kami": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KUN187) records Echizen Kunihiro (Yamashiro no Kami) (國廣) of Echizen, Shimosaka. Ratings: Tōkō Taikan ¥2.5M; Hawley 15 points. Signatures recorded there include 「山城守藤原國廣」. Its note: “Engraved Kiku or Aoi.” [[nc-KUN187]]"
+"Nihonto Club's Hawley-based index (ID KUN187) records Echizen Kunihiro (Yamashiro no Kami) (國廣) of Echizen, Shimosaka. Ratings: Tōkō Taikan ¥2.5M; Hawley 15 points. Its note: “Engraved Kiku or Aoi.” [[nc-KUN187]]"
 ]
 },
 "kunihiro_etchu_oei": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KUN172) records Etchū Kunihiro (國弘) of Etchū, Uda. Ratings: Fujishiro Jo saku; Tōkō Taikan ¥3.8M; Hawley 25 points. Signatures recorded there include 「宇多國弘」. [[nc-KUN172]]"
+"Nihonto Club's Hawley-based index (ID KUN172) records Etchū Kunihiro (國弘) of Etchū, Uda. Ratings: Fujishiro Jo saku; Tōkō Taikan ¥3.8M; Hawley 25 points. [[nc-KUN172]]"
 ]
 },
 "kunihiro_fukuoka_showa": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KUN189) records Fukuoka Kunihiro (國廣) of Fukuoka, era Shōwa (1926-1989). Ratings: Hawley 8 points. Signatures recorded there include 「柳川住國廣作」. [[nc-KUN189]]"
+"Nihonto Club's Hawley-based index (ID KUN189) records Fukuoka Kunihiro (國廣) of Fukuoka, era Shōwa (1926-1989). Ratings: Hawley 8 points. [[nc-KUN189]]"
 ]
 },
 "kunihiro_hizen_shoho": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KUN195) records Hizen Kunihiro (國廣) of Hizen, era Shōhō (1644-1648), Hizen Tadayoshi. Ratings: Fujishiro Chu-jo saku; Tōkō Taikan ¥2.5M; Hawley 50 points. Signatures recorded there include 「肥前國住藤原國廣」. Its note: “Itame-mokume.” [[nc-KUN195]]"
+"Nihonto Club's Hawley-based index (ID KUN195) records Hizen Kunihiro (國廣) of Hizen, era Shōhō (1644-1648), Hizen Tadayoshi. Ratings: Fujishiro Chu-jo saku; Tōkō Taikan ¥2.5M; Hawley 50 points. Its note: “Itame-mokume.” [[nc-KUN195]]"
 ]
 },
 "kunihiro_kozuke_genna": {
@@ -2633,13 +4006,13 @@
 "kunihiro_sagami_genko": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KUN220) records Hasebe Kunihiro (國廣) of Sagami, era Genko (1331-1336), Hasebe. Ratings: Fujishiro Sai-jo saku; Tōkō Taikan ¥10M; Hawley 100 points. Signatures recorded there include 「相模國鎌倉住人長谷部國廣」. [[nc-KUN220]]"
+"Nihonto Club's Hawley-based index (ID KUN220) records Hasebe Kunihiro (國廣) of Sagami, era Genko (1331-1336), Hasebe. Ratings: Fujishiro Sai-jo saku; Tōkō Taikan ¥10M; Hawley 100 points. [[nc-KUN220]]"
 ]
 },
 "kunihiro_sagami_showa": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID KUN219) records Ema Kunihiro (國廣) of Sagami, era Shōwa (1312-1317), active 1313-1317. Ratings: Hawley 125 points. Signatures recorded there include 「江間藤源次太夫國廣」. Its note: “Same as Kunihiro 國弘.” [[nc-KUN219]]"
+"Nihonto Club's Hawley-based index (ID KUN219) records Ema Kunihiro (國廣) of Sagami, era Shōwa (1312-1317), active 1313-1317. Ratings: Hawley 125 points. Its note: “Same as Kunihiro 國弘.” [[nc-KUN219]]"
 ]
 },
 "kunihiro_shinto": {
@@ -3923,7 +5296,7 @@
 "sukesada_bizen_anei": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK932) records Bizen Sukesada (Anei) (祐定) of Bizen. Ratings: Hawley 15 points. Signatures recorded there include 「備前國長船住祐定」, 「備州國長船住祐定」. Its note: “Later signed Sukehira 祐平. Ise no Kami title.” [[nc-SUK932]]"
+"Nihonto Club's Hawley-based index (ID SUK932) records Bizen Sukesada (Anei) (祐定) of Bizen. Ratings: Hawley 15 points. Its note: “Later signed Sukehira 祐平. Ise no Kami title.” [[nc-SUK932]]"
 ]
 },
 "sukesada_bizen_ansei": {
@@ -3935,175 +5308,175 @@
 "sukesada_bizen_ansei_suk945": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK945) records Bizen Sukesada (Ansei, SUK945) (祐定) of Bizen, era Ansei (1854-1860). Ratings: Hawley 10 points. Signatures recorded there include 「備前長船住祐定」. Its note: “Same as Sukenaga 祐永.” [[nc-SUK945]]"
+"Nihonto Club's Hawley-based index (ID SUK945) records Bizen Sukesada (Ansei, SUK945) (祐定) of Bizen, era Ansei (1854-1860). Ratings: Hawley 10 points. Its note: “Same as Sukenaga 祐永.” [[nc-SUK945]]"
 ]
 },
 "sukesada_bizen_bunka": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK940) records Bizen Sukesada (Bunka) (祐定) of Bizen, era Bunka (1804-1818). Ratings: Tōkō Taikan ¥2.8M; Hawley 15 points. Signatures recorded there include 「備前國長船住祐定」. Its note: “Changed to Sukehira 祐平 SUK688. Motohira school later.” [[nc-SUK940]]"
+"Nihonto Club's Hawley-based index (ID SUK940) records Bizen Sukesada (Bunka) (祐定) of Bizen, era Bunka (1804-1818). Ratings: Tōkō Taikan ¥2.8M; Hawley 15 points. Its note: “Changed to Sukehira 祐平 SUK688. Motohira school later.” [[nc-SUK940]]"
 ]
 },
 "sukesada_bizen_bunka_suk942": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK942) records Bizen Sukesada (Bunka, SUK942) (祐定) of Bizen, era Bunka (1804-1818). Ratings: Hawley 10 points. Signatures recorded there include 「備前國長船住祐定」. [[nc-SUK942]]"
+"Nihonto Club's Hawley-based index (ID SUK942) records Bizen Sukesada (Bunka, SUK942) (祐定) of Bizen, era Bunka (1804-1818). Ratings: Hawley 10 points. [[nc-SUK942]]"
 ]
 },
 "sukesada_bizen_choroku": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK781) records Bizen Sukesada (Chōroku) (祐定) of Bizen. Ratings: Tōkō Taikan ¥4.5M; Hawley 25 points. Signatures recorded there include 「備州長船住祐定」, 「備前國住長船祐定」. Its note: “Tsuba mei \"Matajiro\".” [[nc-SUK781]]"
+"Nihonto Club's Hawley-based index (ID SUK781) records Bizen Sukesada (Chōroku) (祐定) of Bizen. Ratings: Tōkō Taikan ¥4.5M; Hawley 25 points. Its note: “Tsuba mei \"Matajiro\".” [[nc-SUK781]]"
 ]
 },
 "sukesada_bizen_chunoshin": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK921) records Bizen Sukesada (Chūnoshin) (祐定) of Bizen, era Genbun (1736-1741). Ratings: Tōkō Taikan ¥2.5M; Hawley 15 points. Signatures recorded there include 「備前國長船住忠之進藤原祐定」. [[nc-SUK921]]"
+"Nihonto Club's Hawley-based index (ID SUK921) records Bizen Sukesada (Chūnoshin) (祐定) of Bizen, era Genbun (1736-1741). Ratings: Tōkō Taikan ¥2.5M; Hawley 15 points. [[nc-SUK921]]"
 ]
 },
 "sukesada_bizen_genbei": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK882) records Bizen Sukesada (Genbei) (祐定) of Bizen. Ratings: Tōkō Taikan ¥3.5M; Hawley 15 points. Signatures recorded there include 「備前國住長船住源兵衛尉祐定」. [[nc-SUK882]]"
+"Nihonto Club's Hawley-based index (ID SUK882) records Bizen Sukesada (Genbei) (祐定) of Bizen. Ratings: Tōkō Taikan ¥3.5M; Hawley 15 points. [[nc-SUK882]]"
 ]
 },
 "sukesada_bizen_genbei_suk903": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK903) records Bizen Sukesada (Genbei, SUK903) (祐定) of Bizen, era Genroku (1688-1704). Ratings: Hawley 15 points. Signatures recorded there include 「備州長船住人横山源兵衛尉祐定」. [[nc-SUK903]]"
+"Nihonto Club's Hawley-based index (ID SUK903) records Bizen Sukesada (Genbei, SUK903) (祐定) of Bizen, era Genroku (1688-1704). Ratings: Hawley 15 points. [[nc-SUK903]]"
 ]
 },
 "sukesada_bizen_gennoshin": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK918) records Bizen Sukesada (Gennoshin) (祐定) of Bizen, era Kyōhō (1716-1736). Ratings: Hawley 15 points. Signatures recorded there include 「備前長船住横山源之進祐定」, 「備前國長船住横山源左衛門祐定」, 「備州長船住横山源之進藤原祐定」. [[nc-SUK918]]"
+"Nihonto Club's Hawley-based index (ID SUK918) records Bizen Sukesada (Gennoshin) (祐定) of Bizen, era Kyōhō (1716-1736). Ratings: Hawley 15 points. [[nc-SUK918]]"
 ]
 },
 "sukesada_bizen_genpachiro": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK912) records Bizen Sukesada (Genpachirō) (祐定) of Bizen, era Kyōhō (1716-1736). Ratings: Tōkō Taikan ¥2M; Hawley 15 points. Signatures recorded there include 「備前國長船住横山源八郎藤原祐定作」, 「備前國住横山祐定」. [[nc-SUK912]]"
+"Nihonto Club's Hawley-based index (ID SUK912) records Bizen Sukesada (Genpachirō) (祐定) of Bizen, era Kyōhō (1716-1736). Ratings: Tōkō Taikan ¥2M; Hawley 15 points. [[nc-SUK912]]"
 ]
 },
 "sukesada_bizen_genpachiro_suk913": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK913) records Bizen Sukesada (Genpachirō, SUK913) (祐定) of Bizen, era Tenmei (1781-1789). Ratings: Hawley 15 points. Signatures recorded there include 「備前國住横山源八郎祐定」. [[nc-SUK913]]"
+"Nihonto Club's Hawley-based index (ID SUK913) records Bizen Sukesada (Genpachirō, SUK913) (祐定) of Bizen, era Tenmei (1781-1789). Ratings: Hawley 15 points. [[nc-SUK913]]"
 ]
 },
 "sukesada_bizen_genzaemon": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK885) records Bizen Sukesada (Genzaemon) (祐定) of Bizen. Ratings: Fujishiro Jo saku; Tōkō Taikan ¥3.5M; Hawley 20 points. Signatures recorded there include 「備前國長船住源左衛門尉祐定作」, 「備州長船住横山源左衛門尉祐定」, 「備前國長船住祐定」. [[nc-SUK885]]"
+"Nihonto Club's Hawley-based index (ID SUK885) records Bizen Sukesada (Genzaemon) (祐定) of Bizen. Ratings: Fujishiro Jo saku; Tōkō Taikan ¥3.5M; Hawley 20 points. [[nc-SUK885]]"
 ]
 },
 "sukesada_bizen_gorozaemon": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK805) records Bizen Sukesada (Gorōzaemon) (祐定) of Bizen, era Kyōroku (1528-1532). Ratings: Tōkō Taikan ¥4M; Hawley 20 points. Signatures recorded there include 「備前國長船住五郎左衛門尉祐定」, 「備州長船祐定」. [[nc-SUK805]]"
+"Nihonto Club's Hawley-based index (ID SUK805) records Bizen Sukesada (Gorōzaemon) (祐定) of Bizen, era Kyōroku (1528-1532). Ratings: Tōkō Taikan ¥4M; Hawley 20 points. [[nc-SUK805]]"
 ]
 },
 "sukesada_bizen_hachiro": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK818) records Bizen Sukesada (Hachirō) (祐定) of Bizen, era Tenmon (1532-1555), active 1534-1555. Ratings: Hawley 15 points. Signatures recorded there include 「備前國福岡八郎尉祐定作」. [[nc-SUK818]]"
+"Nihonto Club's Hawley-based index (ID SUK818) records Bizen Sukesada (Hachirō) (祐定) of Bizen, era Tenmon (1532-1555), active 1534-1555. Ratings: Hawley 15 points. [[nc-SUK818]]"
 ]
 },
 "sukesada_bizen_hachiroemon": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK916) records Bizen Sukesada (Hachirōemon) (祐定) of Bizen, era Kyōhō (1716-1736). Ratings: Hawley 15 points. Signatures recorded there include 「備前國長船住祐定」, 「横山八郎右衛門尉祐定」. [[nc-SUK916]]"
+"Nihonto Club's Hawley-based index (ID SUK916) records Bizen Sukesada (Hachirōemon) (祐定) of Bizen, era Kyōhō (1716-1736). Ratings: Hawley 15 points. [[nc-SUK916]]"
 ]
 },
 "sukesada_bizen_hachirojiro": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK806) records Bizen Sukesada (Hachirōjirō) (祐定) of Bizen, era Tenmon (1532-1555). Ratings: Hawley 40 points. Signatures recorded there include 「備前國住長船八郎次郎祐定作」, 「備前國住長船祐定」. [[nc-SUK806]]"
+"Nihonto Club's Hawley-based index (ID SUK806) records Bizen Sukesada (Hachirōjirō) (祐定) of Bizen, era Tenmon (1532-1555). Ratings: Hawley 40 points. [[nc-SUK806]]"
 ]
 },
 "sukesada_bizen_heizaemon": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK892) records Bizen Sukesada (Heizaemon) (祐定) of Bizen, era Kanbun (1661-1673). Ratings: Tōkō Taikan ¥2.5M; Hawley 15 points. Signatures recorded there include 「備前國長船住横山平左衛門祐定」. [[nc-SUK892]]"
+"Nihonto Club's Hawley-based index (ID SUK892) records Bizen Sukesada (Heizaemon) (祐定) of Bizen, era Kanbun (1661-1673). Ratings: Tōkō Taikan ¥2.5M; Hawley 15 points. [[nc-SUK892]]"
 ]
 },
 "sukesada_bizen_hikobei": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK827) records Bizen Sukesada (Hikobei) (祐定) of Bizen, era Tenmon (1532-1555). Ratings: Tōkō Taikan ¥6.5M; Hawley 80 points. Signatures recorded there include 「備前國住長船彦兵衛尉祐定」, 「備前國住長船祐定」, 「備州長船祐定」. [[nc-SUK827]]"
+"Nihonto Club's Hawley-based index (ID SUK827) records Bizen Sukesada (Hikobei) (祐定) of Bizen, era Tenmon (1532-1555). Ratings: Tōkō Taikan ¥6.5M; Hawley 80 points. [[nc-SUK827]]"
 ]
 },
 "sukesada_bizen_hikobei_suk860": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK860) records Bizen Sukesada (Hikobei, SUK860) (祐定) of Bizen, era Tensho (1573-1592), active 1590-1592. Ratings: Tōkō Taikan ¥4.5M; Hawley 15 points. Signatures recorded there include 「備前國住長船彦兵衛尉祐定於阿州三好郡作之」. [[nc-SUK860]]"
+"Nihonto Club's Hawley-based index (ID SUK860) records Bizen Sukesada (Hikobei, SUK860) (祐定) of Bizen, era Tensho (1573-1592), active 1590-1592. Ratings: Tōkō Taikan ¥4.5M; Hawley 15 points. [[nc-SUK860]]"
 ]
 },
 "sukesada_bizen_horeki": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK920) records Bizen Sukesada (Hōreki) (祐定) of Bizen, era Hōreki (1751-1764). Ratings: Hawley 15 points. Signatures recorded there include 「備前國長船住人祐定」, 「備前國長船住祐定」, 「備前國長船住藤原祐定」. [[nc-SUK920]]"
+"Nihonto Club's Hawley-based index (ID SUK920) records Bizen Sukesada (Hōreki) (祐定) of Bizen, era Hōreki (1751-1764). Ratings: Hawley 15 points. [[nc-SUK920]]"
 ]
 },
 "sukesada_bizen_horeki_suk926": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK926) records Bizen Sukesada (Hōreki, SUK926) (祐定) of Bizen, era Hōreki (1751-1764). Ratings: Hawley 15 points. Signatures recorded there include 「備州長船住祐定」. Its note: “Same as Toshitsugu 壽次.” [[nc-SUK926]]"
+"Nihonto Club's Hawley-based index (ID SUK926) records Bizen Sukesada (Hōreki, SUK926) (祐定) of Bizen, era Hōreki (1751-1764). Ratings: Hawley 15 points. Its note: “Same as Toshitsugu 壽次.” [[nc-SUK926]]"
 ]
 },
 "sukesada_bizen_horeki_suk927": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK927) records Bizen Sukesada (Hōreki, SUK927) (祐定) of Bizen, era Hōreki (1751-1764). Ratings: Tōkō Taikan ¥2.5M; Hawley 15 points. Signatures recorded there include 「備前國長船住祐定」. Its note: “Same as Toshimitsu 壽光.” [[nc-SUK927]]"
+"Nihonto Club's Hawley-based index (ID SUK927) records Bizen Sukesada (Hōreki, SUK927) (祐定) of Bizen, era Hōreki (1751-1764). Ratings: Tōkō Taikan ¥2.5M; Hawley 15 points. Its note: “Same as Toshimitsu 壽光.” [[nc-SUK927]]"
 ]
 },
 "sukesada_bizen_jinzaburo": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK813) records Bizen Sukesada (Jinzaburō) (祐定) of Bizen, era Tenmon (1532-1555), active 1532-1550. Ratings: Hawley 20 points. Signatures recorded there include 「備前國住長船神三郎祐定作」, 「備前國住長船祐定」. [[nc-SUK813]]"
+"Nihonto Club's Hawley-based index (ID SUK813) records Bizen Sukesada (Jinzaburō) (祐定) of Bizen, era Tenmon (1532-1555), active 1532-1550. Ratings: Hawley 20 points. [[nc-SUK813]]"
 ]
 },
 "sukesada_bizen_jirokuro": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK808) records Bizen Sukesada (Jirokurō) (祐定) of Bizen, era Tenmon (1532-1555). Ratings: Fujishiro Sai-jo saku; Tōkō Taikan ¥10M; Hawley 150 points. Signatures recorded there include 「備前國長船次郎九郎祐定作」, 「備前國長船祐定」, 「備州長船祐定」. [[nc-SUK808]]"
+"Nihonto Club's Hawley-based index (ID SUK808) records Bizen Sukesada (Jirokurō) (祐定) of Bizen, era Tenmon (1532-1555). Ratings: Fujishiro Sai-jo saku; Tōkō Taikan ¥10M; Hawley 150 points. [[nc-SUK808]]"
 ]
 },
 "sukesada_bizen_jirokuro_suk859": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK859) records Bizen Sukesada (Jirokurō, SUK859) (祐定) of Bizen, era Tensho (1573-1592), active 1590-1592. Ratings: Hawley 15 points. Signatures recorded there include 「備前國長船祐定次郎九郎作之」, 「備州長船祐定」. [[nc-SUK859]]"
+"Nihonto Club's Hawley-based index (ID SUK859) records Bizen Sukesada (Jirokurō, SUK859) (祐定) of Bizen, era Tensho (1573-1592), active 1590-1592. Ratings: Hawley 15 points. [[nc-SUK859]]"
 ]
 },
 "sukesada_bizen_jirosaburo": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK871) records Bizen Sukesada (Jirōsaburō) (祐定) of Bizen, era Keichō (1596-1615). Ratings: Tōkō Taikan ¥3M; Hawley 15 points. Signatures recorded there include 「備前國長船住次郎三郎源祐定」, 「備前國住人長船源次郎三郎尉祐定作」. [[nc-SUK871]]"
+"Nihonto Club's Hawley-based index (ID SUK871) records Bizen Sukesada (Jirōsaburō) (祐定) of Bizen, era Keichō (1596-1615). Ratings: Tōkō Taikan ¥3M; Hawley 15 points. [[nc-SUK871]]"
 ]
 },
 "sukesada_bizen_jirosaburo_suk875": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK875) records Bizen Sukesada (Jirōsaburō, SUK875) (祐定) of Bizen, era Keichō (1596-1615). Ratings: Hawley 15 points. Signatures recorded there include 「備前國住人長船源次郎三郎尉祐定作」. [[nc-SUK875]]"
+"Nihonto Club's Hawley-based index (ID SUK875) records Bizen Sukesada (Jirōsaburō, SUK875) (祐定) of Bizen, era Keichō (1596-1615). Ratings: Hawley 15 points. [[nc-SUK875]]"
 ]
 },
 "sukesada_bizen_kawachi_no_kami": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK899) records Bizen Sukesada (Kawachi no Kami) (祐定) of Bizen, era Genroku (1688-1704), Yokoyama Sukesada school. Ratings: Fujishiro Jo saku; Tōkō Taikan ¥3.5M; Hawley 45 points. Signatures recorded there include 「河内守源祐定」, 「備前國住長船河内守源祐定」. [[nc-SUK899]]"
+"Nihonto Club's Hawley-based index (ID SUK899) records Bizen Sukesada (Kawachi no Kami) (祐定) of Bizen, era Genroku (1688-1704), Yokoyama Sukesada school. Ratings: Fujishiro Jo saku; Tōkō Taikan ¥3.5M; Hawley 45 points. [[nc-SUK899]]"
 ]
 },
 "sukesada_bizen_kawachi_no_kami_suk902": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK902) records Bizen Sukesada (Kawachi no Kami, SUK902) (祐定) of Bizen, era Genroku (1688-1704). Ratings: Hawley 15 points. Signatures recorded there include 「河内守源祐定」. Its note: “Engraved Kiku.” [[nc-SUK902]]"
+"Nihonto Club's Hawley-based index (ID SUK902) records Bizen Sukesada (Kawachi no Kami, SUK902) (祐定) of Bizen, era Genroku (1688-1704). Ratings: Hawley 15 points. Its note: “Engraved Kiku.” [[nc-SUK902]]"
 ]
 },
 "sukesada_bizen_kawachi_no_kami_suk919": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK919) records Bizen Sukesada (Kawachi no Kami, SUK919) (祐定) of Bizen, era Genbun (1736-1741). Ratings: Tōkō Taikan ¥2M; Hawley 15 points. Signatures recorded there include 「河内守祐定備前國長船住」. Its note: “Yokoyama family 3rd generation.” [[nc-SUK919]]"
+"Nihonto Club's Hawley-based index (ID SUK919) records Bizen Sukesada (Kawachi no Kami, SUK919) (祐定) of Bizen, era Genbun (1736-1741). Ratings: Tōkō Taikan ¥2M; Hawley 15 points. Its note: “Yokoyama family 3rd generation.” [[nc-SUK919]]"
 ]
 },
 "sukesada_bizen_keian": {
@@ -4115,133 +5488,133 @@
 "sukesada_bizen_kencho": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK437) records Bizen Sukesada (助貞) of Bizen, Ko-Bizen. Ratings: Tōkō Taikan ¥8M; Hawley 125 points. Signatures recorded there include 「助貞」. Its note: “Also signed Bizen Kuni Norisada. See also 2nd SUKEFUSA School .” [[nc-SUK437]]"
+"Nihonto Club's Hawley-based index (ID SUK437) records Bizen Sukesada (助貞) of Bizen, Ko-Bizen. Ratings: Tōkō Taikan ¥8M; Hawley 125 points. Its note: “Also signed Bizen Kuni Norisada. See also 2nd SUKEFUSA School .” [[nc-SUK437]]"
 ]
 },
 "sukesada_bizen_kozuke_daijo": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK893) records Bizen Sukesada (Kōzuke Daijō) (祐定) of Bizen, era Kanbun (1661-1673). Ratings: Fujishiro Jo saku; Tōkō Taikan ¥3M; Hawley 80 points. Signatures recorded there include 「備前國長船住横山上野大掾藤原祐定」, 「横山上野大掾藤原祐定」, 「備前國長船住横山藤原祐定」. [[nc-SUK893]]"
+"Nihonto Club's Hawley-based index (ID SUK893) records Bizen Sukesada (Kōzuke Daijō) (祐定) of Bizen, era Kanbun (1661-1673). Ratings: Fujishiro Jo saku; Tōkō Taikan ¥3M; Hawley 80 points. [[nc-SUK893]]"
 ]
 },
 "sukesada_bizen_meitoku": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK779) records Bizen Sukesada (Meitoku) (祐定) of Bizen, era Meitoku (1390-1394), Kozori. Ratings: Tōkō Taikan ¥4.5M; Hawley 25 points. Signatures recorded there include 「備前國住長船藤原祐定」, 「備州長船祐定」. Its note: “Used small characters.” [[nc-SUK779]]"
+"Nihonto Club's Hawley-based index (ID SUK779) records Bizen Sukesada (Meitoku) (祐定) of Bizen, era Meitoku (1390-1394), Kozori. Ratings: Tōkō Taikan ¥4.5M; Hawley 25 points. Its note: “Used small characters.” [[nc-SUK779]]"
 ]
 },
 "sukesada_bizen_oei": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK780) records Bizen Sukesada (Ōei) (祐定) of Bizen. Ratings: Tōkō Taikan ¥5M; Hawley 25 points. Signatures recorded there include 「備前國住長船藤原祐定」, 「備州長船祐定」. [[nc-SUK780]]"
+"Nihonto Club's Hawley-based index (ID SUK780) records Bizen Sukesada (Ōei) (祐定) of Bizen. Ratings: Tōkō Taikan ¥5M; Hawley 25 points. [[nc-SUK780]]"
 ]
 },
 "sukesada_bizen_sanzaemon": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK799) records Bizen Sukesada (Sanzaemon) (祐定) of Bizen, era Kyōroku (1528-1532). Ratings: Tōkō Taikan ¥6.5M; Hawley 45 points. Signatures recorded there include 「備前國住長船三左衛門尉祐定」. [[nc-SUK799]]"
+"Nihonto Club's Hawley-based index (ID SUK799) records Bizen Sukesada (Sanzaemon) (祐定) of Bizen, era Kyōroku (1528-1532). Ratings: Tōkō Taikan ¥6.5M; Hawley 45 points. [[nc-SUK799]]"
 ]
 },
 "sukesada_bizen_sanzaemon_suk800": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK800) records Bizen Sukesada (Sanzaemon, SUK800) (祐定) of Bizen, era Kyōroku (1528-1532). Ratings: Hawley 40 points. Signatures recorded there include 「備州長船三左衛門尉祐定」, 「備前國住長船左衛門尉祐定」, 「備前國住長船祐定」. [[nc-SUK800]]"
+"Nihonto Club's Hawley-based index (ID SUK800) records Bizen Sukesada (Sanzaemon, SUK800) (祐定) of Bizen, era Kyōroku (1528-1532). Ratings: Hawley 40 points. [[nc-SUK800]]"
 ]
 },
 "sukesada_bizen_senryushi": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK946) records Bizen Sukesada (Senryūshi) (祐定) of Bizen, era Taishō (1912-1926), active 1921-1926. Ratings: Hawley 8 points. Signatures recorded there include 「備前長船潜龍子祐定」, 「備陽長船鍛冶正統横山元之進祐定」. Its note: “Same as Suketada 祐忠.” [[nc-SUK946]]"
+"Nihonto Club's Hawley-based index (ID SUK946) records Bizen Sukesada (Senryūshi) (祐定) of Bizen, era Taishō (1912-1926), active 1921-1926. Ratings: Hawley 8 points. Its note: “Same as Suketada 祐忠.” [[nc-SUK946]]"
 ]
 },
 "sukesada_bizen_shichibei": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK814) records Bizen Sukesada (Shichibei) (祐定) of Bizen, era Tenmon (1532-1555). Ratings: Hawley 20 points. Signatures recorded there include 「備前國長船高木七兵衛尉祐定」. [[nc-SUK814]]"
+"Nihonto Club's Hawley-based index (ID SUK814) records Bizen Sukesada (Shichibei) (祐定) of Bizen, era Tenmon (1532-1555). Ratings: Hawley 20 points. [[nc-SUK814]]"
 ]
 },
 "sukesada_bizen_shichibei_suk879": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK879) records Bizen Sukesada (Shichibei, SUK879) (祐定) of Bizen, era Kanei (1624-1644). Ratings: Hawley 15 points. Signatures recorded there include 「備前國住長船七兵衛尉祐定作」. [[nc-SUK879]]"
+"Nihonto Club's Hawley-based index (ID SUK879) records Bizen Sukesada (Shichibei, SUK879) (祐定) of Bizen, era Kanei (1624-1644). Ratings: Hawley 15 points. [[nc-SUK879]]"
 ]
 },
 "sukesada_bizen_shichibei_suk887": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK887) records Bizen Sukesada (Shichibei, SUK887) (祐定) of Bizen. Ratings: Fujishiro Jo saku; Tōkō Taikan ¥3.5M; Hawley 60 points. Signatures recorded there include 「備前國長船住七兵衛尉祐定作」, 「備前國住長船七兵衛尉祐定作」, 「備前國住長船祐定作」. [[nc-SUK887]]"
+"Nihonto Club's Hawley-based index (ID SUK887) records Bizen Sukesada (Shichibei, SUK887) (祐定) of Bizen. Ratings: Fujishiro Jo saku; Tōkō Taikan ¥3.5M; Hawley 60 points. [[nc-SUK887]]"
 ]
 },
 "sukesada_bizen_shichibei_suk924": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK924) records Bizen Sukesada (Shichibei, SUK924) (祐定) of Bizen, era Anei (1772-1781). Ratings: Hawley 15 points. Signatures recorded there include 「備前國長船住横山祐定」, 「備州長船住横山七兵衛祐定」. [[nc-SUK924]]"
+"Nihonto Club's Hawley-based index (ID SUK924) records Bizen Sukesada (Shichibei, SUK924) (祐定) of Bizen, era Anei (1772-1781). Ratings: Hawley 15 points. [[nc-SUK924]]"
 ]
 },
 "sukesada_bizen_shichibei_suk944": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK944) records Bizen Sukesada (Shichibei, SUK944) (祐定) of Bizen. Ratings: Hawley 10 points. Signatures recorded there include 「備前國長船住七兵衛祐定」. [[nc-SUK944]]"
+"Nihonto Club's Hawley-based index (ID SUK944) records Bizen Sukesada (Shichibei, SUK944) (祐定) of Bizen. Ratings: Hawley 10 points. [[nc-SUK944]]"
 ]
 },
 "sukesada_bizen_shichiroemon": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK844) records Bizen Sukesada (Shichirōemon) (祐定) of Bizen, era Tensho (1573-1592). Ratings: Tōkō Taikan ¥3.8M; Hawley 50 points. Signatures recorded there include 「備前國住長船七郎衛門尉祐定作」, 「備前國住長船祐定」, 「備前國長船中川七郎衛門尉祐定作」. [[nc-SUK844]]"
+"Nihonto Club's Hawley-based index (ID SUK844) records Bizen Sukesada (Shichirōemon) (祐定) of Bizen, era Tensho (1573-1592). Ratings: Tōkō Taikan ¥3.8M; Hawley 50 points. [[nc-SUK844]]"
 ]
 },
 "sukesada_bizen_shichiroemon_suk846": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK846) records Bizen Sukesada (Shichirōemon, SUK846) (祐定) of Bizen, era Tensho (1573-1592). Ratings: Tōkō Taikan ¥4.5M; Hawley 15 points. Signatures recorded there include 「備前國住長船七郎右衛門尉祐定」, 「備前國住長船祐定」. [[nc-SUK846]]"
+"Nihonto Club's Hawley-based index (ID SUK846) records Bizen Sukesada (Shichirōemon, SUK846) (祐定) of Bizen, era Tensho (1573-1592). Ratings: Tōkō Taikan ¥4.5M; Hawley 15 points. [[nc-SUK846]]"
 ]
 },
 "sukesada_bizen_shinjuro": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK847) records Bizen Sukesada (Shinjūrō) (祐定) of Bizen, era Tensho (1573-1592), active 1573-1585. Ratings: Fujishiro Jo saku; Tōkō Taikan ¥5.5M; Hawley 80 points. Signatures recorded there include 「備前國住長船新十郎祐定」, 「備州長船新十郎祐定作」. [[nc-SUK847]]"
+"Nihonto Club's Hawley-based index (ID SUK847) records Bizen Sukesada (Shinjūrō) (祐定) of Bizen, era Tensho (1573-1592), active 1573-1585. Ratings: Fujishiro Jo saku; Tōkō Taikan ¥5.5M; Hawley 80 points. [[nc-SUK847]]"
 ]
 },
 "sukesada_bizen_toshiro": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK848) records Bizen Sukesada (Tōshirō) (祐定) of Bizen, era Tensho (1573-1592). Ratings: Tōkō Taikan ¥5.5M; Hawley 90 points. Signatures recorded there include 「備前國長船藤四郎祐定」, 「備前國住長船祐定」, 「備州長船祐定」. [[nc-SUK848]]"
+"Nihonto Club's Hawley-based index (ID SUK848) records Bizen Sukesada (Tōshirō) (祐定) of Bizen, era Tensho (1573-1592). Ratings: Tōkō Taikan ¥5.5M; Hawley 90 points. [[nc-SUK848]]"
 ]
 },
 "sukesada_bizen_yamato_daijo": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK910) records Bizen Sukesada (Yamato Daijō) (祐定) of Bizen, era Shōtoku (1711-1716). Ratings: Tōkō Taikan ¥2.5M; Hawley 15 points. Signatures recorded there include 「大和大掾藤原祐定」, 「備前國長船住祐定」, 「備前國長船住鍛冶正統大和大掾藤原祐定」. Its note: “Same as Sukenobu 祐信.” [[nc-SUK910]]"
+"Nihonto Club's Hawley-based index (ID SUK910) records Bizen Sukesada (Yamato Daijō) (祐定) of Bizen, era Shōtoku (1711-1716). Ratings: Tōkō Taikan ¥2.5M; Hawley 15 points. Its note: “Same as Sukenobu 祐信.” [[nc-SUK910]]"
 ]
 },
 "sukesada_bizen_yasujiro": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK933) records Bizen Sukesada (Yasujirō) (祐定) of Bizen, era Hōreki (1751-1764). Ratings: Tōkō Taikan ¥2M; Hawley 15 points. Signatures recorded there include 「備前國住横山安次郎藤原祐定」. [[nc-SUK933]]"
+"Nihonto Club's Hawley-based index (ID SUK933) records Bizen Sukesada (Yasujirō) (祐定) of Bizen, era Hōreki (1751-1764). Ratings: Tōkō Taikan ¥2M; Hawley 15 points. [[nc-SUK933]]"
 ]
 },
 "sukesada_bizen_yasunoshin": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK936) records Bizen Sukesada (Yasunoshin) (祐定) of Bizen, era Bunsei (1818-1830). Ratings: Hawley 15 points. Signatures recorded there include 「備前國長船住安之進祐定」. Its note: “Same as Norinaga 則長.” [[nc-SUK936]]"
+"Nihonto Club's Hawley-based index (ID SUK936) records Bizen Sukesada (Yasunoshin) (祐定) of Bizen, era Bunsei (1818-1830). Ratings: Hawley 15 points. Its note: “Same as Norinaga 則長.” [[nc-SUK936]]"
 ]
 },
 "sukesada_bizen_yosozaemon": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK843) records Bizen Sukesada (Yosōzaemon) (祐定) of Bizen, era Genki (1570-1573). Ratings: Tōkō Taikan ¥7M; Hawley 15 points. Signatures recorded there include 「備前國住長船輿三左衛門尉祐定」. Its note: “Same as Sukemitsu 祐光.” [[nc-SUK843]]"
+"Nihonto Club's Hawley-based index (ID SUK843) records Bizen Sukesada (Yosōzaemon) (祐定) of Bizen, era Genki (1570-1573). Ratings: Tōkō Taikan ¥7M; Hawley 15 points. Its note: “Same as Sukemitsu 祐光.” [[nc-SUK843]]"
 ]
 },
 "sukesada_bizen_yosozaemon_suk851": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK851) records Bizen Sukesada (Yosōzaemon, SUK851) (祐定) of Bizen, era Tensho (1573-1592). Ratings: Hawley 90 points. Signatures recorded there include 「備前國長船住輿三左衛門尉祐定」. [[nc-SUK851]]"
+"Nihonto Club's Hawley-based index (ID SUK851) records Bizen Sukesada (Yosōzaemon, SUK851) (祐定) of Bizen, era Tensho (1573-1592). Ratings: Hawley 90 points. [[nc-SUK851]]"
 ]
 },
 "sukesada_bizen_yozaemon": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID SUK835) records Bizen Sukesada (Yozaemon) (祐定) of Bizen, era Eiroku (1558-1570), active 1558-1563. Ratings: Hawley 40 points. Signatures recorded there include 「備前國住長船輿左衛門尉祐定」, 「備前國住長船祐定」, 「備州長船祐定」. [[nc-SUK835]]"
+"Nihonto Club's Hawley-based index (ID SUK835) records Bizen Sukesada (Yozaemon) (祐定) of Bizen, era Eiroku (1558-1570), active 1558-1563. Ratings: Hawley 40 points. [[nc-SUK835]]"
 ]
 },
 "sukesada_bizen_yozaemon_suk888": {
@@ -4368,19 +5741,19 @@
 "tadayoshi_bizen_koji": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID TAD281) records Bizen Tadayoshi (Kōji) (忠吉) of Bizen, era Kōji (1555-1558). Ratings: Hawley 40 points. Signatures recorded there include 「備州長船忠吉」. [[nc-TAD281]]"
+"Nihonto Club's Hawley-based index (ID TAD281) records Bizen Tadayoshi (Kōji) (忠吉) of Bizen, era Kōji (1555-1558). Ratings: Hawley 40 points. [[nc-TAD281]]"
 ]
 },
 "tadayoshi_bizen_koji_tad282": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID TAD282) records Bizen Tadayoshi (Kōji, TAD282) (忠吉) of Bizen, era Kōji (1555-1558). Ratings: Hawley 20 points. Signatures recorded there include 「備州長船忠吉」. [[nc-TAD282]]"
+"Nihonto Club's Hawley-based index (ID TAD282) records Bizen Tadayoshi (Kōji, TAD282) (忠吉) of Bizen, era Kōji (1555-1558). Ratings: Hawley 20 points. [[nc-TAD282]]"
 ]
 },
 "tadayoshi_buzen_bunka": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID TAD307) records Buzen Tadayoshi (忠恕) of Buzen, era Bunka (1804-1818), Suishinshi Masahide. Ratings: Hawley 10 points. Signatures recorded there include 「忠恕水心子」. [[nc-TAD307]]"
+"Nihonto Club's Hawley-based index (ID TAD307) records Buzen Tadayoshi (忠恕) of Buzen, era Bunka (1804-1818), Suishinshi Masahide. Ratings: Hawley 10 points. [[nc-TAD307]]"
 ]
 },
 "tadayoshi_hizen_meiji": {
@@ -4398,37 +5771,37 @@
 "tadayoshi_hizen_omi_daijo": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID TAD294) records Hizen Tadayoshi (7th) (忠吉) of Hizen, Hizen Tadayoshi. Ratings: Fujishiro Chu-jo saku; Tōkō Taikan ¥2.2M; Hawley 25 points. Signatures recorded there include 「近江大掾忠吉」, 「近江守忠吉」, 「肥前國忠吉」. [[nc-TAD294]]"
+"Nihonto Club's Hawley-based index (ID TAD294) records Hizen Tadayoshi (7th) (忠吉) of Hizen, Hizen Tadayoshi. Ratings: Fujishiro Chu-jo saku; Tōkō Taikan ¥2.2M; Hawley 25 points. [[nc-TAD294]]"
 ]
 },
 "tadayoshi_hizen_omi_no_kami": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID TAD293) records Hizen Tadayoshi (6th) (忠吉) of Hizen, era Kansei (1789-1801), Hizen Tadayoshi. Ratings: Fujishiro Chu-jo saku; Tōkō Taikan ¥2.2M; Hawley 30 points. Signatures recorded there include 「肥前國忠吉」, 「肥前國住近江守藤原忠吉」, 「近江守忠吉」. [[nc-TAD293]]"
+"Nihonto Club's Hawley-based index (ID TAD293) records Hizen Tadayoshi (6th) (忠吉) of Hizen, era Kansei (1789-1801), Hizen Tadayoshi. Ratings: Fujishiro Chu-jo saku; Tōkō Taikan ¥2.2M; Hawley 30 points. [[nc-TAD293]]"
 ]
 },
 "tadayoshi_hizen_shogen": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID TAD291) records Hizen Shōgen Tadayoshi (忠吉) of Hizen, also resident in Choshū. Ratings: Hawley 15 points. Signatures recorded there include 「肥前國将監忠吉」. [[nc-TAD291]]"
+"Nihonto Club's Hawley-based index (ID TAD291) records Hizen Shōgen Tadayoshi (忠吉) of Hizen, also resident in Choshū. Ratings: Hawley 15 points. [[nc-TAD291]]"
 ]
 },
 "tadayoshi_izumo_showa": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID TAD305) records Izumo Tadayoshi (忠善, Shōwa) of Shimane, era Shōwa (1926-1989), active 1940-1989. Ratings: Hawley 8 points. Signatures recorded there include 「出雲國三成住川島忠善作」. [[nc-TAD305]]"
+"Nihonto Club's Hawley-based index (ID TAD305) records Izumo Tadayoshi (忠善, Shōwa) of Shimane, era Shōwa (1926-1989), active 1940-1989. Ratings: Hawley 8 points. [[nc-TAD305]]"
 ]
 },
 "tadayoshi_izumo_showa_tad303": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID TAD303) records Izumo Tadayoshi (忠善, Shōwa, TAD303) of Izumo, era Shōwa (1926-1989), active 1966-1989. Ratings: Hawley 8 points. Signatures recorded there include 「雲州川島忠善造之」. Its note: “Ko-itame, gunome.” [[nc-TAD303]]"
+"Nihonto Club's Hawley-based index (ID TAD303) records Izumo Tadayoshi (忠善, Shōwa, TAD303) of Izumo, era Shōwa (1926-1989), active 1966-1989. Ratings: Hawley 8 points. Its note: “Ko-itame, gunome.” [[nc-TAD303]]"
 ]
 },
 "tadayoshi_izumo_showa_tad306": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID TAD306) records Izumo Tadayoshi (忠善, Shōwa, TAD306) of Shimane, era Shōwa (1926-1989), active 1943-1989. Ratings: Hawley 8 points. Signatures recorded there include 「雲州忠善鍛造之」. [[nc-TAD306]]"
+"Nihonto Club's Hawley-based index (ID TAD306) records Izumo Tadayoshi (忠善, Shōwa, TAD306) of Shimane, era Shōwa (1926-1989), active 1943-1989. Ratings: Hawley 8 points. [[nc-TAD306]]"
 ]
 },
 "tadayoshi_kaga_enpo": {
@@ -4452,19 +5825,19 @@
 "tadayoshi_mino_wakasa_no_kami": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID TAD304) records Mino Tadayoshi (忠善, Wakasa no Kami) of Mino, also resident in Owari, era Genroku (1688-1704). Ratings: Hawley 15 points. Signatures recorded there include 「若狭守藤原忠善於尾州作之」. [[nc-TAD304]]"
+"Nihonto Club's Hawley-based index (ID TAD304) records Mino Tadayoshi (忠善, Wakasa no Kami) of Mino, also resident in Owari, era Genroku (1688-1704). Ratings: Hawley 15 points. [[nc-TAD304]]"
 ]
 },
 "tadayoshi_mutsu_tenpo": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID TAD302) records Mutsu Tadayoshi (忠良) of Mutsu, era Tenpō (1830-1844), active 1839-1844. Ratings: Hawley 10 points. Signatures recorded there include 「陸州住藤原忠良」, 「白石住忠良」. [[nc-TAD302]]"
+"Nihonto Club's Hawley-based index (ID TAD302) records Mutsu Tadayoshi (忠良) of Mutsu, era Tenpō (1830-1844), active 1839-1844. Ratings: Hawley 10 points. [[nc-TAD302]]"
 ]
 },
 "tadayoshi_owari_wakasa_no_kami": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID TAD312) records Owari Tadayoshi (忠義, Wakasa no Kami) of Owari, era Genroku (1688-1704). Ratings: Hawley 10 points. Signatures recorded there include 「若狭守藤原忠義於尾州作之」. Its note: “Same as TAD304?” [[nc-TAD312]]"
+"Nihonto Club's Hawley-based index (ID TAD312) records Owari Tadayoshi (忠義, Wakasa no Kami) of Owari, era Genroku (1688-1704). Ratings: Hawley 10 points. Its note: “Same as TAD304?” [[nc-TAD312]]"
 ]
 },
 "tadayoshi_satsuma_shinshinto": {
@@ -4934,19 +6307,19 @@
 "yoshimitsu_buzen": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID YOS418) records Buzen Nobukuni Yoshimitsu (豊前信国吉光) of Buzen, era Taiei (1521-1528). Ratings: Fujishiro Chu saku; Hawley 15 points. Signatures recorded there include 「信國吉光作」. [[nc-YOS418]]"
+"Nihonto Club's Hawley-based index (ID YOS418) records Buzen Nobukuni Yoshimitsu (豊前信国吉光) of Buzen, era Taiei (1521-1528). Ratings: Fujishiro Chu saku; Hawley 15 points. [[nc-YOS418]]"
 ]
 },
 "yoshimitsu_echizen": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID YOS422) records Echizen Yoshimitsu (越前吉光) of Echizen, era Kanei (1624-1644). Ratings: Tōkō Taikan ¥3M; Hawley 15 points. Signatures recorded there include 「越前國住吉光」. [[nc-YOS422]]"
+"Nihonto Club's Hawley-based index (ID YOS422) records Echizen Yoshimitsu (越前吉光) of Echizen, era Kanei (1624-1644). Ratings: Tōkō Taikan ¥3M; Hawley 15 points. [[nc-YOS422]]"
 ]
 },
 "yoshimitsu_fukuda": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID YOS438) records Fukuda Yoshimitsu (肥前国吉光 (福田光雄)) of Saga, era Shōwa (1926-1989), active 1935-1970. Ratings: Hawley 8 points. Signatures recorded there include 「肥前國吉光」, 「肥前國吉光作之」. Its note: “Civilian name is Fukuda Mitsuo 福田光雄, born 1912, he studied from 1932 under Koyama Nobumitsu 小山信光, he worked as kaigun-jumei-tōshō .” [[nc-YOS438]]"
+"Nihonto Club's Hawley-based index (ID YOS438) records Fukuda Yoshimitsu (肥前国吉光 (福田光雄)) of Saga, era Shōwa (1926-1989), active 1935-1970. Ratings: Hawley 8 points. Its note: “Civilian name is Fukuda Mitsuo 福田光雄, born 1912, he studied from 1932 under Koyama Nobumitsu 小山信光, he worked as kaigun-jumei-tōshō .” [[nc-YOS438]]"
 ]
 },
 "yoshimitsu_ga": {
@@ -4958,49 +6331,49 @@
 "yoshimitsu_heianjo": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID YOS466) records Heianjō Yoshimitsu (平安城吉光) of Yamashiro, era Kōsho (1455-1457), Heianjō. Ratings: Tōkō Taikan ¥4M; Hawley 25 points. Signatures recorded there include 「信國吉光作」, 「平安城吉光」. [[nc-YOS466]]"
+"Nihonto Club's Hawley-based index (ID YOS466) records Heianjō Yoshimitsu (平安城吉光) of Yamashiro, era Kōsho (1455-1457), Heianjō. Ratings: Tōkō Taikan ¥4M; Hawley 25 points. [[nc-YOS466]]"
 ]
 },
 "yoshimitsu_hizen": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID YOS424) records Hizen Yoshimitsu (肥前吉光) of Hizen, era Kanei (1624-1644). Ratings: Hawley 15 points. Signatures recorded there include 「肥前國吉光」. [[nc-YOS424]]"
+"Nihonto Club's Hawley-based index (ID YOS424) records Hizen Yoshimitsu (肥前吉光) of Hizen, era Kanei (1624-1644). Ratings: Hawley 15 points. [[nc-YOS424]]"
 ]
 },
 "yoshimitsu_ichimonji": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID YOS412) records Ichimonji Yoshimitsu (一文字吉光) of Bizen, Fukuoka Ichimonji. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥8M; Hawley 35 points. Signatures recorded there include 「吉光」. [[nc-YOS412]]"
+"Nihonto Club's Hawley-based index (ID YOS412) records Ichimonji Yoshimitsu (一文字吉光) of Bizen, Fukuoka Ichimonji. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥8M; Hawley 35 points. [[nc-YOS412]]"
 ]
 },
 "yoshimitsu_kozori1": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID YOS413) records Kozori Yoshimitsu (1st) (小反吉光 (初代)) of Bizen, era Eiwa (1375-1379), Kozori. Ratings: Tōkō Taikan ¥4M; Hawley 70 points. Signatures recorded there include 「備州長船吉光」, 「備前國住人吉光」. Its note: “Same as Yoshikiyo 吉清.” [[nc-YOS413]]"
+"Nihonto Club's Hawley-based index (ID YOS413) records Kozori Yoshimitsu (1st) (小反吉光 (初代)) of Bizen, era Eiwa (1375-1379), Kozori. Ratings: Tōkō Taikan ¥4M; Hawley 70 points. Its note: “Same as Yoshikiyo 吉清.” [[nc-YOS413]]"
 ]
 },
 "yoshimitsu_kozori2": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID YOS414) records Kozori Yoshimitsu (2nd) (小反吉光 (二代)) of Bizen, era Eikyō (1429-1441), Kozori. Ratings: Hawley 25 points. Signatures recorded there include 「備州長船吉光」. [[nc-YOS414]]"
+"Nihonto Club's Hawley-based index (ID YOS414) records Kozori Yoshimitsu (2nd) (小反吉光 (二代)) of Bizen, era Eikyō (1429-1441), Kozori. Ratings: Hawley 25 points. [[nc-YOS414]]"
 ]
 },
 "yoshimitsu_kozori3": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID YOS415) records Kozori Yoshimitsu (3rd) (小反吉光 (三代)) of Bizen, era Bunmei (1469-1487), Kozori. Ratings: Hawley 25 points. Signatures recorded there include 「備州長船吉光」. [[nc-YOS415]]"
+"Nihonto Club's Hawley-based index (ID YOS415) records Kozori Yoshimitsu (3rd) (小反吉光 (三代)) of Bizen, era Bunmei (1469-1487), Kozori. Ratings: Hawley 25 points. [[nc-YOS415]]"
 ]
 },
 "yoshimitsu_osafune4": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID YOS416) records Osafune Yoshimitsu (4th) (長船吉光 (四代)) of Bizen, era Eishō (1504-1521), active 1520-1521. Ratings: Hawley 15 points. Signatures recorded there include 「備州長船吉光」. [[nc-YOS416]]"
+"Nihonto Club's Hawley-based index (ID YOS416) records Osafune Yoshimitsu (4th) (長船吉光 (四代)) of Bizen, era Eishō (1504-1521), active 1520-1521. Ratings: Hawley 15 points. [[nc-YOS416]]"
 ]
 },
 "yoshimitsu_osafune5": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID YOS417) records Osafune Yoshimitsu (5th) (長船吉光 (五代)) of Bizen, era Tenmon (1532-1555). Ratings: Hawley 15 points. Signatures recorded there include 「備州長船吉光」. [[nc-YOS417]]"
+"Nihonto Club's Hawley-based index (ID YOS417) records Osafune Yoshimitsu (5th) (長船吉光 (五代)) of Bizen, era Tenmon (1532-1555). Ratings: Hawley 15 points. [[nc-YOS417]]"
 ]
 },
 "yoshimitsu_sagami": {
@@ -5012,13 +6385,13 @@
 "yoshimitsu_settsu": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID YOS444) records Settsu Yoshimitsu (摂州吉光) of Settsu, era Kanbun (1661-1673), Mishina. Ratings: Tōkō Taikan ¥1.5M; Hawley 15 points. Signatures recorded there include 「攝州住藤原吉光」. Its note: “Same as Yoshisada 吉貞.” [[nc-YOS444]]"
+"Nihonto Club's Hawley-based index (ID YOS444) records Settsu Yoshimitsu (摂州吉光) of Settsu, era Kanbun (1661-1673), Mishina. Ratings: Tōkō Taikan ¥1.5M; Hawley 15 points. Its note: “Same as Yoshisada 吉貞.” [[nc-YOS444]]"
 ]
 },
 "yoshimitsu_tanaka": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID YOS437) records Tanaka Yoshimitsu (田中吉光) of Nagano, era Shōwa (1926-1989), active 1969-1989. Ratings: Hawley 8 points. Signatures recorded there include 「於坂城伊那谷吉光作」, 「田中吉光」. [[nc-YOS437]]"
+"Nihonto Club's Hawley-based index (ID YOS437) records Tanaka Yoshimitsu (田中吉光) of Nagano, era Shōwa (1926-1989), active 1969-1989. Ratings: Hawley 8 points. [[nc-YOS437]]"
 ]
 },
 "yoshimitsu_tosa1": {
@@ -5030,7 +6403,7 @@
 "yoshimitsu_tosa2": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID YOS447) records Tosa Yoshimitsu (2nd) (土佐吉光 (二代)) of Tosa, era Ryakuō (1338-1342), Tegai. Ratings: Hawley 80 points. Signatures recorded there include 「土佐國蒲原住藤原五郎左衛門尉吉光」, 「土佐吉光」. [[nc-YOS447]]"
+"Nihonto Club's Hawley-based index (ID YOS447) records Tosa Yoshimitsu (2nd) (土佐吉光 (二代)) of Tosa, era Ryakuō (1338-1342), Tegai. Ratings: Hawley 80 points. [[nc-YOS447]]"
 ]
 },
 "yoshimitsu_tosa3": {
@@ -5048,7 +6421,7 @@
 "yoshimitsu_tosa5": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID YOS450) records Tosa Yoshimitsu (5th) (土佐吉光 (五代)) of Tosa. Ratings: Hawley 30 points. Signatures recorded there include 「土州吉光」. [[nc-YOS450]]"
+"Nihonto Club's Hawley-based index (ID YOS450) records Tosa Yoshimitsu (5th) (土佐吉光 (五代)) of Tosa. Ratings: Hawley 30 points. [[nc-YOS450]]"
 ]
 },
 "yoshimitsu_tosa6": {
@@ -5066,7 +6439,7 @@
 "yoshimitsu_yamato2": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID YOS473) records Yamato Yoshimitsu (2nd) (大和吉光 (二代)) of Yamato, era Shōchū (1324-1326), Senjuin. Ratings: Tōkō Taikan ¥7M; Hawley 20 points. Signatures recorded there include 「大和國住吉光」. [[nc-YOS473]]"
+"Nihonto Club's Hawley-based index (ID YOS473) records Yamato Yoshimitsu (2nd) (大和吉光 (二代)) of Yamato, era Shōchū (1324-1326), Senjuin. Ratings: Tōkō Taikan ¥7M; Hawley 20 points. [[nc-YOS473]]"
 ]
 },
 "yoshimitsu_yamato3": {
@@ -5084,7 +6457,7 @@
 "yoshimitsu_yamato_ryakuo": {
 "k": [],
 "p": [
-"Nihonto Club's Hawley-based index (ID YOS472) records Yamato Yoshimitsu (Ryakuō) (大和吉光 (暦応)) of Yamato, era Ryakuō (1338-1342). Ratings: Hawley 60 points. Signatures recorded there include 「大和國住吉光」. Its note: “Nara” [[nc-YOS472]]"
+"Nihonto Club's Hawley-based index (ID YOS472) records Yamato Yoshimitsu (Ryakuō) (大和吉光 (暦応)) of Yamato, era Ryakuō (1338-1342). Ratings: Hawley 60 points. Its note: “Nara” [[nc-YOS472]]"
 ]
 },
 "yoshindo": {

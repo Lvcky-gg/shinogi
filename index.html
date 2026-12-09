@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shinogi Nihonto Atlas</title>
 <link rel="artifact-thumbnail" href="thumb.png">
+<meta name="description" content="Shinogi: a free study atlas of Japanese swords. Kantei by features, 656 smiths and 78 schools with cited stories, lineage, fittings, museum photos and spaced review.">
 <meta property="og:title" content="Shinogi Nihonto Atlas">
 <meta property="og:description" content="Kantei study for Japanese swords: an animated blade, a reasoned kantei sheet ranking over 600 smiths, lineage, kata and a market ledger.">
 <meta property="og:image" content="https://lvcky-gg.github.io/shinogi/thumb.png">
@@ -403,7 +404,7 @@ dialog[open]::backdrop{backdrop-filter:blur(7px) saturate(.7);animation:bdin .45
 @media(max-width:600px){.brand{width:100%}nav{width:100%;overflow-x:auto;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:24px}nav a{padding:8px 10px;min-height:40px;font-size:14px;scroll-snap-align:start}.bladebox{height:clamp(150px,46vw,210px)}.mq{grid-template-columns:minmax(0,1fr)}#pstats .stat{padding:10px 8px}#pstats .stat b{font-size:22px}#pstats .stat span{font-size:12px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}.detail{padding-left:20px}.links{grid-template-columns:minmax(0,1fr)}.gk{grid-template-columns:minmax(0,1fr)}.tlrow{grid-template-columns:7.5em minmax(0,1fr)}.axis{margin-left:calc(7.5em + 10px)}.eralab{font-size:9px;letter-spacing:-.02em}.eralab span{overflow:hidden}.dens{grid-template-columns:repeat(3,minmax(0,1fr))}.meas{grid-template-columns:repeat(2,minmax(0,1fr))}.dl{grid-template-columns:minmax(0,1fr)}.chain li{grid-template-columns:minmax(0,1fr)}}
 .kbar{display:none}
 @media(max-width:860px){.kbar{display:flex;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:30;align-items:center;gap:10px;padding:10px 14px;min-height:48px;border-radius:12px;border:1px solid var(--line2);background:rgba(24,20,19,.96);backdrop-filter:blur(8px);color:var(--ink);font:inherit;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer;transition:transform .25s,opacity .25s}
- .kbar .mseal{display:grid;place-items:center;width:30px;height:30px;border-radius:4px;background:var(--shu);color:#fbefe6;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:12px;line-height:1;writing-mode:vertical-rl;transform:rotate(-4deg);flex:none}
+ .kbar .mseal{display:grid;place-items:center;width:30px;height:30px;border-radius:4px;background:#bd3427;color:#fbefe6;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:12px;line-height:1;writing-mode:vertical-rl;transform:rotate(-4deg);flex:none}
  .kbar.off{transform:translateY(140%);opacity:0;pointer-events:none}.kbar b{font-weight:600}.kbar .pc{margin-left:auto;color:var(--shu);font-variant-numeric:tabular-nums}
  #v-kantei .band{padding-bottom:84px}}
 button.tlrow{width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:3px 6px;border-radius:6px}
@@ -424,7 +425,7 @@ body:has(dialog[open]) .kbar{display:none}
 @media(max-width:640px){#dlg{max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));margin:auto}}}
 .llist{display:none}
 @media(max-width:600px){#v-lineage.istree:not(.lchart) figure{display:none}#v-lineage.istree .llist{display:block}}
-.llist h3{font-size:15px;font-family:inherit;font-weight:600;margin:14px 0 6px}.llist ul{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.llist h2{font-size:15px;font-family:inherit;font-weight:600;margin:14px 0 6px;letter-spacing:0;padding:0}.llist ul{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .llist li+li{border-top:1px solid var(--line)}.llist button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;padding:10px 14px;min-height:52px;cursor:pointer}
 .llist button:focus-visible{outline:2px solid var(--shu);outline-offset:-2px}.llist b{font-weight:500}.llist .jp{font-size:13px}.llist small{grid-column:1/-1;color:var(--mute);font-size:12px}
 .llist .k{color:var(--shu);font-size:12px;text-align:right}
@@ -1262,12 +1263,12 @@ function closeDlg(){
 let NAMED=null;
 function quickJump(){fitData();if(!WK)worksData().then(()=>{$('#qji')&&$('#qji').dispatchEvent(new Event('input'))});storyData().then(D=>{if(D&&D.named&&!NAMED){NAMED=D.named;$('#qji')&&$('#qji').dispatchEvent(new Event('input'))}});
   openDlg('','Search','Smiths, schools, named swords and kantei features',`<input class="inp" id="qji" type="search" placeholder="Name, kanji, school, sword or feature" aria-label="Search everything" style="width:100%" autocomplete="off"><ul class="qjr" id="qjr" role="listbox"></ul>`);
-  const run=()=>{const q=fold($('#qji').value.trim());if(!q){$('#qjr').innerHTML='<li class="note" style="padding:8px 10px">Type to search '+S.length+' smiths, '+SCHOOLS.length+' schools, named swords and every kantei feature. Enter opens the first.</li>';return}
-    const sm=S.filter(x=>fold(x.name+' '+x.jp).includes(q)).sort((a,b)=>fold(a.name).indexOf(q)-fold(b.name).indexOf(q)||a.name.length-b.name.length).slice(0,8);
-    const sc=SCHOOLS.filter(x=>fold(x.n+' '+(x.jp||'')).includes(q)).slice(0,4);
-    const ft=Object.entries(FEAT).filter(([c,f])=>!c.startsWith('mei_')&&fold(f.n+' '+(f.d||'')).includes(q)).sort((a,b)=>fold(a[1].n).includes(q)?-1:1).slice(0,5);
-    const fw=FIT?FIT.schools.filter(x=>fold(x.n+' '+x.jp).includes(q)).slice(0,3):[];
-    const nw=(NAMED||[]).filter(x=>BY[x.id]&&fold(x.n+' '+x.jp).includes(q)).slice(0,5);
+  const run=()=>{const q=fold($('#qji').value.trim()),qw=q.split(/\s+/).filter(Boolean).map(w=>w.replace(/ou|oo/g,'o').replace(/uu/g,'u')),hit=s=>{const t=fold(s).replace(/ou|oo/g,'o').replace(/uu/g,'u');return qw.every(w=>t.includes(w))};if(!q){$('#qjr').innerHTML='<li class="note" style="padding:8px 10px">Type to search '+S.length+' smiths, '+SCHOOLS.length+' schools, named swords and every kantei feature. Enter opens the first.</li>';return}
+    const sm=S.filter(x=>hit(x.name+' '+x.jp+' '+x.school)).map(x=>{const n=fold(x.name).replace(/ou|oo/g,'o').replace(/uu/g,'u');return[x,(n.includes(qw.join(' '))?0:2)+(qw.every(w=>n.includes(w))?0:1),-Object.keys(x.own||{}).length,x.name.length]}).sort((a,b)=>a[1]-b[1]||a[2]-b[2]||a[3]-b[3]).map(r=>r[0]).slice(0,8);
+    const sc=SCHOOLS.filter(x=>hit(x.n+' '+(x.jp||''))).slice(0,4);
+    const ft=Object.entries(FEAT).filter(([c,f])=>!c.startsWith('mei_')&&hit(f.n+' '+(f.d||''))).sort((a,b)=>fold(a[1].n).includes(q)?-1:1).slice(0,5);
+    const fw=FIT?FIT.schools.filter(x=>hit(x.n+' '+x.jp+' tsuba fittings kodogu')).slice(0,3):[];
+    const nw=(NAMED||[]).filter(x=>BY[x.id]&&hit(x.n+' '+x.jp)).slice(0,5);
     const it=(k,a,t,sub)=>`<li><button ${a}><span class="k">${k}</span><span>${t}<small>${sub}</small></span></button></li>`;
     $('#qjr').innerHTML=sm.map(x=>it('Smith',`data-qs="${x.id}"`,`${esc(x.name)} <span class="jp">${esc(x.jp)}</span>`,`${esc(x.school)} · ${esc(x.yrs)}${nPh(x.id)?' · '+nPh(x.id)+' photo'+(nPh(x.id)>1?'s':''):''}`)).join('')
       +sc.map(x=>it('School',`data-qc="${x.id}"`,`${esc(x.n)} <span class="jp">${esc(x.jp||'')}</span>`,`${x.den} · ${esc(x.yrs)}`)).join('')
@@ -1476,7 +1477,7 @@ function renderLList(){
   const peers=[...new Set(up.flatMap(e=>(LIN.down[e.id]||[]).map(p=>p.id)))].filter(p=>p!==id&&!up.some(e=>e.id===p)&&!dn.some(e=>e.id===p)).slice(0,12);
   const K={f:'family',s:'teacher',t:'debated',i:'influence'};
   const li=(x,k)=>{const t=BY[x],n=(LIN.down[x]||[]).length;return `<li><button data-lfocus="${x}"><b>${esc(t.name)} <span class="jp">${esc(t.jp)}</span></b><span class="k">${k?K[k]||'':''}</span><small>${esc(t.school)} · ${esc(t.yrs)}${n?` · ${n} student${n===1?'':'s'}`:''}</small></button></li>`};
-  const sec=(h,xs)=>xs.length?`<h3>${h}</h3><ul>${xs.join('')}</ul>`:'';
+  const sec=(h,xs)=>xs.length?`<h2>${h}</h2><ul>${xs.join('')}</ul>`:'';
   $('#llist').innerHTML=sec('Teachers and forebears',up.map(e=>li(e.id,e.k)))+sec('Fellow pupils',peers.map(p=>li(p)))+sec('Students and successors',[...dn].sort((a,b)=>yearOf(BY[a.id])-yearOf(BY[b.id])).map(e=>li(e.id,e.k)))
     +(up.length||dn.length?'':'<p class="note">No recorded teachers or students yet.</p>')+`<p style="margin-top:14px"><button class="btn sm" id="lchart">Show the chart</button></p>`;
 }

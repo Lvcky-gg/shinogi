@@ -35,6 +35,7 @@ h1,h2,h3{font-family:"Shippori Mincho B1",Georgia,serif;font-weight:700;letter-s
 ::selection{background:rgba(210,58,44,.45);color:#fff}
 a{color:var(--ink);text-decoration-color:var(--shu);text-underline-offset:3px}
 button,select,input,textarea{font:inherit;color:inherit}
+select option,select optgroup{background:#171312;color:#ece4dc}select option:checked{background:#5a1a12;color:#fff}select{color-scheme:dark}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--shu);outline-offset:2px}
 .top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:8px max(4vw,16px);background:rgba(10,9,8,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -54,7 +55,7 @@ nav a{transition:color .2s}nav a:hover{color:var(--ink)}nav a[aria-current=page]
 .bladebox{position:relative;height:clamp(250px,33vw,440px);background:radial-gradient(46% 62% at 56% -6%,rgba(255,196,150,.13),transparent 72%),radial-gradient(90% 120% at 55% 10%,#221d1b 0%,#0d0b0a 55%,#070606 100%);border-bottom:1px solid var(--line);overflow:hidden;box-shadow:inset 0 -40px 60px -30px #000}
 .bladebox svg{position:absolute;inset:0;width:100%;height:100%}
 .hghost{position:absolute;right:4vw;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font:800 clamp(120px,17vw,250px)/.95 "Shippori Mincho B1",serif;color:rgba(210,58,44,.075);letter-spacing:-.02em;pointer-events:none;white-space:nowrap;transition:opacity .5s}
-.hghost.swap{opacity:0}
+.hghost.swap{opacity:0}.hghost[data-n="3"]{font-size:clamp(96px,12.5vw,185px)}.hghost[data-n="4"]{font-size:clamp(64px,7.4vw,105px)}
 .hcall{position:absolute;left:max(4vw,16px);top:22px;z-index:2;display:flex;gap:16px;align-items:center;pointer-events:none;transition:opacity .4s}
 .hcall:empty{display:none}
 .hcall .hs.q{background:transparent;color:var(--dim);box-shadow:none;border:1.5px dashed var(--dim);transform:rotate(-4deg)}
@@ -68,6 +69,22 @@ nav a{transition:color .2s}nav a:hover{color:var(--ink)}nav a[aria-current=page]
 .bladebox.intro #blade{animation:unsheathe 1.5s cubic-bezier(.65,0,.2,1) both}
 @media(prefers-reduced-motion:reduce){.bladebox.intro #blade{animation:none}.hghost,.hcall{transition:none}}
 @media print{.hghost,.hcall{display:none!important}}
+.motes{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.motes i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:rgba(255,226,196,.6);box-shadow:0 0 6px rgba(255,210,170,.7);opacity:0;animation:mote var(--d) linear var(--dl) infinite}
+@keyframes mote{0%{transform:translate(0,0);opacity:0}18%{opacity:.75}80%{opacity:.45}100%{transform:translate(var(--dx),-170px);opacity:0}}
+@media(hover:hover) and (pointer:fine){.bladebox .hghost{translate:calc(var(--px,0)*-22px) calc(var(--py,0)*-12px);transition:translate .7s cubic-bezier(.2,.7,.2,1),opacity .5s}.bladebox>svg{transform:perspective(1600px) rotateY(calc(var(--px,0)*1.4deg)) rotateX(calc(var(--py,0)*-2.2deg)) translate(calc(var(--px,0)*4px),calc(var(--py,0)*3px));transition:transform .7s cubic-bezier(.2,.7,.2,1)}}
+.bladebox.glint::after{animation:glint 1.15s cubic-bezier(.45,0,.2,1)!important;background:linear-gradient(100deg,transparent,rgba(255,250,240,.16) 44%,rgba(255,255,255,.42) 50%,rgba(255,250,240,.16) 56%,transparent)!important}
+@keyframes glint{0%{transform:translateX(-120%) skewX(-18deg)}100%{transform:translateX(560%) skewX(-18deg)}}
+.hcall b.wipe{animation:wipe .9s cubic-bezier(.65,0,.2,1) backwards}
+@keyframes wipe{0%{clip-path:inset(-30% 100% -30% 0);filter:blur(6px);opacity:.3}100%{clip-path:inset(-30% 0 -30% 0);filter:blur(0);opacity:1}}
+.hcall .hs{position:relative}.hcall .hs .burst{position:absolute;inset:-4px;border-radius:50%;border:2px solid #ff6a4f;opacity:0;animation:burst 1s cubic-bezier(.1,.7,.3,1) .1s}.hcall .hs .burst.b2{animation-delay:.28s;border-width:1px}
+@keyframes burst{0%{transform:scale(.6);opacity:.95}100%{transform:scale(3.4);opacity:0}}
+.hghost.hot{animation:hot 1.8s ease-out}
+@keyframes hot{0%{color:rgba(240,80,56,.34);text-shadow:0 0 60px rgba(240,80,56,.45)}100%{}}
+.view.on .band[data-gk]::before{animation:gkin 1.3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes gkin{from{opacity:0;transform:translateX(60px)}}
+@media(prefers-reduced-motion:reduce){.motes{display:none}.view.on .band[data-gk]::before{animation:none}}
+@media print{.motes{display:none!important}.bladebox>svg{transform:none!important}}
 .plight{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(260px 170px at var(--mx,50%) var(--my,50%),rgba(255,238,220,.2),rgba(255,238,220,.07) 42%,transparent 72%)}.bladebox:hover .plight{opacity:1}@media(hover:none),(prefers-reduced-motion:reduce){.plight{display:none}}@media print{.plight{display:none}}
 .bladebox::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:22%;background:linear-gradient(100deg,transparent,rgba(255,250,240,.07) 45%,rgba(255,250,240,.12) 50%,rgba(255,250,240,.07) 55%,transparent);transform:translateX(-120%) skewX(-18deg);animation:sweep 9s 2s ease-in-out infinite;pointer-events:none}
 @keyframes sweep{0%{transform:translateX(-120%) skewX(-18deg)}22%,100%{transform:translateX(560%) skewX(-18deg)}}
@@ -403,7 +420,7 @@ summary.addbar{display:flex!important;align-items:center;gap:10px;cursor:pointer
 </section>
 
 <section id="v-practice" class="view">
-  <div class="bladebox"><div class="hghost" id="pghost" aria-hidden="true">誰</div><div class="hcall" id="pcall"></div><svg id="pblade" role="img" aria-label="Practice blade"></svg></div>
+  <div class="bladebox" id="pbox"><i class="plight" aria-hidden="true"></i><div class="hghost" id="pghost" aria-hidden="true">誰</div><div class="hcall" id="pcall"></div><svg id="pblade" role="img" aria-label="Practice blade"></svg></div>
   <div class="band"><div class="wrap prac">
     <div class="card">
       <h2>Nyūsatsu kantei</h2>
@@ -733,7 +750,7 @@ function update(){
   renderPicker();save();
   const r=score();last=r;const sm=summary(r);
   $('#status').textContent=r.length?`Top call ${r[0].s.name}, ${Math.round(r[0].sc*100)}% fit. ${r[1]?'Next '+r[1].s.name+'.':''}`:'';
-  const sk=(sm.jp||'').replace(/\(.*?\)|（.*?）|\s/g,'').slice(0,6),newLead=r[0]?.s.id!==verdictLead;verdictLead=r[0]?.s.id;$('#verdict').classList.toggle('sealed',!!sk);
+  const sk=(sm.jp||'').replace(/\(.*?\)|（.*?）|\s/g,'').slice(0,6),newLead=r[0]?.s.id!==verdictLead;verdictLead=r[0]?.s.id;if(newLead&&r.length&&!RM){const kb=$('#kbox');kb.classList.remove('glint');void kb.offsetWidth;kb.classList.add('glint')}$('#verdict').classList.toggle('sealed',!!sk);
   $('#verdict').innerHTML=`${sk?`<div class="seal${sk.length>4?' c5':sk.length>2?' c3':''}${newLead?' stamp':''}" aria-hidden="true"><span>${esc(sk)}</span></div>`:''}<div class="lab">${r.length?(sm.tie?'Kantei · tied lead':'Kantei · atari'):'Kantei'}</div><h2>${esc(sm.h)}</h2>${sm.jp&&!sk?`<div class="jp">${esc(sm.jp)}</div>`:''}<p>${esc(sm.p)}</p>${sm.warn.map(w=>`<p class="note">${esc(w)}</p>`).join('')}`;
   $('#chain').innerHTML=chain().map(([g,t])=>`<li><span>${g}</span><span>${t}</span></li>`).join('')||'<li><span></span><span class="note">Nothing chosen yet.</span></li>';
   const ed=r.length?eraDist(r):{},mx=Math.max(.001,...Object.values(ed));const eTop=r.length?Object.entries(ed).sort((a,b)=>b[1]-a[1])[0][0]:'';
@@ -751,8 +768,8 @@ function update(){
     else{li.style.opacity=0;requestAnimationFrame(()=>{li.style.transition='opacity .4s';li.style.opacity=1})}
     const pe=b.querySelector('.pct'),to=parseInt(pe?.textContent),fr=oldPct[id];if(pe&&fr!=null&&fr!==to&&pe.firstChild?.nodeType===3){const t0=performance.now(),tn=pe.firstChild;const st=now=>{const k=Math.min(1,(now-t0)/450);tn.textContent=Math.round(fr+(to-fr)*(1-(1-k)**3))+'%';if(k<1)requestAnimationFrame(st)};tn.textContent=fr+'%';requestAnimationFrame(st)}});
   {const a=r[0],hk=a?(a.s.jp||'').replace(/\(.*?\)|（.*?）|\s/g,'').slice(0,4):'';
-   $('#hcall').innerHTML=a?`<div class="hs${hk.length>2?' c3':''}"><span>${esc(hk)}</span></div><div><small>${sm.tie?'Tied lead':'Kantei · atari'}</small><b>${esc(a.s.name)}</b><em><i>${Math.round(a.sc*100)}%</i> fit · ${esc(a.s.school)} · ${esc(a.s.yrs)}</em></div>`:'';
-   const g=$('#hghost');if(g.dataset.k!==hk){g.dataset.k=hk;if(RM||!g.textContent){g.textContent=hk}else{g.classList.add('swap');setTimeout(()=>{g.textContent=hk;g.classList.remove('swap')},260)}}}
+   const nl=a&&$('#hghost').dataset.k!==hk&&!RM;$('#hcall').innerHTML=a?`<div class="hs${hk.length>2?' c3':''}${nl?' stamp':''}"><span>${esc(hk)}</span></div><div><small>${sm.tie?'Tied lead':'Kantei · atari'}</small><b${nl?' class="wipe"':''}>${esc(a.s.name)}</b><em><i>${Math.round(a.sc*100)}%</i> fit · ${esc(a.s.school)} · ${esc(a.s.yrs)}</em></div>`:'';
+   const g=$('#hghost');if(g.dataset.k!==hk){g.dataset.k=hk;g.dataset.n=[...hk].length;if(RM||!g.textContent){g.textContent=hk}else{g.classList.add('swap');setTimeout(()=>{g.textContent=hk;g.classList.remove('swap')},260)}}}
   $('#ksheet').classList.toggle('blank',!r.length);
   $('#kbar').innerHTML=r.length?`<span class="mseal" aria-hidden="true">${esc((r[0].s.jp||'').replace(/\(.*?\)|\s/g,'').slice(0,2))}</span><span class="note">Leading</span> <b>${esc(r[0].s.name)}</b><span class="pc">${Math.round(r[0].sc*100)}% ↓</span>`:'<span class="note">Pick features to see a ranking</span>';
   refocus(fk);
@@ -1228,7 +1245,7 @@ function newQ(){
 function showQ(){
   const s=pq.s,feats=pq.order.slice(0,pd);pq.feats=feats;
   $('#pcall').innerHTML=`<div class="hs q"><span>？</span></div><div><small>Nyūsatsu · blade ${pst.n+1}</small><b>Who made this?</b><em>${feats.length} features shown · ${pd>=7?'generous':pd>=5?'standard':'hard'}</em></div>`;
-  {const g=$('#pghost');if(g.textContent!=='誰'){g.classList.add('swap');setTimeout(()=>{g.textContent='誰';g.classList.remove('swap')},RM?0:260)}}
+  {const g=$('#pghost');if(g.textContent!=='誰'){g.classList.add('swap');setTimeout(()=>{g.textContent='誰';g.dataset.n=1;g.classList.remove('swap')},RM?0:260)}}
   $('#pfeat').innerHTML=feats.map(c=>`<span class="tag">${FEAT[c].n}</span>`).join('');
   $('#pmeta').textContent=pd>=7?`Hint: ${DEN[s.den]} · ${s.per.map(p=>PER[p].n).join(', ')}`:pd>=5?`Hint: ${s.per.map(p=>PER[p].n).join(', ')}`:'No hints.';
   if(pq.review)$('#pmeta').textContent+=' · A blade you missed before.';
@@ -1253,8 +1270,8 @@ function judge(g,id){
   if(cls==='ok')pst.miss=pst.miss.filter(x=>x!==s.id);else if(!pst.miss.includes(s.id))pst.miss=[s.id,...pst.miss].slice(0,40);
   store.set('shinogi.prac',pst);
   {const hk=(s.jp||'').replace(/\(.*?\)|（.*?）|\s/g,'').slice(0,4),g=$('#pghost');
-   $('#pcall').innerHTML=`<div class="hs ${cls} stamp${hk.length>2?' c3':''}"><span>${esc(hk)}</span></div><div><small>${esc(v)}</small><b>${esc(s.name)}</b><em>${esc(s.school)} · ${esc(s.yrs)}</em></div>`;
-   g.classList.add('swap');setTimeout(()=>{g.textContent=hk;g.classList.remove('swap')},RM?0:260)}
+   $('#pcall').innerHTML=`<div class="hs ${cls} stamp${hk.length>2?' c3':''}"><span>${esc(hk)}</span>${cls==='ok'&&!RM?'<i class="burst"></i><i class="burst b2"></i>':''}</div><div><small>${esc(v)}</small><b>${esc(s.name)}</b><em>${esc(s.school)} · ${esc(s.yrs)}</em></div>`;
+   g.classList.add('swap');setTimeout(()=>{g.textContent=hk;g.dataset.n=[...hk].length;g.classList.remove('swap');if(cls==='ok'&&!RM){g.classList.remove('hot');void g.offsetWidth;g.classList.add('hot')}},RM?0:260)}
   $('#presult').innerHTML=`<div class="pres"><div class="gseal ${cls} n${sk.length} stamp" aria-hidden="true"><span>${sk}</span></div><div class="big" style="color:${cls==='ok'?'#ffb3aa':cls==='mid'?'var(--steel)':'var(--mute)'}">${v}</div></div><p>The blade: <b>${esc(s.name)}</b> <span class="jp">${esc(s.jp)}</span>, ${esc(s.school)}, ${esc(s.prov)}, ${esc(s.yrs)}.</p><p class="note">${esc(s.note)}</p><button class="btn sm" data-sid="${s.id}">Open smith</button> <button class="btn sm" data-school="${s.sid}">Open school</button>`;
   renderPst();
 }
@@ -1502,7 +1519,12 @@ function bind(){
   const SEARCH={kantei:'#fq',practice:'#pguess',smiths:'#sq',lineage:'#lsearch',market:'#mq',library:'#lq',reference:'#gq'};
   $('#qjb').onclick=quickJump;
   if(!RM){$('#kbox').classList.add('intro');setTimeout(()=>$('#kbox').classList.remove('intro'),1700)}
-  {const kb=$('#kbox');kb.addEventListener('pointermove',e=>{const r=kb.getBoundingClientRect();kb.style.setProperty('--mx',(e.clientX-r.left)+'px');kb.style.setProperty('--my',(e.clientY-r.top)+'px')})}
+  document.querySelectorAll('.bladebox').forEach(b=>{
+    if(!RM){const m=document.createElement('div');m.className='motes';m.setAttribute('aria-hidden','true');
+      for(let i=0;i<24;i++){const d=document.createElement('i');d.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;top:${(25+Math.random()*75).toFixed(1)}%;--s:${(1+Math.random()*2.4).toFixed(1)}px;--d:${(10+Math.random()*14).toFixed(1)}s;--dl:-${(Math.random()*24).toFixed(1)}s;--dx:${Math.round(Math.random()*80-40)}px`;m.append(d)}
+      b.prepend(m)}
+    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;b.style.setProperty('--mx',x+'px');b.style.setProperty('--my',y+'px');b.style.setProperty('--px',(x/r.width*2-1).toFixed(3));b.style.setProperty('--py',(y/r.height*2-1).toFixed(3))});
+    b.addEventListener('pointerleave',()=>{b.style.setProperty('--px',0);b.style.setProperty('--py',0)})});
   document.addEventListener('click',e=>{const a=e.target.closest('[data-qs],[data-qc],[data-qf]');if(!a||!a.closest('#qjr'))return;
     if(a.dataset.qs)showSmith(BY[a.dataset.qs]);else if(a.dataset.qc)showSchool(SCH[a.dataset.qc]);
     else{closeDlg();location.hash='#kantei';setTimeout(()=>{$('#fq').value=a.dataset.qf;$('#fq').dispatchEvent(new Event('input'));$('#fq').focus()},50)}});

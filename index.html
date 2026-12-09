@@ -490,6 +490,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
 #fqopts .btn{text-align:left;justify-content:flex-start;flex-direction:column;align-items:flex-start;padding:8px 14px}
 .sponly{border-bottom:1px dotted currentColor;cursor:help}
 .meil{list-style:none;padding:0;margin:4px 0;display:inline-flex;flex-wrap:wrap;gap:6px 16px}.meil [lang=ja]{font-family:"Shippori Mincho B1",serif;font-size:17px;color:var(--parch,#cdb9a4)}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}.pairb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02);color:var(--ink);cursor:pointer;font:inherit}.pairb:hover{border-color:#5a4c46;background:rgba(255,255,255,.04)}
 .plegend{grid-column:1/-1;margin:2px 0 0;font-size:12.5px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -560,6 +561,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
     <div class="card"><div id="presult"><p class="note">Type the smith you think made this blade and press Submit vote. Stuck? Generous difficulty gives more hints, or try New blade.</p></div><div class="stats" id="pstats" style="margin-top:14px"></div></div>
     <div class="card" id="featq" style="grid-column:1/-1"><div class="hd" style="margin-bottom:0"><div><h2>Which smith shows it?</h2><p class="note" style="margin:4px 0 0">Asked only from Sesko’s published smith lists, with the source after every answer. Open any feature card to practise just that feature.</p></div><span class="note" id="fqstat"></span></div>
       <p id="fqq" style="margin:12px 0 0;font-size:16px"></p><div class="mq" id="fqopts"></div><p id="fqres" class="note" role="status" style="min-height:1.6em;margin:10px 0 6px"></p><div class="row"><button class="btn" id="fqnext">Next question</button><button class="btn gh" id="fqall" hidden>Any feature</button></div></div>
+    <div class="card" id="pairq" style="grid-column:1/-1"><h2>Tell them apart</h2><p class="note" style="margin:4px 0 10px">Smiths linked by lineage, school or period, side by side: what separates them, then what they share.</p><div class="pairs" id="pairs"></div></div>
     <div class="card" id="meiq" style="grid-column:1/-1"><div class="hd" style="margin-bottom:0"><div><h2>Read the mei</h2><p class="note" style="margin:4px 0 0">Which smith signed this? Signatures are given as the kanji usually cut on the nakago, without generation marks.</p></div><span class="note" id="mstat"></span></div>
       <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start"><div class="meik" id="mk" lang="ja"></div><div><div class="mq" id="mqopts"></div><p id="mres" class="note" role="status" style="min-height:1.6em;margin:10px 0 6px"></p><button class="btn" id="mnext">Next mei</button></div></div></div>
   </div></div>
@@ -1309,6 +1311,7 @@ function showFeature(c,nav){
   requestAnimationFrame(()=>{const sv=$('#dblade');if(!sv)return;R.cur.delete(sv);R.set(target(null,new Set([c])),sv)});
 }
 /* practice: which smith does Sesko name for a feature? Only cited pairs are asked */
+const PAIRS=[["nagamitsu", "kagemitsu", "Father and son, Osafune main line"], ["mitsutada", "nagamitsu", "Father and son, Osafune founders"], ["kanemitsu", "chogi", "Sōden-Bizen contemporaries"], ["kuniyuki_rai", "kunitoshi_rai", "Rai: Kuniyuki and his heir"], ["nijikunitoshi", "kunitoshi_rai", "Two signatures, perhaps one man"], ["shintogo", "yukimitsu", "Kamakura: Yukimitsu is said to have studied under Shintōgo"], ["masamune", "yukimitsu", "Masamune and the smith said to be his teacher"], ["sadamune", "hiromitsu", "Sōshū after Masamune"], ["go", "norishige", "Etchū, both counted among the Masamune juttetsu"], ["kanemoto", "nosada", "Seki rivals of the late Muromachi"], ["muramasa", "nagayoshi_kyo", "Midareba that Sesko notes look alike"], ["kunihiro", "kunimichi", "Horikawa teacher and student"], ["yasutsugu1", "yasutsugu2", "Echizen Yasutsugu, 1st and 2nd"], ["kotetsu", "okimasa", "Kotetsu and his adopted heir"], ["kunisuke1", "kunisuke2", "Kawachi no Kami Kunisuke, 1st and Naka"], ["shinkai", "sukehiro", "Ōsaka shintō’s two great masters"], ["sukehiro", "sukenao", "Sukehiro and his successor Sukenao"], ["masahide", "naotane", "Suishinshi and his student"], ["kiyomaro", "kiyondo", "Kiyomaro and his last student"]];
 let fqz=null;
 async function newFQ(only){
   const D=await storyData();const pool=[];
@@ -1789,7 +1792,7 @@ function showView(v){
   document.querySelector('nav a[aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});placeNav();
   requestAnimationFrame(()=>{
     if(v==='kantei')R.redraw(blade);
-    if(v==='practice'){if(!pq)newQ();else R.redraw(pblade);renderPst();if(!mq)newMei();if(!fqz)newFQ(null);const st=pst.mei;if(st)$('#mstat').textContent=`${st.ok} of ${st.n} read`}
+    if(v==='practice'){if(!pq)newQ();else R.redraw(pblade);renderPst();if(!mq)newMei();if(!fqz)newFQ(null);if(!$('#pairs').innerHTML)$('#pairs').innerHTML=PAIRS.filter(([a,b])=>BY[a]&&BY[b]).map(([a,b,t])=>`<button class="pairb" data-cmpab="${a}/${b}"><b>${esc(BY[a].name)} · ${esc(BY[b].name)}</b><span class="note">${esc(t)}</span></button>`).join('');const st=pst.mei;if(st)$('#mstat').textContent=`${st.ok} of ${st.n} read`}
     if(v==='lineage')renderLineage();if(v==='library')renderLib();if(v==='market')renderMarket();if(v==='smiths')renderSmiths();
   });
 }

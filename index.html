@@ -491,6 +491,9 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
 .sponly{border-bottom:1px dotted currentColor;cursor:help}
 .meil{list-style:none;padding:0;margin:4px 0;display:inline-flex;flex-wrap:wrap;gap:6px 16px}.meil [lang=ja]{font-family:"Shippori Mincho B1",serif;font-size:17px;color:var(--parch,#cdb9a4)}
 .pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}.pairb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02);color:var(--ink);cursor:pointer;font:inherit}.pairb:hover{border-color:#5a4c46;background:rgba(255,255,255,.04)}
+.fera{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.fera>div{border-left:2px solid var(--shu);padding:2px 0 2px 12px}.fera h3{font-size:17px;margin:0 0 2px}.fera p{margin:6px 0;font-size:14px;line-height:1.55}
+.fparts{display:grid;gap:8px}.fparts>div{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline}.fparts .jp{font-family:"Shippori Mincho B1",serif;font-size:19px;grid-row:span 2;min-width:3.2em}.fparts p{margin:0;font-size:14px;line-height:1.5;color:var(--mute)}
+.smgrid#fsch{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
 .plegend{grid-column:1/-1;margin:2px 0 0;font-size:12.5px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -501,7 +504,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
   <div class="brand"><b>Shinogi</b><span><em>鎬</em> 日本刀</span></div>
   <button class="qjb" id="qjb" type="button" aria-label="Search everything (Ctrl K)">⌕ Search <kbd>Ctrl K</kbd></button>
   <nav aria-label="Sections"><i class="navbar" aria-hidden="true"></i>
-    <a href="#kantei">Kantei</a><a href="#kata">Kata</a><a href="#smiths">Smiths &amp; schools</a><a href="#lineage">Lineage</a><a href="#market">Market</a><a href="#library">Library</a><a href="#reference">Reference</a>
+    <a href="#kantei">Kantei</a><a href="#kata">Kata</a><a href="#smiths">Smiths &amp; schools</a><a href="#lineage">Lineage</a><a href="#market">Market</a><a href="#library">Library</a><a href="#fittings">Fittings</a><a href="#reference">Reference</a>
   </nav>
 </header>
 
@@ -626,6 +629,16 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
   <p class="note" id="lsync"></p>
 </div></div></section>
 
+<section id="v-fittings" class="view"><div class="band" data-gk="刀装"><div class="wrap">
+  <div class="hd"><div><h1>Fittings<span class="hk" aria-hidden="true">刀装</span></h1><p>Tosōgu and koshirae: how the guard and its companions changed, what each part is called, and the schools and masters who made them. Every line is cited.</p></div></div>
+  <div class="card" style="margin-bottom:16px"><h2>How fittings changed</h2><div class="fera" id="fera"></div></div>
+  <div class="refgrid" style="margin-bottom:16px">
+    <div class="card"><h2>Parts of a mounting</h2><div class="fparts" id="fparts"></div></div>
+    <div class="card"><h2>Kinds of koshirae</h2><div class="fparts" id="fkosh"></div></div>
+  </div>
+  <div class="card" style="margin-bottom:16px"><div class="hd" style="margin-bottom:8px"><div><h2>Schools and masters</h2><p class="note" style="margin:4px 0 0">Open a card for its history and sources.</p></div><input class="inp" id="fq" type="search" placeholder="Filter: iron, Edo, Gotō…" aria-label="Filter fittings schools" style="flex:0 1 240px"></div><div class="smgrid" id="fsch"></div></div>
+  <div class="card"><h2>Sources</h2><ol class="srcs" id="fsrc"></ol></div>
+</div></div></section>
 <section id="v-reference" class="view"><div class="band" data-gk="資料"><div class="wrap">
   <div class="hd"><div><h1>Reference<span class="hk" aria-hidden="true">資料</span></h1><p>Periods at true scale, the five traditions, how to read a mei and its date, provinces, papers, anatomy, care, and every term the engine uses.</p></div></div>
   <div class="card" style="margin-bottom:16px"><h2>Periods</h2><div id="tl"></div><div id="perdet" style="margin-top:14px"></div></div>
@@ -1218,20 +1231,22 @@ const dlgDepth=()=>history.state?.d||0;
 function dlgNav(kind,id,nav){if(nav)return;const d=$('#dlg').open?dlgDepth()+1:1;history.pushState({d},'','#'+kind+'/'+id)}
 function closeDlg(){
   if(!$('#dlg').open)return;$('#dlg').close();
-  if(!/^#(smith|school|compare|feature|province)\//.test(location.hash))return;const d=dlgDepth();if(d)history.go(-d);else history.replaceState(null,'','#'+curView);
+  if(!/^#(smith|school|compare|feature|province|fitting)\//.test(location.hash))return;const d=dlgDepth();if(d)history.go(-d);else history.replaceState(null,'','#'+curView);
 }
 let NAMED=null;
-function quickJump(){storyData().then(D=>{if(D&&D.named&&!NAMED){NAMED=D.named;$('#qji')&&$('#qji').dispatchEvent(new Event('input'))}});
+function quickJump(){fitData();storyData().then(D=>{if(D&&D.named&&!NAMED){NAMED=D.named;$('#qji')&&$('#qji').dispatchEvent(new Event('input'))}});
   openDlg('','Search','Smiths, schools, named swords and kantei features',`<input class="inp" id="qji" type="search" placeholder="Name, kanji, school, sword or feature" aria-label="Search everything" style="width:100%" autocomplete="off"><ul class="qjr" id="qjr" role="listbox"></ul>`);
   const run=()=>{const q=fold($('#qji').value.trim());if(!q){$('#qjr').innerHTML='<li class="note" style="padding:8px 10px">Type to search '+S.length+' smiths, '+SCHOOLS.length+' schools, named swords and every kantei feature. Enter opens the first.</li>';return}
     const sm=S.filter(x=>fold(x.name+' '+x.jp).includes(q)).sort((a,b)=>fold(a.name).indexOf(q)-fold(b.name).indexOf(q)||a.name.length-b.name.length).slice(0,8);
     const sc=SCHOOLS.filter(x=>fold(x.n+' '+(x.jp||'')).includes(q)).slice(0,4);
     const ft=Object.entries(FEAT).filter(([c,f])=>!c.startsWith('mei_')&&fold(f.n+' '+(f.d||'')).includes(q)).sort((a,b)=>fold(a[1].n).includes(q)?-1:1).slice(0,5);
+    const fw=FIT?FIT.schools.filter(x=>fold(x.n+' '+x.jp).includes(q)).slice(0,3):[];
     const nw=(NAMED||[]).filter(x=>BY[x.id]&&fold(x.n+' '+x.jp).includes(q)).slice(0,5);
     const it=(k,a,t,sub)=>`<li><button ${a}><span class="k">${k}</span><span>${t}<small>${sub}</small></span></button></li>`;
     $('#qjr').innerHTML=sm.map(x=>it('Smith',`data-qs="${x.id}"`,`${esc(x.name)} <span class="jp">${esc(x.jp)}</span>`,`${esc(x.school)} · ${esc(x.yrs)}`)).join('')
       +sc.map(x=>it('School',`data-qc="${x.id}"`,`${esc(x.n)} <span class="jp">${esc(x.jp||'')}</span>`,`${x.den} · ${esc(x.yrs)}`)).join('')
       +nw.map(x=>it('Sword',`data-qs="${x.id}"`,`${esc(x.n)} <span class="jp">${esc(x.jp)}</span>`,`named sword · ${esc(BY[x.id].name)}${x.d?' · '+esc(x.d):''}`)).join('')
+      +fw.map(x=>it('Fittings',`data-fit="${x.id}"`,`${esc(x.n)} <span class="jp">${esc(x.jp)}</span>`,`${esc(x.era)} · ${esc(x.mat)}`)).join('')
       +ft.map(([c,f])=>it('Feature',`data-qf="${esc(f.n)}" data-qfc="${c}"`,esc(f.n),`${esc(f.g)} · open its card`)).join('')||'<li class="note" style="padding:8px 10px">Nothing matches.</li>';
     $('#qjr button')?.classList.add('on')};
   $('#qji').addEventListener('input',run);run();$('#qji').focus();
@@ -1240,7 +1255,7 @@ function quickJump(){storyData().then(D=>{if(D&&D.named&&!NAMED){NAMED=D.named;$
     else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!bs.length)return;const j=(i+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs.forEach(b=>b.classList.remove('on'));bs[j].classList.add('on');bs[j].scrollIntoView({block:'nearest'})}});
 }
 function openDlg(jp,t,sub,html){
-  $('#dback').hidden=dlgDepth()<2;$('#dlink').hidden=!/^#(smith|school|compare|feature|province)\//.test(location.hash);$('#djp').textContent=(jp||'').replace(/\(.*?\)|（.*?）|\s/g,'').slice(0,8);{const gk=$('#djp').textContent.slice(0,3),dh=$('.dh');if(gk)dh.dataset.gk=gk;else delete dh.dataset.gk}$('#dtitle').textContent=t;$('#dsub').textContent=sub;$('#dbody').innerHTML=html;if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0;$('#dtitle').focus({preventScroll:true})}
+  $('#dback').hidden=dlgDepth()<2;$('#dlink').hidden=!/^#(smith|school|compare|feature|province|fitting)\//.test(location.hash);$('#djp').textContent=(jp||'').replace(/\(.*?\)|（.*?）|\s/g,'').slice(0,8);{const gk=$('#djp').textContent.slice(0,3),dh=$('.dh');if(gk)dh.dataset.gk=gk;else delete dh.dataset.gk}$('#dtitle').textContent=t;$('#dsub').textContent=sub;$('#dbody').innerHTML=html;if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0;$('#dtitle').focus({preventScroll:true})}
 /* sourced stories: data/stories.json, loaded on first pop-up; every sentence carries [[source]] refs */
 let STORY=null;
 function storyData(){return STORY||(STORY=fetch('data/stories.json').then(r=>r.ok?r.json():null).catch(()=>null))}
@@ -1291,6 +1306,22 @@ function showProvince(p,nav){
    <div class="tools" style="margin-top:14px"><button class="btn" data-provlist="${esc(p)}">Show in the smith list</button></div>`);
   return true;
 }
+/* fittings: data/fittings.json, every sentence carries [[source]] refs like the stories */
+let FIT=null,FITP=null;
+function fitData(){return FITP||(FITP=fetch('data/fittings.json').then(r=>r.ok?r.json():null).then(d=>FIT=d).catch(()=>null))}
+function fcite(D,order){return t=>esc(t).replace(/\s*\[\[([^\]]+)\]\]/g,(m,ks)=>'<sup class="cite">'+ks.split(',').map(k=>{k=k.trim();let i=order.indexOf(k);if(i<0){order.push(k);i=order.length-1}return `<button type="button" data-fsrc="${i+1}" title="${esc(D.src[k][0])}">${i+1}</button>`}).join('')+'</sup>')}
+const fsrcs=(D,order)=>order.map((k,i)=>{const[t,u]=D.src[k];return `<li id="fsrc-${i+1}">${esc(t)}${u?` · <a href="${esc(u)}" target="_blank" rel="noopener">link ↗</a>`:''}</li>`}).join('');
+function renderFittings(){fitData().then(D=>{if(!D){$('#fera').innerHTML='<p class="note">Could not load the fittings data.</p>';return}
+  const order=[],c=fcite(D,order);
+  $('#fera').innerHTML=D.eras.map(e=>`<div><h3>${esc(e.n)}</h3><span class="note">${esc(e.yrs)}</span>${e.p.map(p=>`<p>${c(p)}</p>`).join('')}</div>`).join('');
+  $('#fparts').innerHTML=D.parts.map(p=>`<div><span class="jp" lang="ja">${esc(p.jp)}</span><b>${esc(p.n)}</b><p>${c(p.d)}</p></div>`).join('');
+  $('#fkosh').innerHTML=D.kosh.map(p=>`<div><span class="jp" lang="ja">${esc(p.jp)}</span><b>${esc(p.n)}</b><p>${c(p.d)}</p></div>`).join('');
+  $('#fsrc').innerHTML=fsrcs(D,order);fschList()})}
+function fschList(){if(!FIT)return;const q=fold($('#fq').value.trim());
+  $('#fsch').innerHTML=FIT.schools.filter(s=>!q||fold([s.n,s.jp,s.era,s.mat,...s.p].join(' ')).includes(q)).map(s=>`<button class="smc" data-fit="${s.id}"><span class="jp">${esc(s.jp)}</span><b style="font-size:18px">${esc(s.n)}</b><span class="note">${esc(s.era)} · ${esc(s.mat)}</span></button>`).join('')||'<p class="note">Nothing matches.</p>'}
+function showFitting(id,nav){const s=FIT&&FIT.schools.find(x=>x.id===id);if(!s)return false;dlgNav('fitting',id,nav);
+  const order=[],c=fcite(FIT,order),body=s.p.map(p=>`<p>${c(p)}</p>`).join('');
+  openDlg(s.jp.replace(/・.*/,''),s.n,`${s.era} · ${s.mat}`,`<section class="story">${body}<h4>Sources</h4><ol class="srcs">${fsrcs(FIT,order).replace(/id="fsrc-/g,'id="fdsrc-')}</ol></section><p class="note" style="margin-top:12px"><a href="#fittings" data-fitback>All fittings schools</a></p>`);return true}
 function showSchool(sc,nav){
   if(!sc)return;dlgNav('school',sc.id,nav);
   const mem=S.filter(s=>s.sid===sc.id);
@@ -1693,6 +1724,9 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
     const fa=e.target.closest('[data-fqa]');if(fa){answerFQ(fa.dataset.fqa);return}
     const sc=e.target.closest('[data-school]');if(sc){e.preventDefault();showSchool(SCH[sc.dataset.school]);return}
     const c=e.target.closest('[data-sid]');if(c&&!c.closest('#lsvg')){showSmith(BY[c.dataset.sid]);return}
+    const ftb=e.target.closest('[data-fit]');if(ftb){showFitting(ftb.dataset.fit);return}
+    if(e.target.closest('[data-fitback]')){e.preventDefault();closeDlg();setTimeout(()=>{location.hash='#fittings'},30);return}
+    const fsc=e.target.closest('[data-fsrc]');if(fsc){const el=document.getElementById(($('#dlg').open?'fdsrc-':'fsrc-')+fsc.dataset.fsrc);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1200)}return}
     const pv0=e.target.closest('[data-prov]');if(pv0){showProvince(pv0.dataset.prov);return}
     const pv=e.target.closest('[data-provlist]');if(pv){closeDlg();smode='smiths';[...$('#smode').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.m==='smiths'));$('#sq').value=pv.dataset.provlist;$('#sden').value='';$('#sper').value='';smShow=60;location.hash='smiths';return}
     const cab=e.target.closest('[data-cmpab]');if(cab){const[x,y]=cab.dataset.cmpab.split('/');showCompare(BY[x],BY[y]);return}
@@ -1761,7 +1795,7 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
   $('#pfper').innerHTML='<option value="">Any period</option>'+PERK.map(k=>`<option value="${k}">${PER[k].n}</option>`).join('');
   ['#pfden','#pfper'].forEach(id=>$(id).addEventListener('change',()=>{const n=pPool().length;newQ();if(n)toast(`${n} practice blade${n===1?'':'s'} in this focus.`)}));
   $('#pdiff').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pd=+b.dataset.d;[...$('#pdiff').children].forEach(x=>x.setAttribute('aria-pressed',x===b));pq&&!pq.done?showQ():newQ()});
-  ['#nq','#ny'].forEach(id=>$(id).addEventListener('input',nengo));$('#mei').addEventListener('input',meiRead);$('#pq').addEventListener('input',renderProv);$('#gq').addEventListener('input',renderGloss);
+  ['#nq','#ny'].forEach(id=>$(id).addEventListener('input',nengo));$('#mei').addEventListener('input',meiRead);$('#pq').addEventListener('input',renderProv);$('#fq').addEventListener('input',fschList);$('#gq').addEventListener('input',renderGloss);
   window.addEventListener('hashchange',route);
   /* shortcuts: / search · 1–7 sections · N next kata blade · ? this list; never while typing or with a modifier */
   const SEARCH={kantei:'#fq',practice:'#pguess',smiths:'#sq',lineage:'#lsearch',market:'#mq',library:'#lq',reference:'#gq'};
@@ -1787,7 +1821,7 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
   });
   $('#bkexp').onclick=bkExport;dlApi();$('#bkimp').onclick=()=>$('#bkfile').click();$('#bkfile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)bkImport(f)};
 }
-const VIEWS=['kantei','practice','smiths','lineage','market','library','reference'];
+const VIEWS=['kantei','practice','smiths','lineage','market','library','fittings','reference'];
 /* a shared kantei travels in the address: #kantei?f=code.code…&m=nagasa,sori,moto,saki,kasane */
 function kLink(){const m=M.map(k=>blank(meas[k])?'':meas[k]).join(',');return location.href.split('#')[0]+'#kantei?f='+[...sel].join('.')+(m.replace(/,/g,'')?'&m='+m:'')}
 function kOpen(qs){
@@ -1797,8 +1831,9 @@ function kOpen(qs){
 }
 function route(){
   if(location.hash.startsWith('#kantei?')){kOpen(location.hash.slice(8));showView('kantei');return}
-  const h=decodeURIComponent(location.hash.slice(1)),dm=h.match(/^(smith|school)\/(.+)$/),pm=h.match(/^province\/(.+)$/),fm=h.match(/^feature\/(.+)$/),cm=h.match(/^compare\/([^/]+)\/([^/]+)$/);
+  const h=decodeURIComponent(location.hash.slice(1)),dm=h.match(/^(smith|school)\/(.+)$/),pm=h.match(/^province\/(.+)$/),ftm=h.match(/^fitting\/(.+)$/),fm=h.match(/^feature\/(.+)$/),cm=h.match(/^compare\/([^/]+)\/([^/]+)$/);
   if(cm&&BY[cm[1]]&&BY[cm[2]]){if(!$('#v-'+curView).classList.contains('on'))showView(curView);showCompare(BY[cm[1]],BY[cm[2]],true);return}
+  if(ftm){if(!$('#v-'+curView).classList.contains('on'))showView(curView);fitData().then(()=>{if(!showFitting(ftm[1],true)){history.replaceState(null,'','#'+curView);toast('That fittings school is not in the atlas.')}});return}
   if(pm){if(!$('#v-'+curView).classList.contains('on'))showView(curView);if(showProvince(pm[1],true))return;history.replaceState(null,'','#'+curView);toast('That province is not in the atlas.');return}
   if(fm){if(!$('#v-'+curView).classList.contains('on'))showView(curView);if(FEAT[fm[1]]){showFeature(fm[1],true);return}history.replaceState(null,'','#'+curView);toast('That feature is not in the atlas.');return}
   if(dm){const it=dm[1]==='smith'?BY[dm[2]]:SCH[dm[2]];if(!$('#v-'+curView).classList.contains('on'))showView(curView);if(it){dm[1]==='smith'?showSmith(it,true):showSchool(it,true);return}if($('#dlg').open)$('#dlg').close();history.replaceState(null,'','#'+curView);toast('That smith or school is not in the atlas.');return}
@@ -1813,7 +1848,7 @@ function showView(v){
   requestAnimationFrame(()=>{
     if(v==='kantei')R.redraw(blade);
     if(v==='practice'){if(!pq)newQ();else R.redraw(pblade);renderPst();if(!mq)newMei();if(!fqz)newFQ(null);if(!$('#pairs').innerHTML)$('#pairs').innerHTML=PAIRS.filter(([a,b])=>BY[a]&&BY[b]).map(([a,b,t])=>`<button class="pairb" data-cmpab="${a}/${b}"><b>${esc(BY[a].name)} · ${esc(BY[b].name)}</b><span class="note">${esc(t)}</span></button>`).join('');const st=pst.mei;if(st)$('#mstat').textContent=`${st.ok} of ${st.n} read`}
-    if(v==='lineage')renderLineage();if(v==='library')renderLib();if(v==='market')renderMarket();if(v==='smiths')renderSmiths();
+    if(v==='fittings'&&!$('#fera').innerHTML)renderFittings();if(v==='lineage')renderLineage();if(v==='library')renderLib();if(v==='market')renderMarket();if(v==='smiths')renderSmiths();
   });
 }
 

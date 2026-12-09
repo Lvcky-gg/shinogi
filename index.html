@@ -44,6 +44,10 @@ nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;padding:10px 11px;min-height:44px;border-radius:8px;text-decoration:none;color:var(--mute);font-size:15px}
 nav a{transition:color .2s}nav a:hover{color:var(--ink)}nav a[aria-current=page]{color:var(--ink);background:linear-gradient(180deg,transparent,rgba(210,58,44,.12));box-shadow:inset 0 -2px 0 var(--shu)}
 .band{padding:clamp(18px,3vw,36px) max(4vw,16px)}
+.band[data-gk]{position:relative;overflow-x:clip;background:radial-gradient(50% 300px at 72% 0,rgba(255,196,150,.07),transparent 75%)}
+.band[data-gk]::before{content:attr(data-gk);position:absolute;right:max(3vw,10px);top:clamp(-10px,-1vw,0px);font:800 clamp(110px,15vw,230px)/1 "Shippori Mincho B1",serif;color:rgba(210,58,44,.07);letter-spacing:-.04em;pointer-events:none;z-index:0}
+.band[data-gk]>.wrap{position:relative;z-index:1}
+@media print{.band[data-gk]::before{display:none}}@media(max-width:600px){.band[data-gk]::before{display:none}}
 .wrap{max-width:1320px;margin:0 auto}
 .view{display:none}.view.on{display:block;animation:vin .38s ease-out}@keyframes vin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.view.on{animation:none}}@media print{.view.on{animation:none}}
 .bladebox{position:relative;height:clamp(250px,33vw,440px);background:radial-gradient(46% 62% at 56% -6%,rgba(255,196,150,.13),transparent 72%),radial-gradient(90% 120% at 55% 10%,#221d1b 0%,#0d0b0a 55%,#070606 100%);border-bottom:1px solid var(--line);overflow:hidden;box-shadow:inset 0 -40px 60px -30px #000}
@@ -51,7 +55,10 @@ nav a{transition:color .2s}nav a:hover{color:var(--ink)}nav a[aria-current=page]
 .hghost{position:absolute;right:4vw;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font:800 clamp(120px,17vw,250px)/.95 "Shippori Mincho B1",serif;color:rgba(210,58,44,.075);letter-spacing:-.02em;pointer-events:none;white-space:nowrap;transition:opacity .5s}
 .hghost.swap{opacity:0}
 .hcall{position:absolute;left:max(4vw,16px);top:22px;z-index:2;display:flex;gap:16px;align-items:center;pointer-events:none;transition:opacity .4s}
-.hcall:empty{display:none}.hcall .hs{flex:none;width:58px;height:58px;display:grid;place-items:center;background:var(--shu);color:#fbefe6;border-radius:5px;transform:rotate(-4deg);box-shadow:inset 0 0 0 2.5px var(--shu),inset 0 0 0 4px #fbefe6,0 6px 20px rgba(150,20,10,.35);font:800 19px/1 "Shippori Mincho B1",serif}
+.hcall:empty{display:none}
+.hcall .hs.q{background:transparent;color:var(--dim);box-shadow:none;border:1.5px dashed var(--dim);transform:rotate(-4deg)}
+.hcall .hs.mid,.hcall .hs.no{background:#2a2422;color:var(--steel);box-shadow:inset 0 0 0 2px var(--steel)}
+.hcall .hs.stamp{animation:stamp .45s cubic-bezier(.2,1.6,.4,1)}.hcall .hs{flex:none;width:58px;height:58px;display:grid;place-items:center;background:var(--shu);color:#fbefe6;border-radius:5px;transform:rotate(-4deg);box-shadow:inset 0 0 0 2.5px var(--shu),inset 0 0 0 4px #fbefe6,0 6px 20px rgba(150,20,10,.35);font:800 19px/1 "Shippori Mincho B1",serif}
 .hcall .hs span{writing-mode:vertical-rl;max-height:2.15em}.hcall .hs.c3 span{font-size:15px}
 .hcall small{display:block;font-size:13px;color:var(--mute);letter-spacing:.02em}.hcall b{display:block;font:700 clamp(26px,3vw,40px)/1.05 "Shippori Mincho B1",serif;letter-spacing:-.02em;color:var(--ink);text-shadow:0 2px 18px #000}.hcall em{font-style:normal;font-size:14px;color:#cfc7bf}.hcall em i{font-style:normal;color:#ff8a6e;font-variant-numeric:tabular-nums}
 @media(min-width:761px){.verdict .seal{display:none}.verdict.sealed h2,.verdict.sealed>p{padding-right:0}}
@@ -82,7 +89,7 @@ nav a{transition:color .2s}nav a:hover{color:var(--ink)}nav a[aria-current=page]
 .grp>summary small b{color:var(--shu);font-weight:500}
 .chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 14px}
 .chip{min-height:36px;padding:6px 11px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--mute);font-size:14px;line-height:1.2;transition:background .15s,color .15s,border-color .15s}
-.chip:hover{color:var(--ink);border-color:var(--dim)}
+.chip:hover{color:var(--ink);border-color:var(--dim)}.chip{transition:background .15s,color .15s,border-color .15s,transform .12s}.chip:active{transform:scale(.94)}
 .chip[aria-pressed=true]{background:linear-gradient(180deg,#b3301f,#7c1c13);border-color:#e0503f;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 12px rgba(210,58,44,.22)}
 .chip.der{border-style:dashed;color:var(--steel)}
 .meas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:0 16px 10px}
@@ -256,7 +263,9 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .seg2 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line2);border-radius:16px;max-width:min(860px,94vw);width:100%;padding:0;max-height:90vh}
 dialog::backdrop{background:rgba(0,0,0,.72)}
-.dh{display:flex;justify-content:space-between;gap:10px;align-items:start;padding:18px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:1}
+.dh{display:flex;justify-content:space-between;gap:10px;align-items:start;padding:18px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:radial-gradient(60% 160% at 80% 0,rgba(255,196,150,.06),transparent 70%),var(--panel);z-index:1;overflow:hidden}
+.dh[data-gk]::before{content:attr(data-gk);position:absolute;right:150px;top:-.18em;font:800 120px/1 "Shippori Mincho B1",serif;color:rgba(210,58,44,.08);pointer-events:none;white-space:nowrap}.dh>*{position:relative}
+@media(max-width:600px){.dh[data-gk]::before{font-size:84px;right:110px}}
 .dh h2{font-size:30px}
 #dbody{padding:16px 20px 20px}
 .dl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:6px 16px;margin:10px 0;font-size:15px}
@@ -393,7 +402,7 @@ summary.addbar{display:flex!important;align-items:center;gap:10px;cursor:pointer
 </section>
 
 <section id="v-practice" class="view">
-  <div class="bladebox"><svg id="pblade" role="img" aria-label="Practice blade"></svg></div>
+  <div class="bladebox"><div class="hghost" id="pghost" aria-hidden="true">誰</div><div class="hcall" id="pcall"></div><svg id="pblade" role="img" aria-label="Practice blade"></svg></div>
   <div class="band"><div class="wrap prac">
     <div class="card">
       <h2>Nyūsatsu kantei</h2>
@@ -410,13 +419,13 @@ summary.addbar{display:flex!important;align-items:center;gap:10px;cursor:pointer
   </div></div>
 </section>
 
-<section id="v-smiths" class="view"><div class="band"><div class="wrap">
+<section id="v-smiths" class="view"><div class="band" data-gk="刀工"><div class="wrap">
   <div class="hd"><div><h1>Smiths &amp; schools<span class="hk" aria-hidden="true">刀工</span></h1><p id="smintro"></p></div>
   <div class="row"><div class="seg2" id="smode"><button data-m="schools" aria-pressed="true">Schools</button><button data-m="smiths" aria-pressed="false">Smiths</button></div><input class="inp" id="sq" type="search" placeholder="Search name, school, province" aria-label="Search"><select class="inp" id="sden" aria-label="Tradition"></select><select class="inp" id="sper" aria-label="Period"></select><select class="inp" id="ssort" aria-label="Sort smiths" hidden><option value="name">A–Z</option><option value="date">Oldest first</option><option value="school">By school</option><option value="own">Best documented first</option></select></div></div>
   <div class="smgrid" id="smlist"></div>
 </div></div></section>
 
-<section id="v-lineage" class="view"><div class="band"><div class="wrap">
+<section id="v-lineage" class="view"><div class="band" data-gk="系譜"><div class="wrap">
   <div class="hd"><div><h1>Lineage<span class="hk" aria-hidden="true">系譜</span></h1><p id="lintro">Who taught whom, family lines across generations, and the stylistic debts between schools. Click any smith to re-centre the tree on them; drag to move around the chart.</p></div>
   <div class="row"><div class="seg2" id="lmode"><button data-m="tree" aria-pressed="true">Tree</button><button data-m="map" aria-pressed="false">Timeline map</button></div><input class="inp" id="lsearch" list="smithlist" placeholder="Centre on a smith" aria-label="Centre the lineage on a smith"><label class="note" id="lonlyl" style="display:none;align-items:center;gap:6px;min-height:44px"><input type="checkbox" id="lonly" checked> Only smiths with known links</label></div></div>
   <div id="lhead"></div>
@@ -426,7 +435,7 @@ summary.addbar{display:flex!important;align-items:center;gap:10px;cursor:pointer
   <figcaption class="note" style="margin-top:8px" id="lcap"></figcaption></figure>
 </div></div></section>
 
-<section id="v-market" class="view"><div class="band"><div class="wrap">
+<section id="v-market" class="view"><div class="band" data-gk="市場"><div class="wrap">
   <div class="hd"><div><h1>Market ledger<span class="hk" aria-hidden="true">市場</span></h1><p>Blades for sale, on hold, watched and sold, kept against the smith database so kantei results show what is on the market. Add entries as you see them, or ask Claude to log listings for you.</p></div></div>
   <div class="stats" id="mstats"></div>
   <details class="panel" style="margin-bottom:16px"><summary class="btn addbar" style="list-style:none;border:0"><span class="plus" aria-hidden="true">+</span>Add a listing or sale<span class="chev" aria-hidden="true">▾</span></summary>
@@ -452,7 +461,7 @@ summary.addbar{display:flex!important;align-items:center;gap:10px;cursor:pointer
   <div class="links" id="dealers" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"></div>
 </div></div></section>
 
-<section id="v-library" class="view"><div class="band"><div class="wrap">
+<section id="v-library" class="view"><div class="band" data-gk="書庫"><div class="wrap">
   <div class="hd"><div><h1>Library<span class="hk" aria-hidden="true">書庫</span></h1><p>The major English and Japanese references, from beginner handbooks to the Jūyō Zufu, the Meibutsu-chō and Edo-period meikan. Lit spines are on your shelf; dashed ones are wanted. For used and out-of-print titles, try <a href="https://japaneseswordbooksandtsuba.com" target="_blank" rel="noopener">Grey Doffin's book list ↗</a>.</p></div>
   <div class="row"><input class="inp" id="lq" type="search" placeholder="Search title or author" aria-label="Search books"><select class="inp" id="lt" aria-label="Tier"><option value="">All tiers</option><option value="core">Core</option><option value="reference">Reference</option><option value="rare">Rare</option><option value="archival">Archival</option></select><select class="inp" id="ls" aria-label="Status"><option value="">Any status</option><option value="own">Own</option><option value="want">Want</option><option value="read">Read</option><option value="none">Not tracked</option></select></div></div>
   <div class="stats" id="lstats"></div>
@@ -469,7 +478,7 @@ summary.addbar{display:flex!important;align-items:center;gap:10px;cursor:pointer
   <p class="note" id="lsync"></p>
 </div></div></section>
 
-<section id="v-reference" class="view"><div class="band"><div class="wrap">
+<section id="v-reference" class="view"><div class="band" data-gk="資料"><div class="wrap">
   <div class="hd"><div><h1>Reference<span class="hk" aria-hidden="true">資料</span></h1><p>Periods at true scale, the five traditions, how to read a mei and its date, provinces, papers, anatomy, care, and every term the engine uses.</p></div></div>
   <div class="card" style="margin-bottom:16px"><h2>Periods</h2><div id="tl"></div><div id="perdet" style="margin-top:14px"></div></div>
   <div class="card" style="margin-bottom:16px"><h2>The five traditions</h2><div class="gk" id="gk"></div></div>
@@ -1049,7 +1058,7 @@ function quickJump(){
     else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!bs.length)return;const j=(i+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs.forEach(b=>b.classList.remove('on'));bs[j].classList.add('on');bs[j].scrollIntoView({block:'nearest'})}});
 }
 function openDlg(jp,t,sub,html){
-  $('#dback').hidden=dlgDepth()<2;$('#dlink').hidden=!/^#(smith|school|compare)\//.test(location.hash);$('#djp').textContent=(jp||'').replace(/\(.*?\)|（.*?）|\s/g,'').slice(0,8);$('#dtitle').textContent=t;$('#dsub').textContent=sub;$('#dbody').innerHTML=html;if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0;$('#dtitle').focus({preventScroll:true})}
+  $('#dback').hidden=dlgDepth()<2;$('#dlink').hidden=!/^#(smith|school|compare)\//.test(location.hash);$('#djp').textContent=(jp||'').replace(/\(.*?\)|（.*?）|\s/g,'').slice(0,8);{const gk=$('#djp').textContent.slice(0,3),dh=$('.dh');if(gk)dh.dataset.gk=gk;else delete dh.dataset.gk}$('#dtitle').textContent=t;$('#dsub').textContent=sub;$('#dbody').innerHTML=html;if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0;$('#dtitle').focus({preventScroll:true})}
 function showSmith(s,nav){
   if(!s)return;dlgNav('smith',s.id,nav);
   const x=last.find(y=>y.s.id===s.id)||{s,hit:null,miss:[],anti:[],m:[]};
@@ -1217,6 +1226,8 @@ function newQ(){
 /* draw the current blade at the current difficulty; a difficulty change re-cuts the same blade */
 function showQ(){
   const s=pq.s,feats=pq.order.slice(0,pd);pq.feats=feats;
+  $('#pcall').innerHTML=`<div class="hs q"><span>？</span></div><div><small>Nyūsatsu · blade ${pst.n+1}</small><b>Who made this?</b><em>${feats.length} features shown · ${pd>=7?'generous':pd>=5?'standard':'hard'}</em></div>`;
+  {const g=$('#pghost');if(g.textContent!=='誰'){g.classList.add('swap');setTimeout(()=>{g.textContent='誰';g.classList.remove('swap')},RM?0:260)}}
   $('#pfeat').innerHTML=feats.map(c=>`<span class="tag">${FEAT[c].n}</span>`).join('');
   $('#pmeta').textContent=pd>=7?`Hint: ${DEN[s.den]} · ${s.per.map(p=>PER[p].n).join(', ')}`:pd>=5?`Hint: ${s.per.map(p=>PER[p].n).join(', ')}`:'No hints.';
   if(pq.review)$('#pmeta').textContent+=' · A blade you missed before.';
@@ -1240,6 +1251,9 @@ function judge(g,id){
   pst.n++;pst.by[v]=(pst.by[v]||0)+1;
   if(cls==='ok')pst.miss=pst.miss.filter(x=>x!==s.id);else if(!pst.miss.includes(s.id))pst.miss=[s.id,...pst.miss].slice(0,40);
   store.set('shinogi.prac',pst);
+  {const hk=(s.jp||'').replace(/\(.*?\)|（.*?）|\s/g,'').slice(0,4),g=$('#pghost');
+   $('#pcall').innerHTML=`<div class="hs ${cls} stamp${hk.length>2?' c3':''}"><span>${esc(hk)}</span></div><div><small>${esc(v)}</small><b>${esc(s.name)}</b><em>${esc(s.school)} · ${esc(s.yrs)}</em></div>`;
+   g.classList.add('swap');setTimeout(()=>{g.textContent=hk;g.classList.remove('swap')},RM?0:260)}
   $('#presult').innerHTML=`<div class="pres"><div class="gseal ${cls} n${sk.length} stamp" aria-hidden="true"><span>${sk}</span></div><div class="big" style="color:${cls==='ok'?'#ffb3aa':cls==='mid'?'var(--steel)':'var(--mute)'}">${v}</div></div><p>The blade: <b>${esc(s.name)}</b> <span class="jp">${esc(s.jp)}</span>, ${esc(s.school)}, ${esc(s.prov)}, ${esc(s.yrs)}.</p><p class="note">${esc(s.note)}</p><button class="btn sm" data-sid="${s.id}">Open smith</button> <button class="btn sm" data-school="${s.sid}">Open school</button>`;
   renderPst();
 }

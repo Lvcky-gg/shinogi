@@ -123,6 +123,10 @@ nav a{transition:color .2s}nav a:hover{color:var(--ink)}nav a[aria-current=page]
 .meas input{min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line2);background:var(--bg2);font-size:16px;width:100%}
 .dernote{padding:0 16px 14px;font-size:13.5px;color:var(--mute)}
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.tacts{display:flex;gap:2px;align-items:center;flex:1 1 100%;margin-top:-2px}
+.btn.gh{background:transparent;border-color:transparent;box-shadow:none;color:var(--mute);min-height:36px;padding:6px 10px;font-size:14px}
+.btn.gh:hover{color:var(--ink);background:rgba(255,255,255,.04);border-color:var(--line2);box-shadow:none}
+.tsep{width:1px;height:18px;background:var(--line2);margin:0 6px}
 @media(min-width:900px){.ktools{position:sticky;top:61px;z-index:6;background:var(--bg) var(--grain);background-attachment:fixed;padding:8px 0;margin-top:-8px}}
 kbd{font:13px/1.4 "Zen Kaku Gothic New",system-ui,sans-serif;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--ink)}
 .more{grid-column:1/-1;display:flex;gap:12px;align-items:center;justify-content:center;padding:8px 0}
@@ -180,15 +184,15 @@ kbd{font:13px/1.4 "Zen Kaku Gothic New",system-ui,sans-serif;border:1px solid va
 .chain li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:3px 0}
 .chain li span:first-child{color:var(--mute)}
 .chain b{color:var(--ink);font-weight:500}
-.era{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;align-items:end;height:64px}
-.era i{display:block;background:linear-gradient(#e2e6ea,#7d858c);border-radius:3px 3px 0 0;min-height:2px;transition:height .5s}
-.era i.hi{background:linear-gradient(var(--shu),var(--shu2))}
+.era{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;align-items:end;height:70px;padding:0 4px;border-bottom:1px solid var(--line2);background:repeating-linear-gradient(0deg,transparent 0 17px,rgba(255,255,255,.03) 17px 18px)}
+.era i{display:block;width:62%;margin:0 auto;background:linear-gradient(rgba(214,220,226,.5),rgba(140,150,158,.18));border-radius:4px 4px 1px 1px;min-height:2px;transition:height .6s cubic-bezier(.2,.8,.2,1)}
+.era i.hi{background:linear-gradient(#ff6a4f,#9c2418);box-shadow:0 0 18px rgba(255,90,60,.4),inset 0 1px 0 rgba(255,255,255,.35)}
 .eralab{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;font-size:11.5px;color:var(--dim);text-align:center;margin-top:4px}
 .dens{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
 .den{font-size:13px;color:var(--mute);text-align:center}
-.den i{display:block;height:40px;border-radius:4px;background:var(--bg2);position:relative;overflow:hidden;margin-bottom:4px}
-.den i::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--h);background:linear-gradient(#e2e6ea,#8d959c);transition:height .5s}
-.den.lead i::after{background:linear-gradient(var(--shu),var(--shu2))}
+.den i{display:block;width:16px;margin-left:auto;margin-right:auto;height:46px;border-radius:8px;background:linear-gradient(180deg,#0f0d0c,#171312);box-shadow:inset 0 1px 3px rgba(0,0,0,.5);position:relative;overflow:hidden;margin-bottom:6px}
+.den i::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--h);background:linear-gradient(rgba(214,220,226,.45),rgba(140,150,158,.15));border-top:1px solid rgba(230,236,240,.5);transition:height .6s cubic-bezier(.2,.8,.2,1)}
+.den.lead i::after{background:linear-gradient(#ff6a4f,#9c2418);border-top-color:#ffb3a0;box-shadow:0 0 16px rgba(255,90,60,.45)}.den.lead{color:var(--ink);font-weight:600}
 .next{list-style:none;margin:0;padding:0;font-size:14.5px}
 .next li{padding:4px 0;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 .next button{font-size:13px;padding:2px 9px;border-radius:999px;border:1px dashed var(--shu);background:transparent;color:#ffb3aa;min-height:32px}
@@ -243,6 +247,12 @@ kbd{font:13px/1.4 "Zen Kaku Gothic New",system-ui,sans-serif;border:1px solid va
   .cand .bar{border:1px solid #999}.cand .bar i{background:#8f2219!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 #printpicks{display:none;margin:0 0 12px;font-size:13px}
+.links .dlr{position:relative;display:flex;flex-direction:column;gap:4px;padding:16px 40px 16px 18px;border-radius:12px;text-decoration:none;background:linear-gradient(180deg,#1c1816,#141110);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.045);transition:border-color .2s,transform .2s,box-shadow .2s}
+.links .dlr b{font:700 18px/1.2 "Shippori Mincho B1",serif;color:var(--ink)}.links .dlr span{font-size:13px;color:var(--mute);line-height:1.45}
+.links .dlr i{position:absolute;right:16px;top:16px;font-style:normal;color:var(--shu);transition:transform .2s}
+.links .dlr:hover{border-color:#6d3a33;transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 26px rgba(0,0,0,.45)}.links .dlr:hover i{transform:translate(2px,-2px)}
+@media(prefers-reduced-motion:reduce){.links .dlr,.links .dlr i{transition:none}.links .dlr:hover{transform:none}}
+.view.on{min-height:calc(100vh - 61px)}
 .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
 .links h4{margin:0 0 4px;font-size:13px;color:var(--mute);font-weight:500}
 .links a{display:block;font-size:14px;padding:3px 0}
@@ -418,12 +428,9 @@ summary.addbar{display:flex!important;align-items:center;gap:10px;cursor:pointer
   <div class="band"><div class="wrap kgrid">
     <div>
       <div class="tools ktools">
-        <button class="btn" id="bReset">Clear all</button>
-        <select class="inp" id="preset" aria-label="Load a study preset"><option value="">Load a study preset…</option></select>
-        <input class="inp" id="fq" type="search" placeholder="Find a feature…" aria-label="Find a feature" aria-describedby="fqhint" style="flex:1 1 220px">
-        <button class="btn" id="fall">Open all</button>
-        <button class="btn" id="kshare" title="Copy a link that opens these picks and measurements">Share</button>
-        <button class="btn" id="kprint" title="Print the kantei sheet">Print</button>
+        <input class="inp" id="fq" type="search" placeholder="⌕  Find a feature…" aria-label="Find a feature" aria-describedby="fqhint" style="flex:1 1 220px">
+        <select class="inp" id="preset" aria-label="Load a study preset" style="flex:1 1 210px"><option value="">Load a study preset…</option></select>
+        <div class="tacts"><button class="btn gh" id="bReset">Clear all</button><button class="btn gh" id="fall">Open all</button><span class="tsep" aria-hidden="true"></span><button class="btn gh" id="kshare" title="Copy a link that opens these picks and measurements">Share</button><button class="btn gh" id="kprint" title="Print the kantei sheet">Print</button></div>
       </div>
       <p class="sr" id="fqhint">Type to show only matching features. Enter picks the match when there is just one; Escape clears.</p>
       <div class="picks" id="picks" aria-label="Your picks"></div>
@@ -1538,7 +1545,7 @@ function bind(){
   $('#mden').innerHTML='<option value="">All traditions</option>'+DENS.map(d=>`<option>${d}</option>`).join('');
   $('#sper').innerHTML='<option value="">All periods</option>'+PERK.map(k=>`<option value="${k}">${PER[k].n}</option>`).join('');
   $('#smithlist').innerHTML=S.map(s=>`<option value="${esc(s.name)}" label="${esc(s.jp+' · '+s.school+' · '+s.yrs)}">`).join('');
-  $('#dealers').innerHTML=DEALERS.map(([n,u,d])=>`<div class="stat"><a href="${u}" target="_blank" rel="noopener" style="font-size:17px">${n} ↗</a><span style="display:block">${d}</span></div>`).join('');
+  $('#dealers').innerHTML=DEALERS.map(([n,u,d])=>`<a class="dlr" href="${u}" target="_blank" rel="noopener"><b>${n}</b><span>${d}</span><i aria-hidden="true">↗</i></a>`).join('');
   ['#mq','#mst','#mden'].forEach(id=>$(id).addEventListener('input',renderMarket));
   $('#f_date').value=today();
   $('#mform').addEventListener('submit',e=>{e.preventDefault();const name=$('#f_smith').value.trim(),fs=findSmiths(name),s=fs.length===1?fs[0]:null;

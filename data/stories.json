@@ -1015,6 +1015,127 @@
 ]
 },
 "mei": {
+"chikakane_kobizen": {
+"h": "CHI54",
+"m": [
+[
+"近包",
+"chikakane"
+]
+]
+},
+"chikamura_sanjo": {
+"h": "CHI82",
+"m": [
+[
+"近村",
+"chikamura"
+]
+]
+},
+"hankei_edo": {
+"h": "HAN5",
+"m": [
+[
+"野田善四郎清尭",
+"noda zenshiro kiyotaka"
+],
+[
+"野田善清尭",
+"noda zen kiyotaka"
+],
+[
+"小野繁慶",
+"ono hankei"
+],
+[
+"日本善清尭",
+"nihon zen kiyotaka"
+],
+[
+"繁慶",
+"hankei"
+]
+]
+},
+"hiroyuki_sa": {
+"h": "HIR165",
+"m": [
+[
+"筑州住弘行",
+"chikushū ju hiroyuki"
+]
+]
+},
+"hisatsugu_koaoe": {
+"h": "HIS129",
+"m": [
+[
+"久次",
+"hisatsugu"
+]
+]
+},
+"ichijo": {
+"h": "ICH33",
+"m": [
+[
+"備後國住一乗",
+"bingo kuni ju ichijō"
+],
+[
+"法華一乗",
+"hokke ichijō"
+],
+[
+"一乗作",
+"ichijō saku"
+],
+[
+"一乗",
+"ichijō"
+],
+[
+"備後國住一乗作",
+"bingo kuni ju ichijō saku"
+]
+]
+},
+"kagehide": {
+"h": "KAG9",
+"m": [
+[
+"景秀",
+"kagehide"
+],
+[
+"備前國住景秀",
+"bizen kuni ju kagehide"
+]
+]
+},
+"kanemitsu_tegai": {
+"h": "KAN144",
+"m": [
+[
+"大和國包光",
+"yamato kuni kanemitsu"
+]
+]
+},
+"kanenaga_chogi": {
+"h": "KAN1670",
+"m": [
+[
+"備州長船兼長",
+"bishū osafune kanenaga"
+],
+[
+"備前國住人兼長",
+"bizen kuni junin kanenaga"
+]
+]
+},
 "kanesada_bizen_eikyo": {
 "h": "KAN274",
 "m": [
@@ -1348,6 +1469,93 @@
 ]
 ]
 },
+"kanesuke_kobizen": {
+"h": "KAN325",
+"m": [
+[
+"包助",
+"kanesuke"
+]
+]
+},
+"kanetsugu_koaoe": {
+"h": "KAN388",
+"m": [
+[
+"包次",
+"kanetsugu"
+]
+]
+},
+"kaneyasu_hokke": {
+"h": "KAN2927",
+"m": [
+[
+"備州住兼安",
+"bishū ju kaneyasu"
+]
+]
+},
+"kiyohira_miyairi": {
+"h": "KIY74",
+"m": [
+[
+"信濃國住宮入清平作之",
+"shinano kuni ju miyairi kiyohira saku kore"
+]
+]
+},
+"kiyonaga_nio": {
+"h": "KIY299",
+"m": [
+[
+"二王清永",
+"niō kiyonaga"
+],
+[
+"防州住二王清永",
+"bōshū ju niō kiyonaga"
+]
+]
+},
+"kiyonori_kaga": {
+"h": "KAN2899",
+"m": [
+[
+"加州金沢住人辻村叉助藤原兼若造之",
+"kashū kanazawa junin tsujimura matasuke fujiwara kanewaka"
+],
+[
+"越中守高平三男兼若",
+"etchu no kami takahira sandan kanewaka"
+]
+]
+},
+"korekazu7": {
+"h": "KOR23",
+"m": [
+[
+"石堂運壽是一作之",
+"ishidō unju korekazu saku kore"
+],
+[
+"龍泉齋是一作",
+"ryūsensai korekazu saku"
+],
+[
+"石堂藤原是一精鍛",
+"ishidō fujiwara korekazu seitan"
+],
+[
+"石堂運壽是一鍛作",
+"ishidō unju korekazu seitan saku"
+],
+[
+"藤原朝臣是一",
+"fujiwara ason korekazu"
+]
+]
+},
 "kunihiro_aomori_showa": {
 "h": "KUN180",
 "m": [
@@ -1426,6 +1634,543 @@
 [
 "江間藤源次太夫國廣",
 "ema tōgenjutayū kunihiro"
+]
+]
+},
+"kuniyasu_hk": {
+"h": "KUN1707",
+"m": [
+[
+"堀川國安",
+"horikawa kuniyasu"
+]
+]
+},
+"masahiro_horikawa": {
+"h": "MAS157",
+"m": [
+[
+"大隅掾藤原正弘",
+"osumi jō fujiwara masahiro"
+],
+[
+"大隅守藤原正弘",
+"osumi no kami fujiwara masahiro"
+]
+]
+},
+"masakiyo_kanabo": {
+"h": "MAS1654",
+"m": [
+[
+"南都住金房兵衛尉政次",
+"nanto ju kanabō hyoejō masatsugu"
+],
+[
+"南都住藤原朝臣金房兵衛尉政次",
+"nanto ju fujiwara ason kanabō hyoejō masatsugu"
+]
+]
+},
+"masamori_hosokawa": {
+"h": "MAS546",
+"m": [
+[
+"作陽幕下士細川正守",
+"sakuyō bakka-shi hosokawa masamori"
+]
+]
+},
+"masao_suzuki": {
+"h": "MAS784",
+"m": [
+[
+"武州住鈴木次郎源正雄",
+"bushū ju suzuki jirō minamoto masaō"
+],
+[
+"源正雄",
+"minamoto masaō"
+]
+]
+},
+"mitsumori_hatakeda": {
+"h": "MIT132",
+"m": [
+[
+"光守",
+"mitsumori"
+],
+[
+"光守造",
+"mitsumori tsukuru"
+]
+]
+},
+"morishige_hatakeda1": {
+"h": "MOR247",
+"m": [
+[
+"備前國長船住人守重",
+"bizen kuni osafune junin morishige"
+],
+[
+"藤原守重",
+"fujiwara morishige"
+]
+]
+},
+"morishige_hatakeda2": {
+"h": "MOR250",
+"m": [
+[
+"備州長船住守重",
+"bishū osafune ju morishige"
+],
+[
+"備前國長船住人守重",
+"bizen kuni osafune junin morishige"
+]
+]
+},
+"moritsugu_aoe": {
+"h": "MOR357",
+"m": [
+[
+"守次",
+"moritsugu"
+]
+]
+},
+"munetada_fukuoka": {
+"h": "MUN430",
+"m": [
+[
+"宗忠",
+"munetada"
+]
+]
+},
+"muneyoshi_ichi": {
+"h": "MUN643",
+"m": [
+[
+"宗吉",
+"muneyoshi"
+],
+[
+"宗吉作",
+"muneyoshi saku"
+]
+]
+},
+"nagamoto": {
+"h": "NAG338",
+"m": [
+[
+"備前國長船住長元",
+"bizen kuni osafune ju nagamoto"
+],
+[
+"長船住長元作",
+"osafune ju nagamoto saku"
+]
+]
+},
+"nagasuke_fukuoka": {
+"h": "NAG423",
+"m": [
+[
+"長助",
+"nagasuke"
+]
+]
+},
+"narimune_fukuoka": {
+"h": "NAR39",
+"m": [
+[
+"成宗",
+"narimune"
+]
+]
+},
+"nobufusa_ichi": {
+"h": "NOB138",
+"m": [
+[
+"信房作",
+"nobufusa saku"
+],
+[
+"信房",
+"nobufusa"
+]
+]
+},
+"nobukane_fukuoka": {
+"h": "NOB226",
+"m": [
+[
+"信包",
+"nobukane"
+],
+[
+"備前國信包",
+"bizen kuni nobukane"
+]
+]
+},
+"norifusa_katayama2": {
+"h": "NOR40",
+"m": [
+[
+"則房",
+"norifusa"
+]
+]
+},
+"norihiro": {
+"h": "NOR76",
+"m": [
+[
+"葛木山大和則弘",
+"kazura kiyama yamato norihiro"
+]
+]
+},
+"norikane_katayama": {
+"h": "NOR111",
+"m": [
+[
+"豊原萬壽庄住左近太郎則包",
+"toyohara monjushō ju sakontarō norikane"
+]
+]
+},
+"sadahide_suishin": {
+"h": "SAD325",
+"m": [
+[
+"水心子正秀",
+"suishinshi masahide"
+],
+[
+"川部藤原貞秀作",
+"kawabe fujiwara sadahide saku"
+],
+[
+"川部藤原貞秀造之",
+"kawabe fujiwara sadahide tsukuru kore"
+],
+[
+"水心藤原貞秀作",
+"suishin fujiwara sadahide saku"
+],
+[
+"貞秀造",
+"sadahide tsukuru"
+],
+[
+"水心子正秀嫡貞秀",
+"suishinshi masahide chaku sadahide"
+]
+]
+},
+"sadakiyo_hosho": {
+"h": "SAD435",
+"m": [
+[
+"貞清",
+"sadakiyo"
+],
+[
+"保昌貞清",
+"hosho sadakiyo"
+],
+[
+"藤原貞清",
+"fujiwara sadakiyo"
+],
+[
+"藤原貞清作",
+"fujiwara sadakiyo saku"
+],
+[
+"和州住藤原貞清",
+"washu ju fujiwara sadakiyo"
+],
+[
+"大和國住藤原貞清",
+"yamato kuni ju fujuwara sadakiyo"
+]
+]
+},
+"sadamune_hosho": {
+"h": "SAD548",
+"m": [
+[
+"大和國保昌貞宗",
+"yamato kuni hosho sadamune"
+],
+[
+"大和國高内郷住貞宗",
+"yamato kuni takachi gori ju sadamune"
+],
+[
+"保昌五郎貞宗",
+"hosho goro sadamune"
+],
+[
+"保昌貞宗作",
+"hosho sadamune saku"
+]
+]
+},
+"sadatsugu_chuaoe": {
+"h": "SAD726",
+"m": [
+[
+"備中國住人右衛門太郎平貞次",
+"bitchu kuni junin uemontarō taira sadatsugu"
+],
+[
+"備中國大隅權介平貞次",
+"bitchu kuni ōsumi gonnosuke taira sadatsugu"
+],
+[
+"備中松山住大隅守平貞次",
+"bitchu matsuyama ju ōsumi no kami taira sadatsugu"
+]
+]
+},
+"sadatsuna_koaoe": {
+"h": "SAD786",
+"m": [
+[
+"貞綱",
+"sadatsuna"
+],
+[
+"備中國住人貞綱",
+"bitchu kuni junin sadatsuna"
+]
+]
+},
+"sadayoshi_hosho": {
+"h": "SAD854",
+"m": [
+[
+"大和國住人貞吉作",
+"yamato kuni junin sadayoshi saku"
+],
+[
+"藤原貞吉作",
+"fujiwara sadayoshi saku"
+],
+[
+"金吾藤原貞吉",
+"kingo fujiwara sadayoshi"
+],
+[
+"保昌貞吉",
+"hosho sadayoshi"
+],
+[
+"大和國高内郷住人藤原貞吉入西法獅作",
+"yamato kuni takachi gori junin fujiwara sadayoshi nyusai hoshi saku"
+],
+[
+"大和國金吾藤原貞吉",
+"yamato kuni kingo fujiwara sadayoshi"
+]
+]
+},
+"sadayoshi_sa": {
+"h": "SAD833",
+"m": [
+[
+"筑州住貞吉作",
+"chikushū ju sadayoshi saku"
+]
+]
+},
+"sadazane_hosho": {
+"h": "SAD617",
+"m": [
+[
+"和州高内住貞真",
+"washu takachi ju sadazane"
+],
+[
+"藤原貞真",
+"fujiwara sadazane"
+],
+[
+"貞真",
+"sadazane"
+]
+]
+},
+"sairen_kobungo": {
+"h": "SAI2",
+"m": [
+[
+"筑州國西蓮華",
+"chikushū kuni sairen ge"
+],
+[
+"筑前博多談義所國吉",
+"chikuzen hakata dangisho kuniyoshi"
+],
+[
+"談義所西蓮作",
+"dangisho sairen saku"
+]
+]
+},
+"sanenaga2": {
+"h": "CHI50",
+"m": [
+[
+"備州長船近景",
+"bishū osafune chikakage"
+]
+]
+},
+"sanetoshi_fukuoka": {
+"h": "SAN304",
+"m": [
+[
+"眞利",
+"sanetoshi"
+]
+]
+},
+"shigehiro_senjuin": {
+"h": "SHI102",
+"m": [
+[
+"千手院重弘作",
+"senjuin shigehiro saku"
+]
+]
+},
+"sukefusa_fukuoka": {
+"h": "SUK65",
+"m": [
+[
+"助房",
+"sukefusa"
+]
+]
+},
+"sukehisa_fukuoka": {
+"h": "SUK141",
+"m": [
+[
+"長船助久造",
+"osafune sukehisa tsukuru"
+]
+]
+},
+"sukekane": {
+"h": "SUK158",
+"m": [
+[
+"備前國助包",
+"bizen kuni sukekane"
+],
+[
+"備前助包",
+"bizen sukekane"
+],
+[
+"助包",
+"sukekane"
+],
+[
+"備前國助包作",
+"bizen kuni sukekane saku"
+]
+]
+},
+"sukekane_fukuoka1": {
+"h": "SUK160",
+"m": [
+[
+"助包",
+"sukekane"
+]
+]
+},
+"sukekane_fukuoka2": {
+"h": "SUK163",
+"m": [
+[
+"備前國住助包",
+"bizen kuni ju sukekane"
+],
+[
+"助包",
+"sukekane"
+]
+]
+},
+"sukemitsu_tegai": {
+"h": "SUK245",
+"m": [
+[
+"和州奈良住新左衛門尉助光",
+"washū nara ju shinsaemonjō sukemitsu"
+],
+[
+"千手院助光",
+"senjuin sukemitsu"
+]
+]
+},
+"sukemune": {
+"h": "SUK273",
+"m": [
+[
+"助宗",
+"sukemune"
+]
+]
+},
+"sukemura_fukuoka": {
+"h": "SUK313",
+"m": [
+[
+"備前助村",
+"bizen sukemura"
+]
+]
+},
+"sukenari_ichi": {
+"h": "SUK364",
+"m": [
+[
+"一助成",
+"ichi sukenari"
+]
+]
+},
+"sukenori_fukuoka": {
+"h": "SUK403",
+"m": [
+[
+"備前國助則造",
+"bizen kuni sukenori tsukuru"
+],
+[
+"一助則",
+"ichi sukenori"
+],
+[
+"助則",
+"sukenori"
 ]
 ]
 },
@@ -2085,6 +2830,80 @@
 ]
 ]
 },
+"suketaka_ozaki": {
+"h": "SUK525",
+"m": [
+[
+"尾崎源五右衛門藤原助隆",
+"ozaki gengoemon fujiwara suketaka"
+],
+[
+"尾崎長門守藤原朝臣助隆",
+"ozaki nagato no kami fujiwara ason suketaka"
+]
+]
+},
+"sukeyori_fukuoka": {
+"h": "SUK627",
+"m": [
+[
+"備州國助依",
+"bishū kuni sukeyori"
+]
+]
+},
+"sukeyoshi_ichi": {
+"h": "SUK637",
+"m": [
+[
+"備前國助吉",
+"bizen kuni sukeyoshi"
+],
+[
+"上助吉",
+"tatematsuru sukeyoshi"
+],
+[
+"助吉",
+"sukeyoshi"
+]
+]
+},
+"tadayoshi4": {
+"h": "TAD290",
+"m": [
+[
+"肥前國忠吉",
+"hizen kuni tadayoshi"
+]
+]
+},
+"tadayoshi5": {
+"h": "TAD292",
+"m": [
+[
+"肥前國忠吉",
+"hizen kuni tadayoshi"
+],
+[
+"肥前國住近江守藤原忠吉",
+"hizen kuni ju omi kami fujiwara tadayoshi"
+],
+[
+"近江守忠吉",
+"omi kami tadayoshi"
+]
+]
+},
+"tadayoshi8": {
+"h": "TAD295",
+"m": [
+[
+"近江大掾忠吉",
+"omi daijo tadayoshi"
+]
+]
+},
 "tadayoshi_bizen_koji": {
 "h": "TAD281",
 "m": [
@@ -2210,6 +3029,166 @@
 [
 "若狭守藤原忠義於尾州作之",
 "wakasa no kami fujiwara tadayoshi oite bishū saku kore"
+]
+]
+},
+"tomokiyo": {
+"h": "TOM78",
+"m": [
+[
+"當麻友清",
+"taima tomokiyo"
+]
+]
+},
+"tomonaga_taima": {
+"h": "TOM129",
+"m": [
+[
+"大和國住友長",
+"yamato kuni ju tomonaga"
+]
+]
+},
+"tomosuke_fukuoka": {
+"h": "TOM474",
+"m": [
+[
+"朝助",
+"tomosuke"
+],
+[
+"備前國住人朝助",
+"bizen kuni junin tomosuke"
+]
+]
+},
+"tomotsuna_taima": {
+"h": "TOM278",
+"m": [
+[
+"友綱",
+"tomotsuna"
+],
+[
+"大和國左兵衛尉友綱",
+"yamato kuni sabejō tomotsuna"
+]
+]
+},
+"toshimitsu_osa": {
+"h": "TOS47",
+"m": [
+[
+"備州長船利光",
+"bishū osafune toshimitsu"
+]
+]
+},
+"toshitsune_kobizen": {
+"h": "TOS123",
+"m": [
+[
+"利恒",
+"toshitsune"
+]
+]
+},
+"tsunekiyo_kobizen": {
+"h": "TSU359",
+"m": [
+[
+"恒清",
+"tsunekiyo"
+]
+]
+},
+"tsuneto_koaoe": {
+"h": "TSU482",
+"m": [
+[
+"常遠",
+"tsunetō"
+]
+]
+},
+"tsunetsugu_chuaoe": {
+"h": "TSU438",
+"m": [
+[
+"備中荘住左兵衛尉恒次",
+"bitchu-shō ju sabejō tsunetsugu"
+]
+]
+},
+"ujinori_yoshii": {
+"h": "UJI118",
+"m": [
+[
+"備前國吉井住氏則",
+"bizen kuni yoshii ju ujinori"
+]
+]
+},
+"unju": {
+"h": "UNJ21",
+"m": [
+[
+"備前國宇甘住雲重",
+"bizen kuni ukan ju unjū"
+],
+[
+"備前國住雲重",
+"bizen kuni ju unjū"
+]
+]
+},
+"yasuie_hoki": {
+"h": "YAS125",
+"m": [
+[
+"伯耆國住人安家",
+"hoki kuni junin yasuie"
+],
+[
+"安家",
+"yasuie"
+]
+]
+},
+"yasumitsu_yasukuni": {
+"h": "YAS1040",
+"m": [
+[
+"康光",
+"yasumitsu"
+]
+]
+},
+"yoshihiro_sa": {
+"h": "YOS95",
+"m": [
+[
+"筑州住吉弘作",
+"chikushū ju yoshihiro saku"
+]
+]
+},
+"yoshiie_ichi": {
+"h": "YOS182",
+"m": [
+[
+"吉家造",
+"yoshiie tsukuru"
+]
+]
+},
+"yoshikane_ichi": {
+"h": "YOS228",
+"m": [
+[
+"吉包",
+"yoshikane"
 ]
 ]
 },
@@ -2383,6 +3362,148 @@
 [
 "大和國住吉光",
 "yamato kuni ju yoshimitsu"
+]
+]
+},
+"yoshimochi_fukuoka": {
+"h": "YOS483",
+"m": [
+[
+"吉用",
+"yoshimochi"
+]
+]
+},
+"yoshinaga_hizen": {
+"h": "YOS595",
+"m": [
+[
+"肥前佐賀住藤原吉長",
+"hizen saga ju fujiwara yoshinaga"
+],
+[
+"肥前國吉長",
+"hizen kuni yoshinaga"
+]
+]
+},
+"yoshioka_sukeshige": {
+"h": "SUK494",
+"m": [
+[
+"備州吉岡住助茂",
+"bishū yoshioka ju sukeshige"
+],
+[
+"備前國吉岡荘住左兵衛尉紀助茂",
+"bizen kuni yoshioka-shō ju sabejō ki sukeshige"
+],
+[
+"備前國吉岡住紀助茂作",
+"bizen kuni yoshioka ju ki sukeshige saku"
+]
+]
+},
+"yoshioka_sukeyoshi": {
+"h": "SUK638",
+"m": [
+[
+"備前國助吉",
+"bizen kuni sukeyoshi"
+],
+[
+"一備前國吉岡住人左兵衛尉助吉",
+"ichi bizen kuni yoshioka junin sahyōe no jō sukeyoshi"
+],
+[
+"備前國吉岡住人左兵衛尉助吉",
+"bizen kuni yoshioka junin sahyōe no jō sukeyoshi"
+],
+[
+"一備前國住人左兵衛尉助吉",
+"ichi bizen kuni junin sahyōe no jō sukeyoshi"
+],
+[
+"助吉",
+"sukeyoshi"
+]
+]
+},
+"yoshisada_bungo": {
+"h": "SAD15",
+"m": [
+[
+"豊後國定秀作",
+"bungo kuni sadahide saku"
+],
+[
+"定秀作",
+"sadahide saku"
+],
+[
+"豊後國僧定秀作",
+"bungo kuni sō sadahide saku"
+]
+]
+},
+"yoshisada_sa": {
+"h": "YOS726",
+"m": [
+[
+"筑州住吉貞",
+"chikushū ju yoshisada"
+],
+[
+"吉貞作",
+"yoshisada saku"
+]
+]
+},
+"yoshiyuki_mutsu": {
+"h": "YOS1044",
+"m": [
+[
+"土佐住吉行",
+"tosa ju yoshiyuki"
+],
+[
+"陸奥守吉行",
+"mutsu no kami yoshiyuki"
+],
+[
+"陸奥大掾藤原吉行",
+"mutsu daijō fujiwara yoshiyuki"
+],
+[
+"山岡陸奥守吉行",
+"yamaoka mutsu no kami yoshiyuki"
+]
+]
+},
+"yukihiro_sa": {
+"h": "YUK78",
+"m": [
+[
+"筑州住行弘",
+"chikushū ju yukihiro"
+]
+]
+},
+"yukikuni_fukuoka": {
+"h": "YUK177",
+"m": [
+[
+"行國",
+"yukikuni"
+]
+]
+},
+"yukinobu": {
+"h": "YUK397",
+"m": [
+[
+"千手院行信",
+"senjuin yukinobu"
 ]
 ]
 }
@@ -4023,12 +5144,30 @@
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「長船在光」 is listed as the mixed ō-/yoki-/wazamono group. [[wj-刀剣の業物一覧]]"
 ]
 },
+"arinari_sanjo": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID ARI146) records Sanjō Arinari (三条有成) of Kawachi, active 987-1017, Sanjo. Ratings: Fujishiro Sai-jo saku; Tōkō Taikan ¥10M; Hawley 30 points. [[nc-ARI146]]"
+]
+},
 "chikakage": {
 "k": [
 "Sesko names Osafune Chikakage for shōbu-zukuri. [[sk:1164]]",
 "Sesko names Osafune Chikakage for suguha in nioi-deki. [[sk:1630]]"
 ],
 "p": []
+},
+"chikakane_kobizen": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID CHI54) records Ko-Bizen Chikakane (古備前近包) of Bizen, era Kenryaku (1211-1213), Ko-Bizen. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥15M; Hawley 20 points. [[nc-CHI54]]"
+]
+},
+"chikamura_sanjo": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID CHI82) records Sanjō Chikamura (三条近村) of Yamashiro, active 1040-1046, Sanjo. Ratings: Fujishiro Jo-jo saku; Hawley 100 points. Its note: “Son of Munechika. He is also said to be either adopted son or a student of Yoshiie . Born 1004, died 1044. Workmanship and style Ko-choji-midare, narrow suguba of nie.” [[nc-CHI82]]"
+]
 },
 "chogi": {
 "k": [
@@ -4055,6 +5194,12 @@
 "p": [
 "Gō (or Ego) Yoshihiro lived at Matsukura-gō in Niikawa, Etchū, and is said to have died at 27. His teacher is given as Masamune or Norishige. With Masamune and Awataguchi Yoshimitsu he forms the “meibutsu sansaku” of the Kyōhō Meibutsuchō, coveted by every daimyō. [[wj-郷義弘]]",
 "No signed work survives, only Hon’ami attributions, hence the saying “nobody has seen a Gō or a ghost”. Ogasawara Nobuo thought “Gō” was originally “Ē” (江), indicating descent from the Ōe clan. Kotetsu is said to have modelled himself on Gō, and Shinkai and Nanki Shigekuni made copies. [[wj-郷義弘]]"
+]
+},
+"hankei_edo": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID HAN5) records Hankei (繁慶) of Musashi, active 1596-1624. Ratings: Fujishiro Sai-jo saku; Tōkō Taikan ¥10M; Hawley 150 points. [[nc-HAN5]]"
 ]
 },
 "harumitsu_juro": {
@@ -4113,6 +5258,12 @@
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「波平寛安」 is listed as the mixed ō-/yoki-/wazamono group. [[wj-刀剣の業物一覧]]"
 ]
 },
+"hiroyuki_sa": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID HIR165) records Sa Hiroyuki (左弘行) of Chikuzen, era Shōhei (1346-1370), Samonji. Ratings: Fujishiro Jo saku; Tōkō Taikan ¥6M; Hawley 20 points. [[nc-HIR165]]"
+]
+},
 "hisakuni": {
 "k": [
 "The tachi are highly elegant and slender, with a deep koshizori that bends down toward the tip, funbari, and a ko-kissaki that may lean slightly toward chū. [[sk-y7]]",
@@ -4143,6 +5294,12 @@
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「長船久光」 is listed as the mixed ō-/yoki-/wazamono group. [[wj-刀剣の業物一覧]]"
 ]
 },
+"hisatsugu_koaoe": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID HIS129) records Ko-Aoe Hisatsugu (古青江久次) of Bitchū, era Kangen (1243-1247), Ko-Aoe. Ratings: Fujishiro Sai-jo saku; Tōkō Taikan ¥10M; Hawley 20 points. [[nc-HIS129]]"
+]
+},
 "hoju": {
 "k": [
 "Ayasugi tendencies. [[sk:1520]]"
@@ -4154,6 +5311,12 @@
 "hosoda": {
 "p": [
 "Hosoda Naomitsu, known as Kajihei (Hosoda Heijirō), also used the art name Sōryūshi. He came from a wealthy family with an official role at Kashima Shrine, trained under Naotane's successor Naokatsu, and lived at least until Meiji 30 (1897). He is famous as a forger of great names; Sesko's lecture sets out what is actually known about him. [[sk:3778,wj-細田直光]]"
+]
+},
+"ichijo": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID ICH33) records Hokke Ichijō (法華一乗) of Bingo, active 1350-1398, Hokke Ichijō. Ratings: Fujishiro Jo saku; Tōkō Taikan ¥5M; Hawley 50 points. Its note: “Itame, gunome.” [[nc-ICH33]]"
 ]
 },
 "iesuke": {
@@ -4200,6 +5363,12 @@
 "kaboku": {
 "p": [
 "Ōmura Kaboku (died 1705), Ōmura Jibuzaemon Yasuhide, was a surgeon from Suruga who served Matsudaira Mitsunaga of Echigo Takada as physician. He began forging in 1644 as a pastime, said to have learned from the Shitahara smiths, and signed Yoshihiro and Yoshihide before using “Kaboku” from 1647. He wrote the treatise Kentō Hihō. [[wj-大村加卜]]"
+]
+},
+"kagehide": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID KAG9) records Osafune Kagehide (長船景秀) of Bizen, active 1249-1278, Osafune. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥10M; Hawley 100 points. [[nc-KAG9]]"
 ]
 },
 "kagemasa": {
@@ -4299,6 +5468,12 @@
 "The Enbun-era (1356–1361) Kanemitsu is now generally considered the same smith as the Kanemitsu dated from Genkō to Ōan, his style shifting over time rather than a second generation. The Uesugi held three ubu Enbun ōdachi until the war; one was seized by the US Army and is lost, and two remain as jūyō-bunkazai. [[wj-備前長船兼光]]"
 ]
 },
+"kanemitsu_tegai": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID KAN144) records Tegai Kanemitsu (手掻包光) of Yamato, era Ōei (1394-1428). Ratings: Tōkō Taikan ¥3.5M; Hawley 20 points. Its note: “Mokume, masame, suguba.” [[nc-KAN144]]"
+]
+},
 "kanemoto": {
 "k": [
 "Thin kasane at the mune, high shinogi and no hiraniku (first to third generations). Takanoha yasurime and a shallow kurijiri. Many fairly long two-handed katana of about 2 shaku 3 sun, when one-handed blades were common. [[wj-孫六兼元]]",
@@ -4318,6 +5493,12 @@
 "p": [
 "The first Kanemoto preceded Magoroku; the line continues to the present. [[wj-孫六兼元]]",
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「清関兼元（初代 兼元）」 is listed as saijō ō-wazamono. [[wj-刀剣の業物一覧]]"
+]
+},
+"kanenaga_chogi": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID KAN1670) records Chōgi Kanenaga (兼長) of Bizen, active 1363-1379. Ratings: Fujishiro Jo saku; Tōkō Taikan ¥9M; Hawley 70 points. [[nc-KAN1670]]"
 ]
 },
 "kanenaga_gojo": {
@@ -4612,6 +5793,12 @@
 "Izumi no Kami Kaneshige, said in the Kokon Kaji Bikō to come from Echizen, served the Tōdō family. Many of his blades carry gold-inlaid tameshi-mei by Yamano Kaemon Nagahisa and his son; he was the first smith to have them added consistently. His forging, sugata and nakago finish make him the generally accepted teacher of Kotetsu. [[wj-上総介兼重]]"
 ]
 },
+"kanesuke_kobizen": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID KAN325) records Ko-Bizen Kanesuke (古備前包助) of Bizen, active 1207-1222, Ko-Bizen. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥10M; Hawley 100 points. [[nc-KAN325]]"
+]
+},
 "kanetane_echizen": {
 "k": [],
 "p": [
@@ -4628,6 +5815,24 @@
 "k": [],
 "p": [
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「会津兼友 (初代)」 is listed as wazamono. [[wj-刀剣の業物一覧]]"
+]
+},
+"kanetomo_naoe": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID KAN2562) records Naoe Kanetomo (直江兼友) of Mino, era Engen (1336-1340), Naoe Shizu. Ratings: Tōkō Taikan ¥7.5M; Hawley 60 points. [[nc-KAN2562]]"
+]
+},
+"kanetoshi_tegai": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID KAN379) records Tegai Kanetoshi (手掻包俊) of Yamato, active 1381-1394, Tegai. Ratings: Hawley 20 points. [[nc-KAN379]]"
+]
+},
+"kanetsugu_koaoe": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID KAN388) records Ko-Aoe Kanetsugu (古青江包次) of Bitchū, era Kenryaku (1211-1213), Ko-Aoe. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥15M; Hawley 100 points. [[nc-KAN388]]"
 ]
 },
 "kanetsugu_naoe": {
@@ -4662,6 +5867,12 @@
 "p": [
 "Sesko names the Kaga smith Kanewaka among shintō smiths whose hamon show angular (hako-ba) elements. [[sk:1630]]",
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「加州兼若（初代）」 is listed as ō-wazamono. [[wj-刀剣の業物一覧]]"
+]
+},
+"kaneyasu_hokke": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID KAN2927) records Hokke Kaneyasu (法華兼安) of Bingo, era Bunna (1352-1356), active 1355-1356, Mihara. Ratings: Fujishiro Chu-jo saku; Tōkō Taikan ¥4.5M; Hawley 20 points. Its note: “Itame, small mokume, suguba, ko-midare.” [[nc-KAN2927]]"
 ]
 },
 "kaneyoshi_zenjo": {
@@ -4719,6 +5930,12 @@
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「和泉守金道 (初二代)」 is listed as wazamono. [[wj-刀剣の業物一覧]]"
 ]
 },
+"kiyohira_miyairi": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID KIY74) records Miyairi Kiyohira (宮入清平) of Nagano, also resident in Shinano, active 1956-1997, Miyairi. Ratings: Tōkō Taikan ¥3M; Hawley 8 points. Its note: “Studied under his older brother Akihira AKI40 also known as Yukihira, (2nd Living National Treasure Smith).” [[nc-KIY74]]"
+]
+},
 "kiyokuni_higo": {
 "p": [
 "Kiyokuni, Masakuni's elder brother, forged at Ikura in Tamana. [[wj-同田貫]]"
@@ -4754,11 +5971,23 @@
 "Kashū Kiyomitsu is a line of Kaga smiths from the 15th century to the end of Edo. Among them are the Hinin Kiyomitsu, who forged in the Kaga domain's outcast shelter in the Enpō era (sixth in the line), and the twelfth, Kiyojirō Kiyomitsu, called a late-Edo master. [[wj-加州清光]]"
 ]
 },
+"kiyonaga_nio": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID KIY299) records Niō Kiyonaga (二王清永) of Suō, also resident in Nagato, era Ōei (1394-1428), active 1420-1428. Ratings: Fujishiro Jo saku; Tōkō Taikan ¥4.5M; Hawley 30 points. Its note: “Fine horimono.” [[nc-KIY299]]"
+]
+},
 "kiyondo": {
 "k": [
 "Sesko names Saitō Kiyondo for suguha in nie-deki. [[sk:1630]]"
 ],
 "p": []
+},
+"kiyonori_kaga": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID KAN2899) records Kaga Kanewaka (2nd) (兼若 (二代)) of Kaga, active 1625-1661, Kashū Kanewaka. Ratings: Fujishiro Jo saku; Tōkō Taikan ¥4M; Hawley 60 points. [[nc-KAN2899]]"
+]
 },
 "kiyotaka": {
 "p": [
@@ -4786,6 +6015,12 @@
 ],
 "p": [
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「石堂是一=武蔵大掾是一 (初代)」 is listed as yoki-wazamono. [[wj-刀剣の業物一覧]]"
+]
+},
+"korekazu7": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID KOR23) records Ishidō Korekazu (7th) (石堂是一 (七代)) of Musashi, active 1830-1891. Ratings: Fujishiro Jo saku; Tōkō Taikan ¥4M; Hawley 70 points. [[nc-KOR23]]"
 ]
 },
 "koretsugu": {
@@ -5099,6 +6334,12 @@
 "The second Kawachi no Kami Kunisuke, called Naka-Kawachi, became very popular for his own kobushi-gata chōji (fist-shaped chōji). [[wj-河内守国助]]"
 ]
 },
+"kunisuke_enju": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID KUN1211) records Enju Kunisuke (延寿国資 (初代)) of Higo, era Shōhei (1346-1370), Enju. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥8M; Hawley 100 points. [[nc-KUN1211]]"
+]
+},
 "kunitoki_enju": {
 "k": [
 "Sesko names Enju Kunitoki for suguha in nie-deki. [[sk:1630]]"
@@ -5180,6 +6421,12 @@
 "k": [],
 "p": [
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「肥後守国康（初代）」 is listed as ō-wazamono. [[wj-刀剣の業物一覧]]"
+]
+},
+"kuniyasu_hk": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID KUN1707) records Horikawa Kuniyasu (堀川国安) of Yamashiro, active 1600-1624, Horikawa Kunihiro. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥8.5M; Hawley 90 points. Its note: “First signed Kunimasa 國昌, 國政.” [[nc-KUN1707]]"
 ]
 },
 "kuniyasu_horikawa": {
@@ -5272,6 +6519,12 @@
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「法城寺正弘」 is listed as wazamono. [[wj-刀剣の業物一覧]]"
 ]
 },
+"masahiro_horikawa": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID MAS157) records Horikawa Masahiro (堀川正弘) of Yamashiro, active 1596-1624, Horikawa Kunihiro. Ratings: Fujishiro Sai-jo saku; Tōkō Taikan ¥9M; Hawley 100 points. [[nc-MAS157]]"
+]
+},
 "masaie": {
 "k": [
 "Honma Junji noted points shared with Unshō and Unji of Ukai. [[wj-鵜飼派]]"
@@ -5296,6 +6549,12 @@
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「主水正正清」 is listed as ō-wazamono. [[wj-刀剣の業物一覧]]"
 ]
 },
+"masakiyo_kanabo": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID MAS1654) records Kanabō Masatsugu (金房政次) of Yamato, active 1492-1558. Ratings: Fujishiro Jo saku; Tōkō Taikan ¥3M; Hawley 20 points. Its note: “Skilled yari maker.” [[nc-MAS1654]]"
+]
+},
 "masakuni_dotanuki": {
 "p": [
 "Dōtanuki Masakuni (Kōzuke no Suke) is said to have received a character from Katō Kiyomasa, and Dōtanuki were Kiyomasa's retained smiths. He worked at Kameko in Tamana, his brother Kiyokuni at Ikura. A Masakuni at Honmyō-ji in Kumamoto is a Kumamoto Prefecture important cultural property. [[wj-同田貫]]",
@@ -5317,6 +6576,12 @@
 ],
 "p": []
 },
+"masamori_hosokawa": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID MAS546) records Hosokawa Masamori (細川正守) of Musashi, active 1848-1864. Ratings: Fujishiro Chu-jo saku; Tōkō Taikan ¥2.3M; Hawley 10 points. [[nc-MAS546]]"
+]
+},
 "masamune": {
 "k": [
 "Long blades are ō-suriage tachi, either slender or wide and powerful with a somewhat extended kissaki (the latter thought to be Nanbokuchō). Tantō are of normal size, mostly muzori or uchizori. The three wide “Hōchō Masamune” tantō are exceptions. [[wj-正宗]]",
@@ -5337,6 +6602,12 @@
 ],
 "p": [
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「奥州政長」 is listed as yoki-wazamono. [[wj-刀剣の業物一覧]]"
+]
+},
+"masao_suzuki": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID MAS784) records Suzuki Masao (鈴木正雄) of Musashi, active 1844-1864. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥4.5M; Hawley 60 points. Its note: “Signed in grass kanji.” [[nc-MAS784]]"
 ]
 },
 "masashige_sengo": {
@@ -5361,6 +6632,12 @@
 "k": [],
 "p": [
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「坂倉正利 (初二代)」 is listed as yoki-wazamono. [[wj-刀剣の業物一覧]]"
+]
+},
+"masatsugu_suishin": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID MAS1153) records Suishinshi Masatsugu (水心子正次) of Musashi, era Tenpō (1830-1844). Ratings: Hawley 10 points. [[nc-MAS1153]]"
 ]
 },
 "masatsune_aoe": {
@@ -5435,6 +6712,12 @@
 "He later settled at Tozu in Ōmi as Tozu Sasuke. A popular tradition says he forged in the Konpon-Chūdō of the Enryaku-ji on Mt Hiei, hence the name Chūdō-Rai, but some scholars read “Chūdō” as the Chūdō-ji district of Kyōto. His son and students who moved to Awazu are called Awazu-Rai. [[sk-y22]]"
 ]
 },
+"mitsumori_hatakeda": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID MIT132) records Hatakeda Mitsumori (畠田光守) of Bizen, active 1278-1319, Hatakeda. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥8.5M; Hawley 110 points. Its note: “Ko-choji with ashi.” [[nc-MIT132]]"
+]
+},
 "mitsutada": {
 "k": [
 "Mid-Kamakura shape: koshizori, high sori, thick kasane, wide body and ikubi-kissaki. [[wj-光忠]]",
@@ -5495,6 +6778,18 @@
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「長船盛光」 is listed as ō-wazamono. [[wj-刀剣の業物一覧]]"
 ]
 },
+"morishige_hatakeda1": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID MOR247) records Hatakeda Morishige (1st) (畠田守重 (初代)) of Bizen, active 1275-1293, Hatakeda. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥8.5M; Hawley 90 points. Its note: “Mokume, suguba, gunome.” [[nc-MOR247]]"
+]
+},
+"morishige_hatakeda2": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID MOR250) records Hatakeda Morishige (2nd) (畠田守重 (二代)) of Bizen, era Shoō (1288-1293), Hatakeda. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥7M; Hawley 50 points. [[nc-MOR250]]"
+]
+},
 "moritaka": {
 "p": [
 "Kongōbyōe Moritaka is listed by Sesko among the kotō smiths with ryō-chiri. [[sk:1237]]"
@@ -5503,6 +6798,12 @@
 "moritoshi_aoe": {
 "p": [
 "A tachi signed Moritoshi is a Kokuhō (private collection, Ōsaka). [[wj-青江派]]"
+]
+},
+"moritsugu_aoe": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID MOR357) records Ko-Aoe Moritsugu (古青江守次) of Bitchū, active 1151-1184, Ko-Aoe. Ratings: Fujishiro Sai-jo saku; Tōkō Taikan ¥20M; Hawley 150 points. [[nc-MOR357]]"
 ]
 },
 "moritsugu_fukuoka": {
@@ -5560,6 +6861,12 @@
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「左京進宗光」 is listed as yoki-wazamono. [[wj-刀剣の業物一覧]]"
 ]
 },
+"munetada_fukuoka": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID MUN430) records Ichimonji Munetada (一文字宗忠) of Bizen, era Kenryaku (1211-1213), Ko-Ichimonji. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥10M; Hawley 25 points. [[nc-MUN430]]"
+]
+},
 "munetsugu": {
 "k": [
 "Bizen-den and Mino-den; saka-chōji. [[wj-固山宗次,sk:1630]]",
@@ -5569,6 +6876,12 @@
 ],
 "p": [
 "Koyama Munetsugu (born 1803) of Shirakawa, younger brother of Munehira, followed the Matsudaira to Kuwana but worked for the domain from Edo after studying under Chōunsai Tsunatoshi. He became Bizen no Suke in 1845. He associated with testers including Yamada Asaemon, and Sesko calls him by far the best Kuwana smith of his time. [[wj-固山宗次,sk:4246]]"
+]
+},
+"muneyoshi_ichi": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID MUN643) records Ichimonji Muneyoshi (一文字宗吉) of Bizen, era Jōgen (1207-1211), Ko-Ichimonji. Ratings: Fujishiro Sai-jo saku; Tōkō Taikan ¥20M; Hawley 150 points. [[nc-MUN643]]"
 ]
 },
 "muneyuki_takada": {
@@ -5646,6 +6959,18 @@
 "Nagamori, son of Tomoyuki's pupil Shigeyuki, began signing with the Taira name, so Muromachi Takada work is called Taira-Takada or Sue-Takada. [[wj-高田行長]]"
 ]
 },
+"nagamoto": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID NAG338) records Osafune Nagamoto (長船長元) of Bizen, active 1293-1302. Ratings: Fujishiro Jo saku; Tōkō Taikan ¥9.5M; Hawley 80 points. [[nc-NAG338]]"
+]
+},
+"nagasuke_fukuoka": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID NAG423) records Ichimonji Nagasuke (一文字長助) of Bizen, active 1207-1222, Ko-Ichimonji. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥10M; Hawley 120 points. Its note: “Workmanship and style Small choji, komidare.” [[nc-NAG423]]"
+]
+},
 "nagatoshi_seki": {
 "k": [],
 "p": [
@@ -5714,6 +7039,12 @@
 "Naotsugu is a representative Chū-Aoe smith. [[wj-青江派]]"
 ]
 },
+"narimune_fukuoka": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID NAR39) records Ichimonji Narimune (一文字成宗) of Bizen, era Jōgen (1207-1211), Ko-Ichimonji. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥13M; Hawley 120 points. [[nc-NAR39]]"
+]
+},
 "nijikunitoshi": {
 "k": [
 "The Niji phase shows a magnificent sugata: wide, no noticeable taper, deep torii-zori and a compact ikubi-kissaki. [[sk-y16]]",
@@ -5726,6 +7057,12 @@
 "On that view, “Niji Kunitoshi” is simply Kunitoshi's earlier, two-character phase. In it he continued and enlarged his father Kuniyuki's flamboyant style. The earliest dated work with “Rai” is a tantō of 1289. [[sk-y16,sk-y17]]"
 ]
 },
+"nobufusa_ichi": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID NOB138) records Ichimonji Nobufusa (一文字信房) of Bizen, era Jōgen (1207-1211), Fukuoka Ichimonji. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥25M; Hawley 150 points. [[nc-NOB138]]"
+]
+},
 "nobufusa_kobizen": {
 "p": [
 "Signed tachi by Nobufusa are few. One, a Kokuhō signed “Nobufusa saku” now in the Chidō Museum, was given by Tokugawa Ieyasu to Sakai Tadatsugu as a reward after the Battle of Nagashino and was long treasured by the Shōnai Sakai. The gyobutsu meibutsu Jūmansoku is another signed Nobufusa tachi. [[wj-古備前派]]"
@@ -5736,6 +7073,12 @@
 "Sesko names Kurihara Nobuhide for naginata-hi. [[sk:1237]]"
 ],
 "p": []
+},
+"nobukane_fukuoka": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID NOB226) records Ichimonji Nobukane (一文字信包) of Bizen, active 1219-1234, Fukuoka Ichimonji. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥12M; Hawley 125 points. [[nc-NOB226]]"
+]
 },
 "nobukuni_oei": {
 "k": [
@@ -5773,6 +7116,12 @@
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「越前守信吉」 is listed as ō-wazamono. [[wj-刀剣の業物一覧]]"
 ]
 },
+"nobuyoshi_ryumon": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID NOB117) records Ryūmon Nobuyoshi (龍門延吉) of Yamato, active 1288-1319, Ryūmon. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥9M; Hawley 120 points. [[nc-NOB117]]"
+]
+},
 "nobuyoshi_takai": {
 "k": [],
 "p": [
@@ -5782,6 +7131,24 @@
 "norifusa": {
 "p": [
 "Norifusa was one of the leading mid-Kamakura Ichimonji masters with Yoshifusa and Sukezane, all known for their gorgeous chōji-midare. [[wj-吉房,wj-助真]]"
+]
+},
+"norifusa_katayama2": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID NOR40) records Katayama Norifusa (2nd) (片山則房 (二代)) of Bitchū, era Shōan (1299-1302), Katayama Ichimonji. Ratings: Fujishiro Jo-jo saku; Hawley 175 points. [[nc-NOR40]]"
+]
+},
+"norihiro": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID NOR76) records Shikkake Norihiro (尻懸則弘) of Yamato, active 1275-1299. Ratings: Tōkō Taikan ¥15M; Hawley 20 points. [[nc-NOR76]]"
+]
+},
+"norikane_katayama": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID NOR111) records Katayama Norikane (片山則包) of Bizen, active 1230-1265, Katayama Ichimonji. Ratings: Fujishiro Jo-jo saku; Hawley 80 points. Its note: “Marked as Goban Kaji by Hawley, but no other supporting references have been found so far. Dates seem to be too late for Goban Kaji. Itame, large choji, slanting ashi.” [[nc-NOR111]]"
 ]
 },
 "norikatsu": {
@@ -5888,6 +7255,12 @@
 "His son Hisanobu, called Ryō Hisanobu, used the name Kurōzaemon no Jō, which was once wrongly read as Ryōkai's own. A tachi dated Kagen 3 (1305) signed with both names is therefore a gassaku. A naginata of 1308 is signed “Hisanobu, son of Ryōkai”. [[sk-y25]]"
 ]
 },
+"sadahide_suishin": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID SAD325) records Suishinshi Sadahide (水心子貞秀) of Musashi, active 1804-1830, Suishinshi Masahide. Ratings: Tōkō Taikan ¥5.5M; Hawley 50 points. Its note: “Same as Masahiro 正廣.” [[nc-SAD325]]"
+]
+},
 "sadaichi": {
 "k": [
 "Mastered the family style and the methods of all five traditions as well as Ōsaka shintō. [[wj-月山貞一_(二代)]]"
@@ -5909,6 +7282,12 @@
 ],
 "p": [
 "Gassan Sadakazu (1836–1918) followed Sadayoshi, reviver of the Ōsaka Gassan, and was Sadaichi's grandfather and a noted smith. [[sk:489]]"
+]
+},
+"sadakiyo_hosho": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID SAD435) records Hōshō Sadakiyo (保昌貞清) of Yamato, era Genkō (1321-1324), Hosho. Ratings: Tōkō Taikan ¥9M; Hawley 90 points. Its note: “Masame, suguba. Mei has large characters.” [[nc-SAD435]]"
 ]
 },
 "sadakuni_echizen": {
@@ -5933,12 +7312,24 @@
 "The Kikkō Sadamune (Tōkyō National Museum) and the Fushimi Sadamune tantō are among his Kokuhō. [[wj-貞宗]]"
 ]
 },
+"sadamune_hosho": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID SAD548) records Hōshō Sadamune (保昌貞宗) of Yamato, active 1264-1319, Hosho. Ratings: Tōkō Taikan ¥10M; Hawley 120 points. [[nc-SAD548]]"
+]
+},
 "sadamune_takagi": {
 "k": [
 "Sesko names Takagi Sadamune for katakiriha-zukuri. [[sk:1164]]",
 "Sesko names Takagi Sadamune for shōbu-hi (a futasuji-hi variant). [[sk:1237]]"
 ],
 "p": []
+},
+"sadanari_ayanokoji2": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID SAD112) records Ayanokōji Sadanari (2nd) (綾小路定業 (二代)) of Yamashiro, active 1326-1345, Ayanokōji. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥8M; Hawley 100 points. [[nc-SAD112]]"
+]
 },
 "sadanori_suzuki": {
 "k": [],
@@ -5970,9 +7361,21 @@
 "Sadatsugu, son of Moritsugu and called Uemon no Suke, worked around Jōgen and was one of Go-Toba's goban-kaji. A tachi signed by him is a Kokuhō. The Maeda held two meibutsu attributed to him, Ō-Aoe and Ko-Aoe, both in the Kyōhō Meibutsuchō. [[wj-青江貞次,wj-青江派]]"
 ]
 },
+"sadatsugu_chuaoe": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID SAD726) records Chū-Aoe Sadatsugu (青江貞次) of Bitchū, active 1334-1362, Chu-Aoe. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥12M; Hawley 150 points. Its note: “Workmanship and style Mokume, suguba.” [[nc-SAD726]]"
+]
+},
 "sadatsugu_gd": {
 "p": [
 "Takahashi Sadatsugu (1902–1968), Takahashi Kin’ichi, of Ehime, trained from 1919 at the Chūō Tōken-kai and studied kotō styles of all five traditions. He opened a forge in Matsuyama in 1936, made the 1951 Ise Shrine sacred swords, and in 1955 became the first swordsmith named a Living National Treasure. His elder brother Yoshimune was also renowned but died young. [[wj-高橋貞次]]"
+]
+},
+"sadatsuna_koaoe": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID SAD786) records Ko-Aoe Sadatsuna (古青江貞綱) of Bitchū, era Bunei (1264-1275), Ko-Aoe. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥9M; Hawley 90 points. Its note: “Also appears in Hoki .” [[nc-SAD786]]"
 ]
 },
 "sadayoshi_aya": {
@@ -5991,12 +7394,36 @@
 "Gassan Sadayoshi (c. 1800–1870), son of Okuyama Sadachika of Dewa and a pupil of Suishinshi Masahide, moved to Ōsaka in 1833 and revived the Gassan school, taking Gassan as the family name. [[sk:489]]"
 ]
 },
+"sadayoshi_hosho": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID SAD854) records Hōshō Sadayoshi (保昌貞吉) of Yamato, active 1317-1331, Hosho. Ratings: Fujishiro Sai-jo saku; Tōkō Taikan ¥10M; Hawley 100 points. [[nc-SAD854]]"
+]
+},
+"sadayoshi_sa": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID SAD833) records Sa Sadayoshi (左貞吉) of Chikuzen, active 1345-1368, Samonji. Ratings: Tōkō Taikan ¥5.5M; Hawley 100 points. [[nc-SAD833]]"
+]
+},
+"sadazane_hosho": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID SAD617) records Hōshō Sadazane (保昌貞真) of Yamato, active 1319-1342, Hosho. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥6M; Hawley 90 points. Its note: “Mokume, masame, suguba. Owazamono.” [[nc-SAD617]]"
+]
+},
 "sairen": {
 "k": [
 "Sairen shows ayasugi tendencies. Ryōsai made unokubi- or kanmuri-otoshi tantō and naginata-hi. [[sk:1520,sk:1368,sk:1237]]"
 ],
 "p": [
 "The Ōseki-shō lineage of the Sa school runs Ryōsai (mid-Kamakura) → Sairen (Dangisho Sairen, Kuniyoshi) → Jitsu’a → Sa → Sa Yasuyoshi; Ryōsai and Sairen are listed as successive smiths. [[wj-左文字源慶]]"
+]
+},
+"sairen_kobungo": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID SAI2) records Sairen (西蓮) of Chikuzen, active 1260-1317. Ratings: Fujishiro Sai-jo saku; Tōkō Taikan ¥10M; Hawley 300 points. Its note: “Also known as Kuniyoshi.” [[nc-SAI2]]"
 ]
 },
 "samonji": {
@@ -6027,9 +7454,27 @@
 ],
 "p": []
 },
+"sanenaga2": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID CHI50) records Osafune Chikakage (2nd) (近景) of Bizen, era Teiwa (1345-1350). Ratings: Hawley 20 points. [[nc-CHI50]]"
+]
+},
+"sanetoshi_fukuoka": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID SAN304) records Ichimonji Sanetoshi (一文字真利) of Bizen, era Hōji (1247-1249), Fukuoka Ichimonji. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥9M; Hawley 45 points. Its note: “Moved to Katayama.” [[nc-SAN304]]"
+]
+},
 "sanetsune": {
 "p": [
 "The Kokuhō tachi signed “Sanetsune” at Kunōzan Tōshōgū is a powerful, perfectly healthy blade that looks beyond its period. Tokugawa Hidetada presented it to the shrine, and it ranks among the shrine's chief treasures. [[wj-古備前派]]"
+]
+},
+"shigehiro_senjuin": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID SHI102) records Senjuin Shigehiro (千手院重弘) of Yamato, active 1166-1207, Senjuin. Ratings: Hawley 150 points. Its note: “Itame, horse-teeth choji, midare/ashi.” [[nc-SHI102]]"
 ]
 },
 "shigekuni": {
@@ -6099,6 +7544,12 @@
 "Old texts give three candidates for his teacher: Kunimune, Ichimonji Sukezane and Awataguchi Kunitsuna. A tantō signed “Kamakura jūnin Shintōgo Kunimitsu saku, Einin gannen jūgatsu mikka” proves he lived in Kamakura in 1293. [[wj-新藤五国光,wj-正宗]]"
 ]
 },
+"sukefusa_fukuoka": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID SUK65) records Ichimonji Sukefusa (一文字助房) of Bizen, era Bunryaku (1234-1235), Fukuoka Ichimonji. Ratings: Fujishiro Sai-jo saku; Hawley 150 points. Its note: “Workmanship and style Small itame, small choji-midare, ko-choji.” [[nc-SUK65]]"
+]
+},
 "sukehira": {
 "p": [
 "Sukehira was one of the Sanpira with Kanehira and Takahira. Only one tachi by him survives, in the Imperial Household Agency collection. [[wj-包平]]"
@@ -6133,6 +7584,30 @@
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「丸津田助広=津田草書銘助広」 is listed as wazamono. [[wj-刀剣の業物一覧]]"
 ]
 },
+"sukehisa_fukuoka": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID SUK141) records Ichimonji Sukehisa (一文字助久 (初代)) of Bizen, active 1233-1238, Fukuoka Ichimonji. Ratings: Fujishiro Sai-jo saku; Tōkō Taikan ¥12M; Hawley 90 points. Its note: “Itame, mokume.” [[nc-SUK141]]"
+]
+},
+"sukekane": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID SUK158) records Ko-Bizen Sukekane (古備前助包) of Bizen, active 1184-1201, Ko-Bizen. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥25M; Hawley 150 points. [[nc-SUK158]]"
+]
+},
+"sukekane_fukuoka1": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID SUK160) records Ichimonji Sukekane (1st) (一文字助包 (初代)) of Bizen, active 1232-1256, Fukuoka Ichimonji. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥25M; Hawley 60 points. [[nc-SUK160]]"
+]
+},
+"sukekane_fukuoka2": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID SUK163) records Ichimonji Sukekane (2nd) (一文字助包 (二代)) of Bizen, era Kōan (1278-1288), Fukuoka Ichimonji. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥18M; Hawley 20 points. Its note: “Workmanship and style Small signature.” [[nc-SUK163]]"
+]
+},
 "sukekane_shinshinto": {
 "p": [
 "Yokoyama Sukekane of Osafune called himself the 58th-generation descendant of Tomonari. He accepted Miyamoto Kanenori as a pupil after Yokoyama Sukenaga had turned him away. [[wj-宮本包則]]"
@@ -6144,12 +7619,30 @@
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「長船祐光」 is listed as yoki-wazamono. [[wj-刀剣の業物一覧]]"
 ]
 },
+"sukemitsu_tegai": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID SUK245) records Tegai Sukemitsu (手掻助光) of Yamato, active 1243-1302, Tegai. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥8M; Hawley 40 points. [[nc-SUK245]]"
+]
+},
+"sukemune": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID SUK273) records Ichimonji Sukemune (一文字助宗) of Bizen, era Jōgen (1207-1211), Ko-Ichimonji. Ratings: Fujishiro Sai-jo saku; Tōkō Taikan ¥25M; Hawley 200 points. [[nc-SUK273]]"
+]
+},
 "sukemune_shimada": {
 "k": [
 "Sesko names Shimada Sukemune for osoraku-zukuri (it goes back to him). [[sk:1164]]"
 ],
 "p": [
 "Shimada Sukemune is one of Sesko's representatives of the late Muromachi sugata. [[sk:1350]]"
+]
+},
+"sukemura_fukuoka": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID SUK313) records Ichimonji Sukemura (一文字助村 (初代)) of Bizen, active 1201-1206, Fukuoka Ichimonji. Ratings: Fujishiro Sai-jo saku; Tōkō Taikan ¥15M; Hawley 100 points. Its note: “Mokume, masame, choji-midare/ashi” [[nc-SUK313]]"
 ]
 },
 "sukenao": {
@@ -6162,10 +7655,22 @@
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「津田近江守助直」 is listed as yoki-wazamono. [[wj-刀剣の業物一覧]]"
 ]
 },
+"sukenari_ichi": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID SUK364) records Ichimonji Sukenari (一文字助成) of Bizen, era Jōkyū (1219-1222), Fukuoka Ichimonji. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥15M; Hawley 150 points. [[nc-SUK364]]"
+]
+},
 "sukenobu_dewa": {
 "k": [],
 "p": [
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「摂州（源）助信=出羽守助信」 is listed as wazamono. [[wj-刀剣の業物一覧]]"
+]
+},
+"sukenori_fukuoka": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID SUK403) records Ichimonji Sukenori (一文字助則) of Bizen, active 1219-1249, Ko-Ichimonji. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥20M; Hawley 120 points. [[nc-SUK403]]"
 ]
 },
 "sukesada_bizen_anei": {
@@ -6536,10 +8041,28 @@
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「与三左衛門祐定」 is listed as ō-wazamono. [[wj-刀剣の業物一覧]]"
 ]
 },
+"suketaka_ozaki": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID SUK525) records Ozaki Suketaka (尾崎助隆) of Settsu, also resident in Harima, era Kansei (1789-1801). Ratings: Fujishiro Jo saku; Tōkō Taikan ¥4.5M; Hawley 60 points. Its note: “Muji, o-midare, gunome-midare, toran.” [[nc-SUK525]]"
+]
+},
 "suketaka_sesshu": {
 "k": [],
 "p": [
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「摂州助高」 is listed as wazamono. [[wj-刀剣の業物一覧]]"
+]
+},
+"sukeyori_fukuoka": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID SUK627) records Ichimonji Sukeyori (一文字助依) of Bizen, active 1264-1299, Fukuoka Ichimonji. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥9M; Hawley 100 points. [[nc-SUK627]]"
+]
+},
+"sukeyoshi_ichi": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID SUK637) records Ichimonji Sukeyoshi (一文字助吉) of Bizen, era Kenji (1275-1278), Fukuoka Ichimonji. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥15M; Hawley 20 points. [[nc-SUK637]]"
 ]
 },
 "sukezane": {
@@ -6611,6 +8134,24 @@
 "p": [
 "Mutsu no Kami Tadayoshi (c. 1636–1686), eldest son of Ōmi Daijō Tadahiro, became Mutsu Daijō in 1660 and Mutsu no Kami in 1661. He is rated shintō saijō-saku and saijō ō-wazamono, second only to the first generation, but died at 50, so his works are relatively few. [[wj-陸奥守忠吉]]",
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「陸奥守忠吉（三代 肥前忠吉）」 is listed as saijō ō-wazamono. [[wj-刀剣の業物一覧]]"
+]
+},
+"tadayoshi4": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID TAD290) records Ōmi Daijō Tadayoshi (4th) (近江大掾忠吉) of Hizen, active 1688-1736, Hizen Tadayoshi. Ratings: Fujishiro Jo saku; Tōkō Taikan ¥4M; Hawley 70 points. [[nc-TAD290]]"
+]
+},
+"tadayoshi5": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID TAD292) records Tadayoshi (5th) (忠吉 (五代)) of Hizen, active 1748-1764, Hizen Tadayoshi. Ratings: Fujishiro Jo saku; Tōkō Taikan ¥3.5M; Hawley 40 points. [[nc-TAD292]]"
+]
+},
+"tadayoshi8": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID TAD295) records Tadayoshi (8th) (忠吉 (八代)) of Hizen, active 1830-1860, Hizen Tadayoshi. Ratings: Fujishiro Chu-jo saku; Tōkō Taikan ¥2.5M; Hawley 20 points. [[nc-TAD295]]"
 ]
 },
 "tadayoshi_bizen_koji": {
@@ -6748,6 +8289,12 @@
 "Takahira is counted with Kanehira and Sukehira as the Sanpira of Ko-Bizen, but no work by him survives. [[wj-包平]]"
 ]
 },
+"tamekiyo_fukuoka": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID TAM46) records Ichimonji Tamekiyo (一文字為清) of Bizen, active 1213-1222, Fukuoka Ichimonji. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥15M; Hawley 100 points. [[nc-TAM46]]"
+]
+},
 "tametoshi_shimosaka": {
 "k": [],
 "p": [
@@ -6805,6 +8352,12 @@
 ],
 "p": []
 },
+"tomokiyo": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID TOM78) records Taima Tomokiyo (当麻友清) of Yamato, era Genō (1319-1321), Taima. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥15M; Hawley 160 points. Its note: “Workmanship and style Fine masame, gunome, suguba, notare.” [[nc-TOM78]]"
+]
+},
 "tomokuni_rai": {
 "k": [
 "Honma recalled the two signed tantō as narrow, with ko-midare close to Kunitoshi. Most unsigned attributions are wide Nanbokuchō ko-wakizashi with strong, sometimes zanguri jigane and ko-notare, which recall the Nobukuni school. [[sk-y20]]",
@@ -6821,6 +8374,12 @@
 "Sesko names Osafune Tomomitsu for notare. [[sk:1630]]"
 ],
 "p": []
+},
+"tomonaga_taima": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID TOM129) records Taima Tomonaga (当麻友長) of Yamato, era Enbun (1356-1361), Taima. Ratings: Fujishiro Jo-jo saku; Hawley 200 points. Its note: “Workmanship and style Masame, suguba, notare.” [[nc-TOM129]]"
+]
 },
 "tomonari": {
 "k": [
@@ -6842,12 +8401,24 @@
 "Later generations of Fujishima Tomoshige are among Sesko's representatives of the late Muromachi sugata. [[sk:1350]]"
 ]
 },
+"tomosuke_fukuoka": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID TOM474) records Ichimonji Tomosuke (一文字朝助) of Bizen, active 1199-1211, Fukuoka Ichimonji. Ratings: Fujishiro Sai-jo saku; Tōkō Taikan ¥10M; Hawley 140 points. Its note: “Workmanship and style Mokume, large cluster choji, midare with ashi.” [[nc-TOM474]]"
+]
+},
 "tomotaka": {
 "k": [
 "Sesko lists Tomotaka for saka-chōji. [[sk:1630]]"
 ],
 "p": [
 "Nankai Tarō Tomotaka (1805–1865), Morioka Tomonosuke, was the son of a saw-maker in Tosa. He went to Kyōto against his wife's wishes, served as guardian to Iga no Kami Kinmichi and as aide to the noble smith Chigusa Arikoto, and also forged in Edo. He returned to Tosa in 1858. He was a sword researcher as well as a smith. [[wj-南海太郎朝尊]]"
+]
+},
+"tomotsuna_taima": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID TOM278) records Taima Tomotsuna (当麻友綱) of Yamato, active 1345-1362, Taima. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥7M; Hawley 90 points. Its note: “Workmanship and style Masame, notare-midare.” [[nc-TOM278]]"
 ]
 },
 "tomotsune_musashi": {
@@ -6872,6 +8443,18 @@
 ],
 "p": [
 "Ōsumi Toshihira (1932–2009) of Ōta in Gunma entered Miyairi Akihira's forge in 1952. He won the Masamune Prize three times (1974, 1976, 1978), became mukansa in 1972 and a Living National Treasure in 1997. [[wj-大隅俊平]]"
+]
+},
+"toshimitsu_osa": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID TOS47) records Osafune Toshimitsu (長船利光) of Bizen, active 1441-1452. Ratings: Hawley 20 points. [[nc-TOS47]]"
+]
+},
+"toshitsune_kobizen": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID TOS123) records Ko-Bizen Toshitsune (古備前利恒 (初代)) of Bizen, era Genryaku (1184-1185), Ko-Bizen. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥15M; Hawley 95 points. Its note: “Itame-masame, kochoji-midare, small nie, deep nioi.” [[nc-TOS123]]"
 ]
 },
 "tsuguhira": {
@@ -6940,12 +8523,30 @@
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「長船経家 (初二代)」 is listed as the mixed ō-/yoki-/wazamono group. [[wj-刀剣の業物一覧]]"
 ]
 },
+"tsunekiyo_kobizen": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID TSU359) records Ko-Bizen Tsunekiyo (古備前恒清) of Bizen, active 1199-1243, Ko-Bizen. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥10M; Hawley 30 points. Its note: “Choji.” [[nc-TSU359]]"
+]
+},
+"tsuneto_koaoe": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID TSU482) records Ko-Aoe Tsunetō (古青江常遠) of Bitchū, era Hōji (1247-1249), Ko-Aoe. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥12M; Hawley 150 points. [[nc-TSU482]]"
+]
+},
 "tsunetsugu": {
 "k": [
 "Sesko names Ko-Aoe Tsunetsugu for suguha in nie-deki. [[sk:1630]]"
 ],
 "p": [
 "Tsunetsugu is named as one of Go-Toba's Bitchū goban-kaji. The Tenka-goken Juzumaru, which belonged to Nichiren and is kept at Honkō-ji, has traditionally been called his work. Satō Kanzan suggested it was by the Bizen Tsunetsugu instead, and recent research (including the NBTHK) attributes it to the Ko-Bizen Sakon Shōgen Tsunetsugu. [[wj-青江派,wj-数珠丸]]"
+]
+},
+"tsunetsugu_chuaoe": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID TSU438) records Aoe Tsunetsugu (青江恒次) of Bitchū, active 1317-1331, Aoe. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥9.5M; Hawley 90 points. Its note: “Workmanship and style Itame, slanting midare.” [[nc-TSU438]]"
 ]
 },
 "ujifusa": {
@@ -6962,6 +8563,12 @@
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「若狭守氏房」 is listed as yoki-wazamono. [[wj-刀剣の業物一覧]]"
 ]
 },
+"ujinori_yoshii": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID UJI118) records Yoshii Ujinori (吉井氏則) of Bizen, active 1381-1419, Yoshii. Ratings: Tōkō Taikan ¥4.5M; Hawley 25 points. [[nc-UJI118]]"
+]
+},
 "ujiyoshi_kaifu": {
 "p": [
 "Ujiyoshi's family moved to the castle town of Tokushima under Hachisuka patronage and forged there until the end of Edo. The meibutsu Iwakiri Kaifu of Miyoshi Nagayoshi is signed “Ashū Ujiyoshi saku”. [[wj-海部刀]]"
@@ -6973,6 +8580,12 @@
 ],
 "p": [
 "Unji is the other leading Ukai smith. Old accounts made him Unshō's younger brother; Ishii Masakuni thought him more likely a son. Six signed Unji are jūyō-bunkazai. [[wj-鵜飼派]]"
+]
+},
+"unju": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID UNJ21) records Unrui Unju (雲重) of Bizen, active 1353-1374, Unrui. Ratings: Fujishiro Jo saku; Tōkō Taikan ¥6M; Hawley 90 points. [[nc-UNJ21]]"
 ]
 },
 "unsho": {
@@ -6996,6 +8609,12 @@
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「備中守康広」 is listed as yoki-wazamono. [[wj-刀剣の業物一覧]]"
 ]
 },
+"yasuie_hoki": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID YAS125) records Ko-Hōki Yasuie (古伯耆安家) of Hōki, era Eien (987-989), Hoki Ōhara. Ratings: Hawley 90 points. [[nc-YAS125]]"
+]
+},
 "yasumitsu": {
 "k": [
 "Sesko names Ōei Bizen Yasumitsu for bōhi ni tsurebi. [[sk:1237]]",
@@ -7004,6 +8623,12 @@
 ],
 "p": [
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「長船康光」 is listed as ō-wazamono. [[wj-刀剣の業物一覧]]"
+]
+},
+"yasumitsu_yasukuni": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID YAS1040) records Ikeda Yasumitsu (池田靖光) of Yamagata, active 1926-1941. Ratings: Hawley 8 points. Its note: “Made Yasukuni Shrine tachi. Worked in Yamagata, then Tokyo.” [[nc-YAS1040]]"
 ]
 },
 "yasunaga_kawachi": {
@@ -7113,10 +8738,22 @@
 "Kubo Yoshihiro (born 1965), from Amami Ōshima, studied under Yoshihara Yoshindo, was licensed in 1994, and trained as a tatara murage at the NBTHK tatara in Shimane. He founded his forge at Shōbara, Hiroshima in 2001. He researches Kamakura techniques and utsuri, is a mukansa, and heads the All Japan Swordsmith Association. [[wj-久保善博]]"
 ]
 },
+"yoshihiro_sa": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID YOS95) records Sa Yoshihiro (左吉弘) of Chikuzen, era Shōhei (1346-1370). Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥6M; Hawley 100 points. [[nc-YOS95]]"
+]
+},
 "yoshiie_darani": {
 "k": [],
 "p": [
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「陀羅尼吉家」 is listed as the mixed ō-/yoki-/wazamono group. [[wj-刀剣の業物一覧]]"
+]
+},
+"yoshiie_ichi": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID YOS182) records Ichimonji Yoshiie (一文字吉家) of Bizen, era Jōkyū (1219-1222), Fukuoka Ichimonji. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥25M; Hawley 90 points. Its note: “Itame, choji-midare moderate cluster.” [[nc-YOS182]]"
 ]
 },
 "yoshiie_sanjo": {
@@ -7129,6 +8766,12 @@
 "Tradition lists Yoshiie as Munechika's eldest son, but surviving Yoshiie blades fall into two groups: classical early-Yamashiro work, and flamboyant mid-Kamakura Fukuoka-Ichimonji work. The widely accepted view is that there were two smiths, a Sanjō Yoshiie and a Fukuoka-Ichimonji Yoshiie. [[sk-y2]]",
 "Yoshiie is dated around Kenryaku (1211–1213), and some sources say Hōgen (1156–1159). Sesko calls the Kankō date (1004–1012) found in older sources an attempt to link him to Munechika. He concludes that the Sanjō Yoshiie was, if anything, Munechika's grandson rather than his son, since the work is too far from Munechika's “ancient” style. [[sk-y2]]",
 "The theory that “Yoshiie saku” signatures mean Sanjō and the niji-mei “Yoshiie” means Ichimonji is not a reliable rule, as Tanobe pointed out. [[sk-y2]]"
+]
+},
+"yoshikane_ichi": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID YOS228) records Ichimonji Yoshikane (一文字吉包) of Bizen, era Kangen (1243-1247), Fukuoka Ichimonji. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥9M; Hawley 20 points. [[nc-YOS228]]"
 ]
 },
 "yoshikane_kobizen": {
@@ -7335,6 +8978,24 @@
 "Nihonto Club's Hawley-based index (ID YOS472) records Yamato Yoshimitsu (Ryakuō) (大和吉光 (暦応)) of Yamato, era Ryakuō (1338-1342). Ratings: Hawley 60 points. Its note: “Nara” [[nc-YOS472]]"
 ]
 },
+"yoshimochi_fukuoka": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID YOS483) records Ichimonji Yoshimochi (一文字吉用) of Bizen, active 1234-1275, Fukuoka Ichimonji. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥15M; Hawley 70 points. [[nc-YOS483]]"
+]
+},
+"yoshimune_fukuoka": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID YOS533) records Ichimonji Yoshimune (一文字吉宗) of Bizen, active 1219-1259, Fukuoka Ichimonji. Ratings: Fujishiro Jo-jo saku; Hawley 100 points. [[nc-YOS533]]"
+]
+},
+"yoshinaga_hizen": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID YOS595) records Hizen Yoshinaga (肥前吉長 (初代)) of Hizen, era Kanei (1624-1644), Hizen Tadayoshi. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥6M; Hawley 50 points. Its note: “YOS622 is worth looking at. Is there any connection with YOS595?” [[nc-YOS595]]"
+]
+},
 "yoshindo": {
 "p": [
 "Yoshihara Yoshindo (born 1943) is the eldest son of the smith Yoshihara Masahiro (the second Kuniie). His grandfather, the first Kuniie, was ranked east yokozuna of contemporary smiths in 1941. With his brother Shōji (the third Kuniie) he was licensed in 1965. He is an NBTHK mukansa and a Tōkyō intangible cultural property holder. [[wj-吉原義人]]"
@@ -7343,6 +9004,30 @@
 "yoshioka_sukemitsu": {
 "p": [
 "Sukemitsu is the representative Yoshioka Ichimonji smith. A Kokuhō tachi signed “Bizen no Kuni Yoshioka-jū Sakon Shōgen Ki no Sukemitsu”, with invocations to Hachiman and Myōken and dated Genkō 2 (1322), was given by shōgun Iemitsu to Abe Tadaaki for fording the flooded Sumida River on horseback. A Kokuhō naginata signed by him and dated Gen’ō 2 (1320), handed down in the Maeda of Kaga, is counted among the finest naginata of the Kamakura period. [[wj-吉岡一文字]]"
+]
+},
+"yoshioka_sukeshige": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID SUK494) records Yoshioka Sukeshige (吉岡助茂) of Bizen, active 1308-1321, Yoshioka Ichimonji. Ratings: Tōkō Taikan ¥15M; Hawley 100 points. [[nc-SUK494]]"
+]
+},
+"yoshioka_sukeyoshi": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID SUK638) records Yoshioka Sukeyoshi (吉岡助吉) of Bizen, era Kagen (1303-1306), Yoshioka Ichimonji. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥15M; Hawley 150 points. [[nc-SUK638]]"
+]
+},
+"yoshisada_bungo": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID SAD15) records Bungo Sadahide (豊後定秀) of Bungo, active 1160-1184. Ratings: Fujishiro Sai-jo saku; Tōkō Taikan ¥25M; Hawley 150 points. [[nc-SAD15]]"
+]
+},
+"yoshisada_sa": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID YOS726) records Sa Yoshisada (左吉貞) of Chikuzen, active 1345-1375. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥8M; Hawley 50 points. [[nc-YOS726]]"
 ]
 },
 "yoshisuke_shimada": {
@@ -7362,6 +9047,12 @@
 "Yoshitsugu is a representative Chū-Aoe smith. A tachi signed “Bitchū no Kuni-jū Uemon no Jō Taira no Yoshitsugu saku” survives, as does one signed “Bishū Manju-jū…”, naming the Manju estate. [[wj-青江派]]"
 ]
 },
+"yoshiyuki_mutsu": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID YOS1044) records Mutsu no Kami Yoshiyuki (陸奥守吉行) of Tosa, era Kanbun (1661-1673). Ratings: Tōkō Taikan ¥3M; Hawley 15 points. [[nc-YOS1044]]"
+]
+},
 "yukihide": {
 "k": [
 "Sesko names Sa Yukihide for masame-hada. [[sk:1520]]",
@@ -7369,6 +9060,12 @@
 ],
 "p": [
 "Sa Yukihide (1813–1887), called “Tosa Masamune”, was born in Chikuzen, the second son of Itō Gozaemon, and called himself the 39th descendant of the Samonji school. He studied in Edo under Shimizu Hisayoshi, a Hosokawa Masayoshi pupil, went to Tosa in 1846, joined the domain smith Sekita Katsuhiro, and signed “Sa Yukihide” from about 1848. He worked from 1840 to 1870. [[wj-左行秀]]"
+]
+},
+"yukihide_kobizen": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID YUK23) records Ko-Bizen Yukihide (古備前行秀) of Bizen, era Shōji (1199-1201), Ko-Bizen. Ratings: Fujishiro Jo-jo saku; Hawley 100 points. [[nc-YUK23]]"
 ]
 },
 "yukihira": {
@@ -7383,6 +9080,18 @@
 "k": [],
 "p": [
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「出羽守行広=肥前行広 (初代)」 is listed as wazamono. [[wj-刀剣の業物一覧]]"
+]
+},
+"yukihiro_sa": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID YUK78) records Sa Yukihiro (左行弘) of Chikuzen, era Kanō (1350-1352), Samonji. Ratings: Tōkō Taikan ¥8M; Hawley 100 points. [[nc-YUK78]]"
+]
+},
+"yukikuni_fukuoka": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID YUK177) records Ichimonji Yukikuni (一文字行国) of Bizen, era Jōgen (1207-1211), Ko-Ichimonji. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥10M; Hawley 140 points. [[nc-YUK177]]"
 ]
 },
 "yukimitsu": {
@@ -7405,9 +9114,65 @@
 "Takada Yukinaga is a name used by several generations in Bungo from late Keichō to Manji, signing “Hōshū Takada-jū Fujiwara Yukinaga”. He is ranked shintō chūjō-saku and yoki-wazamono. [[wj-高田行長]]",
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「高田行長」 is listed as yoki-wazamono. [[wj-刀剣の業物一覧]]"
 ]
+},
+"yukinobu": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID YUK397) records Senjuin Yukinobu (千手院行信) of Yamato, active 1132-1151, Senjuin. Ratings: Tōkō Taikan ¥11M; Hawley 60 points. Its note: “Senjuin founder.” [[nc-YUK397]]"
+]
+},
+"yukiyasu_naminohira1": {
+"k": [],
+"p": [
+"Nihonto Club's Hawley-based index (ID YUK609) records Naminohira Yukiyasu (1st) (波平行安 (初代)) of Satsuma, era Enkei (1308-1311), Naminohira. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥8M; Hawley 40 points. [[nc-YUK609]]"
+]
 }
 },
 "src": {
+"nc-ARI146": [
+"Nihonto Club swordsmith index (Hawley-based), ARI146, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/ARI146"
+],
+"nc-CHI50": [
+"Nihonto Club swordsmith index (Hawley-based), CHI50, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/CHI50"
+],
+"nc-CHI54": [
+"Nihonto Club swordsmith index (Hawley-based), CHI54, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/CHI54"
+],
+"nc-CHI82": [
+"Nihonto Club swordsmith index (Hawley-based), CHI82, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/CHI82"
+],
+"nc-HAN5": [
+"Nihonto Club swordsmith index (Hawley-based), HAN5, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/HAN5"
+],
+"nc-HIR165": [
+"Nihonto Club swordsmith index (Hawley-based), HIR165, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/HIR165"
+],
+"nc-HIS129": [
+"Nihonto Club swordsmith index (Hawley-based), HIS129, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/HIS129"
+],
+"nc-ICH33": [
+"Nihonto Club swordsmith index (Hawley-based), ICH33, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/ICH33"
+],
+"nc-KAG9": [
+"Nihonto Club swordsmith index (Hawley-based), KAG9, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/KAG9"
+],
+"nc-KAN144": [
+"Nihonto Club swordsmith index (Hawley-based), KAN144, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/KAN144"
+],
+"nc-KAN1670": [
+"Nihonto Club swordsmith index (Hawley-based), KAN1670, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/KAN1670"
+],
 "nc-KAN2010": [
 "Nihonto Club swordsmith index (Hawley-based), KAN2010, retrieved 9 Dec 2026",
 "https://nihontoclub.com/smiths/KAN2010"
@@ -7480,6 +9245,10 @@
 "Nihonto Club swordsmith index (Hawley-based), KAN2094, retrieved 9 Dec 2026",
 "https://nihontoclub.com/smiths/KAN2094"
 ],
+"nc-KAN2562": [
+"Nihonto Club swordsmith index (Hawley-based), KAN2562, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/KAN2562"
+],
 "nc-KAN265": [
 "Nihonto Club swordsmith index (Hawley-based), KAN265, retrieved 9 Dec 2026",
 "https://nihontoclub.com/smiths/KAN265"
@@ -7532,6 +9301,26 @@
 "Nihonto Club swordsmith index (Hawley-based), KAN286, retrieved 9 Dec 2026",
 "https://nihontoclub.com/smiths/KAN286"
 ],
+"nc-KAN2899": [
+"Nihonto Club swordsmith index (Hawley-based), KAN2899, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/KAN2899"
+],
+"nc-KAN2927": [
+"Nihonto Club swordsmith index (Hawley-based), KAN2927, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/KAN2927"
+],
+"nc-KAN325": [
+"Nihonto Club swordsmith index (Hawley-based), KAN325, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/KAN325"
+],
+"nc-KAN379": [
+"Nihonto Club swordsmith index (Hawley-based), KAN379, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/KAN379"
+],
+"nc-KAN388": [
+"Nihonto Club swordsmith index (Hawley-based), KAN388, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/KAN388"
+],
 "nc-KAN533": [
 "Nihonto Club swordsmith index (Hawley-based), KAN533, retrieved 9 Dec 2026",
 "https://nihontoclub.com/smiths/KAN533"
@@ -7540,9 +9329,29 @@
 "Nihonto Club swordsmith index (Hawley-based), KAN534, retrieved 9 Dec 2026",
 "https://nihontoclub.com/smiths/KAN534"
 ],
+"nc-KIY299": [
+"Nihonto Club swordsmith index (Hawley-based), KIY299, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/KIY299"
+],
+"nc-KIY74": [
+"Nihonto Club swordsmith index (Hawley-based), KIY74, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/KIY74"
+],
+"nc-KOR23": [
+"Nihonto Club swordsmith index (Hawley-based), KOR23, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/KOR23"
+],
+"nc-KUN1211": [
+"Nihonto Club swordsmith index (Hawley-based), KUN1211, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/KUN1211"
+],
 "nc-KUN169": [
 "Nihonto Club swordsmith index (Hawley-based), KUN169, retrieved 9 Dec 2026",
 "https://nihontoclub.com/smiths/KUN169"
+],
+"nc-KUN1707": [
+"Nihonto Club swordsmith index (Hawley-based), KUN1707, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/KUN1707"
 ],
 "nc-KUN172": [
 "Nihonto Club swordsmith index (Hawley-based), KUN172, retrieved 9 Dec 2026",
@@ -7580,6 +9389,174 @@
 "Nihonto Club swordsmith index (Hawley-based), KUN239, retrieved 9 Dec 2026",
 "https://nihontoclub.com/smiths/KUN239"
 ],
+"nc-MAS1153": [
+"Nihonto Club swordsmith index (Hawley-based), MAS1153, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/MAS1153"
+],
+"nc-MAS157": [
+"Nihonto Club swordsmith index (Hawley-based), MAS157, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/MAS157"
+],
+"nc-MAS1654": [
+"Nihonto Club swordsmith index (Hawley-based), MAS1654, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/MAS1654"
+],
+"nc-MAS546": [
+"Nihonto Club swordsmith index (Hawley-based), MAS546, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/MAS546"
+],
+"nc-MAS784": [
+"Nihonto Club swordsmith index (Hawley-based), MAS784, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/MAS784"
+],
+"nc-MIT132": [
+"Nihonto Club swordsmith index (Hawley-based), MIT132, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/MIT132"
+],
+"nc-MOR247": [
+"Nihonto Club swordsmith index (Hawley-based), MOR247, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/MOR247"
+],
+"nc-MOR250": [
+"Nihonto Club swordsmith index (Hawley-based), MOR250, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/MOR250"
+],
+"nc-MOR357": [
+"Nihonto Club swordsmith index (Hawley-based), MOR357, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/MOR357"
+],
+"nc-MUN430": [
+"Nihonto Club swordsmith index (Hawley-based), MUN430, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/MUN430"
+],
+"nc-MUN643": [
+"Nihonto Club swordsmith index (Hawley-based), MUN643, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/MUN643"
+],
+"nc-NAG338": [
+"Nihonto Club swordsmith index (Hawley-based), NAG338, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/NAG338"
+],
+"nc-NAG423": [
+"Nihonto Club swordsmith index (Hawley-based), NAG423, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/NAG423"
+],
+"nc-NAR39": [
+"Nihonto Club swordsmith index (Hawley-based), NAR39, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/NAR39"
+],
+"nc-NOB117": [
+"Nihonto Club swordsmith index (Hawley-based), NOB117, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/NOB117"
+],
+"nc-NOB138": [
+"Nihonto Club swordsmith index (Hawley-based), NOB138, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/NOB138"
+],
+"nc-NOB226": [
+"Nihonto Club swordsmith index (Hawley-based), NOB226, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/NOB226"
+],
+"nc-NOR111": [
+"Nihonto Club swordsmith index (Hawley-based), NOR111, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/NOR111"
+],
+"nc-NOR40": [
+"Nihonto Club swordsmith index (Hawley-based), NOR40, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/NOR40"
+],
+"nc-NOR76": [
+"Nihonto Club swordsmith index (Hawley-based), NOR76, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/NOR76"
+],
+"nc-SAD112": [
+"Nihonto Club swordsmith index (Hawley-based), SAD112, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/SAD112"
+],
+"nc-SAD15": [
+"Nihonto Club swordsmith index (Hawley-based), SAD15, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/SAD15"
+],
+"nc-SAD325": [
+"Nihonto Club swordsmith index (Hawley-based), SAD325, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/SAD325"
+],
+"nc-SAD435": [
+"Nihonto Club swordsmith index (Hawley-based), SAD435, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/SAD435"
+],
+"nc-SAD548": [
+"Nihonto Club swordsmith index (Hawley-based), SAD548, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/SAD548"
+],
+"nc-SAD617": [
+"Nihonto Club swordsmith index (Hawley-based), SAD617, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/SAD617"
+],
+"nc-SAD726": [
+"Nihonto Club swordsmith index (Hawley-based), SAD726, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/SAD726"
+],
+"nc-SAD786": [
+"Nihonto Club swordsmith index (Hawley-based), SAD786, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/SAD786"
+],
+"nc-SAD833": [
+"Nihonto Club swordsmith index (Hawley-based), SAD833, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/SAD833"
+],
+"nc-SAD854": [
+"Nihonto Club swordsmith index (Hawley-based), SAD854, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/SAD854"
+],
+"nc-SAI2": [
+"Nihonto Club swordsmith index (Hawley-based), SAI2, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/SAI2"
+],
+"nc-SAN304": [
+"Nihonto Club swordsmith index (Hawley-based), SAN304, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/SAN304"
+],
+"nc-SHI102": [
+"Nihonto Club swordsmith index (Hawley-based), SHI102, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/SHI102"
+],
+"nc-SUK141": [
+"Nihonto Club swordsmith index (Hawley-based), SUK141, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/SUK141"
+],
+"nc-SUK158": [
+"Nihonto Club swordsmith index (Hawley-based), SUK158, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/SUK158"
+],
+"nc-SUK160": [
+"Nihonto Club swordsmith index (Hawley-based), SUK160, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/SUK160"
+],
+"nc-SUK163": [
+"Nihonto Club swordsmith index (Hawley-based), SUK163, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/SUK163"
+],
+"nc-SUK245": [
+"Nihonto Club swordsmith index (Hawley-based), SUK245, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/SUK245"
+],
+"nc-SUK273": [
+"Nihonto Club swordsmith index (Hawley-based), SUK273, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/SUK273"
+],
+"nc-SUK313": [
+"Nihonto Club swordsmith index (Hawley-based), SUK313, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/SUK313"
+],
+"nc-SUK364": [
+"Nihonto Club swordsmith index (Hawley-based), SUK364, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/SUK364"
+],
+"nc-SUK403": [
+"Nihonto Club swordsmith index (Hawley-based), SUK403, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/SUK403"
+],
 "nc-SUK434": [
 "Nihonto Club swordsmith index (Hawley-based), SUK434, retrieved 9 Dec 2026",
 "https://nihontoclub.com/smiths/SUK434"
@@ -7587,6 +9564,30 @@
 "nc-SUK437": [
 "Nihonto Club swordsmith index (Hawley-based), SUK437, retrieved 9 Dec 2026",
 "https://nihontoclub.com/smiths/SUK437"
+],
+"nc-SUK494": [
+"Nihonto Club swordsmith index (Hawley-based), SUK494, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/SUK494"
+],
+"nc-SUK525": [
+"Nihonto Club swordsmith index (Hawley-based), SUK525, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/SUK525"
+],
+"nc-SUK627": [
+"Nihonto Club swordsmith index (Hawley-based), SUK627, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/SUK627"
+],
+"nc-SUK637": [
+"Nihonto Club swordsmith index (Hawley-based), SUK637, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/SUK637"
+],
+"nc-SUK638": [
+"Nihonto Club swordsmith index (Hawley-based), SUK638, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/SUK638"
+],
+"nc-SUK65": [
+"Nihonto Club swordsmith index (Hawley-based), SUK65, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/SUK65"
 ],
 "nc-SUK779": [
 "Nihonto Club swordsmith index (Hawley-based), SUK779, retrieved 9 Dec 2026",
@@ -7812,9 +9813,17 @@
 "Nihonto Club swordsmith index (Hawley-based), TAD282, retrieved 9 Dec 2026",
 "https://nihontoclub.com/smiths/TAD282"
 ],
+"nc-TAD290": [
+"Nihonto Club swordsmith index (Hawley-based), TAD290, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/TAD290"
+],
 "nc-TAD291": [
 "Nihonto Club swordsmith index (Hawley-based), TAD291, retrieved 9 Dec 2026",
 "https://nihontoclub.com/smiths/TAD291"
+],
+"nc-TAD292": [
+"Nihonto Club swordsmith index (Hawley-based), TAD292, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/TAD292"
 ],
 "nc-TAD293": [
 "Nihonto Club swordsmith index (Hawley-based), TAD293, retrieved 9 Dec 2026",
@@ -7823,6 +9832,10 @@
 "nc-TAD294": [
 "Nihonto Club swordsmith index (Hawley-based), TAD294, retrieved 9 Dec 2026",
 "https://nihontoclub.com/smiths/TAD294"
+],
+"nc-TAD295": [
+"Nihonto Club swordsmith index (Hawley-based), TAD295, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/TAD295"
 ],
 "nc-TAD296": [
 "Nihonto Club swordsmith index (Hawley-based), TAD296, retrieved 9 Dec 2026",
@@ -7887,6 +9900,74 @@
 "nc-TAD316": [
 "Nihonto Club swordsmith index (Hawley-based), TAD316, retrieved 9 Dec 2026",
 "https://nihontoclub.com/smiths/TAD316"
+],
+"nc-TAM46": [
+"Nihonto Club swordsmith index (Hawley-based), TAM46, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/TAM46"
+],
+"nc-TOM129": [
+"Nihonto Club swordsmith index (Hawley-based), TOM129, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/TOM129"
+],
+"nc-TOM278": [
+"Nihonto Club swordsmith index (Hawley-based), TOM278, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/TOM278"
+],
+"nc-TOM474": [
+"Nihonto Club swordsmith index (Hawley-based), TOM474, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/TOM474"
+],
+"nc-TOM78": [
+"Nihonto Club swordsmith index (Hawley-based), TOM78, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/TOM78"
+],
+"nc-TOS123": [
+"Nihonto Club swordsmith index (Hawley-based), TOS123, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/TOS123"
+],
+"nc-TOS47": [
+"Nihonto Club swordsmith index (Hawley-based), TOS47, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/TOS47"
+],
+"nc-TSU359": [
+"Nihonto Club swordsmith index (Hawley-based), TSU359, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/TSU359"
+],
+"nc-TSU438": [
+"Nihonto Club swordsmith index (Hawley-based), TSU438, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/TSU438"
+],
+"nc-TSU482": [
+"Nihonto Club swordsmith index (Hawley-based), TSU482, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/TSU482"
+],
+"nc-UJI118": [
+"Nihonto Club swordsmith index (Hawley-based), UJI118, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/UJI118"
+],
+"nc-UNJ21": [
+"Nihonto Club swordsmith index (Hawley-based), UNJ21, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/UNJ21"
+],
+"nc-YAS1040": [
+"Nihonto Club swordsmith index (Hawley-based), YAS1040, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/YAS1040"
+],
+"nc-YAS125": [
+"Nihonto Club swordsmith index (Hawley-based), YAS125, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/YAS125"
+],
+"nc-YOS1044": [
+"Nihonto Club swordsmith index (Hawley-based), YOS1044, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/YOS1044"
+],
+"nc-YOS182": [
+"Nihonto Club swordsmith index (Hawley-based), YOS182, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/YOS182"
+],
+"nc-YOS228": [
+"Nihonto Club swordsmith index (Hawley-based), YOS228, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/YOS228"
 ],
 "nc-YOS412": [
 "Nihonto Club swordsmith index (Hawley-based), YOS412, retrieved 9 Dec 2026",
@@ -7987,6 +10068,46 @@
 "nc-YOS475": [
 "Nihonto Club swordsmith index (Hawley-based), YOS475, retrieved 9 Dec 2026",
 "https://nihontoclub.com/smiths/YOS475"
+],
+"nc-YOS483": [
+"Nihonto Club swordsmith index (Hawley-based), YOS483, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/YOS483"
+],
+"nc-YOS533": [
+"Nihonto Club swordsmith index (Hawley-based), YOS533, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/YOS533"
+],
+"nc-YOS595": [
+"Nihonto Club swordsmith index (Hawley-based), YOS595, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/YOS595"
+],
+"nc-YOS726": [
+"Nihonto Club swordsmith index (Hawley-based), YOS726, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/YOS726"
+],
+"nc-YOS95": [
+"Nihonto Club swordsmith index (Hawley-based), YOS95, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/YOS95"
+],
+"nc-YUK177": [
+"Nihonto Club swordsmith index (Hawley-based), YUK177, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/YUK177"
+],
+"nc-YUK23": [
+"Nihonto Club swordsmith index (Hawley-based), YUK23, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/YUK23"
+],
+"nc-YUK397": [
+"Nihonto Club swordsmith index (Hawley-based), YUK397, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/YUK397"
+],
+"nc-YUK609": [
+"Nihonto Club swordsmith index (Hawley-based), YUK609, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/YUK609"
+],
+"nc-YUK78": [
+"Nihonto Club swordsmith index (Hawley-based), YUK78, retrieved 9 Dec 2026",
+"https://nihontoclub.com/smiths/YUK78"
 ],
 "sk-hasebe13": [
 "Markus Sesko, “The Hasebe School and Hasebe Kunihira”, markussesko.com, 6 Jun 2013",

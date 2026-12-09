@@ -1223,7 +1223,7 @@ function closeDlg(){
 let NAMED=null;
 function quickJump(){storyData().then(D=>{if(D&&D.named&&!NAMED){NAMED=D.named;$('#qji')&&$('#qji').dispatchEvent(new Event('input'))}});
   openDlg('','Search','Smiths, schools, named swords and kantei features',`<input class="inp" id="qji" type="search" placeholder="Name, kanji, school, sword or feature" aria-label="Search everything" style="width:100%" autocomplete="off"><ul class="qjr" id="qjr" role="listbox"></ul>`);
-  const run=()=>{const q=fold($('#qji').value.trim());if(!q){$('#qjr').innerHTML='<li class="note" style="padding:8px 10px">Type to search 610 smiths, 78 schools and every kantei feature. Enter opens the first.</li>';return}
+  const run=()=>{const q=fold($('#qji').value.trim());if(!q){$('#qjr').innerHTML='<li class="note" style="padding:8px 10px">Type to search '+S.length+' smiths, '+SCHOOLS.length+' schools, named swords and every kantei feature. Enter opens the first.</li>';return}
     const sm=S.filter(x=>fold(x.name+' '+x.jp).includes(q)).sort((a,b)=>fold(a.name).indexOf(q)-fold(b.name).indexOf(q)||a.name.length-b.name.length).slice(0,8);
     const sc=SCHOOLS.filter(x=>fold(x.n+' '+(x.jp||'')).includes(q)).slice(0,4);
     const ft=Object.entries(FEAT).filter(([c,f])=>!c.startsWith('mei_')&&fold(f.n+' '+(f.d||'')).includes(q)).sort((a,b)=>fold(a[1].n).includes(q)?-1:1).slice(0,5);

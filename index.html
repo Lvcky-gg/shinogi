@@ -235,7 +235,7 @@ kbd{font:13px/1.4 "Zen Kaku Gothic New",system-ui,sans-serif;border:1px solid va
   .pbg{display:inline!important}
   #scale,.reading{position:static!important;color:#333!important;padding:4px 0 0;text-align:left;right:auto}
   .kbar,#qjb,.bladebox::after{display:none!important}.seal{box-shadow:inset 0 0 0 3px var(--shu),inset 0 0 0 4.5px #fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .top,.ktools,.picks,#picker,#next,#nextsec,.toast,nav,.loading,dialog,.grp>summary small,#bkexp{display:none!important}
+  .top,.ktools,.howto,.picks,#picker,#next,#nextsec,.toast,nav,.loading,dialog,.grp>summary small,#bkexp{display:none!important}
   .view:not(#v-kantei){display:none!important}
   .bladebox{-webkit-print-color-adjust:exact;print-color-adjust:exact;height:200px}
   .kgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
@@ -476,6 +476,15 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
  .smc{transform:perspective(900px) rotateX(calc(var(--rx,0deg) * .45)) rotateY(calc(var(--ry,0deg) * .45));transition:transform .7s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .5s}
  .smc:hover{transform:perspective(900px) rotateX(calc(var(--rx,0deg) * .45)) rotateY(calc(var(--ry,0deg) * .45)) translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 14px 30px rgba(0,0,0,.45)}}
+.howto{position:relative;margin:0 0 14px;padding:14px 44px 12px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025)}
+.howto ol{margin:0;padding-left:20px;display:grid;gap:5px;font-size:14px;color:var(--mute)}
+.howto b{color:var(--ink);font-weight:600}
+.howto p{margin:10px 0 0;font-size:13.5px;color:var(--mute)}
+.howto .hx{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;border-radius:8px;background:none;color:var(--mute);font-size:20px;cursor:pointer}
+.howto .hx:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.lnk{border:0;background:none;padding:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit}
+.chip,.stat{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.plegend{grid-column:1/-1;margin:2px 0 0;font-size:12.5px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -494,6 +503,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
   <div class="bladebox" id="kbox"><i class="plight" aria-hidden="true"></i><div class="hghost" id="hghost" aria-hidden="true"></div><div class="hcall" id="hcall" aria-live="off"></div><svg id="blade" role="img" aria-label="Animated drawing of a blade showing the chosen shape, hamon, bōshi, hada and nakago"></svg><div class="scale" id="scale"></div><div class="reading" id="reading"></div></div>
   <div class="band"><div class="wrap kgrid">
     <div>
+      <div class="howto" id="khow" hidden><button class="hx" id="howx" type="button" aria-label="Hide these tips">×</button><ol><li><b>Pick</b> what you see on the blade: shape, hamon, hada, bōshi. Hover or long-press a feature for what it means.</li><li><b>Measure</b> it if you can. Lengths and widths narrow the period.</li><li><b>Read</b> the ranking: the smiths whose work fits your picks best. Open any name for its story and kantei points.</li></ol><p id="howex" hidden>You are looking at an example blade. <button class="lnk" id="howclr" type="button">Clear it</button> to start your own.</p></div>
       <div class="tools ktools">
         <input class="inp" id="fq" type="search" placeholder="⌕  Find a feature…" aria-label="Find a feature" aria-describedby="fqhint" style="flex:1 1 220px">
         <select class="inp" id="preset" aria-label="Load a study preset" style="flex:1 1 210px"><option value="">Load a study preset…</option></select>
@@ -541,7 +551,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
       <div class="row" style="margin-top:10px"><span class="note rowlab">Focus</span><select class="inp" id="pfden" aria-label="Practice only this tradition"></select><select class="inp" id="pfper" aria-label="Practice only this period"></select><label class="note" style="display:flex;align-items:center;gap:6px;min-height:44px"><input type="checkbox" id="prev" checked> Bring back blades I missed</label></div>
       <div class="row" style="margin-top:10px"><span class="note rowlab">Difficulty</span><div class="seg2" id="pdiff"><button data-d="7" aria-pressed="true">Generous</button><button data-d="5" aria-pressed="false">Standard</button><button data-d="3" aria-pressed="false">Hard</button></div></div>
     </div>
-    <div class="card"><div id="presult"><p class="note">Your verdict appears here.</p></div><div class="stats" id="pstats" style="margin-top:14px"></div></div>
+    <div class="card"><div id="presult"><p class="note">Type the smith you think made this blade and press Submit vote. Stuck? Generous difficulty gives more hints, or try New blade.</p></div><div class="stats" id="pstats" style="margin-top:14px"></div></div>
     <div class="card" id="meiq" style="grid-column:1/-1"><div class="hd" style="margin-bottom:0"><div><h2>Read the mei</h2><p class="note" style="margin:4px 0 0">Which smith signed this? Signatures are given as the kanji usually cut on the nakago, without generation marks.</p></div><span class="note" id="mstat"></span></div>
       <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start"><div class="meik" id="mk" lang="ja"></div><div><div class="mq" id="mqopts"></div><p id="mres" class="note" role="status" style="min-height:1.6em;margin:10px 0 6px"></p><button class="btn" id="mnext">Next mei</button></div></div></div>
   </div></div>
@@ -650,10 +660,11 @@ function focusKey(){const a=document.activeElement;if(!a||!a.dataset)return null
 function refocus(f){if(!f)return;let el=document.querySelector(`[data-${f.k}="${CSS.escape(f.v)}"]`);if(!el&&f.k==='add')el=document.querySelector(`#picker [data-c="${CSS.escape(f.v)}"]`)||$('#next button');el?.focus({preventScroll:true})}
 const DEN={Yamashiro:'山城伝',Yamato:'大和伝',Bizen:'備前伝',Soshu:'相州伝',Mino:'美濃伝',Wakimono:'脇物'};
 const DENS=Object.keys(DEN);
+const denLabel=d=>d==='Wakimono'?'Wakimono (脇物)':`${d==='Soshu'?'Sōshū':d}-den (${DEN[d]})`;
 let FEAT={},GROUPS=[],SCH={},SCHOOLS=[],S=[],BY={},BOOKS=[],REF={},PER={},PERK=[];
 let sel=new Set(store.get('shinogi.sel',['s_nanboku','z_shinogi','j_itame','j_chikei','h_notare','a_nie','a_kinsuji','b_midarekomi']));
 let meas=store.get('shinogi.meas',{nagasa:71.2,sori:1.6,moto:3.25,saki:2.7,kasane:0.62});
-let lib=store.get('shinogi.lib',{b1:{s:'own'},b2:{s:'own'},b7:{s:'read'},b13:{s:'want'},b23:{s:'want'}});
+let lib=store.get('shinogi.lib',{});
 let custom=store.get('shinogi.custom',[]);
 let market=store.get('shinogi.market',[]),ALIAS={};
 let db=null,uid=null,open=null,smode='schools',last=[],verdictLead=null;
@@ -856,7 +867,9 @@ function smithDetail(x){
 }
 
 /* ---------- results ---------- */
-function update(){
+const DEFSEL=['s_nanboku','z_shinogi','j_itame','j_chikei','h_notare','a_nie','a_kinsuji','b_midarekomi'];
+function howtoSync(){const b=$('#khow');if(!b)return;b.hidden=store.get('shinogi.howto','on')==='off';$('#howex').hidden=!(sel.size===DEFSEL.length&&DEFSEL.every(c=>sel.has(c)))}
+function update(){howtoSync();
   const fk=focusKey();
   renderPicker();save();
   const r=score();last=r;const sm=summary(r);
@@ -1044,7 +1057,17 @@ function draw(svg,P,phase){
   const gl=svg.querySelector('[data-k="glint"]');if(gl){if(phase!=null){gl.setAttribute('transform',`translate(${lerp(x0-160,xT+160,phase).toFixed(1)},0) skewX(-24)`);gl.setAttribute('opacity',Math.sin(Math.PI*phase).toFixed(2))}else gl.setAttribute('opacity',0)}
   return {g,hp,bpt,nk};
 }
-function tips(){if(!matchMedia('(hover:hover)').matches)return;const tip=document.createElement('div');tip.className='tip';tip.setAttribute('role','tooltip');document.body.append(tip);let cur=null,tm=0;
+function tips(){const tip=document.createElement('div');tip.className='tip';tip.setAttribute('role','tooltip');document.body.append(tip);let cur=null,tm=0;
+  if(!matchMedia('(hover:hover)').matches){/* touch: long-press a chip or label to read what it means */
+    let lp=0,shown=null,hide=0;const off=()=>{tip.classList.remove('on');shown=null};
+    document.addEventListener('pointerdown',e=>{off();const el=e.target.closest&&e.target.closest('[title],[data-tip]');if(!el||el.closest('svg'))return;
+      if(el.hasAttribute('title')){el.dataset.tip=el.title;el.removeAttribute('title')}
+      clearTimeout(lp);lp=setTimeout(()=>{tip.textContent=el.dataset.tip;tip.classList.add('on');shown=el;const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(innerWidth-w-8,Math.max(8,r.left+r.width/2-w/2))+'px';tip.style.top=(r.top-h-10<4?r.bottom+10:r.top-h-10)+'px';navigator.vibrate?.(8);clearTimeout(hide);hide=setTimeout(off,4000)},450)},{passive:true});
+    ['pointerup','pointercancel','pointermove'].forEach(t=>document.addEventListener(t,e=>{if(t!=='pointermove'||Math.abs(e.movementX)+Math.abs(e.movementY)>6)clearTimeout(lp)},{passive:true}));
+    document.addEventListener('click',e=>{if(shown&&shown.contains(e.target)){e.preventDefault();e.stopPropagation()}},true);
+    document.addEventListener('contextmenu',e=>{if(e.target.closest?.('[data-tip],[title]'))e.preventDefault()});
+    addEventListener('scroll',off,{passive:true});return}
+
   document.addEventListener('pointerover',e=>{const el=e.target.closest&&e.target.closest('[title],[data-tip]');if(!el||el===cur||el.closest('svg'))return;
     if(el.hasAttribute('title')){el.dataset.tip=el.title;el.removeAttribute('title');if(!el.textContent.trim()&&!el.getAttribute('aria-label'))el.setAttribute('aria-label',el.dataset.tip)}
     cur=el;clearTimeout(tm);tm=setTimeout(()=>{if(cur!==el)return;tip.textContent=el.dataset.tip;tip.classList.add('on');const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(innerWidth-w-8,Math.max(8,r.left+r.width/2-w/2))+'px';tip.style.top=(r.top-h-8<4?r.bottom+8:r.top-h-8)+'px'},380)});
@@ -1376,7 +1399,7 @@ function newQ(){
   const s=review?BY[miss[Math.floor(Math.random()*miss.length)]]:pool[Math.floor(Math.random()*pool.length)];
   const order=Object.entries(s.f).filter(([c,w])=>FEAT[c]&&w>=2&&!c.startsWith('mei_')).map(([c,w])=>[c,w+Math.random()*1.4]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
   pq={s,order,review};showQ();
-  $('#pguess').value='';$('#presult').innerHTML='<p class="note">Your verdict appears here.</p>';
+  $('#pguess').value='';$('#presult').innerHTML='<p class="note">Type the smith you think made this blade and press Submit vote. Stuck? Generous difficulty gives more hints, or try New blade.</p>';
 }
 /* draw the current blade at the current difficulty; a difficulty change re-cuts the same blade */
 function showQ(){
@@ -1384,7 +1407,7 @@ function showQ(){
   $('#pcall').innerHTML=`<div class="hs q"><span>？</span></div><div><small>Nyūsatsu · blade ${pst.n+1}</small><b>Who made this?</b><em>${feats.length} features shown · ${pd>=7?'generous':pd>=5?'standard':'hard'}</em></div>`;
   {const g=$('#pghost');if(g.textContent!=='誰'){g.classList.add('swap');setTimeout(()=>{g.textContent='誰';g.dataset.n=1;g.classList.remove('swap')},RM?0:260)}}
   $('#pfeat').innerHTML=feats.map(c=>`<span class="tag">${FEAT[c].n}</span>`).join('');
-  $('#pmeta').textContent=pd>=7?`Hint: ${DEN[s.den]} · ${s.per.map(p=>PER[p].n).join(', ')}`:pd>=5?`Hint: ${s.per.map(p=>PER[p].n).join(', ')}`:'No hints.';
+  $('#pmeta').textContent=pd>=7?`Hint: ${denLabel(s.den)} · ${s.per.map(p=>PER[p].n).join(', ')}`:pd>=5?`Hint: ${s.per.map(p=>PER[p].n).join(', ')}`:'No hints.';
   if(pq.review)$('#pmeta').textContent+=' · A blade you missed before.';
   R.set(target(null,new Set(feats)),pblade);
 }
@@ -1431,7 +1454,7 @@ function answerMei(id){
   $('#mstat').textContent=`${st.ok} of ${st.n} read`;$('#mnext').focus();
 }
 function renderPst(){const mi=(pst.miss||[]).length,by=pst.by||{},wr=['Right tradition and period','Jidai-chigai 時代違い','Kuni-chigai 国違い','Hazure 外れ'].filter(k=>by[k]);
-  $('#pstats').innerHTML=`<div class="stat"><b>${pst.n}</b><span>Votes</span></div><div class="stat"><b>${pst.atari}</b><span>Atari</span></div><div class="stat"><b>${pst.dozen}</b><span>Dōzen</span></div><div class="stat"><b>${pst.streak}</b><span>Streak</span></div><div class="stat"><b>${mi}</b><span>Review</span></div>`+(wr.length?`<p class="note" style="grid-column:1/-1;margin:4px 0 0">Misses: ${wr.map(k=>`${esc(k)} ${by[k]}`).join(' · ')}</p>`:'');}
+  $('#pstats').innerHTML=`<div class="stat"><b>${pst.n}</b><span>Votes</span></div><div class="stat" title="Right smith"><b>${pst.atari}</b><span>Atari</span></div><div class="stat" title="Right school, wrong smith"><b>${pst.dozen}</b><span>Dōzen</span></div><div class="stat" title="Correct calls in a row"><b>${pst.streak}</b><span>Streak</span></div><div class="stat" title="Missed blades waiting to come back"><b>${mi}</b><span>Review</span></div><p class="note plegend">Atari: right smith · Dōzen: right school · Review: missed blades that will come back.</p>`+(wr.length?`<p class="note" style="grid-column:1/-1;margin:4px 0 0">Misses: ${wr.map(k=>`${esc(k)} ${by[k]}`).join(' · ')}</p>`:'');}
 
 /* ---------- market ---------- */
 const fmt=(p,c)=>{try{return new Intl.NumberFormat('en',{style:'currency',currency:c||'JPY',maximumFractionDigits:0}).format(p)}catch{return p+' '+(c||'')}};
@@ -1577,7 +1600,8 @@ function bind(){
   let mt;M.forEach(k=>$('#m_'+k).addEventListener('input',e=>{meas[k]=e.target.value===''?'':+e.target.value;clearTimeout(mt);mt=setTimeout(update,280)}));
   const snap=()=>({sel:new Set(sel),meas:{...meas}});
   const restore=x=>{sel=x.sel;meas=x.meas;syncMeas();update()};
-  $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const was=snap();sel.clear();M.forEach(k=>meas[k]='');syncMeas();update();toast(`Cleared ${was.sel.size} feature${was.sel.size===1?'':'s'} and the measurements.`,()=>restore(was))};
+  $('#howx').onclick=()=>{store.set('shinogi.howto','off');howtoSync()};$('#howclr').onclick=()=>$('#bReset').click();
+$('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const was=snap();sel.clear();M.forEach(k=>meas[k]='');syncMeas();update();toast(`Cleared ${was.sel.size} feature${was.sel.size===1?'':'s'} and the measurements.`,()=>restore(was))};
   $('#preset').innerHTML+=PRESETS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
   $('#preset').onchange=e=>{if(e.target.value==='')return;const p=PRESETS[+e.target.value],was=snap();sel=new Set(p[1]);meas={...p[2]};syncMeas();e.target.value='';update();if(was.sel.size)toast(`Loaded preset: ${p[0]}.`,()=>restore(was))};
   $('#toastu').onclick=()=>{const u=toastUndo;toastUndo=null;$('#toast').classList.remove('on');u?.()};

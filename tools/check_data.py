@@ -1,6 +1,6 @@
 """Check data/*.json for broken references. Run from repo root: python3 tools/check_data.py
 Exits non-zero on errors; prints warnings (likely duplicates) without failing."""
-import json, sys, collections
+import os, json, sys, collections
 PER = {'H','KE','KM','KL','NB','MO','ML','SH','SS','GD'}
 S = json.load(open('data/smiths.json')); C = json.load(open('data/schools.json'))
 L = json.load(open('data/lineage.json')); F = json.load(open('data/features.json'))
@@ -60,12 +60,16 @@ for fs in FT['schools']:
         if miss: err.append(f'{sid}: missing {miss}')
         if not str(w.get('lic', '')).startswith(FREE): err.append(f'{sid}: licence not recognised: {w.get("lic")}')
         for k in ('u', 'f'):
-            if not str(w.get(k, '')).startswith('https://'): err.append(f'{sid}: {k} is not https')
+            v = str(w.get(k, ''))
+            if k == 'u' and v.startswith('img/'):  # public-domain plate stored in the repo
+                if not os.path.isfile(v): err.append(f'{sid}: local image missing: {v}')
+            elif not v.startswith('https://'): err.append(f'{sid}: {k} is not https')
         if w.get('u') in seen: warn.append(f'images: same photo on {seen[w["u"]]} and {sid}')
         seen[w.get('u')] = sid
 if '--links' in sys.argv:  # slow: fetch every image once
     import urllib.request, time
     for u, sid in seen.items():
+        if u.startswith("img/"): continue  # local file, checked above
         try:
             r = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'shinogi-research/1.0 (personal study app)'}), timeout=30)
             if not r.headers.get('Content-Type', '').startswith('image'): err.append(f'images {sid}: not an image {u}')

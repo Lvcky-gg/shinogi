@@ -2029,7 +2029,7 @@ function srsCards(){const out=[];
   if(srsDeck==='weak'){const ok=s=>s&&/[\u4e00-\u9fff]{2,}/.test(meiOf(s))&&!/[（(]/.test(s.jp);return [...new Set([...weakFeats().filter(c=>FEAT[c].d).map(c=>'f:'+c),...weakSmiths().filter(id=>ok(BY[id])).map(id=>'m:'+id),...weakCards().filter(k=>!k.startsWith('p:')||WK)])]}
   if(srsDeck==='all'||srsDeck==='feat')for(const [c,f] of Object.entries(FEAT))if(!c.startsWith('mei_')&&f.d)out.push('f:'+c);
   if(srsDeck==='all'||srsDeck==='mei')for(const s of S)if(/[\u4e00-\u9fff]{2,}/.test(meiOf(s))&&!/[（(]/.test(s.jp))out.push('m:'+s.id);
-  if((srsDeck==='all'||srsDeck==='photo')&&WK)for(const [sid,v] of Object.entries(WK))if(BY[sid])v.forEach((w,i)=>out.push('p:'+sid+':'+i));
+  if((srsDeck==='all'||srsDeck==='photo')&&WK)for(const [sid,v] of Object.entries(WK))if(BY[sid])v.forEach((w,i)=>{if(w.c!=='Oshigata')out.push('p:'+sid+':'+i)});
   return out}
 function srsNext(){const t=srsDay(),cards=srsCards(),seen=cards.filter(k=>srs[k]),due=seen.filter(k=>srs[k][1]<=t);
   const newToday=Object.values(srs).filter(v=>v[2]===t).length,fresh=cards.filter(k=>!srs[k]);
@@ -2047,7 +2047,7 @@ function srsGrade(g){if(!srsCur)return;const t=srsDay(),o=srs[srsCur],box=o?o[0]
   const nb=g===0?0:Math.min(SRSI.length-1,box+(g===2?2:1));srs[srsCur]=[nb,t+(g===0?1:SRSI[nb]),o?o[2]:t,(o?.[3]||0)+(g===0&&o?1:0)];store.set('shinogi.srs',srs);logDay(g>0);store.set('shinogi.prac',pst);srsNext()}
 let phq=null;
 function newPhoto(){worksData().then(W=>{if(!W)return;
-  const pool=[];for(const [sid,v] of Object.entries(W))if(BY[sid])v.forEach(w=>pool.push([sid,w]));if(!pool.length)return;
+  const pool=[];for(const [sid,v] of Object.entries(W))if(BY[sid])v.forEach(w=>{if(w.c!=='Oshigata')pool.push([sid,w])});if(!pool.length)return;
   const [sid,w]=pool[Math.floor(Math.random()*pool.length)],s=BY[sid];
   const near=x=>(x.sid===s.sid?3:0)+(x.den===s.den?2:0)+(x.per.some(p=>s.per.includes(p))?2:0)+Math.random()*2.5;
   const base=n=>n.replace(/\s*\(.*?\)\s*/g,'').trim();const opts=[s];for(const x of S.filter(x=>x.id!==s.id&&base(x.name)!==base(s.name)&&meiOf(x).slice(-2)!==meiOf(s).slice(-2)).sort((a,b)=>near(b)-near(a))){if(opts.length>=4)break;if(!opts.some(o=>base(o.name)===base(x.name)))opts.push(x)}

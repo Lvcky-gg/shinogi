@@ -48,7 +48,10 @@ for sid, ws in IM.items():
         if miss: err.append(f'images {sid}: missing {miss}')
         if not str(w.get('lic', '')).startswith(FREE): err.append(f'images {sid}: licence not recognised: {w.get("lic")}')
         for k in ('u', 'f'):
-            if not str(w.get(k, '')).startswith('https://'): err.append(f'images {sid}: {k} is not https')
+            v = str(w.get(k, ''))
+            if k == 'u' and v.startswith('img/'):  # public-domain plate stored in the repo
+                if not os.path.isfile(v): err.append(f'images {sid}: local image missing: {v}')
+            elif not v.startswith('https://'): err.append(f'images {sid}: {k} is not https')
         if w.get('u') in seen: warn.append(f'images: same photo on {seen[w["u"]]} and {sid}')
         seen[w.get('u')] = sid
 # fittings photos (data/fittings.json schools[].w): same fields and rules

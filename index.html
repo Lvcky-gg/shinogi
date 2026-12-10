@@ -224,9 +224,9 @@ kbd{font:13px/1.4 "Zen Kaku Gothic New",system-ui,sans-serif;border:1px solid va
 .pmwrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr);gap:18px;margin-top:12px;align-items:start}
 @media(max-width:760px){.pmwrap{grid-template-columns:1fr}}
 .pmapb svg{display:block;width:100%;height:auto;max-height:76vh}.pmapb .land{fill:#1b1715;stroke:#4a403a;stroke-width:.8;stroke-linejoin:round}
-.pmapb .sea{fill:url(#pmsea)}.pmapb .pm{cursor:pointer;outline:none}.pmapb .pm circle{fill:rgba(210,58,44,.62);stroke:#f0b9a8;stroke-opacity:.55;stroke-width:.8;transition:r .45s cubic-bezier(.2,.7,.2,1),fill .2s,opacity .3s}
-.pmapb .pm.z circle{fill:#5d524b;stroke:none}.pmapb .pm:hover circle,.pmapb .pm:focus-visible circle,.pmapb .pm.on circle{fill:#e2503f;stroke:#fff;stroke-opacity:1;stroke-width:1.4}
-.pmapb .pm:focus-visible circle{stroke-width:2.4}.pmapb text{font-size:10.5px;fill:#d8d0c8;paint-order:stroke;stroke:#0c0a09;stroke-width:3px;pointer-events:none;transition:opacity .3s}.pmapb .pm.z text{fill:#7d736c}
+.pmapb .sea{fill:url(#pmsea)}.pmapb .pm{cursor:pointer;outline:none}.pmapb .pm .hit{fill:transparent;stroke:none}.pmapb .pm .dot{fill:rgba(210,58,44,.62);stroke:#f0b9a8;stroke-opacity:.55;stroke-width:.8;transition:r .45s cubic-bezier(.2,.7,.2,1),fill .2s,opacity .3s}
+.pmapb .pm.z .dot{fill:#5d524b;stroke:none}.pmapb .pm:hover .dot,.pmapb .pm:focus-visible .dot,.pmapb .pm.on .dot{fill:#e2503f;stroke:#fff;stroke-opacity:1;stroke-width:1.4}
+.pmapb .pm:focus-visible .dot{stroke-width:2.4}.pmapb text{font-size:10.5px;fill:#d8d0c8;paint-order:stroke;stroke:#0c0a09;stroke-width:3px;pointer-events:none;transition:opacity .3s}.pmapb .pm.z text{fill:#7d736c}
 .pinfo{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:linear-gradient(180deg,#151210,#0f0d0c);min-height:200px}.pinfo h3{margin:0;font-size:22px}.pinfo .jp{font-size:20px;margin-right:8px}
 .pinfo .pbar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:10px 0 4px;background:#221d1b}.pinfo .pbar i{display:block;height:100%}
 .pinfo ol{margin:8px 0 0;padding-left:20px}.pinfo li{margin:3px 0}.pmsrc{margin:10px 0 0;font-size:12px}
@@ -389,6 +389,7 @@ dialog[open]::backdrop{backdrop-filter:blur(7px) saturate(.7);animation:bdin .45
 .taq .mq{grid-template-columns:repeat(2,minmax(0,1fr))}
 .smc{position:relative}.smc.seen::after{content:"✓";position:absolute;top:10px;right:12px;font-size:12px;color:#7f7570}
 .seenb{position:absolute;left:16px;right:16px;bottom:0;height:2px;background:#2a2421;border-radius:2px;overflow:hidden}.seenb i{display:block;height:100%;background:linear-gradient(90deg,#8a2a20,#e2503f)}
+@media(max-width:600px){.qjr li button.qjp{grid-template-columns:1fr;gap:2px}}
 .qjh{padding:12px 10px 4px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.qsn{display:block;white-space:normal;line-height:1.45;margin-top:2px}.qsn mark,mark.qhl{background:rgba(226,80,63,.28);color:inherit;border-radius:3px;padding:0 2px}
 .qhit{animation:qhit 2.4s ease-out}@keyframes qhit{0%,30%{background:rgba(226,80,63,.14);box-shadow:-10px 0 0 rgba(226,80,63,.14),10px 0 0 rgba(226,80,63,.14)}100%{background:transparent;box-shadow:none}}
 .lper{position:absolute;left:1px;right:1px;top:1px;height:38px;z-index:1;pointer-events:none;overflow:hidden;border-radius:13px 13px 0 0;background:linear-gradient(180deg,rgba(12,10,9,.94),rgba(12,10,9,.82));backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
@@ -398,13 +399,14 @@ dialog[open]::backdrop{backdrop-filter:blur(7px) saturate(.7);animation:bdin .45
 .llane{position:absolute;left:1px;top:1px;bottom:1px;width:96px;z-index:1;pointer-events:none;overflow:hidden;border-radius:13px 0 0 13px;opacity:0;transition:opacity .25s;background:linear-gradient(90deg,rgba(12,10,9,.95) 55%,rgba(12,10,9,0))}.llane.on{opacity:1}
 .ll{position:absolute;left:12px;display:flex;flex-direction:column;line-height:1.15}.ll .jp{color:#d23a2c;font-size:13px;font-family:'Shippori Mincho B1',serif}.ll small{color:#a39990;font-size:11.5px}
 figure.lmapm .lzc{top:48px}figure.lfull.lmapm .lzc{top:58px}figure.lfull .lper{top:11px;left:11px;right:11px}figure.lfull .llane{top:11px;left:11px;bottom:11px}
-.lmini{position:absolute;right:10px;bottom:46px;z-index:2;border:1px solid var(--line);border-radius:8px;background:#0d0b0a;cursor:crosshair;box-shadow:0 6px 20px rgba(0,0,0,.5);transition:opacity .25s}.lmini.off{opacity:0;pointer-events:none}
+.cand .same{display:block;color:#c9a86a;font-size:12px;margin-top:2px}
+.lmini{position:absolute;right:10px;bottom:46px;opacity:.92;z-index:2;border:1px solid var(--line);border-radius:8px;background:#0d0b0a;cursor:crosshair;box-shadow:0 6px 20px rgba(0,0,0,.5);transition:opacity .25s}.lmini.off{opacity:0;pointer-events:none}
 .lmini rect:not(.vp){fill:#6d625b}.lmini rect.f{fill:#e2503f}.lmini .vp{fill:rgba(255,236,220,.07);stroke:#f1e4d8;stroke-width:1.5px;vector-effect:non-scaling-stroke}
 figure.lfull{position:fixed;inset:0;z-index:80;background:var(--bg,#0a0908);padding:10px;margin:0!important}figure.lfull .lwrap{height:calc(100dvh - 20px);max-height:none;border-radius:10px}figure.lfull figcaption{display:none}figure.lfull .lmini{bottom:22px;right:22px}figure.lfull .lzc{right:20px;top:20px}html.lfullon{overflow:hidden}
 .lpath{margin-bottom:12px}.lph{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.lpchain{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0;padding:0}.lpchain li{display:flex;align-items:center;gap:6px}
 .lpv{font-size:12px;color:var(--mute);font-style:italic}.lpv::before{content:"→ ";font-style:normal;color:var(--accent,#d23a2c)}
 .lzc{position:absolute;right:10px;top:10px;z-index:2;display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:rgba(16,14,13,.88);backdrop-filter:blur(6px)}.lzc button{all:unset;cursor:pointer;min-width:34px;height:32px;text-align:center;color:#d8d0c8;font-size:15px;padding:0 6px}.lzc #lz0{font-size:12px;min-width:46px;color:#a39990;font-variant-numeric:tabular-nums;border-left:1px solid var(--line);border-right:1px solid var(--line)}.lzc button:hover{background:#221d1b;color:#fff}.lzc button:focus-visible{outline:2px solid var(--accent,#d23a2c);outline-offset:-2px}.lzc button:disabled{opacity:.35;cursor:default}.lwrap svg{transition:none}
-.lwrap{cursor:grab}.lwrap.dragging{cursor:grabbing}.lwrap.dragging .lnode,.lwrap.dragging .mdot{cursor:grabbing}
+.lwrap{cursor:grab}.lwrap:focus{outline:none}.lwrap:focus-visible{outline:2px solid var(--accent,#d23a2c);outline-offset:2px}.lwrap.dragging{cursor:grabbing}.lwrap.dragging .lnode,.lwrap.dragging .mdot{cursor:grabbing}
 .lnode{cursor:pointer;transition:transform .6s cubic-bezier(.6,0,.2,1),opacity .4s}
 .lnode rect{fill:url(#lng);stroke:var(--line2)}
 .lnode:hover rect{stroke:var(--dim)}
@@ -675,7 +677,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
   <div id="lhead"></div>
   <div class="lgd" id="lgd"></div>
   <div class="llist" id="llist"></div>
-  <figure style="margin:0;position:relative"><div class="lzc" role="group" aria-label="Zoom"><button id="lzout" aria-label="Zoom out">−</button><button id="lz0" aria-label="Reset zoom to 100%">100%</button><button id="lzin" aria-label="Zoom in">+</button><button id="lfs" aria-label="Full screen" aria-pressed="false" title="Full screen (F)">⛶</button></div><svg class="lmini" id="lmini" aria-hidden="true"></svg><div class="lper" id="lper" aria-hidden="true" hidden></div><div class="llane" id="llane" aria-hidden="true" hidden></div><div class="lwrap" id="lwrap"><svg id="lsvg" role="group" aria-label="Lineage chart of smiths"></svg></div>
+  <figure style="margin:0;position:relative"><div class="lzc" role="group" aria-label="Zoom"><button id="lzout" aria-label="Zoom out">−</button><button id="lz0" aria-label="Reset zoom to 100%">100%</button><button id="lzin" aria-label="Zoom in">+</button><button id="lfs" aria-label="Full screen" aria-pressed="false" title="Full screen (F)">⛶</button></div><svg class="lmini" id="lmini" aria-hidden="true"></svg><div class="lper" id="lper" aria-hidden="true" hidden></div><div class="llane" id="llane" aria-hidden="true" hidden></div><div class="lwrap" id="lwrap" tabindex="0" role="region" aria-label="Lineage chart: drag or use the arrow keys to move, + and − to zoom"><svg id="lsvg" role="group" aria-label="Lineage chart of smiths"></svg></div>
   <figcaption class="note" style="margin-top:8px" id="lcap"></figcaption></figure>
 </div></div></section>
 
@@ -744,7 +746,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
     <div class="card"><h2>Blade anatomy</h2><div id="anat"></div></div>
     <div class="card"><h2>Papers &amp; designations</h2><div id="papers"></div><h2 style="margin-top:16px">Titles in mei</h2><div id="titles"></div></div>
   </div>
-  <div class="card" style="margin-bottom:16px"><div class="hd" style="margin-bottom:0;flex-wrap:wrap;gap:10px"><div><h2>Where the smiths worked</h2><p class="note" style="margin:4px 0 0">Each circle is an old province, sized by how many smiths in the atlas worked there. Hover or focus one for a summary; click it for its schools, smiths by period and named swords.</p></div><div class="seg2" id="pmper" role="group" aria-label="Period shown on the map"><button data-pp="all" aria-pressed="true">All</button><button data-pp="koto" aria-pressed="false">Kotō</button><button data-pp="shinto" aria-pressed="false">Shintō</button><button data-pp="late" aria-pressed="false">Shinshintō on</button></div></div>
+  <div class="card" style="margin-bottom:16px"><div class="hd" style="margin-bottom:0;flex-wrap:wrap;gap:10px"><div><h2>Where the smiths worked</h2><p class="note" style="margin:4px 0 0">Each circle is an old province, sized by how many smiths in the atlas worked there. Point at one (or focus it) for a summary; tap or click it for its schools, smiths by period and named swords.</p></div><div class="seg2" id="pmper" role="group" aria-label="Period shown on the map"><button data-pp="all" aria-pressed="true">All</button><button data-pp="koto" aria-pressed="false">Kotō</button><button data-pp="shinto" aria-pressed="false">Shintō</button><button data-pp="late" aria-pressed="false">Shinshintō on</button></div></div>
   <div class="pmwrap"><div class="pmapb" id="pmap" role="group" aria-label="Map of the old provinces"></div><div class="pinfo" id="pinfo" aria-live="polite"></div></div>
   <p class="note pmsrc">Coastline: Natural Earth (public domain). Each marker sits at the province’s coordinate on Wikidata, roughly its centre. Hokkaidō, then Ezo, lay outside the province system.</p></div>
   <div class="refgrid" style="margin-bottom:16px">
@@ -1009,7 +1011,7 @@ function update(){howtoSync();
   const dis=discriminators(r);$('#nextsec').style.display=dis.length?'':'none';
   $('#next').innerHTML=dis.map(x=>`<li><button data-add="${x.c}">+ ${FEAT[x.c].n}</button><span class="note">if present: ${esc(x.fav.slice(0,3).join(', '))}${x.fav.length>3?' and others':''}; if absent: ${esc(x.neg.slice(0,3).join(', '))}${x.neg.length>3?' and others':''}</span> <a href="#feature/${x.c}" data-feat="${x.c}" class="note">what is it?</a></li>`).join('');
   const oldPos={},oldPct={};document.querySelectorAll('#cands>li>button').forEach(b=>{oldPos[b.dataset.id]=b.getBoundingClientRect().top;oldPct[b.dataset.id]=parseInt(b.querySelector('.pct')?.textContent)||0});
-  $('#cands').innerHTML=r.length?r.slice(0,12).map((x,i)=>`<li class="cand"><button data-id="${x.s.id}" aria-expanded="${open===x.s.id}"><span class="rk" ${tie(r,i)?'title="Tied with neighbouring candidates"':''}>${rkl(r,i)}</span><span class="cn"><b>${esc(x.s.name)}</b> <span>${esc(x.s.jp)}</span><small>${esc(x.s.school)} · ${esc(x.s.yrs)} · ${x.hit.length} of ${x.hit.length+x.miss.length+x.anti.length} picks fit${x.anti.length?`, ${x.anti.length} against`:''}${Object.keys(x.s.own).length?'':' · <span class="sponly" title="No individual kantei points on record: this smith is scored on the school profile alone, so schoolmates will tie">school profile only</span>'}</small></span><span class="pct" title="Fit: how strongly this smith's known work shows your picks and measurements, where 100% means every one is a hallmark">${Math.round(x.sc*100)}%<div class="bar"><i style="width:${Math.round(x.sc*100)}%"></i></div></span></button>${open===x.s.id?`<div class="detail">${smithDetail(x)}${(o=>o?`<button class="btn sm" data-cmpab="${x.s.id}/${o.s.id}">Compare with ${esc(o.s.name)}</button>`:'')(r[i===0?1:0])}</div>`:''}</li>`).join(''):`<li class="empty">Nothing chosen yet. Pick what you see on the left, or start from an example:<div class="tags" style="margin-top:10px">${PRESETS.slice(0,4).map((p,i)=>`<button class="btn sm" data-preset="${i}">${esc(p[0])}</button>`).join('')}</div></li>`;
+  const rg=groupCands(r);$('#cands').innerHTML=r.length?rg.slice(0,12).map((x,i)=>`<li class="cand"><button data-id="${x.s.id}" aria-expanded="${open===x.s.id}"><span class="rk" ${tie(rg,i)?'title="Tied with neighbouring candidates"':''}>${rkl(rg,i)}</span><span class="cn"><b>${esc(x.s.name)}</b> <span>${esc(x.s.jp)}</span><small>${esc(x.s.school)} · ${esc(x.s.yrs)} · ${x.hit.length} of ${x.hit.length+x.miss.length+x.anti.length} picks fit${x.anti.length?`, ${x.anti.length} against`:''}${Object.keys(x.s.own).length?'':' · <span class="sponly" title="No individual kantei points on record: this smith is scored on the school profile alone, so schoolmates will tie">school profile only</span>'}</small>${x.same.length?`<small class="same">Tied with ${x.same.length} more ${esc(x.s.school)} smith${x.same.length>1?'s':''}: ${x.same.slice(0,4).map(s=>esc(s.name)).join(', ')}${x.same.length>4?` and ${x.same.length-4} more`:''}. These picks don’t separate them.</small>`:''}</span><span class="pct" title="Fit: how strongly this smith's known work shows your picks and measurements, where 100% means every one is a hallmark">${Math.round(x.sc*100)}%<div class="bar"><i style="width:${Math.round(x.sc*100)}%"></i></div></span></button>${open===x.s.id?`<div class="detail">${smithDetail(x)}${(o=>o?`<button class="btn sm" data-cmpab="${x.s.id}/${o.s.id}">Compare with ${esc(o.s.name)}</button>`:'')(rg[i===0?1:0])}</div>`:''}</li>`).join(''):`<li class="empty">Nothing chosen yet. Pick what you see on the left, or start from an example:<div class="tags" style="margin-top:10px">${PRESETS.slice(0,4).map((p,i)=>`<button class="btn sm" data-preset="${i}">${esc(p[0])}</button>`).join('')}</div></li>`;
   R.set(target(r[0]?.s),blade);
   if(!RM&&Object.keys(oldPos).length)document.querySelectorAll('#cands>li>button').forEach(b=>{const id=b.dataset.id,li=b.parentNode;
     if(oldPos[id]!=null){const dy=oldPos[id]-b.getBoundingClientRect().top;if(Math.abs(dy)>2){li.style.transition='none';li.style.transform=`translateY(${dy}px)`;requestAnimationFrame(()=>{li.style.transition='transform .45s cubic-bezier(.3,.7,.2,1)';li.style.transform=''})}}
@@ -1354,7 +1356,7 @@ function passIndex(D){if(PIDX)return PIDX;const out=[],strip=t=>String(t).replac
 function wordAt(f,w,i=0){let j=f.indexOf(w,i);while(j>0&&/[a-z0-9]/.test(f[j-1]))j=f.indexOf(w,j+1);return j}
 function foldAt(t){const m=[];let f='';for(let i=0;i<t.length;i++){const c=fold(t[i]);if(c.length!==1)return null;f+=c;m.push(i)}return f}
 function snip(p,qw){const f=foldAt(p.t);let at=-1,len=0;if(f)for(const w of qw){const i=wordAt(f,w);if(i>=0&&(at<0||i<at)){at=i;len=w.length}}
-  const s=Math.max(0,at<0?0:at-70),e=Math.min(p.t.length,(at<0?0:at)+150);let x=p.t.slice(s,e);
+  let s=Math.max(0,at<0?0:at-70),e=Math.min(p.t.length,(at<0?0:at)+150);if(at>0){const ss=p.t.lastIndexOf('. ',at);if(ss>=0&&at-ss<170){s=ss+2;e=Math.min(p.t.length,Math.max(e,s+200))}else if(s>0){const sp=p.t.indexOf(' ',s);if(sp>=0&&sp<at)s=sp+1}}if(e<p.t.length){const sp=p.t.lastIndexOf(' ',e);if(sp>(at<0?0:at)+len)e=sp}let x=p.t.slice(s,e);
   let html=esc(x);if(f){const fx=f.slice(s,e),marks=[];qw.forEach(w=>{let i=wordAt(fx,w);while(i>=0){marks.push([i,i+w.length]);i=wordAt(fx,w,i+w.length)}});
     marks.sort((a,b)=>a[0]-b[0]);let o='',c=0;for(const [a,b] of marks){if(a<c)continue;o+=esc(x.slice(c,a))+'<mark>'+esc(x.slice(a,b))+'</mark>';c=b}html=o+esc(x.slice(c))}
   return (s?'… ':'')+html+(e<p.t.length?' …':'')}
@@ -1366,7 +1368,7 @@ function qhlApply(){if(!QHL)return;const {qw}=QHL,box=$('#dbody');if(!box)return
     hits.sort((a,b)=>b[0]-a[0]);for(const [a,b] of hits){n.splitText(b);const mid=n.splitText(a);const mk=document.createElement('mark');mk.className='qhl';mid.replaceWith(mk);mk.appendChild(mid)}}
   el.classList.add('qhit');setTimeout(()=>el.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'}),RM?0:380)}
 function quickJump(){fitData();if(!STORYD)storyData().then(D=>{STORYD=D;$('#qji')&&$('#qji').dispatchEvent(new Event('input'))});if(!FIT)fitData().then(()=>{PIDX=null;$('#qji')&&$('#qji').dispatchEvent(new Event('input'))});if(!WK)worksData().then(()=>{$('#qji')&&$('#qji').dispatchEvent(new Event('input'))});storyData().then(D=>{if(D&&D.named&&!NAMED){NAMED=D.named;$('#qji')&&$('#qji').dispatchEvent(new Event('input'))}});
-  openDlg('','Search','Smiths, schools, named swords, features and the stories',`<input class="inp" id="qji" type="search" placeholder="Name, kanji, school, sword or feature" aria-label="Search everything" style="width:100%" autocomplete="off"><ul class="qjr" id="qjr" role="listbox"></ul>`);
+  openDlg('','Search','Smiths, schools, named swords, features and the stories',`<input class="inp" id="qji" type="search" placeholder="Name, kanji, school, sword or feature" aria-label="Search everything" style="width:100%" autocomplete="off"><ul class="qjr" id="qjr" role="listbox"></ul>`);$('#dlink').hidden=true;
   const run=()=>{const q=fold($('#qji').value.trim()),qw=q.split(/\s+/).filter(Boolean).map(w=>w.replace(/ou|oo/g,'o').replace(/uu/g,'u')),hit=s=>{const t=fold(s).replace(/ou|oo/g,'o').replace(/uu/g,'u');return qw.every(w=>t.includes(w))};if(!q){$('#qjr').innerHTML='<li class="note" style="padding:8px 10px">Type to search '+S.length+' smiths, '+SCHOOLS.length+' schools, named swords and every kantei feature. Enter opens the first.</li>'+(RECENT.length?'<li class="note" style="padding:10px 10px 2px;letter-spacing:.12em;text-transform:uppercase;font-size:11px">Recently viewed</li>'+RECENT.slice(0,8).map(r=>`<li><button data-recent="${esc(r.h)}"><span class="k">${esc(({smith:'Smith',school:'School',feature:'Feature',province:'Province',fitting:'Fittings',sword:'Sword',compare:'Compare'})[r.h.slice(1).split('/')[0]]||'')}</span><span>${esc(r.t)}<small>${esc(r.s)}</small></span></button></li>`).join(''):'');return}
     const sm=S.filter(x=>hit(x.name+' '+x.jp+' '+x.school)).map(x=>{const n=fold(x.name).replace(/ou|oo/g,'o').replace(/uu/g,'u');return[x,(n.includes(qw.join(' '))?0:2)+(qw.every(w=>n.includes(w))?0:1),-Object.keys(x.own||{}).length,x.name.length]}).sort((a,b)=>a[1]-b[1]||a[2]-b[2]||a[3]-b[3]).map(r=>r[0]).slice(0,8);
     const sc=SCHOOLS.filter(x=>hit(x.n+' '+(x.jp||''))).slice(0,4);
@@ -1739,6 +1741,8 @@ function treeData(id){
   let peers=0;(LIN.up[id]||[]).forEach(e=>(LIN.down[e.id]||[]).forEach(p=>{if(!col.has(p.id)&&peers<10){col.set(p.id,0);peers++}}));
   return col;
 }
+/* schoolmates with the same score can't be separated by these picks; their order would be arbitrary, so they share one entry */
+function groupCands(r){const out=[],by=new Map();for(const x of r){const k=x.s.sid+'|'+Math.round(x.sc*100);const g=by.get(k);if(g){g.same.push(x.s);continue}const y=Object.assign(Object.create(Object.getPrototypeOf(x)),x,{same:[]});by.set(k,y);out.push(y)}return out}
 const pc=x=>Math.round(x.sc*100),tie=(r,i)=>(i>0&&pc(r[i-1])===pc(r[i]))||(r[i+1]&&i<11&&pc(r[i+1])===pc(r[i]));
 const rkl=(r,i)=>{if(!tie(r,i))return i+1;let j=i;while(j>0&&pc(r[j-1])===pc(r[i]))j--;return '='+(j+1)};
 function renderLList(){
@@ -1826,7 +1830,7 @@ function lOverlay(){const top=$('#lper'),side=$('#llane');if(!top)return;if(!LMA
   side.innerHTML=sh}
 /* minimap: every node as a speck, and the part of the chart in view */
 let LMI=null;
-function lmini(W,H,items){LMI={W,H,items};const m=$('#lmini');if(!m)return;const mw=170,mh=Math.min(120,Math.max(40,mw*H/W));m.setAttribute('viewBox',`0 0 ${W} ${H}`);m.style.width=mw+'px';m.style.height=mh+'px';m.setAttribute('preserveAspectRatio','none');
+function lmini(W,H,items){LMI={W,H,items};const m=$('#lmini');if(!m)return;const sm=innerWidth<600,mw=sm?92:170,mh=Math.min(sm?60:120,Math.max(sm?26:40,mw*H/W));m.setAttribute('viewBox',`0 0 ${W} ${H}`);m.style.width=mw+'px';m.style.height=mh+'px';m.setAttribute('preserveAspectRatio','none');
   m.innerHTML=`<rect width="${W}" height="${H}" fill="#0d0b0a"/>${items.map(([x,y,w,h,f,id])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(w,h)/4}" class="${f===2?'f':''}" ${id?`data-m="${id}"`:''}/>`).join('')}<rect class="vp" id="lmvp"/>`;lmVP()}
 function lmVP(){const m=$('#lmini'),w=$('#lwrap'),v=$('#lmvp');if(!m||!LMI||!v)return;const sv=$('#lsvg'),sw=+sv.getAttribute('width'),sh=+sv.getAttribute('height');
   const fits=sw<=w.clientWidth+2&&sh<=w.clientHeight+2;m.classList.toggle('off',fits);if(fits)return;
@@ -2066,25 +2070,28 @@ const PMG={koto:['H','KE','KM','KL','NB','MO','ML'],shinto:['SH'],late:['SS','GD
 function geoData(){return GEO||(GEO=fetch('data/geo.json').then(r=>r.ok?r.json():null).catch(()=>null))}
 function pmCounts(g){const n={};S.forEach(s=>{if(g==='all'||PMG[g].includes(s.per[0]))provOf(s).forEach(p=>n[p]=(n[p]||0)+1)});return n}
 function pmR(k,mx){return k?4+14*Math.sqrt(k/mx):2.6}
+let PMS=1;const pmScale=k=>Math.min(2.4,Math.max(1,.95/k));
 async function renderPmap(){
   const G=await geoData(),box=$('#pmap');if(!G){box.innerHTML='<p class="note">The map could not be loaded.</p>';return}
   const n=pmCounts(PMP),mx=Math.max(1,...Object.values(pmCounts('all'))),rows=(REF.provinces||[]).filter(p=>G.prov[p[0]]);
   if(!box.querySelector('svg')){
-    box.innerHTML=`<svg viewBox="0 0 ${G.w} ${G.h}" role="group" aria-label="Japan with its old provinces"><defs><radialGradient id="pmsea" cx="55%" cy="45%" r="75%"><stop offset="0" stop-color="#17201f"/><stop offset="1" stop-color="#0c0a09"/></radialGradient></defs><rect class="sea" width="${G.w}" height="${G.h}" rx="12"/><path class="land" d="${G.outline}"/><g id="pmdots">${rows.map(p=>{const [x,y]=G.prov[p[0]];return `<g class="pm" data-prov="${esc(p[0])}" tabindex="0" role="button"><circle cx="${x}" cy="${y}" r="2.6"/><text></text></g>`}).join('')}</g></svg>`;
+    box.innerHTML=`<svg viewBox="0 0 ${G.w} ${G.h}" role="group" aria-label="Japan with its old provinces"><defs><radialGradient id="pmsea" cx="55%" cy="45%" r="75%"><stop offset="0" stop-color="#17201f"/><stop offset="1" stop-color="#0c0a09"/></radialGradient></defs><rect class="sea" width="${G.w}" height="${G.h}" rx="12"/><path class="land" d="${G.outline}"/><g id="pmdots">${rows.map(p=>{const [x,y]=G.prov[p[0]];return `<g class="pm" data-prov="${esc(p[0])}" tabindex="0" role="button"><circle class="hit" cx="${x}" cy="${y}" r="8"/><circle class="dot" cx="${x}" cy="${y}" r="2.6"/><text></text></g>`}).join('')}</g></svg>`;
     box.addEventListener('pointerover',e=>{const g=e.target.closest('.pm');if(g)pmInfo(g.dataset.prov)});
     box.addEventListener('focusin',e=>{const g=e.target.closest('.pm');if(g)pmInfo(g.dataset.prov)});
     box.addEventListener('pointerleave',()=>pmInfo(null));
+    if(window.ResizeObserver)new ResizeObserver(()=>{const k=box.clientWidth/G.w;if(k&&Math.abs(pmScale(k)-PMS)>.05)renderPmap()}).observe(box);
     box.addEventListener('keydown',e=>{const g=e.target.closest('.pm');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showProvince(g.dataset.prov)}});
   }
   // larger circles first underneath, then place labels greedily without overlaps
+  const kk=box.clientWidth/G.w||1,sc=PMS=pmScale(kk);
   const gs=[...box.querySelectorAll('.pm')],placed=[];gs.sort((a,b)=>(n[b.dataset.prov]||0)-(n[a.dataset.prov]||0));
   const dots=$('#pmdots');[...gs].reverse().forEach(g=>dots.appendChild(g));
-  const circ=gs.map(g=>{const [x,y]=G.prov[g.dataset.prov];return {x,y,r:pmR(n[g.dataset.prov]||0,mx)}});
-  const hit=(b)=>placed.some(q=>b.x<q.x+q.w&&b.x+b.w>q.x&&b.y<q.y+q.h&&b.y+b.h>q.y)||circ.some(c=>c.x>b.x-c.r+1&&c.x<b.x+b.w+c.r-1&&c.y>b.y-c.r+1&&c.y<b.y+b.h+c.r-1);
-  gs.forEach((g,i)=>{const p=g.dataset.prov,k=n[p]||0,c=circ[i],ci=g.querySelector('circle'),t=g.querySelector('text');
-    ci.style.r=c.r+'px';g.classList.toggle('z',!k);const row=rows.find(r=>r[0]===p);
+  const circ=gs.map(g=>{const [x,y]=G.prov[g.dataset.prov];return {x,y,r:pmR(n[g.dataset.prov]||0,mx)*Math.sqrt(sc)}});
+  const hit=(b)=>b.x<2||b.x+b.w>G.w-2||b.y<2||b.y+b.h>G.h-2||placed.some(q=>b.x<q.x+q.w&&b.x+b.w>q.x&&b.y<q.y+q.h&&b.y+b.h>q.y)||circ.some(c=>c.x>b.x-c.r+1&&c.x<b.x+b.w+c.r-1&&c.y>b.y-c.r+1&&c.y<b.y+b.h+c.r-1);
+  gs.forEach((g,i)=>{const p=g.dataset.prov,k=n[p]||0,c=circ[i],ci=g.querySelector('.dot'),t=g.querySelector('text');
+    ci.style.r=c.r+'px';g.querySelector('.hit').setAttribute('r',Math.max(c.r+2,11/kk));t.style.fontSize=(10.5*sc)+'px';t.style.strokeWidth=(3*sc)+'px';g.classList.toggle('z',!k);const row=rows.find(r=>r[0]===p);
     g.setAttribute('aria-label',`${p} (${row[1]}): ${k} smith${k===1?'':'s'}${PMP==='all'?'':' in the '+PMGN[PMP]+' period'}`);
-    let lab=null;if(k){const w=p.length*5.9+2,hh=11;for(const [dx,dy,anc] of [[c.r+3,3.5,'start'],[-c.r-3,3.5,'end'],[0,-c.r-4,'middle'],[0,c.r+11,'middle']]){const bx=anc==='start'?c.x+dx:anc==='end'?c.x+dx-w:c.x-w/2,b={x:bx,y:c.y+dy-9,w,h:hh};
+    let lab=null;if(k){const w=(p.length*5.9+2)*sc,hh=11*sc;for(const [dx,dy,anc] of [[c.r+3*sc,3.5*sc,'start'],[-c.r-3*sc,3.5*sc,'end'],[0,-c.r-4*sc,'middle'],[0,c.r+11*sc,'middle']]){const bx=anc==='start'?c.x+dx:anc==='end'?c.x+dx-w:c.x-w/2,b={x:bx,y:c.y+dy-9*sc,w,h:hh};
       const saved=circ.splice(i,1,{x:-99,y:-99,r:0});const bad=hit(b);circ.splice(i,1,saved[0]);if(!bad){lab={x:c.x+dx,y:c.y+dy,anc};placed.push(b);break}}}
     t.textContent=p;t.style.opacity=lab?1:0;if(lab){t.setAttribute('x',lab.x);t.setAttribute('y',lab.y);t.setAttribute('text-anchor',lab.anc)}});
   pmInfo(null);
@@ -2396,9 +2403,19 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
     if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,textarea,select,[contenteditable]'))return;
     if($('#dlg').open&&e.key!=='?')return;
     if(e.key==='/'){const el=$(SEARCH[curView]);if(el){e.preventDefault();el.focus();el.select?.()}}
-    else if(/^[1-7]$/.test(e.key)){location.hash=VIEWS[+e.key-1]}
+    else if(/^[1-8]$/.test(e.key)&&VIEWS[+e.key-1]){location.hash=VIEWS[+e.key-1]}
     else if((e.key==='n'||e.key==='N')&&curView==='practice'){newQ()}
-    else if(e.key==='?'){e.preventDefault();openDlg('','Keyboard shortcuts','Anywhere outside a text box',`<dl class="dl"><dt><kbd>Ctrl</kbd> <kbd>K</kbd></dt><dd>Search smiths, schools and features anywhere</dd><dt><kbd>/</kbd></dt><dd>Search in this section</dd><dt><kbd>1</kbd>–<kbd>7</kbd></dt><dd>${VIEWS.map((v,i)=>`${i+1} ${v[0].toUpperCase()+v.slice(1)}`).join(' · ')}</dd><dt><kbd>N</kbd></dt><dd>Next kata blade</dd><dt><kbd>Enter</kbd></dt><dd>In the feature search, picks the only match</dd><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>On a smith’s card, the previous or next smith of the school; in the photo viewer, the previous or next photo</dd><dt><kbd>Esc</kbd></dt><dd>Clears a search, closes the photo viewer, or closes a pop-up</dd><dt><kbd>?</kbd></dt><dd>This list</dd></dl>`)}
+    else if(e.key==='?'){e.preventDefault();openDlg('','Keyboard shortcuts','Anywhere outside a text box',`<dl class="dl">
+<dt><kbd>Ctrl</kbd> <kbd>K</kbd></dt><dd>Search smiths, schools, swords, features and the text of the stories; <kbd>↑</kbd> <kbd>↓</kbd> and <kbd>Enter</kbd> to pick</dd>
+<dt><kbd>/</kbd></dt><dd>Search in this section</dd>
+<dt><kbd>1</kbd>–<kbd>${VIEWS.length}</kbd></dt><dd>${VIEWS.map((v,i)=>`${i+1} ${v==='practice'?'Kata':v[0].toUpperCase()+v.slice(1)}`).join(' · ')}</dd>
+<dt><kbd>N</kbd></dt><dd>Next kata blade</dd>
+<dt><kbd>Enter</kbd></dt><dd>In the feature search, picks the only match</dd>
+<dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>On a smith’s card, the previous or next smith of the school; in the photo viewer, the previous or next photo</dd>
+<dt><kbd>F</kbd></dt><dd>Lineage: full screen on or off</dd>
+<dt><kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd></dt><dd>Lineage chart (click or tab to it first): zoom in, out, back to 100%</dd>
+<dt><kbd>Esc</kbd></dt><dd>Clears a search, closes the photo viewer, leaves full screen, or closes a pop-up</dd>
+<dt><kbd>?</kbd></dt><dd>This list</dd></dl>`)}
   });
   $('#bkexp').onclick=bkExport;dlApi();$('#bkimp').onclick=()=>$('#bkfile').click();$('#bkfile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)bkImport(f)};
 }

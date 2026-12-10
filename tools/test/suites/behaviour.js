@@ -45,7 +45,7 @@ __run(async()=>{const P=[],ok=(c,m)=>{if(!c)P.push(m)},key=k=>document.body.disp
   // lineage timeline: the wheel glides the zoom around the pointer; it never zooms out past filling the window; the window keeps its height
   const rafWas=window.requestAnimationFrame;window.requestAnimationFrame=f=>setTimeout(()=>f(performance.now()),16); /* headless virtual time barely runs animation frames */
   location.hash="#lineage";await __W(1200);$('#lmode [data-m="map"]').click();await __W(800);{const w=$("#lwrap"),sv=$("#lsvg"),w0=+sv.getAttribute("width"),h0=w.clientHeight,r=w.getBoundingClientRect(),cx=200,cy=150,sp=()=>(r.left+cx-sv.getBoundingClientRect().left)/lz,px=sp();
-    w.dispatchEvent(new WheelEvent("wheel",{deltaY:-100,clientX:r.left+cx,clientY:r.top+cy,bubbles:true,cancelable:true}));await __W(900);
+    w.dispatchEvent(new WheelEvent("wheel",{deltaY:-100,clientX:r.left+cx,clientY:r.top+cy,bubbles:true,cancelable:true}));await __W(1600);
     ok(+sv.getAttribute("width")>w0*1.1,"the mouse wheel should zoom in");ok(Math.abs(sp()-px)<3,"the zoom should stay centred on the pointer");
     const tp=new WheelEvent("wheel",{deltaY:13.5,deltaX:2,clientX:r.left+cx,clientY:r.top+cy,bubbles:true,cancelable:true});w.dispatchEvent(tp);ok(!tp.defaultPrevented,"trackpad scrolling should pan, not zoom");
     $("#lz0").click();await __W(900);ok(Math.abs(+sv.getAttribute("width")-w0)<=1&&$("#lz0").textContent==="100%","100% should reset the zoom");
@@ -59,6 +59,12 @@ __run(async()=>{const P=[],ok=(c,m)=>{if(!c)P.push(m)},key=k=>document.body.disp
   location.hash='#lineage';await __W(1000);$('#lmode [data-m="map"]').click();await __W(800);{const w=$('#lwrap');w.scrollLeft=1500;w.dispatchEvent(new Event('scroll'));await __W(100);
     ok(!$('#lper').hidden&&/Muromachi|Sengoku|Shintō/.test($('#lper').textContent),'the timeline should pin period names along the top');ok($('#llane').classList.contains('on')&&$('#llane .ll'),'the tradition names should pin on the left after panning');
     $('#lmode [data-m="tree"]').click();await __W(500);ok($('#lper').hidden,'the pinned header belongs to the timeline only')}
+  // school strip on smith cards, Surprise me, today's blade history
+  showSmith(BY.sadamune);await __W(800);{const hd=$('#dlg .dh'),cs=getComputedStyle(hd),r=hd.getBoundingClientRect();ok(cs.display==='flex'&&r.width>300&&r.height<220,`the card header should keep its layout (${cs.display}, ${Math.round(r.width)}×${Math.round(r.height)}); a class name may be reused`)}
+ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').length>2,'a smith card should place the smith among their schoolmates');
+  {const b=$('#dbody .ssr:not(.me)'),id=b.dataset.sid;b.click();await __W(700);ok(location.hash==='#smith/'+id,'a schoolmate bar should open that smith')}closeDlg();await __W(400);
+  document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'k',ctrlKey:true,bubbles:true}));await __W(800);$('[data-surprise]').click();await __W(700);ok(/^#smith\//.test(location.hash),'Surprise me should open a smith');closeDlg();await __W(400);
+  location.hash='#practice';await __W(1000);ok($('#dyhist').querySelectorAll('.dyc').length===30,'today’s blade should show a 30-day history');
   // province map, path finder, daily blade, school quiz, fittings filter, opened marks
   location.hash='#reference';await __W(1200);ok(document.querySelectorAll('#pmap .pm').length===47,'the map should show 47 provinces');
   document.querySelector('#pmap .pm[data-prov="Bizen"]').dispatchEvent(new Event('pointerover',{bubbles:true}));ok(/Bizen/.test($('#pinfo').textContent),'hovering a province should preview it');

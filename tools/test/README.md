@@ -12,9 +12,9 @@ views, and reports back through the page title. The data files are served from m
 
 | suite | checks |
 |---|---|
-| sweep | every smith, school, feature, province, story, sword, fitting and 80 comparisons render without `undefined`, `NaN`, `[object` or `null`, and with no page errors |
+| sweep | every smith, school, feature, province, story, sword, fitting and 80 comparisons render without `undefined`, `NaN`, `[object` or `null`, with no page errors and no duplicate ids |
 | links | every link inside every card (smith, school, feature, province, sword, fitting, citation, in-text) points at something that exists |
-| behaviour | links inside cards, Back, the trail, school stepping, the photo viewer, Esc, search, stars and notes, weak spots, Anki export, the year lookup, the blank worksheet, lineage zoom |
+| behaviour | links inside cards, Back, the trail, school stepping, the photo viewer, Esc, search, stars and notes, weak spots, Anki export, the year lookup, the blank worksheet, lineage zoom and path finder, the province map, today's blade, the school quiz, the fittings filter, opened marks |
 | rank | the kantei engine ranks each smith with their own points in its top five at least 85% of the time |
 | axe | axe-core accessibility on every view and several cards, at 1300px and 390px |
 | offline | photos are cached by the service worker and load with every outside host blocked |

@@ -2,10 +2,10 @@
    falling back to the cached copy offline. Fonts and icons: cache first. Bump VERSION to drop old caches.
    Museum photos: network first, with a copy kept for offline use in a separate cache that survives
    version bumps, capped at IMG_MAX. Most museum hosts send no CORS headers, so those copies are opaque. */
-const VERSION = 'shinogi-v21', IMG = 'shinogi-img', IMG_MAX = 160;
+const VERSION = 'shinogi-v22', IMG = 'shinogi-img', IMG_MAX = 160;
 const PHOTO_HOST = /(^|\.)(wikimedia\.org|metmuseum\.org|colbase\.nich\.go\.jp|fujibi\.or\.jp)$/;
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
-  ...['features', 'schools', 'smiths', 'books', 'ref', 'lineage', 'aliases', 'stories', 'fittings', 'images'].map(f => `data/${f}.json`)];
+  ...['features', 'schools', 'smiths', 'books', 'ref', 'lineage', 'aliases', 'stories', 'fittings', 'images', 'geo'].map(f => `data/${f}.json`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== IMG).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

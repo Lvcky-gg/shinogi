@@ -1,6 +1,6 @@
 /* every card renders without "undefined", "NaN", "[object" or "null" in its text, and without page errors */
 __run(async()=>{const bad=[],n={};
-  const chk=k=>{n[k.split('/')[0]]=(n[k.split('/')[0]]||0)+1;const t=$('#dlg').innerText,m=t.match(/.{0,30}(undefined|NaN|\[object|\bnull\b).{0,20}/);if(m)bad.push(k+': '+m[0])};
+  const chk=k=>{n[k.split('/')[0]]=(n[k.split('/')[0]]||0)+1;const t=$('#dlg').innerText,m=t.match(/.{0,30}(undefined|NaN|\[object|\bnull\b).{0,20}/);if(m)bad.push(k+': '+m[0]);const ids=new Set();for(const e of document.querySelectorAll('[id]')){if(ids.has(e.id)&&!dupSeen.has(e.id)){dupSeen.add(e.id);bad.push(k+': duplicate id #'+e.id)}ids.add(e.id)}};const dupSeen=new Set();
   for(const s of S){showSmith(s,true);chk('smith/'+s.id)}
   for(const s of SCHOOLS){showSchool(s,true);chk('school/'+s.id)}
   for(const c of Object.keys(FEAT)){showFeature(c,true);chk('feature/'+c)}

@@ -43,9 +43,18 @@ __run(async()=>{const P=[],ok=(c,m)=>{if(!c)P.push(m)},key=k=>document.body.disp
   const pr=window.print;let printed=0;window.print=()=>{printed=document.querySelectorAll('#pblank li').length};location.hash='#kantei';await __W(400);$('#kblank').click();window.print=pr;
   ok(printed>150,'the blank worksheet should list every feature');
   // lineage: the wheel zooms around the pointer, the buttons step and reset
-  location.hash="#lineage";await __W(1500);{const w=$("#lwrap"),sv=$("#lsvg"),w0=+sv.getAttribute("width"),r=w.getBoundingClientRect(),cx=200,cy=150,px=(w.scrollLeft+cx)/lz;
+  location.hash="#lineage";await __W(1500);{const w=$("#lwrap"),sv=$("#lsvg"),w0=+sv.getAttribute("width"),h0=w.clientHeight,r=w.getBoundingClientRect(),cx=200,cy=150,sp=()=>(r.left+cx-sv.getBoundingClientRect().left)/lz,px=sp();
     w.dispatchEvent(new WheelEvent("wheel",{deltaY:-100,clientX:r.left+cx,clientY:r.top+cy,bubbles:true,cancelable:true}));await __W(100);
-    ok(+sv.getAttribute("width")>w0*1.1,"scrolling up over the chart should zoom in");ok(Math.abs((w.scrollLeft+cx)/lz-px)<3||w.scrollLeft===0,"the zoom should stay centred on the pointer");
-    $("#lz0").click();ok(+sv.getAttribute("width")===w0&&$("#lz0").textContent==="100%","100% should reset the zoom");$("#lzout").click();ok(+sv.getAttribute("width")<w0,"− should zoom out");$("#lz0").click()}
+    ok(+sv.getAttribute("width")>w0*1.1,"scrolling up over the chart should zoom in");ok(Math.abs(sp()-px)<3,"the zoom should stay centred on the pointer");
+    $("#lz0").click();ok(+sv.getAttribute("width")===w0&&$("#lz0").textContent==="100%","100% should reset the zoom");$("#lzout").click();$("#lzout").click();$("#lzout").click();ok(+sv.getAttribute("width")<w0,"− should zoom out");ok(w.clientHeight===h0,`the chart window should keep its height (${h0} → ${w.clientHeight})`);$("#lz0").click()}
+  // province map, path finder, daily blade, school quiz, fittings filter, opened marks
+  location.hash='#reference';await __W(1200);ok(document.querySelectorAll('#pmap .pm').length===47,'the map should show 47 provinces');
+  document.querySelector('#pmap .pm[data-prov="Bizen"]').dispatchEvent(new Event('pointerover',{bubbles:true}));ok(/Bizen/.test($('#pinfo').textContent),'hovering a province should preview it');
+  $('#pmper [data-pp="shinto"]').click();await __W(100);ok(/Shintō/.test($('#pinfo').textContent),'the period filter should change the summary');$('#pmper [data-pp="all"]').click();
+  location.hash='#lineage';await __W(1200);$('#lpath').value='Rai Kunitoshi';$('#lpath').dispatchEvent(new Event('change'));await __W(100);ok($('#lpathout .lpchain li')?.parentElement.children.length>=2,'a path should be traced between two smiths');
+  location.hash='#practice';await __W(1500);ok($('#dyfeat').children.length>=3&&$('#dyblade').querySelector('path'),'today’s blade should show features and a drawing');
+  ok($('#schopts').children.length===4,'the school quiz should offer four schools');
+  location.hash='#fittings';await __W(1000);const fb=$('#ffq'),before=document.querySelectorAll('#fsch [data-fit]').length;fb.value='Kinai';fb.dispatchEvent(new Event('input',{bubbles:true}));await __W(200);const aft=document.querySelectorAll('#fsch [data-fit]').length;fb.value='zzqx';fb.dispatchEvent(new Event('input',{bubbles:true}));await __W(100);const none=document.querySelectorAll('#fsch [data-fit]').length;ok(aft>0&&aft<FIT.schools.length&&none===0,`(${FIT.schools.length}→${aft}→${none}) `+'the fittings filter should narrow the list');fb.value='';fb.dispatchEvent(new Event('input',{bubbles:true}));
+  location.hash='#smiths';await __W(800);$('#smode [data-m="smiths"]').click();$('#sq').value='Masamune';$('#sq').dispatchEvent(new Event('input',{bubbles:true}));await __W(300);ok(document.querySelector('#smlist .smc.seen[data-sid="masamune"]'),'smiths opened before should be marked');
   __report({ok:!P.length,detail:P.length?`${P.length} failed`:'all interactions behave',problems:P});
 },5000);

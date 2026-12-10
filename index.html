@@ -376,6 +376,7 @@ dialog[open]::backdrop{backdrop-filter:blur(7px) saturate(.7);animation:bdin .45
 .loading i b{display:block;height:100%;width:0;background:var(--shu);transition:width .2s}
 .lwrap{overflow:auto;border-radius:14px;background:radial-gradient(120% 90% at 50% 0%,#1c1816,#0c0a09);border:1px solid var(--line);max-height:78vh;overscroll-behavior:contain}
 .lwrap svg{display:block;user-select:none;-webkit-user-select:none}
+.lzc{position:absolute;right:10px;top:10px;z-index:2;display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:rgba(16,14,13,.88);backdrop-filter:blur(6px)}.lzc button{all:unset;cursor:pointer;min-width:34px;height:32px;text-align:center;color:#d8d0c8;font-size:15px;padding:0 6px}.lzc #lz0{font-size:12px;min-width:46px;color:#a39990;font-variant-numeric:tabular-nums;border-left:1px solid var(--line);border-right:1px solid var(--line)}.lzc button:hover{background:#221d1b;color:#fff}.lzc button:focus-visible{outline:2px solid var(--accent,#d23a2c);outline-offset:-2px}.lzc button:disabled{opacity:.35;cursor:default}.lwrap svg{transition:none}
 .lwrap{cursor:grab}.lwrap.dragging{cursor:grabbing}.lwrap.dragging .lnode,.lwrap.dragging .mdot{cursor:grabbing}
 .lnode{cursor:pointer;transition:transform .6s cubic-bezier(.6,0,.2,1),opacity .4s}
 .lnode rect{fill:url(#lng);stroke:var(--line2)}
@@ -637,7 +638,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
   <div id="lhead"></div>
   <div class="lgd" id="lgd"></div>
   <div class="llist" id="llist"></div>
-  <figure style="margin:0"><div class="lwrap" id="lwrap"><svg id="lsvg" role="group" aria-label="Lineage chart of smiths"></svg></div>
+  <figure style="margin:0;position:relative"><div class="lzc" role="group" aria-label="Zoom"><button id="lzout" aria-label="Zoom out">−</button><button id="lz0" aria-label="Reset zoom to 100%">100%</button><button id="lzin" aria-label="Zoom in">+</button></div><div class="lwrap" id="lwrap"><svg id="lsvg" role="group" aria-label="Lineage chart of smiths"></svg></div>
   <figcaption class="note" style="margin-top:8px" id="lcap"></figcaption></figure>
 </div></div></section>
 
@@ -1613,7 +1614,7 @@ function renderTree(){
   const ysAll=Object.values(Y),y0=Math.min(...ysAll),y1=Math.max(...ysAll);
   const W=keys.length*CW+40,H=Math.max(200,y1-y0+BH+56);
   const P={};col.forEach((c,id)=>{P[id]={x:20+(c-minC)*CW,y:Y[id]-y0+30}});
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);lsize(W,H);
   if(!svg.querySelector('#led')){svg.innerHTML=`<defs><linearGradient id="lng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262120"/><stop offset="1" stop-color="#171312"/></linearGradient><linearGradient id="lnf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a2318"/><stop offset="1" stop-color="#4a120c"/></linearGradient><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9Z" fill="context-stroke"/></marker></defs><g id="led"></g><g id="lnd"></g><g id="lax"></g>`}
   const ax=svg.querySelector('#lax');ax.innerHTML=keys.map(c=>`<text x="${20+(c-minC)*CW+BW/2}" y="16" text-anchor="middle" fill="#908680" font-size="12">${c===0?'':c<0?(-c)+' gen. before':c+' gen. after'}</text>`).join('');
   const es=LIN.edges.filter(e=>P[e.a]&&P[e.b]);
@@ -1635,9 +1636,15 @@ function renderTree(){
   lprev=P;renderLList();
   const s=BY[lfocus];const up=LIN.up[lfocus]||[],dn=LIN.down[lfocus]||[];
   $('#lhead').innerHTML=`<div class="card" style="display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline"><span class="jp" style="font-size:22px">${esc(s.jp)}</span><b style="font-family:'Shippori Mincho B1',serif;font-size:24px">${esc(s.name)}</b><span class="note">${esc(s.school)} · ${esc(s.prov)} · ${esc(s.yrs)} · ${up.length} forebear${up.length===1?'':'s'}, ${dn.length} successor${dn.length===1?'':'s'}</span><span class="row" style="width:100%;gap:8px"><button class="btn sm" data-sid="${s.id}">Smith details</button><button class="btn sm" data-school="${s.sid}">School</button></span></div>`;
-  $('#lcap').textContent=`${s.name}'s line: forebears to the left, students and successors to the right, fellow pupils of the same teacher in the centre column. Dashed links are traditional attributions that scholars debate.`;
-  requestAnimationFrame(()=>{const w=$('#lwrap'),p=P[lfocus];w.scrollTo({left:p.x+BW/2-w.clientWidth/2,top:p.y+BH/2-w.clientHeight/2,behavior:RM?'auto':'smooth'})});
+  $('#lcap').textContent=`${s.name}'s line: forebears to the left, students and successors to the right, fellow pupils of the same teacher in the centre column. Dashed links are traditional attributions that scholars debate. Scroll or pinch to zoom, drag to move around.`;
+  requestAnimationFrame(()=>{const w=$('#lwrap'),p=P[lfocus];w.scrollTo({left:(p.x+BW/2)*lz-w.clientWidth/2,top:(p.y+BH/2)*lz-w.clientHeight/2,behavior:RM?'auto':'smooth'})});
 }
+let lz=1;const LZMIN=.3,LZMAX=3;
+function lsize(W,H){const svg=$('#lsvg');svg.dataset.w=W;svg.dataset.h=H;svg.setAttribute('width',Math.round(W*lz));svg.setAttribute('height',Math.round(H*lz));lzLab()}
+function lzLab(){const b=$('#lz0');if(b)b.textContent=Math.round(lz*100)+'%';const i=$('#lzin'),o=$('#lzout');if(i)i.disabled=lz>=LZMAX-1e-6;if(o)o.disabled=lz<=LZMIN+1e-6}
+function lzoom(z,cx,cy){const w=$('#lwrap'),svg=$('#lsvg'),nz=Math.min(LZMAX,Math.max(LZMIN,z));if(Math.abs(nz-lz)<1e-4)return;
+  if(cx==null){cx=w.clientWidth/2;cy=w.clientHeight/2}const px=(w.scrollLeft+cx)/lz,py=(w.scrollTop+cy)/lz;lz=nz;
+  svg.setAttribute('width',Math.round(svg.dataset.w*lz));svg.setAttribute('height',Math.round(svg.dataset.h*lz));w.scrollLeft=px*lz-cx;w.scrollTop=py*lz-cy;lzLab()}
 const LANES=['Yamashiro','Yamato','Soshu','Bizen','Mino','Wakimono'];
 function renderMap(){
   const svg=$('#lsvg');const BR=[950,1150,1250,1350,1450,1550,1650,1750,1850,1950,2030],SEG=300,L0=130;
@@ -1651,10 +1658,10 @@ function renderMap(){
   const ticks=BR.slice(0,-1).map(y=>`<line x1="${X(y)}" x2="${X(y)}" y1="26" y2="${H}" stroke="#2b2624"/><text x="${X(y)+4}" y="20" fill="#908680" font-size="12">${y}</text>`).join('');
   const es=LIN.edges.filter(e=>P[e.a]&&P[e.b]).map(e=>{const a=P[e.a],b=P[e.b],m=(a.x+b.x)/2;return `<path class="med e-${e.k}" data-a="${e.a}" data-b="${e.b}" d="M${a.x},${a.y} C${m},${a.y} ${m},${b.y} ${b.x},${b.y}"/>`}).join('');
   const ns=Object.entries(P).map(([id,p])=>`<g class="mdot${linked(id)?' lnk':''}" data-mid="${id}" tabindex="0" role="button"><title>${esc(BY[id].name)}, ${esc(BY[id].yrs)}</title><circle cx="${p.x}" cy="${p.y}" r="4"/><text x="${p.x+7}" y="${p.y+4}">${esc(BY[id].name)}</text></g>`).join('');
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);lsize(W,H);
   svg.innerHTML=`${bands}${ticks}<g>${es}</g><g>${ns}</g>`;lprev={};
   $('#lhead').innerHTML='';
-  $('#lcap').textContent=`Every ${only?'linked ':''}smith placed by working date and tradition. Click a smith to light up their whole line; click again to open their tree.`;
+  $('#lcap').textContent=`Every ${only?'linked ':''}smith placed by working date and tradition. Click a smith to light up their whole line; click again to open their tree. Scroll or pinch to zoom, drag to move around.`;
   if(mapHL)mapHighlight(mapHL);
 }
 function closure(id){const s=new Set([id]);const walk=(k,dir)=>{(LIN[dir][k]||[]).forEach(e=>{if(!s.has(e.id)){s.add(e.id);walk(e.id,dir)}})};walk(id,'up');const up=new Set(s);walk(id,'down');return s}
@@ -2055,6 +2062,14 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
      if(dr.moved){w.scrollLeft=dr.l-dx;w.scrollTop=dr.t-dy;e.preventDefault()}});
    const end=e=>{if(!dr)return;if(dr.moved){swallow=true;setTimeout(()=>swallow=false,0)}w.classList.remove('dragging');dr=null};
    w.addEventListener('pointerup',end);w.addEventListener('pointercancel',end);
+   w.addEventListener('wheel',e=>{if(e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)&&!e.ctrlKey)return;e.preventDefault();const r=w.getBoundingClientRect(),d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1);
+     lzoom(lz*Math.exp(-Math.max(-120,Math.min(120,d))*(e.ctrlKey?.01:.0022)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+   let pin=null;const tdist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+   w.addEventListener('touchstart',e=>{if(e.touches.length===2)pin={d:tdist(e.touches),z:lz}},{passive:true});
+   w.addEventListener('touchmove',e=>{if(!pin||e.touches.length!==2)return;e.preventDefault();const r=w.getBoundingClientRect(),t=e.touches;lzoom(pin.z*tdist(t)/pin.d,(t[0].clientX+t[1].clientX)/2-r.left,(t[0].clientY+t[1].clientY)/2-r.top)},{passive:false});
+   w.addEventListener('touchend',e=>{if(e.touches.length<2)pin=null});
+   $('#lzin').addEventListener('click',()=>lzoom(lz*1.25));$('#lzout').addEventListener('click',()=>lzoom(lz/1.25));$('#lz0').addEventListener('click',()=>lzoom(1));
+   w.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='+'||e.key==='='){lzoom(lz*1.25);e.preventDefault()}else if(e.key==='-'){lzoom(lz/1.25);e.preventDefault()}else if(e.key==='0'){lzoom(1);e.preventDefault()}});
    w.addEventListener('click',e=>{if(swallow){e.stopPropagation();e.preventDefault();swallow=false}},true);}
   $('#tl').addEventListener('click',e=>{const b=e.target.closest('[data-perk]');if(b)showPer(b.getAttribute('aria-pressed')==='true'?null:b.dataset.perk)});
   $('#kbar').addEventListener('click',()=>$('#ksheet').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}));

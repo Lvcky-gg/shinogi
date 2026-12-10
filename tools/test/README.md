@@ -1,0 +1,23 @@
+# Browser checks
+
+```
+python3 tools/test/run.py              # sweep, links, behaviour, rank, axe  (about 3 minutes)
+python3 tools/test/run.py links axe    # just these
+python3 tools/test/run.py offline      # the service worker and photo cache (starts a local server)
+```
+
+Needs Chromium or Chrome on the PATH. Each suite in `suites/` runs inside the app's own script, opens cards and
+views, and reports back through the page title. The data files are served from memory, so no server is needed
+(except for `offline`). It exits with 1 if anything fails, and prints what.
+
+| suite | checks |
+|---|---|
+| sweep | every smith, school, feature, province, story, sword, fitting and 80 comparisons render without `undefined`, `NaN`, `[object` or `null`, and with no page errors |
+| links | every link inside every card (smith, school, feature, province, sword, fitting, citation, in-text) points at something that exists |
+| behaviour | links inside cards, Back, the trail, school stepping, the photo viewer, Esc, search, stars and notes, weak spots, Anki export, the year lookup, the blank worksheet, lineage zoom |
+| rank | the kantei engine ranks each smith with their own points in its top five at least 85% of the time |
+| axe | axe-core accessibility on every view and several cards, at 1300px and 390px |
+| offline | photos are cached by the service worker and load with every outside host blocked |
+
+`axe` downloads axe-core 4.10.2 (MPL-2.0) once into `.cache/`. Built pages go to `.out/`. Both are ignored by git.
+Also run `python3 tools/check_data.py` for the data files themselves.

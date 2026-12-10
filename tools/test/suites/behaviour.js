@@ -1,0 +1,51 @@
+/* the interactive parts: links inside cards, Back, the trail, stepping through a school, the photo viewer,
+   closing, search, stars and notes, weak spots, Anki export, the year lookup and the blank worksheet */
+__run(async()=>{const P=[],ok=(c,m)=>{if(!c)P.push(m)},key=k=>document.body.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true})),title=()=>$('#dtitle').textContent;
+  // a link inside a card opens the next card on top (it used to close the dialog)
+  location.hash='#smiths';await __W(800);
+  showCompare(BY.masamune,BY.sadamune);await __W(600);$('#dbody a[data-sid="sadamune"]').click();await __W(600);
+  ok($('#dlg').open&&title()==='Sadamune'&&location.hash==='#smith/sadamune','a smith link inside a comparison should open that smith');
+  $('#dsub a[data-school]').click();await __W(500);ok(location.hash==='#school/soshu','the school in a card header should open the school');
+  $('#dsub a[data-prov]').click();await __W(500);ok(decodeURIComponent(location.hash)==='#province/Sagami','the province in a school header should open the province');
+  ok(!$('#dtrail').hidden&&/Sadamune/.test($('#dtrail').textContent),'the trail should list the cards on the way');
+  $('#dtrail [data-trail]').click();await __W(700);ok(title()==='Compare','a trail step should go back to that card');
+  history.back();await __W(500);
+  // stepping through a school with the arrow keys
+  showSmith(BY.sadamune);await __W(600);key('ArrowRight');await __W(500);ok(title()==='Sekishū Naotsuna','→ should open the next smith of the school');
+  key('ArrowLeft');await __W(500);ok(title()==='Sadamune','← should come back');
+  // photo viewer
+  showSmith(BY.masamune);await __W(1200);const im=$('.wgal figure img');ok(im,'Masamune should have a gallery');
+  if(im){im.click();await __W(300);ok($('#lbox')&&/1 of \d/.test($('#lbox').textContent),'a gallery photo should open in the viewer');key('ArrowRight');await __W(200);ok(/2 of \d/.test($('#lbox .lbc').textContent),'→ should step to the next photo');
+    $('#dlg').dispatchEvent(new Event('cancel',{cancelable:true}));await __W(400);ok(!$('#lbox')&&$('#dlg').open,'Esc should close the viewer and leave the card open')}
+  $('#dlg').dispatchEvent(new Event('cancel',{cancelable:true}));await __W(500);ok(!$('#dlg').open,'Esc should then close the card');
+  // search: words in any order, macrons optional, famous first, recently viewed
+  document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'k',ctrlKey:true,bubbles:true}));await __W(500);
+  ok($('#qjr [data-recent]'),'empty search should list recently viewed cards');
+  const q=async(s,want)=>{const i=$('#qji');i.value=s;i.dispatchEvent(new Event('input'));await __W(150);const t=$('#qjr li button')?.textContent||'';ok(t.includes(want),`search "${s}" should put ${want} first, got "${t.slice(0,40)}"`)};
+  await q('kunitoshi rai','Rai Kunitoshi');await q('Houshou','Hōshō');await q('yoshimitsu','Awataguchi Yoshim');await q('tsuba higo','Higo');
+  closeDlg();await __W(500);
+  // star and notes, then the My smiths filter
+  showSmith(BY.masamune);await __W(500);$('[data-star="masamune"]').click();const ta=$('#mynote');ta.value='test note';ta.dispatchEvent(new Event('input',{bubbles:true}));await __W(600);
+  const mine=JSON.parse(localStorage.getItem('shinogi.mine')||'{}');ok(mine.masamune&&mine.masamune.s&&mine.masamune.n==='test note','star and note should be saved');
+  closeDlg();await __W(400);location.hash='#smiths';await __W(500);$('#smode [data-m="smiths"]').click();await __W(200);$('#ssort').value='mine';$('#ssort').dispatchEvent(new Event('input',{bubbles:true}));await __W(300);
+  ok([...document.querySelectorAll('#smlist .smc')].length===1,'My smiths should list the starred smith');$('#ssort').value='name';$('#ssort').dispatchEvent(new Event('input',{bubbles:true}));
+  // weak spots after a few missed votes
+  location.hash='#kata';await __W(1000);for(let i=0;i<4;i++){$('#pguess').value='Masamune';$('#pguess').form.requestSubmit();await __W(200);$('#pskip').click();await __W(200)}
+  ok(/Smiths you miss/.test($('#weakb').textContent)&&$('#weakb .chip[data-sid]'),'missed blades should appear under weak spots');
+  // Anki export of the feature deck
+  let cap='';const oc=URL.createObjectURL;URL.createObjectURL=b=>{b.text().then(t=>cap=t);return oc(b)};const ac=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){};
+  $('#srsdeck [data-deck="feat"]').click();await __W(200);$('#srsanki').click();await __W(600);URL.createObjectURL=oc;HTMLAnchorElement.prototype.click=ac;
+  ok(cap.startsWith('#separator:tab')&&cap.split('\n').length>100,'Anki export should produce a tab-separated deck');
+  // who was working in a year
+  location.hash='#reference';await __W(800);$('#nq').value='寛文';$('#ny').value='3';$('#nq').dispatchEvent(new Event('input',{bubbles:true}));$('#ny').dispatchEvent(new Event('input',{bubbles:true}));await __W(300);
+  ok(/Smiths around 1663/.test($('#nout').textContent),'Kanbun 3 should list smiths around 1663');
+  // blank worksheet
+  const pr=window.print;let printed=0;window.print=()=>{printed=document.querySelectorAll('#pblank li').length};location.hash='#kantei';await __W(400);$('#kblank').click();window.print=pr;
+  ok(printed>150,'the blank worksheet should list every feature');
+  // lineage: the wheel zooms around the pointer, the buttons step and reset
+  location.hash="#lineage";await __W(1500);{const w=$("#lwrap"),sv=$("#lsvg"),w0=+sv.getAttribute("width"),r=w.getBoundingClientRect(),cx=200,cy=150,px=(w.scrollLeft+cx)/lz;
+    w.dispatchEvent(new WheelEvent("wheel",{deltaY:-100,clientX:r.left+cx,clientY:r.top+cy,bubbles:true,cancelable:true}));await __W(100);
+    ok(+sv.getAttribute("width")>w0*1.1,"scrolling up over the chart should zoom in");ok(Math.abs((w.scrollLeft+cx)/lz-px)<3||w.scrollLeft===0,"the zoom should stay centred on the pointer");
+    $("#lz0").click();ok(+sv.getAttribute("width")===w0&&$("#lz0").textContent==="100%","100% should reset the zoom");$("#lzout").click();ok(+sv.getAttribute("width")<w0,"− should zoom out");$("#lz0").click()}
+  __report({ok:!P.length,detail:P.length?`${P.length} failed`:'all interactions behave',problems:P});
+},5000);

@@ -65,9 +65,15 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
   {const b=$('#dbody .ssr:not(.me)'),id=b.dataset.sid;b.click();await __W(700);ok(location.hash==='#smith/'+id,'a schoolmate bar should open that smith')}closeDlg();await __W(400);
   document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'k',ctrlKey:true,bubbles:true}));await __W(800);$('[data-surprise]').click();await __W(700);ok(/^#smith\//.test(location.hash),'Surprise me should open a smith');closeDlg();await __W(400);
   location.hash='#practice';await __W(1000);ok($('#dyhist').querySelectorAll('.dyc').length===30,'today’s blade should show a 30-day history');
+  // the map moves with the arrow keys and keeps one tab stop; a school prints a study sheet
+  location.hash='#reference';await __W(1000);{const b=document.querySelector('#pmap .pm[data-pm="Bizen"]');b.focus();b.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));await __W(50);
+    ok(document.activeElement.dataset.pm==='Harima'&&document.querySelectorAll('#pmap .pm[tabindex="0"]').length===1,'→ from Bizen should move to Harima, keeping one tab stop')}
+  {let sheet='';const pw=window.print;window.print=()=>{sheet=$('#pblank').innerText};showSchool(SCH.soshu);await __W(500);$('[data-printschool]').click();await __W(700);window.print=pw;document.body.classList.remove('blankprint');
+    ok(/Kantei points/.test(sheet)&&/Masamune/.test(sheet)&&/Smiths by date/.test(sheet),'a school should print a study sheet');closeDlg();await __W(400)}
   // province map, path finder, daily blade, school quiz, fittings filter, opened marks
   location.hash='#reference';await __W(1200);ok(document.querySelectorAll('#pmap .pm').length===47,'the map should show 47 provinces');
-  document.querySelector('#pmap .pm[data-prov="Bizen"]').dispatchEvent(new Event('pointerover',{bubbles:true}));ok(/Bizen/.test($('#pinfo').textContent),'hovering a province should preview it');
+  document.querySelector('#pmap .pm[data-pm="Bizen"]').dispatchEvent(new Event('pointerover',{bubbles:true}));ok(/Bizen/.test($('#pinfo').textContent),'hovering a province should preview it');
+  document.querySelector('#pmap .pm[data-pm="Mino"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));$('#pmap').dispatchEvent(new Event('pointerleave'));await __W(50);ok(/Mino/.test($('#pinfo').textContent)&&$('#pinfo [data-prov="Mino"]'),'a clicked province should stay pinned after the pointer leaves');$('#pinfo [data-pmunpin]').click();ok(!/Mino/.test($('#pinfo h3').textContent),'Unpin should return to the summary');
   $('#pmper [data-pp="shinto"]').click();await __W(100);ok(/Shintō/.test($('#pinfo').textContent),'the period filter should change the summary');$('#pmper [data-pp="all"]').click();
   location.hash='#lineage';await __W(1200);$('#lpath').value='Rai Kunitoshi';$('#lpath').dispatchEvent(new Event('change'));await __W(100);ok($('#lpathout .lpchain li')?.parentElement.children.length>=2,'a path should be traced between two smiths');
   location.hash='#practice';await __W(1500);ok($('#dyfeat').children.length>=3&&$('#dyblade').querySelector('path'),'today’s blade should show features and a drawing');

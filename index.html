@@ -226,7 +226,7 @@ kbd{font:13px/1.4 "Zen Kaku Gothic New",system-ui,sans-serif;border:1px solid va
 .pmapb svg{display:block;width:100%;height:auto;max-height:76vh}.pmapb .land{fill:#1b1715;stroke:#4a403a;stroke-width:.8;stroke-linejoin:round}
 .pmapb .sea{fill:url(#pmsea)}.pmapb .pm{cursor:pointer;outline:none}.pmapb .pm .hit{fill:transparent;stroke:none}.pmapb .pm .dot{fill:rgba(210,58,44,.62);stroke:#f0b9a8;stroke-opacity:.55;stroke-width:.8;transition:r .45s cubic-bezier(.2,.7,.2,1),fill .2s,opacity .3s}
 .pmapb .pm.z .dot{fill:#5d524b;stroke:none}.pmapb .pm:hover .dot,.pmapb .pm:focus-visible .dot,.pmapb .pm.on .dot{fill:#e2503f;stroke:#fff;stroke-opacity:1;stroke-width:1.4}
-.pmapb .pm:focus-visible .dot{stroke-width:2.4}.pmapb text{font-size:10.5px;fill:#d8d0c8;paint-order:stroke;stroke:#0c0a09;stroke-width:3px;pointer-events:none;transition:opacity .3s}.pmapb .pm.z text{fill:#7d736c}
+.pmapb .pm:focus-visible .dot{stroke-width:2.4}.pmapb .pm.pin .dot{fill:#f0604d;stroke:#fff;stroke-opacity:1;stroke-width:2}.pmapb text{font-size:10.5px;fill:#d8d0c8;paint-order:stroke;stroke:#0c0a09;stroke-width:3px;pointer-events:none;transition:opacity .3s}.pmapb .pm.z text{fill:#7d736c}
 .pinfo{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:linear-gradient(180deg,#151210,#0f0d0c);min-height:200px}.pinfo h3{margin:0;font-size:22px}.pinfo .jp{font-size:20px;margin-right:8px}
 .pinfo .pbar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:10px 0 4px;background:#221d1b}.pinfo .pbar i{display:block;height:100%}
 .pinfo ol{margin:8px 0 0;padding-left:20px}.pinfo li{margin:3px 0}.pmsrc{margin:10px 0 0;font-size:12px}
@@ -396,9 +396,9 @@ dialog[open]::backdrop{backdrop-filter:blur(7px) saturate(.7);animation:bdin .45
 .lpr,.lyr{position:absolute;left:0;right:0}.lpr{top:0;height:22px}.lyr{top:22px;height:16px}
 .lpr i{position:absolute;top:0;height:22px;background:rgba(210,58,44,.07);border-right:1px solid rgba(255,255,255,.06);font-style:normal}.lpr i.b{background:rgba(210,58,44,.13)}
 .lpr span{position:absolute;top:4px;white-space:nowrap;font-size:11.5px;color:#d8cfc7;letter-spacing:.01em}.lyr b{position:absolute;top:1px;font-weight:400;font-size:10.5px;color:#8f857e;padding-left:4px;border-left:1px solid #3a322e;font-variant-numeric:tabular-nums}
-.llane{position:absolute;left:1px;top:1px;bottom:1px;width:96px;z-index:1;pointer-events:none;overflow:hidden;border-radius:13px 0 0 13px;opacity:0;transition:opacity .25s;background:linear-gradient(90deg,rgba(12,10,9,.95) 55%,rgba(12,10,9,0))}.llane.on{opacity:1}
+.llane{position:absolute;left:1px;top:1px;width:96px;z-index:1;pointer-events:none;overflow:hidden;border-radius:13px 0 0 13px;opacity:0;transition:opacity .25s;background:linear-gradient(90deg,rgba(12,10,9,.95) 55%,rgba(12,10,9,0))}.llane.on{opacity:1}
 .ll{position:absolute;left:12px;display:flex;flex-direction:column;line-height:1.15}.ll .jp{color:#d23a2c;font-size:13px;font-family:'Shippori Mincho B1',serif}.ll small{color:#a39990;font-size:11.5px}
-figure.lmapm .lzc{top:48px}figure.lfull.lmapm .lzc{top:58px}figure.lfull .lper{top:11px;left:11px;right:11px}figure.lfull .llane{top:11px;left:11px;bottom:11px}
+figure.lmapm .lzc{top:48px}figure.lfull.lmapm .lzc{top:58px}figure.lfull .lper{top:11px;left:11px;right:11px}figure.lfull .llane{top:11px;left:11px}
 .cand .same{display:block;color:#c9a86a;font-size:12px;margin-top:2px}
 .sstrip{margin:-6px 0 16px}.ssh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:6px}.ssh b{font-size:14px}
 .ssb{position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgba(255,255,255,.035) calc(10% - 1px) 10%)}
@@ -409,8 +409,8 @@ figure.lmapm .lzc{top:48px}figure.lfull.lmapm .lzc{top:58px}figure.lfull .lper{t
 .dyc{all:unset;box-sizing:border-box;aspect-ratio:1;border-radius:5px;background:#1d1917;border:1px solid #2a2421;font-size:11px;display:grid;place-items:center;color:#fff;cursor:default}
 .dyc.w{background:#a8352a;border-color:#c9473a;cursor:pointer}.dyc.l{background:#2a2421;color:#8f857e;cursor:pointer}.dyc.p{border-color:#d9a441}.dyc.t{outline:1px solid #8f857e;outline-offset:1px}.dyc:not([disabled]):hover{filter:brightness(1.25)}.dyc:focus-visible{outline:2px solid var(--accent,#d23a2c)}
 .qjs .k{color:#d9a441}
-.lmini{position:absolute;right:10px;bottom:46px;opacity:.92;z-index:2;border:1px solid var(--line);border-radius:8px;background:#0d0b0a;cursor:crosshair;box-shadow:0 6px 20px rgba(0,0,0,.5);transition:opacity .25s}.lmini.off{opacity:0;pointer-events:none}
-.lmini rect:not(.vp){fill:#6d625b}.lmini rect.f{fill:#e2503f}.lmini .vp{fill:rgba(255,236,220,.07);stroke:#f1e4d8;stroke-width:1.5px;vector-effect:non-scaling-stroke}
+.lmini{position:absolute;right:12px;bottom:48px;z-index:2;border:1px solid rgba(255,240,228,.12);border-radius:10px;background:rgba(14,11,10,.55);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05);transition:opacity .25s;overflow:hidden}.lmini.off{opacity:0;pointer-events:none}
+.lmini .ln{fill:rgba(255,255,255,.015)}.lmini .ln.b{fill:rgba(255,255,255,.04)}.lmini .lk line{stroke:rgba(240,220,205,.22);stroke-width:.8px;vector-effect:non-scaling-stroke}.lmini .nd{fill:rgba(236,224,214,.62)}.lmini .nd.f{fill:#ff6a55}.lmini .vp{fill:rgba(226,80,63,.10);stroke:rgba(255,200,180,.85);stroke-width:1.2px;vector-effect:non-scaling-stroke}
 figure.lfull{position:fixed;inset:0;z-index:80;background:var(--bg,#0a0908);padding:10px;margin:0!important}figure.lfull .lwrap{height:calc(100dvh - 20px);max-height:none;border-radius:10px}figure.lfull figcaption{display:none}figure.lfull .lmini{bottom:22px;right:22px}figure.lfull .lzc{right:20px;top:20px}html.lfullon{overflow:hidden}
 .lpath{margin-bottom:12px}.lph{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.lpchain{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0;padding:0}.lpchain li{display:flex;align-items:center;gap:6px}
 .lpv{font-size:12px;color:var(--mute);font-style:italic}.lpv::before{content:"→ ";font-style:normal;color:var(--accent,#d23a2c)}
@@ -576,7 +576,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
 .whow{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.whow h3{font-size:16px;margin:0 0 4px}.whow .chip{font-size:13px}
 #pblank{display:none}
 @media print{body.blankprint>*:not(#pblank){display:none!important}body.blankprint #pblank{display:block!important;color:#000;font:7.9pt/1.24 system-ui,sans-serif}
-  #pblank header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.6pt solid #8f2219;padding-bottom:2mm;margin-bottom:2mm}#pblank header b{font:700 18pt "Shippori Mincho B1",serif}#pblank header span{color:#8f2219;letter-spacing:.15em;font-size:9pt}
+  #pblank header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.6pt solid #8f2219;padding-bottom:2mm;margin-bottom:2mm}#pblank header b{font:700 18pt "Shippori Mincho B1",serif}#pblank header span{color:#8f2219;letter-spacing:.15em;font-size:9pt}#pblank .psub{color:#8f2219;margin:0 0 2mm}#pblank p{margin:0 0 2mm}#pblank h3{font:700 10pt "Shippori Mincho B1",serif;margin:3mm 0 1mm;color:#000}#pblank .pj{font-weight:400;color:#555}#pblank .pcols{display:grid;grid-template-columns:1fr 1fr;gap:5mm}#pblank .pdl{display:grid;grid-template-columns:auto 1fr;gap:1mm 3mm;margin:0}#pblank .pdl dt{font-weight:700}#pblank .pdl dd{margin:0}#pblank ul{margin:0;padding-left:4mm}#pblank .psm{columns:2;column-gap:6mm;list-style:none;padding:0}#pblank .psm li{break-inside:avoid;margin-bottom:.6mm}#pblank footer{margin-top:4mm;border-top:.4pt solid #999;padding-top:1.5mm;color:#555;font-size:7pt}
   .pbf{display:flex;gap:5mm;margin:0 0 2.5mm}.pbf span{flex:1;border-bottom:.5pt solid #999;padding:3.5mm 0 .8mm;color:#444}
   .pwg{columns:5;column-gap:4mm;margin-top:2mm}.pwg section{break-inside:avoid;margin:0 0 2.6mm}.pwg h3{font:600 9pt system-ui,sans-serif;margin:0 0 .8mm;color:#8f2219}.pwg ul{list-style:none;margin:0;padding:0}.pwg li{padding:.1mm 0}
   .pbn{height:24mm;border:.5pt solid #999;border-radius:2mm;margin:2.5mm 0;padding:2mm;color:#444;break-inside:avoid}}
@@ -755,7 +755,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
     <div class="card"><h2>Blade anatomy</h2><div id="anat"></div></div>
     <div class="card"><h2>Papers &amp; designations</h2><div id="papers"></div><h2 style="margin-top:16px">Titles in mei</h2><div id="titles"></div></div>
   </div>
-  <div class="card" style="margin-bottom:16px"><div class="hd" style="margin-bottom:0;flex-wrap:wrap;gap:10px"><div><h2>Where the smiths worked</h2><p class="note" style="margin:4px 0 0">Each circle is an old province, sized by how many smiths in the atlas worked there. Point at one (or focus it) for a summary; tap or click it for its schools, smiths by period and named swords.</p></div><div class="seg2" id="pmper" role="group" aria-label="Period shown on the map"><button data-pp="all" aria-pressed="true">All</button><button data-pp="koto" aria-pressed="false">Kotō</button><button data-pp="shinto" aria-pressed="false">Shintō</button><button data-pp="late" aria-pressed="false">Shinshintō on</button></div></div>
+  <div class="card" style="margin-bottom:16px"><div class="hd" style="margin-bottom:0;flex-wrap:wrap;gap:10px"><div><h2>Where the smiths worked</h2><p class="note" style="margin:4px 0 0">Each circle is an old province, sized by how many smiths in the atlas worked there. Point at one for a summary, or click or tap it to keep the summary open; click it again for its schools, smiths by period and named swords. The arrow keys move between provinces.</p></div><div class="seg2" id="pmper" role="group" aria-label="Period shown on the map"><button data-pp="all" aria-pressed="true">All</button><button data-pp="koto" aria-pressed="false">Kotō</button><button data-pp="shinto" aria-pressed="false">Shintō</button><button data-pp="late" aria-pressed="false">Shinshintō on</button></div></div>
   <div class="pmwrap"><div class="pmapb" id="pmap" role="group" aria-label="Map of the old provinces"></div><div class="pinfo" id="pinfo" aria-live="polite"></div></div>
   <p class="note pmsrc">Coastline: Natural Earth (public domain). Each marker sits at the province’s coordinate on Wikidata, roughly its centre. Hokkaidō, then Ezo, lay outside the province system.</p></div>
   <div class="refgrid" style="margin-bottom:16px">
@@ -1594,7 +1594,7 @@ function showSchool(sc,nav){
    <div class="note">Profile: ${prof.slice(0,14).map(fl).join(' · ')}${sc.xs.length?' · rarely: '+sc.xs.filter(c=>FEAT[c]).map(c=>FEAT[c].n).join(', '):''}</div>
    <h3 style="font-size:19px;margin-top:14px">Smiths</h3><p class="note">${linkify(esc(sc.mem),lc)}</p><div class="tags">${mem.map(s=>`<button class="chip" data-sid="${s.id}">${esc(s.name)}</button>`).join('')}</div>
    ${linkBlock(sc.n,sc.pers)}
-   <div class="tools" style="margin-top:14px"><button class="btn pri" data-loadschool="${sc.id}">Load school profile into kantei</button></div>`);fillStory('school',sc.id);
+   <div class="tools" style="margin-top:14px"><button class="btn pri" data-loadschool="${sc.id}">Load school profile into kantei</button><button class="btn" data-printschool="${sc.id}">Print a study sheet</button></div>`);fillStory('school',sc.id);
 }
 /* feature cards (#feature/<code>): what it is, a blade drawn with it, who shows it, and Sesko's cited lists */
 const fl=c=>FEAT[c]?`<a href="#feature/${c}" data-feat="${c}">${FEAT[c].n}</a>`:'';
@@ -1817,7 +1817,7 @@ function renderTree(){
       n.style.transform=`translate(${from.x}px,${from.y}px)`;n.style.opacity=0;g.appendChild(n);n.getBoundingClientRect()}
     n.querySelector('.more')?.remove();{const t=n.querySelector('.sb'),b=n.dataset.sb||t.textContent;t.textContent=col.hid[id]&&b.length>19?b.slice(0,18)+'…':b}if(col.hid[id])n.insertAdjacentHTML('beforeend',`<text class="more" data-more="${id}" x="${BW-10}" y="40" text-anchor="end">+${col.hid[id]} more</text>`);
     n.classList.toggle('foc',id===lfocus);n.style.opacity=1;n.style.transform=`translate(${P[id].x}px,${P[id].y}px)`});
-  lprev=P;renderLList();lmini(W,H,Object.entries(P).map(([id,p])=>[p.x,p.y,BW,BH,id===lfocus?2:0]));
+  lprev=P;renderLList();lmini(W,H,Object.entries(P).map(([id,p])=>[p.x,p.y,BW,BH,id===lfocus?2:0]),es.map(e=>[P[e.a].x+BW/2,P[e.a].y+BH/2,P[e.b].x+BW/2,P[e.b].y+BH/2]));
   const s=BY[lfocus];const up=LIN.up[lfocus]||[],dn=LIN.down[lfocus]||[];
   $('#lhead').innerHTML=`<div class="card" style="display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline"><span class="jp" style="font-size:22px">${esc(s.jp)}</span><b style="font-family:'Shippori Mincho B1',serif;font-size:24px">${esc(s.name)}</b><span class="note">${esc(s.school)} · ${esc(s.prov)} · ${esc(s.yrs)} · ${up.length} forebear${up.length===1?'':'s'}, ${dn.length} successor${dn.length===1?'':'s'}</span><span class="row" style="width:100%;gap:8px"><button class="btn sm" data-sid="${s.id}">Smith details</button><button class="btn sm" data-school="${s.sid}">School</button></span></div>`;
   $('#lcap').textContent=`${s.name}'s line: forebears to the left, students and successors to the right, fellow pupils of the same teacher in the centre column. Dashed links are traditional attributions that scholars debate. Pinch or use the mouse wheel to zoom; drag, or scroll with two fingers, to move around.`;
@@ -1848,14 +1848,15 @@ function lOverlay(){const top=$('#lper'),side=$('#llane');if(!top)return;if(!LMA
     ph+=`<i class="${i%2?'b':''}" style="left:${x0}px;width:${x1-x0}px">${lab}</i>`});
   const yrs=LMAP.BR.slice(0,-1).map(y=>{const x=X(y);return x>-40&&x<cw?`<b style="left:${x}px">${y}</b>`:''}).join('');
   top.innerHTML=`<div class="lpr">${ph}</div><div class="lyr">${yrs}</div>`;
-  const H0=top.offsetHeight;let sh='';const show=sx>(LMAP.L0-30)*lz;side.classList.toggle('on',show);
+  side.style.height=(ch)+'px';const H0=top.offsetHeight;let sh='';const show=sx>(LMAP.L0-30)*lz;side.classList.toggle('on',show);
   LMAP.lanes.forEach(l=>{const y0=l.y*lz-sy,y1=(l.y+l.h)*lz-sy;if(y1<H0+8||y0>ch)return;const t=Math.min(Math.max(y0,H0)+6,y1-40);
     sh+=`<div class="ll" style="top:${t}px"><span class="jp">${DEN[l.d]}</span><small>${l.d==='Soshu'?'Sōshū':l.d}</small></div>`});
   side.innerHTML=sh}
 /* minimap: every node as a speck, and the part of the chart in view */
 let LMI=null;
-function lmini(W,H,items){LMI={W,H,items};const m=$('#lmini');if(!m)return;const sm=innerWidth<600,mw=sm?92:170,mh=Math.min(sm?60:120,Math.max(sm?26:40,mw*H/W));m.setAttribute('viewBox',`0 0 ${W} ${H}`);m.style.width=mw+'px';m.style.height=mh+'px';m.setAttribute('preserveAspectRatio','none');
-  m.innerHTML=`<rect width="${W}" height="${H}" fill="#0d0b0a"/>${items.map(([x,y,w,h,f,id])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(w,h)/4}" class="${f===2?'f':''}" ${id?`data-m="${id}"`:''}/>`).join('')}<rect class="vp" id="lmvp"/>`;lmVP()}
+function lmini(W,H,items,links=[],lanes=[]){LMI={W,H,items};const m=$('#lmini');if(!m)return;const sm=innerWidth<600,cw=sm?100:180,ch=sm?64:118;
+  let mw=cw,mh=mw*H/W;if(mh>ch){mh=ch;mw=mh*W/H}mh=Math.max(mh,sm?22:30);m.setAttribute('viewBox',`0 0 ${W} ${H}`);m.style.width=Math.round(mw)+'px';m.style.height=Math.round(mh)+'px';m.setAttribute('preserveAspectRatio','none');
+  m.innerHTML=`${lanes.map((l,i)=>`<rect class="ln${i%2?' b':''}" x="0" y="${l.y}" width="${W}" height="${l.h}"/>`).join('')}<g class="lk">${links.map(([a,b,c,d])=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`).join('')}</g>${items.map(([x,y,w,hh,f,id])=>`<rect class="nd${f===2?' f':''}" x="${x}" y="${y}" width="${w}" height="${hh}" rx="${Math.min(w,hh)/4}" ${id?`data-m="${id}"`:''}/>`).join('')}<rect class="vp" id="lmvp" rx="${Math.max(W,H)/90}"/>`;lmVP()}
 function lmVP(){const m=$('#lmini'),w=$('#lwrap'),v=$('#lmvp');if(!m||!LMI||!v)return;const sv=$('#lsvg'),sw=+sv.getAttribute('width'),sh=+sv.getAttribute('height');
   const fits=sw<=w.clientWidth+2&&sh<=w.clientHeight+2;m.classList.toggle('off',fits);if(fits)return;
   const ox=Math.max(0,(w.clientWidth-sw)/2),oy=Math.max(0,(w.clientHeight-sh)/2);
@@ -1893,7 +1894,7 @@ function renderMap(){
   const es=LIN.edges.filter(e=>P[e.a]&&P[e.b]).map(e=>{const a=P[e.a],b=P[e.b],m=(a.x+b.x)/2;return `<path class="med e-${e.k}" data-a="${e.a}" data-b="${e.b}" d="M${a.x},${a.y} C${m},${a.y} ${m},${b.y} ${b.x},${b.y}"/>`}).join('');
   const ns=Object.entries(P).map(([id,p])=>`<g class="mdot${linked(id)?' lnk':''}" data-mid="${id}" tabindex="0" role="button"><title>${esc(BY[id].name)}, ${esc(BY[id].yrs)}</title><circle cx="${p.x}" cy="${p.y}" r="4"/><text x="${p.x+7}" y="${p.y+4}">${esc(BY[id].name)}</text></g>`).join('');
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);lsize(W,H);
-  svg.innerHTML=`${bands}${ticks}<g>${es}</g><g>${ns}</g>`;lprev={};LMAP={lanes,X,BR,L0};lmini(W,H,Object.entries(P).map(([id,p])=>[p.x-3,p.y-3,6,6,0,id]));
+  svg.innerHTML=`${bands}${ticks}<g>${es}</g><g>${ns}</g>`;lprev={};LMAP={lanes,X,BR,L0};lmini(W,H,Object.entries(P).map(([id,p])=>[p.x-9,p.y-7,18,14,0,id]),LIN.edges.filter(e=>P[e.a]&&P[e.b]).map(e=>[P[e.a].x,P[e.a].y,P[e.b].x,P[e.b].y]),lanes);
   $('#lhead').innerHTML='';
   $('#lcap').textContent=`Every ${only?'linked ':''}smith placed by working date and tradition. Click a smith to light up their whole line; click again to open their tree. Pinch or use the mouse wheel to zoom; drag, or scroll with two fingers, to move around.`;
   if(LPATH)mapPath(LPATH);else if(mapHL)mapHighlight(mapHL);
@@ -2089,7 +2090,7 @@ function renderRef(){
   $('#res').innerHTML=RES.map(([n,u,d])=>`<div class="stat"><a href="${u}" target="_blank" rel="noopener" style="font-size:17px">${n} ↗</a><span style="display:block;margin-top:4px;font-size:14px;color:#cfc7bf">${d}</span></div>`).join('');
   renderProv();renderGloss();nengo();meiRead();
 }
-let GEO=null,PMP='all';
+let GEO=null,PMP='all',PMPIN=null;
 const PMG={koto:['H','KE','KM','KL','NB','MO','ML'],shinto:['SH'],late:['SS','GD']},PMGN={all:'all periods',koto:'Kotō',shinto:'Shintō',late:'Shinshintō and later'};
 function geoData(){return GEO||(GEO=fetch('data/geo.json').then(r=>r.ok?r.json():null).catch(()=>null))}
 function pmCounts(g){const n={};S.forEach(s=>{if(g==='all'||PMG[g].includes(s.per[0]))provOf(s).forEach(p=>n[p]=(n[p]||0)+1)});return n}
@@ -2099,28 +2100,35 @@ async function renderPmap(){
   const G=await geoData(),box=$('#pmap');if(!G){box.innerHTML='<p class="note">The map could not be loaded.</p>';return}
   const n=pmCounts(PMP),mx=Math.max(1,...Object.values(pmCounts('all'))),rows=(REF.provinces||[]).filter(p=>G.prov[p[0]]);
   if(!box.querySelector('svg')){
-    box.innerHTML=`<svg viewBox="0 0 ${G.w} ${G.h}" role="group" aria-label="Japan with its old provinces"><defs><radialGradient id="pmsea" cx="55%" cy="45%" r="75%"><stop offset="0" stop-color="#17201f"/><stop offset="1" stop-color="#0c0a09"/></radialGradient></defs><rect class="sea" width="${G.w}" height="${G.h}" rx="12"/><path class="land" d="${G.outline}"/><g id="pmdots">${rows.map(p=>{const [x,y]=G.prov[p[0]];return `<g class="pm" data-prov="${esc(p[0])}" tabindex="0" role="button"><circle class="hit" cx="${x}" cy="${y}" r="8"/><circle class="dot" cx="${x}" cy="${y}" r="2.6"/><text></text></g>`}).join('')}</g></svg>`;
-    box.addEventListener('pointerover',e=>{const g=e.target.closest('.pm');if(g)pmInfo(g.dataset.prov)});
-    box.addEventListener('focusin',e=>{const g=e.target.closest('.pm');if(g)pmInfo(g.dataset.prov)});
-    box.addEventListener('pointerleave',()=>pmInfo(null));
+    box.innerHTML=`<svg viewBox="0 0 ${G.w} ${G.h}" role="group" aria-label="Japan with its old provinces"><defs><radialGradient id="pmsea" cx="55%" cy="45%" r="75%"><stop offset="0" stop-color="#17201f"/><stop offset="1" stop-color="#0c0a09"/></radialGradient></defs><rect class="sea" width="${G.w}" height="${G.h}" rx="12"/><path class="land" d="${G.outline}"/><g id="pmdots">${rows.map(p=>{const [x,y]=G.prov[p[0]];return `<g class="pm" data-pm="${esc(p[0])}" tabindex="-1" role="button"><circle class="hit" cx="${x}" cy="${y}" r="8"/><circle class="dot" cx="${x}" cy="${y}" r="2.6"/><text></text></g>`}).join('')}</g></svg>`;
+    box.addEventListener('pointerover',e=>{const g=e.target.closest('.pm');if(g)pmInfo(g.dataset.pm)});
+    box.addEventListener('focusin',e=>{const g=e.target.closest('.pm');if(g)pmInfo(g.dataset.pm)});
+    box.addEventListener('pointerleave',()=>pmInfo(PMPIN));
+    box.addEventListener('click',e=>{const g=e.target.closest('.pm');if(!g)return;const p=g.dataset.pm;if(PMPIN===p){showProvince(p);return}PMPIN=p;pmInfo(p)});
     if(window.ResizeObserver)new ResizeObserver(()=>{const k=box.clientWidth/G.w;if(k&&Math.abs(pmScale(k)-PMS)>.05)renderPmap()}).observe(box);
-    box.addEventListener('keydown',e=>{const g=e.target.closest('.pm');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showProvince(g.dataset.prov)}});
+    box.addEventListener('keydown',e=>{const g=e.target.closest('.pm');if(!g)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();if(PMPIN===g.dataset.pm)showProvince(g.dataset.pm);else{PMPIN=g.dataset.pm;pmInfo(PMPIN)}return}if(e.key==='Escape'&&PMPIN){PMPIN=null;pmInfo(null);return}
+      const dir={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!dir)return;e.preventDefault();
+      /* the nearest province roughly in that direction: distance, with a penalty for straying off the line */
+      const [x0,y0]=G.prov[g.dataset.pm];let best=null,bs=1e9;for(const o of box.querySelectorAll('.pm')){if(o===g)continue;const [x,y]=G.prov[o.dataset.pm],dx=x-x0,dy=y-y0,along=dx*dir[0]+dy*dir[1];const off=Math.abs(dx*dir[1]-dy*dir[0]);if(along<=1||off>along*1.7)continue;const sc=along+off*2.2;if(sc<bs){bs=sc;best=o}}
+      if(best){g.tabIndex=-1;best.tabIndex=0;best.focus()}});
+    box.addEventListener('focusin',e=>{const g=e.target.closest('.pm');if(g){box.querySelectorAll('.pm[tabindex="0"]').forEach(o=>{if(o!==g)o.tabIndex=-1});g.tabIndex=0}});
   }
   // larger circles first underneath, then place labels greedily without overlaps
   const kk=box.clientWidth/G.w||1,sc=PMS=pmScale(kk);
   const gs=[...box.querySelectorAll('.pm')],placed=[];gs.sort((a,b)=>(n[b.dataset.prov]||0)-(n[a.dataset.prov]||0));
   const dots=$('#pmdots');[...gs].reverse().forEach(g=>dots.appendChild(g));
-  const circ=gs.map(g=>{const [x,y]=G.prov[g.dataset.prov];return {x,y,r:pmR(n[g.dataset.prov]||0,mx)*Math.sqrt(sc)}});
+  const circ=gs.map(g=>{const [x,y]=G.prov[g.dataset.pm];return {x,y,r:pmR(n[g.dataset.pm]||0,mx)*Math.sqrt(sc)}});
   const hit=(b)=>b.x<2||b.x+b.w>G.w-2||b.y<2||b.y+b.h>G.h-2||placed.some(q=>b.x<q.x+q.w&&b.x+b.w>q.x&&b.y<q.y+q.h&&b.y+b.h>q.y)||circ.some(c=>c.x>b.x-c.r+1&&c.x<b.x+b.w+c.r-1&&c.y>b.y-c.r+1&&c.y<b.y+b.h+c.r-1);
-  gs.forEach((g,i)=>{const p=g.dataset.prov,k=n[p]||0,c=circ[i],ci=g.querySelector('.dot'),t=g.querySelector('text');
+  gs.forEach((g,i)=>{const p=g.dataset.pm,k=n[p]||0,c=circ[i],ci=g.querySelector('.dot'),t=g.querySelector('text');
     ci.style.r=c.r+'px';g.querySelector('.hit').setAttribute('r',Math.max(c.r+2,11/kk));t.style.fontSize=(10.5*sc)+'px';t.style.strokeWidth=(3*sc)+'px';g.classList.toggle('z',!k);const row=rows.find(r=>r[0]===p);
-    g.setAttribute('aria-label',`${p} (${row[1]}): ${k} smith${k===1?'':'s'}${PMP==='all'?'':' in the '+PMGN[PMP]+' period'}`);
+    g.setAttribute('aria-pressed',PMPIN===p);g.setAttribute('aria-label',`${p} (${row[1]}): ${k} smith${k===1?'':'s'}${PMP==='all'?'':' in the '+PMGN[PMP]+' period'}`);
     let lab=null;if(k){const w=(p.length*5.9+2)*sc,hh=11*sc;for(const [dx,dy,anc] of [[c.r+3*sc,3.5*sc,'start'],[-c.r-3*sc,3.5*sc,'end'],[0,-c.r-4*sc,'middle'],[0,c.r+11*sc,'middle']]){const bx=anc==='start'?c.x+dx:anc==='end'?c.x+dx-w:c.x-w/2,b={x:bx,y:c.y+dy-9*sc,w,h:hh};
       const saved=circ.splice(i,1,{x:-99,y:-99,r:0});const bad=hit(b);circ.splice(i,1,saved[0]);if(!bad){lab={x:c.x+dx,y:c.y+dy,anc};placed.push(b);break}}}
     t.textContent=p;t.style.opacity=lab?1:0;if(lab){t.setAttribute('x',lab.x);t.setAttribute('y',lab.y);t.setAttribute('text-anchor',lab.anc)}});
-  pmInfo(null);
+  if(!box.querySelector('.pm[tabindex="0"]')){const first=gs[0];if(first)first.tabIndex=0}
+  pmInfo(PMPIN);
 }
-function pmInfo(p){const box=$('#pinfo');if(!box)return;$('#pmap').querySelectorAll('.pm').forEach(g=>g.classList.toggle('on',g.dataset.prov===p));
+function pmInfo(p){const box=$('#pinfo');if(!box)return;$('#pmap').querySelectorAll('.pm').forEach(g=>{g.classList.toggle('on',g.dataset.pm===p);g.classList.toggle('pin',g.dataset.pm===PMPIN);g.setAttribute('aria-pressed',g.dataset.pm===PMPIN)});
   const inP=s=>PMP==='all'||PMG[PMP].includes(s.per[0]);
   if(!p){const n=pmCounts(PMP),top=Object.entries(n).filter(([k])=>(REF.provinces||[]).some(r=>r[0]===k)).sort((a,b)=>b[1]-a[1]),tot=S.filter(inP).length;
     box.innerHTML=`<p class="note" style="margin:0 0 4px">${esc(PMGN[PMP][0].toUpperCase()+PMGN[PMP].slice(1))}</p><h3>${tot} smiths in ${top.length} provinces</h3><p class="note" style="margin:8px 0 0">Busiest provinces:</p><ol>${top.slice(0,6).map(([k,v])=>`<li><a href="#province/${encodeURIComponent(k)}" data-prov="${esc(k)}">${esc(k)}</a> <span class="note">${v}</span></li>`).join('')}</ol>`;return}
@@ -2131,7 +2139,7 @@ function pmInfo(p){const box=$('#pinfo');if(!box)return;$('#pmap').querySelector
    ${sm.length?`<div class="pbar" aria-hidden="true">${PERK.filter(k=>by[k]).map(k=>`<i style="flex:${by[k]};background:${cols[k]||'#777'}" title="${esc(PER[k].n)}: ${by[k]}"></i>`).join('')}</div><p class="note" style="margin:0;font-size:12px">${PERK.filter(k=>by[k]).map(k=>`${esc(PER[k].n)} ${by[k]}`).join(' · ')}</p>`:''}
    ${row[3]?`<p style="margin:10px 0 0">${esc(row[3])}</p>`:''}
    ${Object.keys(sc).length?`<div class="tags" style="margin-top:10px">${Object.entries(sc).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>`<button class="chip" data-school="${k}">${esc(SCH[k].n)} <span class="note">${v}</span></button>`).join('')}</div>`:''}
-   <p class="note" style="margin:10px 0 0">Click the province for its full card.</p>`}
+   ${p===PMPIN?`<div class="row" style="margin-top:12px"><button class="btn sm pri" data-prov="${esc(p)}">Open the province card</button><button class="btn sm gh" data-pmunpin aria-label="Unpin ${esc(p)}">✕ Unpin</button></div>`:`<p class="note" style="margin:10px 0 0">Click or tap to pin this panel; click again for the full card.</p>`}`}
 
 function renderProv(){const q=$('#pq').value.toLowerCase();$('#prov').innerHTML=REF.provinces.filter(p=>!q||p.join(' ').toLowerCase().includes(q)).map(p=>`<tr><td><b>${p[0]}</b> <span class="jp">${p[1]}</span></td><td>${p[2]}</td><td>${esc(p[3])}</td></tr>`).join('')}
 function renderGloss(){const q=$('#gq').value.toLowerCase();$('#gloss').innerHTML=Object.values(FEAT).filter(f=>!q||(f.n+f.d+f.g).toLowerCase().includes(q)).map(f=>`<div><b>${fl(f.c)}</b> <span class="note">${f.g}</span><br><span>${esc(f.d)}</span></div>`).join('')}
@@ -2308,6 +2316,7 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
     const fsc=e.target.closest('[data-fsrc]');if(fsc){const el=document.getElementById(($('#dlg').open?'fdsrc-':'fsrc-')+fsc.dataset.fsrc);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1200)}return}
     const pv0=e.target.closest('[data-prov]');if(pv0){e.preventDefault();showProvince(pv0.dataset.prov);return}
     const pv=e.target.closest('[data-provlist]');if(pv){closeDlg();smode='smiths';[...$('#smode').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.m==='smiths'));$('#sq').value=pv.dataset.provlist;$('#sden').value='';$('#sper').value='';smShow=60;location.hash='smiths';return}
+    const psc=e.target.closest('[data-printschool]');if(psc){printSchool(SCH[psc.dataset.printschool]);return}
     const shi=e.target.closest('[data-shimg]');if(shi){e.preventDefault();shareImg(BY[shi.dataset.shimg],shi);return}
     const cab=e.target.closest('[data-cmpab]');if(cab){const[x,y]=cab.dataset.cmpab.split('/');showCompare(BY[x],BY[y]);return}
     const cp=e.target.closest('[data-cmp]');if(cp){const t=$('#cmpq')?.value||'',h=findSmiths(t).filter(x=>x.id!==cp.dataset.cmp);if(h.length===1)showCompare(BY[cp.dataset.cmp],h[0]);else toast(h.length?`${h.length} smiths match; type more of the name.`:'Type a smith to compare with.');return}
@@ -2356,6 +2365,7 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
    $('#lzin').addEventListener('click',()=>lzoomTo((lzT?lzT.z:lz)*1.35));$('#lzout').addEventListener('click',()=>lzoomTo((lzT?lzT.z:lz)/1.35));$('#lz0').addEventListener('click',()=>lzoomTo(1));
    w.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='+'||e.key==='='){lzoomTo((lzT?lzT.z:lz)*1.35);e.preventDefault()}else if(e.key==='-'){lzoomTo((lzT?lzT.z:lz)/1.35);e.preventDefault()}else if(e.key==='0'){lzoomTo(1);e.preventDefault()}});
    w.addEventListener('click',e=>{if(swallow){e.stopPropagation();e.preventDefault();swallow=false}},true);}
+  $('#pinfo').addEventListener('click',e=>{if(e.target.closest('[data-pmunpin]')){PMPIN=null;pmInfo(null)}});
   $('#pmper').addEventListener('click',e=>{const b=e.target.closest('[data-pp]');if(!b)return;PMP=b.dataset.pp;[...$('#pmper').children].forEach(x=>x.setAttribute('aria-pressed',x===b));renderPmap()});
   $('#tl').addEventListener('click',e=>{const b=e.target.closest('[data-perk]');if(b)showPer(b.getAttribute('aria-pressed')==='true'?null:b.dataset.perk)});
   $('#kbar').addEventListener('click',()=>$('#ksheet').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}));
@@ -2448,6 +2458,19 @@ const VIEWS=['kantei','practice','smiths','lineage','market','library','fittings
 /* a blank worksheet to fill in by hand: every feature group with tick boxes, measurements and votes */
 function printBlank(){const fs=Object.values(FEAT).filter(f=>!f.c.startsWith('mei_')),G=[...new Set(fs.map(f=>f.g))];
   $('#pblank').innerHTML=`<header><b>Kantei worksheet</b><span>鑑定 · SHINOGI</span></header><div class="pbf"><span>Date</span><span>Blade / lot</span><span>Session</span></div><div class="pbf"><span>Nagasa ______ cm</span><span>Sori ______ cm</span><span>Moto-haba ______</span><span>Saki-haba ______</span><span>Kasane ______</span></div><div class="pwg">${G.map(g=>`<section><h3>${esc(g)}</h3><ul>${fs.filter(f=>f.g===g).map(f=>`<li>☐ ${esc(f.n)}</li>`).join('')}</ul></section>`).join('')}</div><div class="pbn">Notes</div><div class="pbf"><span>First vote</span><span>Second vote</span><span>Answer</span></div>`;
+  document.body.classList.add('blankprint');const done=()=>{document.body.classList.remove('blankprint');removeEventListener('afterprint',done)};addEventListener('afterprint',done);
+  try{window.print()}catch{done();toast('Printing is not available here; use your browser\'s Print.')}}
+/* one printed page per school: its points, its smiths by date and their named swords, for study away from the screen */
+async function printSchool(sc){const D=await storyData();if(D&&D.named&&!NAMED)NAMED=D.named;
+  const mem=S.filter(s=>s.sid===sc.id).sort((a,b)=>yr(a)-yr(b)),ids=new Set(mem.map(s=>s.id)),nm=(NAMED||[]).filter(x=>ids.has(x.id));
+  const prof=Object.entries(sc.fm).filter(([c,w])=>FEAT[c]&&w>=2).sort((a,b)=>b[1]-a[1]).slice(0,16).map(([c])=>FEAT[c].n);
+  $('#pblank').innerHTML=`<header><b>${esc(sc.n)} <span class="pj">${esc(sc.jp||'')}</span></b><span>流派 · SHINOGI</span></header>
+   <p class="psub">${esc(denLabel(sc.den))} · ${esc(sc.prov)} · ${esc(sc.yrs)}</p><p>${esc(sc.hist)}</p>
+   <div class="pcols"><dl class="pdl"><dt>Sugata</dt><dd>${esc(sc.sugata)}</dd><dt>Jigane</dt><dd>${esc(sc.jigane)}</dd><dt>Hamon</dt><dd>${esc(sc.hamon)}</dd><dt>Bōshi</dt><dd>${esc(sc.boshi)}</dd><dt>Nakago</dt><dd>${esc(sc.nakago)}</dd><dt>Mei</dt><dd>${esc(sc.mei)}</dd></dl>
+   <div><h3>Kantei points</h3><ul>${sc.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><h3>Telling it apart</h3><p>${esc(sc.vs)}</p>${prof.length?`<h3>Profile</h3><p>${prof.map(esc).join(' · ')}</p>`:''}</div></div>
+   <h3>Smiths by date (${mem.length})</h3><ul class="psm">${mem.map(s=>`<li><b>${esc(s.name)}</b> <span class="pj">${esc(s.jp)}</span> · ${esc(s.yrs)}</li>`).join('')}</ul>
+   ${nm.length?`<h3>Named swords by its smiths</h3><ul class="psm">${nm.map(x=>`<li><b>${esc(x.n)}</b> <span class="pj">${esc(x.jp)}</span> · ${esc(BY[x.id].name)}${x.d?' · '+esc(x.d):''}${x.h?' · '+esc(x.h):''}</li>`).join('')}</ul>`:''}
+   <footer>From the Shinogi atlas, ${esc(location.host+location.pathname)}#school/${esc(sc.id)} · sources for every statement are cited on the card</footer>`;
   document.body.classList.add('blankprint');const done=()=>{document.body.classList.remove('blankprint');removeEventListener('afterprint',done)};addEventListener('afterprint',done);
   try{window.print()}catch{done();toast('Printing is not available here; use your browser\'s Print.')}}
 /* a shared kantei travels in the address: #kantei?f=code.code…&m=nagasa,sori,moto,saki,kasane */

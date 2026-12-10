@@ -41,15 +41,19 @@ def page(suite_js, extra_head=''):
     return h[:k] + '\n' + common + '\n' + suite_js + '\n' + h[k:]
 
 
-def run_page(name, doc, size='1300,900', budget=400000, timeout=900, flags=()):
+def run_page(name, doc, size='1300,900', budget=400000, timeout=240, flags=()):
     os.makedirs(OUT, exist_ok=True)
     p = os.path.join(OUT, name + '.html')
     open(p, 'w', encoding='utf-8').write(doc)
     cmd = [browser(), '--headless=new', '--disable-gpu', f'--window-size={size}', f'--virtual-time-budget={budget}', *flags, '--dump-dom', 'file://' + p]
-    try:
-        dom = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout).stdout
-    except subprocess.TimeoutExpired:
-        return {'ok': False, 'error': f'timed out after {timeout}s'}
+    for attempt in (1, 2):  # headless Chrome now and then hangs on exit; one retry clears it
+        try:
+            dom = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout).stdout
+            break
+        except subprocess.TimeoutExpired:
+            if attempt == 2:
+                return {'ok': False, 'error': f'timed out twice after {timeout}s'}
+            print(f'  (browser hung after {timeout}s, retrying)', flush=True)
     m = re.search(r'<title>RESULT (.*?)</title>', dom, re.S)
     if not m:
         return {'ok': False, 'error': 'the suite did not report (page error or too slow)'}

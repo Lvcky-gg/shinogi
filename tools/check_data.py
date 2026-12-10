@@ -51,6 +51,18 @@ for sid, ws in IM.items():
             if not str(w.get(k, '')).startswith('https://'): err.append(f'images {sid}: {k} is not https')
         if w.get('u') in seen: warn.append(f'images: same photo on {seen[w["u"]]} and {sid}')
         seen[w.get('u')] = sid
+# fittings photos (data/fittings.json schools[].w): same fields and rules
+FT = json.load(open('data/fittings.json'))
+for fs in FT['schools']:
+    for w in fs.get('w', []):
+        sid = 'fitting ' + fs['id']
+        miss = [k for k in ('c', 'u', 'f', 'lic', 'src') if not w.get(k)]
+        if miss: err.append(f'{sid}: missing {miss}')
+        if not str(w.get('lic', '')).startswith(FREE): err.append(f'{sid}: licence not recognised: {w.get("lic")}')
+        for k in ('u', 'f'):
+            if not str(w.get(k, '')).startswith('https://'): err.append(f'{sid}: {k} is not https')
+        if w.get('u') in seen: warn.append(f'images: same photo on {seen[w["u"]]} and {sid}')
+        seen[w.get('u')] = sid
 if '--links' in sys.argv:  # slow: fetch every image once
     import urllib.request, time
     for u, sid in seen.items():

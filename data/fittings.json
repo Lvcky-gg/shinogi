@@ -107,6 +107,50 @@
 "sk:1748": [
 "Markus Sesko, “Some thoughts on Wada-sukashi”, markussesko.com, 7 Jul 2015",
 "http://markussesko.com/2015/07/07/some-thoughts-on-wada-sukashi/"
+],
+"ok-1908": [
+"Okabe Kakuya, Japanese Sword Guards, Museum of Fine Arts, Boston, 1908 (public domain; Internet Archive)",
+"https://archive.org/details/museumoffinearts00okabrich"
+],
+"jo-1910": [
+"Henri L. Joly, Japanese Sword-Mounts: a descriptive catalogue of the collection of J. C. Hawkshaw, 1910 (public domain; Internet Archive)",
+"https://archive.org/details/japaneseswordmou00joly"
+],
+"ch-18341891": [
+"Cooper Hewitt, Smithsonian Design Museum, “Chrysanthemum crane tsuba, 17th century”, object 18341891",
+"https://collection.cooperhewitt.org/objects/18341891"
+],
+"met-26589": [
+"The Metropolitan Museum of Art, “Sword Guard (Tsuba)”, Kyōsukashi School, 2002.500",
+"https://www.metmuseum.org/art/collection/search/26589"
+],
+"wj-柳生厳包": [
+"Wikipedia (Japanese), “柳生厳包”, retrieved 10 Dec 2026",
+"https://ja.wikipedia.org/wiki/%E6%9F%B3%E7%94%9F%E5%8E%B3%E5%8C%85"
+],
+"wj-明珍信家": [
+"Wikipedia (Japanese), “明珍信家”, retrieved 10 Dec 2026",
+"https://ja.wikipedia.org/wiki/%E6%98%8E%E7%8F%8D%E4%BF%A1%E5%AE%B6"
+],
+"wj-海野勝珉": [
+"Wikipedia (Japanese), “海野勝珉”, retrieved 10 Dec 2026",
+"https://ja.wikipedia.org/wiki/%E6%B5%B7%E9%87%8E%E5%8B%9D%E7%8F%89"
+],
+"wj-平田道仁": [
+"Wikipedia (Japanese), “平田道仁”, retrieved 10 Dec 2026",
+"https://ja.wikipedia.org/wiki/%E5%B9%B3%E7%94%B0%E9%81%93%E4%BB%81"
+],
+"wj-象嵌": [
+"Wikipedia (Japanese), “象嵌”, retrieved 10 Dec 2026",
+"https://ja.wikipedia.org/wiki/%E8%B1%A1%E5%B5%8C"
+],
+"tb30-tosogu": [
+"Kobayashi Terumasa, “Appreciation of Masterpieces: Tōsōgu and Koshirae”, Tōken Bijutsu, English edition No. 30 (Autumn 1986), NBTHK",
+""
+],
+"tb30-otsuki": [
+"Susumu Kashima, “Tōsōgu of the Edo Period (15): Goldsmiths in the Ōtsuki School (2)”, Tōken Bijutsu, English edition No. 30 (Autumn 1986), NBTHK, pp. 21–26",
+""
 ]
 },
 "eras": [
@@ -296,7 +340,28 @@
 "mat": "iron",
 "p": [
 "Plain iron guards attributed to swordsmiths (very thin, hard-forged plates) and to armourers (rustic iron), made for the uchigatana when it was still a lower-rank weapon, so practicality came first. [[wj-鍔]]",
-"Their only ornament is simple pierced work (kage-sukashi). [[wj-鍔]] Sesko places them as the plain mounting of early uchigatana, with naive openings. [[sk:1118]]"
+"Their only ornament is simple pierced work (kage-sukashi). [[wj-鍔]] Sesko places them as the plain mounting of early uchigatana, with naive openings. [[sk:1118]]",
+"Okabe’s 1908 Boston catalogue says that from the Ashikaga period swordsmiths and armourers often forged guards themselves, large and massive; his early square example is pierced with a five-part stupa and an invocation to Amida. [[ok-1908]] Joly (1910) adds that the guards used in war were iron, scarcely decorated if at all, and that fine chasing was for parade weapons. [[jo-1910]]"
+],
+"w": [
+{
+"c": "Tsuba, ko-katchūshi",
+"m": "armourer type · Muromachi, mid-15th c. · iron",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Early_armorer%27s_sword_guard_%28ko-katchushi%29%2C_Muromachi_period%2C_mid-15th_century%2C_iron.JPG/960px-Early_armorer%27s_sword_guard_%28ko-katchushi%29%2C_Muromachi_period%2C_mid-15th_century%2C_iron.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Early_armorer%27s_sword_guard_(ko-katchushi),_Muromachi_period,_mid-15th_century,_iron.JPG",
+"lic": "CC0",
+"by": "Haa900",
+"src": "Wikimedia Commons"
+},
+{
+"c": "Tsuba",
+"m": "Katchūshi school · 15th c. · iron, copper",
+"u": "https://images.metmuseum.org/CRDImages/aa/web-large/46.122.8_001apr2014.jpg",
+"f": "https://www.metmuseum.org/art/collection/search/35193",
+"lic": "CC0",
+"by": "",
+"src": "Metropolitan Museum of Art"
+}
 ]
 },
 {
@@ -306,7 +371,9 @@
 "era": "Muromachi",
 "mat": "iron with brass inlay",
 "p": [
-"Iron guards inlaid with brass. [[wj-鍔]] Sesko dates the Ōnin and Heianjō style of brass ornament from about the latter half of the fifteenth century. [[sk:1109]]"
+"Iron guards inlaid with brass. [[wj-鍔]] Sesko dates the Ōnin and Heianjō style of brass ornament from about the latter half of the fifteenth century. [[sk:1109]]",
+"Joly (1910) explains the name: brass inlay on iron, later called Fushimi work, was often said to go back to the Ōnin era (1467–1469), so thin iron guards inlaid in an archaic manner with crests and natural objects came to be called Ōnin tsuba. [[jo-1910]] He keeps the name Yoshirō for high brass inlay and for pierced crests inlaid in brass, after the inlayer Koike Yoshirō Naomasa. [[jo-1910]]",
+"Okabe (1908) dates the Heianjō school, named from the classical name of Kyōto written before the makers’ names, to the late sixteenth century; in the late seventeenth and early eighteenth centuries Kishi, Shigemitsu and Seibei were known for iron with brass and gold inlay, openwork and chiselling, usually of animals and birds treated grotesquely. [[ok-1908]]"
 ]
 },
 {
@@ -317,7 +384,46 @@
 "mat": "iron, soft metals",
 "p": [
 "A school of dōbōshū, attendants of the Ashikaga shōguns; the designs called Ko-Shōami created the ji-sukashi guard, in which the motif is left and the ground cut away. [[wj-鍔]]",
-"Sesko groups Ko-Shōami and Shōami with Kaneie as the pictorial current of late Muromachi and Momoyama tsuba. [[sk:1118]] The Shōnai Shōami master Satō Chinkyū was Tsuchiya Yasuchika’s first teacher. [[sk:609]]"
+"Sesko groups Ko-Shōami and Shōami with Kaneie as the pictorial current of late Muromachi and Momoyama tsuba. [[sk:1118]] The Shōnai Shōami master Satō Chinkyū was Tsuchiya Yasuchika’s first teacher. [[sk:609]]",
+"Okabe (1908) places the school’s founding at Nishijin in Kyōto with Masanori, an Umetada pupil of the early seventeenth century who turned to the Gotō style. [[ok-1908]] From the early eighteenth century pupils of the Kyōto masters founded branches in their home provinces, among them Aizu, Morioka, Shōnai, Tsuyama, Matsuyama and Kurume; Shōami makers worked everywhere except Edo, mostly for smaller towns. [[ok-1908]] Japanese Wikipedia names the Umetada and Shōami among the Edo makers of fine nunome inlay, gold and silver hammered into a cross-hatched iron ground. [[wj-象嵌]]"
+],
+"w": [
+{
+"c": "Tsuba: autumn leaves",
+"m": "Shōami Masakatsu · c. 1780–1800 · openwork",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Sh%C3%B4ami_Masakatsu_-_Tsuba_with_Autumn_Leaves_-_Walters_51342.jpg/960px-Sh%C3%B4ami_Masakatsu_-_Tsuba_with_Autumn_Leaves_-_Walters_51342.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Sh%C3%B4ami_Masakatsu_-_Tsuba_with_Autumn_Leaves_-_Walters_51342.jpg",
+"lic": "Public domain",
+"by": "",
+"src": "Walters Art Museum"
+},
+{
+"c": "Tsuba",
+"m": "Shōami Denbei · late 17th–early 18th c. · iron, copper",
+"u": "https://images.metmuseum.org/CRDImages/aa/web-large/29.100.1043_001mar2014.jpg",
+"f": "https://www.metmuseum.org/art/collection/search/34454",
+"lic": "CC0",
+"by": "",
+"src": "Metropolitan Museum of Art"
+},
+{
+"c": "Tsuba",
+"m": "Shōami Denshichi, Akita Shōami · 18th c. · Tokyo National Museum",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Tsuba_Akita-shoami.JPG/960px-Tsuba_Akita-shoami.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Tsuba_Akita-shoami.JPG",
+"lic": "CC BY-SA 3.0",
+"by": "Ihimutefu",
+"src": "Wikimedia Commons"
+},
+{
+"c": "Tsuba",
+"m": "Shōami type · Edo, mid-19th c. · iron",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Japan%2C_Shoami_School%2C_Edo_period_-_Sword_Guard_-_1919.490_-_Cleveland_Museum_of_Art.jpg/960px-Japan%2C_Shoami_School%2C_Edo_period_-_Sword_Guard_-_1919.490_-_Cleveland_Museum_of_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Japan,_Shoami_School,_Edo_period_-_Sword_Guard_-_1919.490_-_Cleveland_Museum_of_Art.jpg",
+"lic": "CC0",
+"by": "",
+"src": "Cleveland Museum of Art"
+}
 ]
 },
 {
@@ -327,7 +433,29 @@
 "era": "Muromachi – Momoyama",
 "mat": "iron openwork",
 "p": [
-"Unsigned Kyōto openwork guards known for the delicacy of their design. [[wj-鍔]]"
+"Unsigned Kyōto openwork guards known for the delicacy of their design. [[wj-鍔]]",
+"A Cooper Hewitt guard shows the type: a crane roundel (tsuru-maru) whose long, burnished seppa-dai forms the bird’s body, with kebori line carving on the head and symmetrical openwork feathers around the two side openings. [[ch-18341891]] The Met catalogues a Kyō-sukashi guard as late sixteenth century. [[met-26589]]",
+"Okabe (1908) used “Kyō tsuba” for guards made for the Kyōto market by makers of no particular school; his example is Daigorō, openwork insects, birds and crests made by Gorobei in Kyōto about the middle of the eighteenth century. [[ok-1908]]"
+],
+"w": [
+{
+"c": "Tsuba",
+"m": "Kyō-sukashi school · late 16th c. · iron, copper",
+"u": "https://images.metmuseum.org/CRDImages/aa/web-large/2002.500_001may2014.jpg",
+"f": "https://www.metmuseum.org/art/collection/search/26589",
+"lic": "CC0",
+"by": "",
+"src": "Metropolitan Museum of Art"
+},
+{
+"c": "Tsuba: crane roundel (tsuru-maru)",
+"m": "Kyō-sukashi style · 17th c. · iron openwork",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Chrysanthemum_crane_Tsuba%2C_17th_century_%28CH_18341891%29.jpg/960px-Chrysanthemum_crane_Tsuba%2C_17th_century_%28CH_18341891%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Chrysanthemum_crane_Tsuba,_17th_century_(CH_18341891).jpg",
+"lic": "Public domain",
+"by": "",
+"src": "Cooper Hewitt"
+}
 ]
 },
 {
@@ -337,7 +465,28 @@
 "era": "Momoyama – Edo",
 "mat": "iron openwork",
 "p": [
-"Iron openwork guards said to carry the stern spirit of the warrior. [[wj-鍔]] With Kyōto, Akasaka and Higo it is one of the main traditions of iron openwork. [[we-Akasaka school]]"
+"Iron openwork guards said to carry the stern spirit of the warrior. [[wj-鍔]] With Kyōto, Akasaka and Higo it is one of the main traditions of iron openwork. [[we-Akasaka school]]",
+"Okabe (1908) records that in Nagoya, famed for its guards, smiths pounded new tsuba in a mortar and kept only those that survived. [[ok-1908]] He names Yamakichi, an Owari man of the mid-sixteenth century, for thin, strong guards with small piercings said to stand the same test, and his pupil Yamakichibei for iron with a grain filed in parallel or radiating lines. [[ok-1908]]"
+],
+"w": [
+{
+"c": "Tsuba: geese and bamboo",
+"m": "Owari · Muromachi, 15th c. · iron openwork",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Owari_openwork_sword_guard_with_stylized_geese_and_bamboo%2C_15th_century%2C_iron.JPG/960px-Owari_openwork_sword_guard_with_stylized_geese_and_bamboo%2C_15th_century%2C_iron.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Owari_openwork_sword_guard_with_stylized_geese_and_bamboo,_15th_century,_iron.JPG",
+"lic": "CC0",
+"by": "Haa900",
+"src": "Wikimedia Commons"
+},
+{
+"c": "Tsuba: pine",
+"m": "Owari school · 16th c. · Tokyo National Museum",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Sword_guard_with_pine_design_in_openwork%2C_Owari_school%2C_Muromachi-Azuchi-Momoyama_period%2C_1500s_AD_-_Tokyo_National_Museum_-_Ueno_Park%2C_Tokyo%2C_Japan_-_DSC08799.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Sword_guard_with_pine_design_in_openwork,_Owari_school,_Muromachi-Azuchi-Momoyama_period,_1500s_AD_-_Tokyo_National_Museum_-_Ueno_Park,_Tokyo,_Japan_-_DSC08799.jpg",
+"lic": "Public domain",
+"by": "Daderot",
+"src": "Wikimedia Commons"
+}
 ]
 },
 {
@@ -347,7 +496,19 @@
 "era": "Muromachi – Momoyama",
 "mat": "iron openwork",
 "p": [
-"Iron guards named alongside Owari for their austere, warrior spirit. [[wj-鍔]]"
+"Iron guards named alongside Owari for their austere, warrior spirit. [[wj-鍔]]",
+"Okabe (1908) knew little of the school’s origin and took the name from a place in Yamashiro where its first makers worked; Kanō Natsuo dated the earliest known piece to the late sixteenth century. [[ok-1908]] He describes the guards as pierced until very light, often with variations of the gourd, a favourite motif of Hideyoshi’s time, under a fine patina. [[ok-1908]] Sesko notes that Yagyū guards were long dismissed as mid-Edo work in the line of Owari and Kanayama. [[sk:508]]"
+],
+"w": [
+{
+"c": "Tsuba, rectangular (kaku-gata): bell",
+"m": "Kanayama school · as labelled, Nanbokuchō, 14th c. · iron",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Kanayama_school_rectangular_sword_guard_with_bell_design%2C_14th_century%2C_iron.JPG/960px-Kanayama_school_rectangular_sword_guard_with_bell_design%2C_14th_century%2C_iron.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Kanayama_school_rectangular_sword_guard_with_bell_design,_14th_century,_iron.JPG",
+"lic": "CC0",
+"by": "Haa900",
+"src": "Wikimedia Commons"
+}
 ]
 },
 {
@@ -358,7 +519,28 @@
 "mat": "iron",
 "p": [
 "One of the three Momoyama masters. [[wj-鍔]] A study by Katsuya Toshikazu, cited by Sesko, places the first Nobuie at Kiyosu in Owari around Eiroku to Tenshō (1558–1592). [[sk:450]]",
-"His guards are made in a sophisticated, fully controlled way yet look natural, with a subtle, deliberately rustic surface: Sesko’s example of wabi-sabi in iron. [[sk:1118]] Bakumatsu makers revived his style. [[sk:1118]]"
+"His guards are made in a sophisticated, fully controlled way yet look natural, with a subtle, deliberately rustic surface: Sesko’s example of wabi-sabi in iron. [[sk:1118]] Bakumatsu makers revived his style. [[sk:1118]]",
+"An older tradition makes him the armourer Myōchin Nobuie, seventeenth head of the Myōchin house (1486?–1564?), said to have taken the 信 of his name from Takeda Harunobu (Shingen). [[wj-明珍信家]] Okabe (1908) followed it, placing him in Kai and ranking him beside Kaneie: Kaneie excelled in design, Nobuie in the quality of his iron; for that reason both were much forged. [[ok-1908]] Katsuya’s Kiyosu dates run from about 1558 to 1592, while the armourer is given as dying in 1564. [[sk:450,wj-明珍信家]] Okabe also lists later makers signing Nobuie in Kyōto, Kaga and Aki. [[ok-1908]]"
+],
+"w": [
+{
+"c": "Tsuba: tomoe openwork",
+"m": "Nobuie · 16th c. · Tokyo National Museum",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Tsuba_Nobuie.JPG/960px-Tsuba_Nobuie.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Tsuba_Nobuie.JPG",
+"lic": "CC BY-SA 3.0",
+"by": "Ihimutefu",
+"src": "Wikimedia Commons"
+},
+{
+"c": "Tsuba",
+"m": "Myōchin Nobuie · 16th c. · iron, lead, gold",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Sword_Guard_%28Tsuba%29_MET_17.208.65_001feb2014.jpg/960px-Sword_Guard_%28Tsuba%29_MET_17.208.65_001feb2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Sword_Guard_(Tsuba)_MET_17.208.65_001feb2014.jpg",
+"lic": "CC0",
+"by": "",
+"src": "Metropolitan Museum of Art"
+}
 ]
 },
 {
@@ -368,7 +550,19 @@
 "era": "Momoyama",
 "mat": "iron",
 "p": [
-"One of the three Momoyama masters. [[wj-鍔]] Sesko calls him the first to bring real pictorial motifs to the tsuba. [[sk:1118]]"
+"One of the three Momoyama masters. [[wj-鍔]] Sesko calls him the first to bring real pictorial motifs to the tsuba. [[sk:1118]]",
+"Okabe (1908) describes the first Kaneie’s iron as brown or reddish, hammered thin and finely finished, and calls him the first to carve landscape in relief on iron, after the Chinese painter Muqi (Mokkei) and Sesshū; he used gold sparingly, for a dewdrop or a bird’s eye. [[ok-1908]] Okabe dates him probably to the early sixteenth century and credits him with the fist-shaped kobushi-gata outline. [[ok-1908]] The second Kaneie’s guards are rounder and thicker, with a more sharply cut signature, and one inscription places him at Nara in 1593. [[ok-1908]]"
+],
+"w": [
+{
+"c": "Tsuba: Daruma",
+"m": "Kaneie · Momoyama, 16th c. · Tokyo National Museum",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Sword_guard_by_Kaneie%2C_Daruma_%28Bodhidharma%29_design%2C_Azuchi-Momoyama_period%2C_16th_century_-_Tokyo_National_Museum_-_DSC05222.JPG/960px-Sword_guard_by_Kaneie%2C_Daruma_%28Bodhidharma%29_design%2C_Azuchi-Momoyama_period%2C_16th_century_-_Tokyo_National_Museum_-_DSC05222.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Sword_guard_by_Kaneie,_Daruma_(Bodhidharma)_design,_Azuchi-Momoyama_period,_16th_century_-_Tokyo_National_Museum_-_DSC05222.JPG",
+"lic": "Public domain",
+"by": "Daderot",
+"src": "Wikimedia Commons"
+}
 ]
 },
 {
@@ -381,6 +575,35 @@
 "Umetada Myōju (1558–1631) of Yamashiro was a metalworker of the Ashikaga house, also a swordsmith counted as the father of shintō; his tsuba and habaki are highly regarded. [[wj-埋忠明寿]]",
 "The Umetada line also shortened old tachi into katana on the strength of Hon’ami appraisals and inlaid gold attributions on the tangs; their work of 1605–1660 is recorded in the Umetada Tōfu. [[wj-埋忠明寿]]",
 "Sesko credits Myōju with bringing to the tsuba the bold, painterly style of Hon’ami Kōetsu and Tawaraya Sōtatsu. [[sk:1118]]"
+],
+"w": [
+{
+"c": "Tsuba: ginkgo, plum and chrysanthemum",
+"m": "Umetada Myōju · 1558–1631",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Umetada_My%C3%B4ju_-_Tsuba_with_Gingko_Leaf%2C_Plum_Blossom_and_Chrysanthemum_-_Walters_51408.jpg/960px-Umetada_My%C3%B4ju_-_Tsuba_with_Gingko_Leaf%2C_Plum_Blossom_and_Chrysanthemum_-_Walters_51408.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Umetada_My%C3%B4ju_-_Tsuba_with_Gingko_Leaf,_Plum_Blossom_and_Chrysanthemum_-_Walters_51408.jpg",
+"lic": "Public domain",
+"by": "",
+"src": "Walters Art Museum"
+},
+{
+"c": "Tsuba: Tanabata, the star festival",
+"m": "Umetada Muneyoshi · dated 1662",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Umetada_Muneyoshi_-_Tsuba_with_Symbols_of_the_Star_Festival_%28Tanabata%29_-_Walters_51131.jpg/960px-Umetada_Muneyoshi_-_Tsuba_with_Symbols_of_the_Star_Festival_%28Tanabata%29_-_Walters_51131.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Umetada_Muneyoshi_-_Tsuba_with_Symbols_of_the_Star_Festival_(Tanabata)_-_Walters_51131.jpg",
+"lic": "Public domain",
+"by": "",
+"src": "Walters Art Museum"
+},
+{
+"c": "Kozuka: waves",
+"m": "Umetada Narikazu · 1629–1700 · silver",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Umetada_Narikazu_-_Kozuka_with_Waves_-_Walters_5111523.jpg/960px-Umetada_Narikazu_-_Kozuka_with_Waves_-_Walters_5111523.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Umetada_Narikazu_-_Kozuka_with_Waves_-_Walters_5111523.jpg",
+"lic": "Public domain",
+"by": "",
+"src": "Walters Art Museum"
+}
 ]
 },
 {
@@ -394,6 +617,17 @@
 "The fifth Hayashi, Matahei, signed in turn Katsuie, Shigehisa and Shigeyuki and held the title Iga no Kami. [[sk:2245]]",
 "Nishigaki Nagahisa was born in 1639, when his father, the first Nishigaki Kanshirō, was 26; six years later Hosokawa Sansai Tadaoki died and the Nishigaki workshop moved from Yatsushiro to Kumamoto, the capital of the fief. [[sk:533]]",
 "Wada-sukashi is a Higo name for a large, symmetrical openwork design filling the left and right of the plate. The Hosokawa family used the term from early on and it stayed local to Higo; its origin is unclear, yet NBTHK papers still use it. [[sk:1748]]"
+],
+"w": [
+{
+"c": "Tsuba",
+"m": "Higo · early 18th c.",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Sword_Guard_%28Tsuba%29_MET_24.129.5_001feb2014.jpg/960px-Sword_Guard_%28Tsuba%29_MET_24.129.5_001feb2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Sword_Guard_(Tsuba)_MET_24.129.5_001feb2014.jpg",
+"lic": "CC0",
+"by": "",
+"src": "Metropolitan Museum of Art"
+}
 ]
 },
 {
@@ -406,6 +640,44 @@
 "A hereditary family of iron openwork makers in the Akasaka district of Edo from the Kan’ei era (1624–1644) to the end of the Edo period, through nine generations. [[we-Akasaka school]]",
 "The first three generations (Ko-Akasaka) left no signed work; signed pieces begin with Tadatoki, and later masters used the hereditary name Hikojūrō. Plates are often laminated in three layers, thickest at the centre and opening toward the rim, with Musashino scenery a common subject. [[we-Akasaka school]]",
 "Sesko sees circumstantial evidence for a Kyōto origin, and the early masters as quick to work in the new Edo style. [[sk:727,sk:1118]]"
+],
+"w": [
+{
+"c": "Tsuba: intersecting circles",
+"m": "attributed to Akasaka Tadamasa II · mid-17th c. · iron",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Sword_guard_with_intersecting_circles_attributed_to_Akasaka_Tadamasa_II%2C_mid-17th_century%2C_iron.JPG/960px-Sword_guard_with_intersecting_circles_attributed_to_Akasaka_Tadamasa_II%2C_mid-17th_century%2C_iron.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Sword_guard_with_intersecting_circles_attributed_to_Akasaka_Tadamasa_II,_mid-17th_century,_iron.JPG",
+"lic": "CC0",
+"by": "Haa900",
+"src": "Wikimedia Commons"
+},
+{
+"c": "Tsuba: three friends of winter",
+"m": "attributed to Akasaka Tadamasa II · mid-17th c. · iron",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Sword_guard_with_3_friends_of_winter_attributed_to_Akasaka_Tadamasa_II%2C_mid-17th_century%2C_iron.JPG/960px-Sword_guard_with_3_friends_of_winter_attributed_to_Akasaka_Tadamasa_II%2C_mid-17th_century%2C_iron.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Sword_guard_with_3_friends_of_winter_attributed_to_Akasaka_Tadamasa_II,_mid-17th_century,_iron.JPG",
+"lic": "CC0",
+"by": "Haa900",
+"src": "Wikimedia Commons"
+},
+{
+"c": "Tsuba",
+"m": "Akasaka school · 18th c. · Tokyo National Museum",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Tsuba_Akasaka.JPG/960px-Tsuba_Akasaka.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Tsuba_Akasaka.JPG",
+"lic": "CC BY-SA 3.0",
+"by": "Ihimutefu",
+"src": "Wikimedia Commons"
+},
+{
+"c": "Tsuba",
+"m": "Akasaka type · Edo · iron",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Japan%2C_Akasaka_school%2C_Edo_period_-_Sword_Guard_-_1919.525_-_Cleveland_Museum_of_Art.jpg/960px-Japan%2C_Akasaka_school%2C_Edo_period_-_Sword_Guard_-_1919.525_-_Cleveland_Museum_of_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Japan,_Akasaka_school,_Edo_period_-_Sword_Guard_-_1919.525_-_Cleveland_Museum_of_Art.jpg",
+"lic": "CC0",
+"by": "",
+"src": "Cleveland Museum of Art"
+}
 ]
 },
 {
@@ -418,6 +690,53 @@
 "Gotō Yūjō (1440–1512), from Mino, founded the Shirōbei house of sword-fittings makers. His surviving work is unsigned or carries later attributions, chiefly kozuka, kōgai and menuki sets, with dragons and lions in high relief on a nanako ground of gold or shakudō, often after designs by Kanō Motonobu. [[wj-後藤祐乗]]",
 "The formal Gotō style (iebori) remained the warrior class’s fittings. [[sk:1118]] From the later eighteenth century a complete set of pieces by every Gotō main-line generation became a fashionable gift. [[sk:3585]]",
 "Gotō Ichijō (1791–1876) of a Kyōto branch made fittings for the Kōkaku and Kōmei emperors and worked for the shogunate in Edo; he is known as the last great master of the house. [[wj-後藤一乗]]"
+],
+"w": [
+{
+"c": "Mitokoromono: kozuka, kōgai, menuki",
+"m": "Gotō Sōjō · late 15th–early 16th c. · shakudō, gold",
+"u": "https://images.metmuseum.org/CRDImages/aa/web-large/DT306022.jpg",
+"f": "https://www.metmuseum.org/art/collection/search/24727",
+"lic": "CC0",
+"by": "",
+"src": "Metropolitan Museum of Art"
+},
+{
+"c": "Mitokoromono",
+"m": "Gotō Teijō · 17th c. · shakudō, gold, silver",
+"u": "https://images.metmuseum.org/CRDImages/aa/web-large/LC-45_24_59a_e-005.jpg",
+"f": "https://www.metmuseum.org/art/collection/search/24720",
+"lic": "CC0",
+"by": "",
+"src": "Metropolitan Museum of Art"
+},
+{
+"c": "Tsuba: lotus pond",
+"m": "Gotō Ichijō · 1824–62",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Got%C3%B4_Ichij%C3%B4_-_Tsuba_with_a_Lotus_Pond_-_Walters_51176.jpg/960px-Got%C3%B4_Ichij%C3%B4_-_Tsuba_with_a_Lotus_Pond_-_Walters_51176.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Got%C3%B4_Ichij%C3%B4_-_Tsuba_with_a_Lotus_Pond_-_Walters_51176.jpg",
+"lic": "Public domain",
+"by": "",
+"src": "Walters Art Museum"
+},
+{
+"c": "Kozuka: dragon",
+"m": "Gotō Ichijō · 1871",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Got%C3%B4_Ichij%C3%B4_-_Kozuka_with_Dragon_-_Walters_5112794.jpg/960px-Got%C3%B4_Ichij%C3%B4_-_Kozuka_with_Dragon_-_Walters_5112794.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Got%C3%B4_Ichij%C3%B4_-_Kozuka_with_Dragon_-_Walters_5112794.jpg",
+"lic": "Public domain",
+"by": "",
+"src": "Walters Art Museum"
+},
+{
+"c": "Daishō fittings: Yoshino and Tatsuta",
+"m": "Gotō Ichijō · Important Cultural Property · private collection",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Set_of_Sword_Fittings_-_By_Ichijo.jpg/960px-Set_of_Sword_Fittings_-_By_Ichijo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Set_of_Sword_Fittings_-_By_Ichijo.jpg",
+"lic": "CC BY-SA 4.0",
+"by": "Kakidai",
+"src": "Wikimedia Commons"
+}
 ]
 },
 {
@@ -430,6 +749,35 @@
 "Nara Toshinaga (1667–1737), Sugiura Jōi (1701–1761) and Tsuchiya Yasuchika (1670–1744) are called the Nara sansaku, the three masters of the Nara school. [[wj-奈良利寿,wj-杉浦乗意]]",
 "Toshinaga made mainly fuchi-kashira with figures, birds and flowers, in high relief (takaniku-bori). [[wj-奈良利寿]] Jōi created shishiai-bori, a sunken relief that never rises above the ground, which spread to Mito and Kyōto makers. [[wj-杉浦乗意]]",
 "Yasuchika, a Shōnai retainer’s son, left samurai status for metalwork and went to Edo in 1703 to study under Nara Tatsumasa. [[sk:609,wj-土屋安親]]"
+],
+"w": [
+{
+"c": "Tsuba: Ōmori Hikoshichi and the demon",
+"m": "Nara Toshinaga · 1667–1736",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Nara_Toshinaga_I_-_Tsuba_with_%C3%94mori_Hikohichi_Carrying_a_Demon_Across_a_Stream_-_Walters_51307.jpg/960px-Nara_Toshinaga_I_-_Tsuba_with_%C3%94mori_Hikohichi_Carrying_a_Demon_Across_a_Stream_-_Walters_51307.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Nara_Toshinaga_I_-_Tsuba_with_%C3%94mori_Hikohichi_Carrying_a_Demon_Across_a_Stream_-_Walters_51307.jpg",
+"lic": "Public domain",
+"by": "",
+"src": "Walters Art Museum"
+},
+{
+"c": "Tsuba: Kanzan and Jittoku",
+"m": "Sugiura Jōi · 1725–61",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Sugiura_J%C3%B4i_-_Tsuba_with_Kanzan_and_Jittoku_-_Walters_51286.jpg/960px-Sugiura_J%C3%B4i_-_Tsuba_with_Kanzan_and_Jittoku_-_Walters_51286.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Sugiura_J%C3%B4i_-_Tsuba_with_Kanzan_and_Jittoku_-_Walters_51286.jpg",
+"lic": "Public domain",
+"by": "",
+"src": "Walters Art Museum"
+},
+{
+"c": "Kozuka: swallows over a wave",
+"m": "Tsuchiya Yasuchika II · 1710–47",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Tsuchiya_Yasuchika_II_-_Kozuka_of_Two_Birds_Flying_over_the_Sea_-_Walters_51777.jpg/960px-Tsuchiya_Yasuchika_II_-_Kozuka_of_Two_Birds_Flying_over_the_Sea_-_Walters_51777.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Tsuchiya_Yasuchika_II_-_Kozuka_of_Two_Birds_Flying_over_the_Sea_-_Walters_51777.jpg",
+"lic": "Public domain",
+"by": "",
+"src": "Walters Art Museum"
+}
 ]
 },
 {
@@ -439,7 +787,37 @@
 "era": "Edo",
 "mat": "iron, copper, oboro-gin",
 "p": [
-"Founded by Hamano Shōzui (1696–1769), a pupil of Nara Toshinaga, whose school became one of Edo’s three fittings houses with the Yokoya and the Nara. He worked mostly fuchi-kashira, in high relief, and five generations used his name. [[wj-浜野政随]]"
+"Founded by Hamano Shōzui (1696–1769), a pupil of Nara Toshinaga, whose school became one of Edo’s three fittings houses with the Yokoya and the Nara. He worked mostly fuchi-kashira, in high relief, and five generations used his name. [[wj-浜野政随]]",
+"Okabe (1908) says Shōzui followed his teacher Toshinaga but drew from nature and his own fancy instead of the stock pictures most makers copied; he also signed Itsuryūken, Miboku and, late in life, Kankei, all cut deep and vigorously. [[ok-1908]] His pupils Kaneyuki, Nobuyuki (or Tomoyuki) and Masanobu signed “Itsuryūken Miboku” like him. [[ok-1908]] To the three great masters of the period, Toshinaga, Yasuchika and Jōi of the Nara school, Okabe would add Shōzui and Ichinomiya Nagatsune of Kyōto. [[ok-1908]]"
+],
+"w": [
+{
+"c": "Tsuba: geese and reeds",
+"m": "Hamano Shōzui · 1715–69",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Hamano_Sh%C3%B4zui_-_Tsuba_with_Geese_and_Reeds_-_Walters_51126.jpg/960px-Hamano_Sh%C3%B4zui_-_Tsuba_with_Geese_and_Reeds_-_Walters_51126.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Hamano_Sh%C3%B4zui_-_Tsuba_with_Geese_and_Reeds_-_Walters_51126.jpg",
+"lic": "Public domain",
+"by": "",
+"src": "Walters Art Museum"
+},
+{
+"c": "Tsuba: owl on a stone lantern",
+"m": "Hamano Shōzui · 1696–1769",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Hamano_Sh%C3%B4zui_-_Tsuba_with_an_Owl_on_a_Stone_Lantern_-_Walters_51238.jpg/960px-Hamano_Sh%C3%B4zui_-_Tsuba_with_an_Owl_on_a_Stone_Lantern_-_Walters_51238.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Hamano_Sh%C3%B4zui_-_Tsuba_with_an_Owl_on_a_Stone_Lantern_-_Walters_51238.jpg",
+"lic": "Public domain",
+"by": "",
+"src": "Walters Art Museum"
+},
+{
+"c": "Tsuba: Cao Cao on the Yangtze",
+"m": "Hamano Noriyuki · 1736–87",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Hamano_Noriyuki_-_Tsuba_with_the_Chinese_General_Soso_-_Walters_51124.jpg/960px-Hamano_Noriyuki_-_Tsuba_with_the_Chinese_General_Soso_-_Walters_51124.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Hamano_Noriyuki_-_Tsuba_with_the_Chinese_General_Soso_-_Walters_51124.jpg",
+"lic": "Public domain",
+"by": "",
+"src": "Walters Art Museum"
+}
 ]
 },
 {
@@ -449,7 +827,37 @@
 "era": "Edo",
 "mat": "soft metals",
 "p": [
-"Yokoya Sōmin (1670–1733), born in Kyōto, learned the Gotō house style in Edo. [[wj-横谷宗珉]] Sesko names the Yokoya, having freed themselves from their Gotō masters, as the pioneers of machibori. [[sk:1118]]"
+"Yokoya Sōmin (1670–1733), born in Kyōto, learned the Gotō house style in Edo. [[wj-横谷宗珉]] Sesko names the Yokoya, having freed themselves from their Gotō masters, as the pioneers of machibori. [[sk:1118]]",
+"Okabe (1908) says the school, founded in the mid-seventeenth century by Sōyo, made mostly other fittings, the tsuba being a side line. [[ok-1908]] Sōmin, a friend of the painter Hanabusa Itchō, used many of Itchō’s humorous pictures as designs and carried katakiri-bori, carving that imitates the brush stroke, to its height, often on shibuichi. [[ok-1908]] Pupils such as Terukiyo, Miyake Terumitsu and Furukawa Genchin carried the style through the later eighteenth century. [[ok-1908]]"
+],
+"w": [
+{
+"c": "Tsuba: Shōki the demon queller",
+"m": "Yokoya Sōmin · c. 1670–1733",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Yokoya_Somin_-_Tsuba_with_Sh%C3%B4ki_the_Demon_Queller_-_Walters_51152.jpg/960px-Yokoya_Somin_-_Tsuba_with_Sh%C3%B4ki_the_Demon_Queller_-_Walters_51152.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Yokoya_Somin_-_Tsuba_with_Sh%C3%B4ki_the_Demon_Queller_-_Walters_51152.jpg",
+"lic": "Public domain",
+"by": "",
+"src": "Walters Art Museum"
+},
+{
+"c": "Kozuka: two crabs on nanako",
+"m": "Yokoya Sōmin · c. 1695–1733",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Yokoya_Somin_-_Kozuka_with_Two_Crabs_-_Walters_51681.jpg/960px-Yokoya_Somin_-_Kozuka_with_Two_Crabs_-_Walters_51681.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Yokoya_Somin_-_Kozuka_with_Two_Crabs_-_Walters_51681.jpg",
+"lic": "Public domain",
+"by": "",
+"src": "Walters Art Museum"
+},
+{
+"c": "Tsuba: cock and peonies",
+"m": "Yokoya Sōyo · mid-19th c.",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Yokoya_S%C3%B4yo_-_Tsuba_with_Cock_and_Peonies_-_Walters_51383.jpg/960px-Yokoya_S%C3%B4yo_-_Tsuba_with_Cock_and_Peonies_-_Walters_51383.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Yokoya_S%C3%B4yo_-_Tsuba_with_Cock_and_Peonies_-_Walters_51383.jpg",
+"lic": "Public domain",
+"by": "",
+"src": "Walters Art Museum"
+}
 ]
 },
 {
@@ -459,7 +867,37 @@
 "era": "Edo",
 "mat": "shakudō with gold and silver",
 "p": [
-"Ishiguro Masatsune (d. 1828), a pupil of Katō Naotsune and Yanagawa Naomasa, founded a branch of the Yokoya line. He excelled at tsuba, with flowers and birds in gold and silver in high relief on shakudō, and three generations used his name. [[wj-石黒政常]]"
+"Ishiguro Masatsune (d. 1828), a pupil of Katō Naotsune and Yanagawa Naomasa, founded a branch of the Yokoya line. He excelled at tsuba, with flowers and birds in gold and silver in high relief on shakudō, and three generations used his name. [[wj-石黒政常]]",
+"Okabe (1908) says the school’s early work resembled the Yanagawa and Gotō, until Masatsune I found a style of his own: flowers, birds and figures in finely inlaid metals; he died in 1828 aged sixty-nine. [[ok-1908]] Koretsune, Koreyoshi, Masayoshi and Hideaki made the school famous about the middle of the nineteenth century, and Okabe sees the influence of the Edo ukiyo-e painters in its designs. [[ok-1908]]"
+],
+"w": [
+{
+"c": "Tsuba: herons and reeds",
+"m": "Ishiguro Masatsune · late 18th c.",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Ishiguro_Masatsune_-_Tsuba_with_Wading_Heron_and_Reeds_-_Walters_51158.jpg/960px-Ishiguro_Masatsune_-_Tsuba_with_Wading_Heron_and_Reeds_-_Walters_51158.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Ishiguro_Masatsune_-_Tsuba_with_Wading_Heron_and_Reeds_-_Walters_51158.jpg",
+"lic": "Public domain",
+"by": "",
+"src": "Walters Art Museum"
+},
+{
+"c": "Tsuba: fish and sea creatures",
+"m": "Ishiguro Masayoshi · dated 1843",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Ishiguro_Masayoshi_I_-_Tsuba_with_Fish_-_Walters_51264.jpg/960px-Ishiguro_Masayoshi_I_-_Tsuba_with_Fish_-_Walters_51264.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Ishiguro_Masayoshi_I_-_Tsuba_with_Fish_-_Walters_51264.jpg",
+"lic": "Public domain",
+"by": "",
+"src": "Walters Art Museum"
+},
+{
+"c": "Tsuba: autumn flowers",
+"m": "Ishiguro Masatsune III · c. 1866",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Ishiguro_Masatsune_III_-_Tsuba_with_Autumn_Flowers_-_Walters_5112582.jpg/960px-Ishiguro_Masatsune_III_-_Tsuba_with_Autumn_Flowers_-_Walters_5112582.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Ishiguro_Masatsune_III_-_Tsuba_with_Autumn_Flowers_-_Walters_5112582.jpg",
+"lic": "Public domain",
+"by": "",
+"src": "Walters Art Museum"
+}
 ]
 },
 {
@@ -470,7 +908,38 @@
 "mat": "soft metals",
 "p": [
 "Ichinomiya Nagatsune (1721–1787) of Echizen studied carving under Gotō pupil Yasui Takanaga and painting under Ishida Yūtei; his sketch-from-life carving was compared with Yokoya Sōmin’s. [[wj-一宮長常]]",
-"Ōtsuki Mitsuoki (1766–1834) studied painting under Ganku; with Nagatsune and Tetsugendō Masaraku he is counted among the three Kyōto masters of fittings. [[wj-大月光興]]"
+"Ōtsuki Mitsuoki (1766–1834) studied painting under Ganku; with Nagatsune and Tetsugendō Masaraku he is counted among the three Kyōto masters of fittings. [[wj-大月光興]]",
+"Okabe (1908) lists Tetsugendō as Okamoto Naoshige, a pupil of Kuniharu of Kyōto, named with Nagatsune and Kazutsura but counted the best ironworker of the three; he signed Toshiyuki, later Tetsugendō Seiraku (or Shōraku), often used designs by Hanabusa Itchō, and died in 1780. [[ok-1908]] He connects the Ōtsuki with Kyōto’s naturalistic painters: Mitsuoki was a pupil of Ganku. [[ok-1908]]",
+"Kashima dates the Ōtsuki school's rise to Mitsuoki, its fourth head. His son Mitsuhiro (1794–1841), the fifth head, was trained by Mitsuoki's pupil Kawarabayashi Hideoki (1788–1851), a haiku master turned inlay specialist whose high-relief iroe scenes such as the Ōhara-me reflect Kyōto taste. [[tb30-otsuki]] Hideoki trained Sasayama Tokuoki (Ikkōsai), who made fittings for a tantō ordered by Emperor Kōmei in 1863, and his adopted heir Hidekuni (Tenkōdō), from Yonago in Hōki; both died in 1891. [[tb30-otsuki]]"
+],
+"w": [
+{
+"c": "Tsuba: rider in the rain",
+"m": "Ichinomiya Nagatsune · 1770–86",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Ichinomiya_Nagatsune_-_Tsuba_with_Mounted_Warrior_in_the_Rain_-_Walters_51111.jpg/960px-Ichinomiya_Nagatsune_-_Tsuba_with_Mounted_Warrior_in_the_Rain_-_Walters_51111.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Ichinomiya_Nagatsune_-_Tsuba_with_Mounted_Warrior_in_the_Rain_-_Walters_51111.jpg",
+"lic": "Public domain",
+"by": "",
+"src": "Walters Art Museum"
+},
+{
+"c": "Tsuba: dragon and waves",
+"m": "Ōtsuki Mitsuoki · dated 1826",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Otsuki_Mitsuoki_-_Tsuba_with_Dragon_and_Waves_-_Walters_51386.jpg/960px-Otsuki_Mitsuoki_-_Tsuba_with_Dragon_and_Waves_-_Walters_51386.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Otsuki_Mitsuoki_-_Tsuba_with_Dragon_and_Waves_-_Walters_51386.jpg",
+"lic": "Public domain",
+"by": "",
+"src": "Walters Art Museum"
+},
+{
+"c": "Tsuba",
+"m": "Tetsugendō school · Edo · iron",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Japan%2C_Tetsugendo_School%2C_Edo_period_-_Sword_Guard_-_1919.448_-_Cleveland_Museum_of_Art.jpg/960px-Japan%2C_Tetsugendo_School%2C_Edo_period_-_Sword_Guard_-_1919.448_-_Cleveland_Museum_of_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Japan,_Tetsugendo_School,_Edo_period_-_Sword_Guard_-_1919.448_-_Cleveland_Museum_of_Art.jpg",
+"lic": "CC0",
+"by": "",
+"src": "Cleveland Museum of Art"
+}
 ]
 },
 {
@@ -480,7 +949,38 @@
 "era": "bakumatsu – Meiji",
 "mat": "soft metals",
 "p": [
-"Natsuo (1828–1898), from Kyōto, moved to Edo in 1854 and excelled at katakiri-bori, cutting with an angled chisel. After the Restoration he made fittings for the Meiji emperor, including the mounting of the Suiryūken, and the prototypes of the new coinage. [[wj-加納夏雄]]"
+"Natsuo (1828–1898), from Kyōto, moved to Edo in 1854 and excelled at katakiri-bori, cutting with an angled chisel. After the Restoration he made fittings for the Meiji emperor, including the mounting of the Suiryūken, and the prototypes of the new coinage. [[wj-加納夏雄]]",
+"Okabe (1908) counts Gotō Ichijō, Kōno Haruaki and Natsuo as the three great modern masters, though he thought Ichijō’s work lacked power. [[ok-1908]] In his view Haruaki and Natsuo tried to revive older ideals in a decadent age, Natsuo by combining the qualities of Yasuchika, Nagatsune and the first Kaneie; as a young man he took inspiration from Raishō, a pupil of Ōkyo. [[ok-1908]] Soon after the Restoration the ban on wearing swords cut the revival short. [[ok-1908]]",
+"Kobayashi Terumasa writes that Natsuo first trained in drawing in the studio of Nakajima Raishō of the Maruyama–Shijō school, and that his pine-and-rain tsuba probably follows an idea of Maruyama Ōkyo. Its sukibori recalls the Ōtsuki school he came out of, more refined. [[tb30-tosogu]] Kashima names his teacher as Ikeda Takatoshi of the Ōtsuki school. [[tb30-otsuki]]"
+],
+"w": [
+{
+"c": "Tsuba: carp",
+"m": "Kanō Natsuo · 1848–98",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kano_Natsuo_-_Tsuba_with_a_Carp_-_Walters_51248.jpg/960px-Kano_Natsuo_-_Tsuba_with_a_Carp_-_Walters_51248.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Kano_Natsuo_-_Tsuba_with_a_Carp_-_Walters_51248.jpg",
+"lic": "Public domain",
+"by": "",
+"src": "Walters Art Museum"
+},
+{
+"c": "Tsuba: White-robed Kannon",
+"m": "Kanō Natsuo · 1848–98",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Kano_Natsuo_-_Tsuba_with_the_Bodhisattva_Kannon_-_Walters_51218.jpg/960px-Kano_Natsuo_-_Tsuba_with_the_Bodhisattva_Kannon_-_Walters_51218.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Kano_Natsuo_-_Tsuba_with_the_Bodhisattva_Kannon_-_Walters_51218.jpg",
+"lic": "Public domain",
+"by": "",
+"src": "Walters Art Museum"
+},
+{
+"c": "Kozuka: Daruma in a boat",
+"m": "Kanō Natsuo · 1864",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Kano_Natsuo_-_Kozuka_with_Daruma_in_a_Boat_-_Walters_51659.jpg/960px-Kano_Natsuo_-_Kozuka_with_Daruma_in_a_Boat_-_Walters_51659.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Kano_Natsuo_-_Kozuka_with_Daruma_in_a_Boat_-_Walters_51659.jpg",
+"lic": "Public domain",
+"by": "",
+"src": "Walters Art Museum"
+}
 ]
 },
 {
@@ -490,7 +990,19 @@
 "era": "Meiji",
 "mat": "soft metals",
 "p": [
-"A Meiji master and Imperial Craftsman (teishitsu gigei-in); a tsuba with a hell motif is signed as made at the age of 61 for Mitsumura Toshimo in 1904. [[sk:289]]"
+"A Meiji master and Imperial Craftsman (teishitsu gigei-in); a tsuba with a hell motif is signed as made at the age of 61 for Mitsumura Toshimo in 1904. [[sk:289]]",
+"Unno Shōmin (1844–1915) of Mito learned metal carving from his uncle Unno Yoshimori and from Hagiya Katsuhira; his name joins the 勝 of Katsuhira to the 珉 of Yokoya Sōmin. [[wj-海野勝珉]] He taught at the Tokyo School of Fine Arts, where he studied further under Kanō Natsuo, and became Imperial Craftsman in 1896. [[wj-海野勝珉]] Like Natsuo he excelled in katakiri-bori and in inlay combining many metals for colour; his Ranryō-ō figure, first prize at the 1890 national exhibition, is an Important Cultural Property. [[wj-海野勝珉]]"
+],
+"w": [
+{
+"c": "Bugaku dancer (Genjōraku), metal sculpture",
+"m": "Unno Shōmin · 1892 · Tokyo National Museum",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Bugaku_Dancer_Performing_Genjoraku_by_Unno_Shomin.jpg/960px-Bugaku_Dancer_Performing_Genjoraku_by_Unno_Shomin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Bugaku_Dancer_Performing_Genjoraku_by_Unno_Shomin.jpg",
+"lic": "CC0",
+"by": "Hiart",
+"src": "Wikimedia Commons"
+}
 ]
 },
 {
@@ -500,7 +1012,28 @@
 "era": "Edo",
 "mat": "iron",
 "p": [
-"Armourers who also made tsuba; the 26th generation, Munemasa (d. 1796), added the phrase shintō-gotetsu-ren, roughly “carefully forged iron”, to his signature. [[sk:110]]"
+"Armourers who also made tsuba; the 26th generation, Munemasa (d. 1796), added the phrase shintō-gotetsu-ren, roughly “carefully forged iron”, to his signature. [[sk:110]]",
+"Okabe (1908) calls the Myōchin a family of armourers going back to the twelfth century whose guards were little known; of their three great masters he counts only Nobuie, the seventeenth head, as a known tsuba maker. [[ok-1908]] He names Munenobu, the twentieth, Ōsumi no Kami in the early seventeenth century, for finely tempered iron. [[ok-1908]] Besides armour the family also made horse bits and tsuba. [[wj-明珍信家]]"
+],
+"w": [
+{
+"c": "Tsuba",
+"m": "Myōchin type · Edo, late 18th c. · iron, gold inlay",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Japan%2C_Myochin_school%2C_Edo_period_-_Sword_Guard_-_1919.418_-_Cleveland_Museum_of_Art.jpg/960px-Japan%2C_Myochin_school%2C_Edo_period_-_Sword_Guard_-_1919.418_-_Cleveland_Museum_of_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Japan,_Myochin_school,_Edo_period_-_Sword_Guard_-_1919.418_-_Cleveland_Museum_of_Art.jpg",
+"lic": "CC0",
+"by": "",
+"src": "Cleveland Museum of Art"
+},
+{
+"c": "Tsuba",
+"m": "Myōchin type · Edo, late 18th c. · iron",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Japan%2C_Myochin%2C_Edo_period_-_Sword_Guard_-_1919.429_-_Cleveland_Museum_of_Art.jpg/960px-Japan%2C_Myochin%2C_Edo_period_-_Sword_Guard_-_1919.429_-_Cleveland_Museum_of_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Japan,_Myochin,_Edo_period_-_Sword_Guard_-_1919.429_-_Cleveland_Museum_of_Art.jpg",
+"lic": "CC0",
+"by": "",
+"src": "Cleveland Museum of Art"
+}
 ]
 },
 {
@@ -510,7 +1043,20 @@
 "era": "Edo",
 "mat": "iron",
 "p": [
-"Guards that go back to the Owari swordsman Yagyū Ren’ya Toshikane (1625–1694). [[sk:508]]"
+"Guards that go back to the Owari swordsman Yagyū Ren’ya Toshikane (1625–1694). [[sk:508]]",
+"Ren’ya took up tsuba after retiring in 1668 and experimented with yakite-kusarakashi, a surface finish made with acid and heat. [[sk:508]] A source of 1847 says he tested guards by smashing them in a mortar and kept only those with plates forged by Kotetsu Gozaemon of Akasaka in Edo, who then forged the plates of 36 guards; the piercing was done by a Gotō, most likely Gotō Shōbei Mitsuteru, whom Ren’ya stipended. [[sk:508]]",
+"Tradition credits the designs to Kanō Tan’yū, but the Owari scholar Inaba Michikuni gave them to the fief painter Hata Kuninari. [[sk:508]] The 36 became the kasen-tsuba, after the Thirty-six Immortal Poets, and by Meiji more than 120 motifs were counted. [[sk:508]] Ren’ya also devised the Yagyū koshirae. [[wj-柳生厳包]]"
+],
+"w": [
+{
+"c": "Tsuba",
+"m": "Yagyū school · 17th c. · Tokyo National Museum",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Tsuba_Yagyu.JPG/960px-Tsuba_Yagyu.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Tsuba_Yagyu.JPG",
+"lic": "CC BY-SA 3.0",
+"by": "Ihimutefu",
+"src": "Wikimedia Commons"
+}
 ]
 },
 {
@@ -520,7 +1066,31 @@
 "era": "Muromachi – Edo",
 "mat": "various",
 "p": [
-"Mino: deep carving on shakudō. Echizen Kinai: dragons. Bushū Itō: plants. Namban: nunome inlay. Miyamoto Musashi designed guards, and the paired namako openings of the “Musashi tsuba” are well known. [[wj-鍔]]"
+"Mino: deep carving on shakudō. Echizen Kinai: dragons. Bushū Itō: plants. Namban: nunome inlay. Miyamoto Musashi designed guards, and the paired namako openings of the “Musashi tsuba” are well known. [[wj-鍔]]",
+"Chōshū (Hagi): Okabe (1908) dates the earliest surviving guards to early seventeenth-century Yamaguchi and Hagi; the main line was the Nakai family, with offshoots such as Okamoto, Kaneko and Kawaji, and Umetada Myōju’s stay at Yamaguchi influenced them. [[ok-1908]] Their guards were known for fine iron with a near-black surface and designs after the Kanō and Sesshū painters. [[ok-1908]]",
+"Echizen Kinai: Okabe (1908) says the first Kinai carved blades for the smith Yasutsugu and made guards of finely polished iron without inlay, at their best in pierced dragons, cranes, bamboo and shells; the daimyō of Echizen presented the best to the shōgun as kenjō tsuba. [[ok-1908]]",
+"Hirata: Hirata Dōnin, metalworker and enameller of the Momoyama and early Edo periods, founded the line of cloisonné guards; an unsigned guard with flower-and-cloud enamel attributed to him is an Important Cultural Property. [[wj-平田道仁]] The tradition that he learned enamel from a Korean craftsman is doubted, as enamel was not then practised in Korea. [[wj-平田道仁]]",
+"Kobayashi Terumasa describes Murakami Jochiku of Shiba in Edo, active around Tenmei, as a former armour-inlay specialist who enlarged fish, insects and animals in suemon-zōgan of mother-of-pearl, cloisonné and glass, often on a shakudō ground with chirimen-ishimeji. [[tb30-tosogu]]"
+],
+"w": [
+{
+"c": "Tsuba: pierced dragon",
+"m": "Echizen Kinai, attributed to Takahashi Gonbei · late 17th c. · iron",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Echizen_Kinai_school_round_sword_guard_with_pierced_dragon%2C_late_17th_century%2C_iron.JPG/960px-Echizen_Kinai_school_round_sword_guard_with_pierced_dragon%2C_late_17th_century%2C_iron.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Echizen_Kinai_school_round_sword_guard_with_pierced_dragon,_late_17th_century,_iron.JPG",
+"lic": "CC0",
+"by": "Haa900",
+"src": "Wikimedia Commons"
+},
+{
+"c": "Tsuba: insects in autumn grass",
+"m": "Chōshū school · 18th c. · openwork",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Choshu_School_-_Tsuba_with_Insects_in_Autumn_Grass_-_Walters_51403.jpg/960px-Choshu_School_-_Tsuba_with_Insects_in_Autumn_Grass_-_Walters_51403.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"f": "https://commons.wikimedia.org/wiki/File:Choshu_School_-_Tsuba_with_Insects_in_Autumn_Grass_-_Walters_51403.jpg",
+"lic": "Public domain",
+"by": "",
+"src": "Walters Art Museum"
+}
 ]
 }
 ]

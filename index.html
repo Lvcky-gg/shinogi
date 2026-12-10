@@ -389,6 +389,15 @@ dialog[open]::backdrop{backdrop-filter:blur(7px) saturate(.7);animation:bdin .45
 .taq .mq{grid-template-columns:repeat(2,minmax(0,1fr))}
 .smc{position:relative}.smc.seen::after{content:"✓";position:absolute;top:10px;right:12px;font-size:12px;color:#7f7570}
 .seenb{position:absolute;left:16px;right:16px;bottom:0;height:2px;background:#2a2421;border-radius:2px;overflow:hidden}.seenb i{display:block;height:100%;background:linear-gradient(90deg,#8a2a20,#e2503f)}
+.qjh{padding:12px 10px 4px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.qsn{display:block;white-space:normal;line-height:1.45;margin-top:2px}.qsn mark,mark.qhl{background:rgba(226,80,63,.28);color:inherit;border-radius:3px;padding:0 2px}
+.qhit{animation:qhit 2.4s ease-out}@keyframes qhit{0%,30%{background:rgba(226,80,63,.14);box-shadow:-10px 0 0 rgba(226,80,63,.14),10px 0 0 rgba(226,80,63,.14)}100%{background:transparent;box-shadow:none}}
+.lper{position:absolute;left:1px;right:1px;top:1px;height:38px;z-index:1;pointer-events:none;overflow:hidden;border-radius:13px 13px 0 0;background:linear-gradient(180deg,rgba(12,10,9,.94),rgba(12,10,9,.82));backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.lpr,.lyr{position:absolute;left:0;right:0}.lpr{top:0;height:22px}.lyr{top:22px;height:16px}
+.lpr i{position:absolute;top:0;height:22px;background:rgba(210,58,44,.07);border-right:1px solid rgba(255,255,255,.06);font-style:normal}.lpr i.b{background:rgba(210,58,44,.13)}
+.lpr span{position:absolute;top:4px;white-space:nowrap;font-size:11.5px;color:#d8cfc7;letter-spacing:.01em}.lyr b{position:absolute;top:1px;font-weight:400;font-size:10.5px;color:#8f857e;padding-left:4px;border-left:1px solid #3a322e;font-variant-numeric:tabular-nums}
+.llane{position:absolute;left:1px;top:1px;bottom:1px;width:96px;z-index:1;pointer-events:none;overflow:hidden;border-radius:13px 0 0 13px;opacity:0;transition:opacity .25s;background:linear-gradient(90deg,rgba(12,10,9,.95) 55%,rgba(12,10,9,0))}.llane.on{opacity:1}
+.ll{position:absolute;left:12px;display:flex;flex-direction:column;line-height:1.15}.ll .jp{color:#d23a2c;font-size:13px;font-family:'Shippori Mincho B1',serif}.ll small{color:#a39990;font-size:11.5px}
+figure.lmapm .lzc{top:48px}figure.lfull.lmapm .lzc{top:58px}figure.lfull .lper{top:11px;left:11px;right:11px}figure.lfull .llane{top:11px;left:11px;bottom:11px}
 .lmini{position:absolute;right:10px;bottom:46px;z-index:2;border:1px solid var(--line);border-radius:8px;background:#0d0b0a;cursor:crosshair;box-shadow:0 6px 20px rgba(0,0,0,.5);transition:opacity .25s}.lmini.off{opacity:0;pointer-events:none}
 .lmini rect:not(.vp){fill:#6d625b}.lmini rect.f{fill:#e2503f}.lmini .vp{fill:rgba(255,236,220,.07);stroke:#f1e4d8;stroke-width:1.5px;vector-effect:non-scaling-stroke}
 figure.lfull{position:fixed;inset:0;z-index:80;background:var(--bg,#0a0908);padding:10px;margin:0!important}figure.lfull .lwrap{height:calc(100dvh - 20px);max-height:none;border-radius:10px}figure.lfull figcaption{display:none}figure.lfull .lmini{bottom:22px;right:22px}figure.lfull .lzc{right:20px;top:20px}html.lfullon{overflow:hidden}
@@ -666,7 +675,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
   <div id="lhead"></div>
   <div class="lgd" id="lgd"></div>
   <div class="llist" id="llist"></div>
-  <figure style="margin:0;position:relative"><div class="lzc" role="group" aria-label="Zoom"><button id="lzout" aria-label="Zoom out">−</button><button id="lz0" aria-label="Reset zoom to 100%">100%</button><button id="lzin" aria-label="Zoom in">+</button><button id="lfs" aria-label="Full screen" aria-pressed="false" title="Full screen (F)">⛶</button></div><svg class="lmini" id="lmini" aria-hidden="true"></svg><div class="lwrap" id="lwrap"><svg id="lsvg" role="group" aria-label="Lineage chart of smiths"></svg></div>
+  <figure style="margin:0;position:relative"><div class="lzc" role="group" aria-label="Zoom"><button id="lzout" aria-label="Zoom out">−</button><button id="lz0" aria-label="Reset zoom to 100%">100%</button><button id="lzin" aria-label="Zoom in">+</button><button id="lfs" aria-label="Full screen" aria-pressed="false" title="Full screen (F)">⛶</button></div><svg class="lmini" id="lmini" aria-hidden="true"></svg><div class="lper" id="lper" aria-hidden="true" hidden></div><div class="llane" id="llane" aria-hidden="true" hidden></div><div class="lwrap" id="lwrap"><svg id="lsvg" role="group" aria-label="Lineage chart of smiths"></svg></div>
   <figcaption class="note" style="margin-top:8px" id="lcap"></figcaption></figure>
 </div></div></section>
 
@@ -1331,20 +1340,47 @@ function closeDlg(){
   if(!/^#(smith|school|compare|feature|province|fitting|sword)\//.test(location.hash))return;const d=dlgDepth();if(d)history.go(-d);else history.replaceState(null,'','#'+curView);
 }
 let NAMED=null;
-function quickJump(){fitData();if(!WK)worksData().then(()=>{$('#qji')&&$('#qji').dispatchEvent(new Event('input'))});storyData().then(D=>{if(D&&D.named&&!NAMED){NAMED=D.named;$('#qji')&&$('#qji').dispatchEvent(new Event('input'))}});
-  openDlg('','Search','Smiths, schools, named swords and kantei features',`<input class="inp" id="qji" type="search" placeholder="Name, kanji, school, sword or feature" aria-label="Search everything" style="width:100%" autocomplete="off"><ul class="qjr" id="qjr" role="listbox"></ul>`);
+/* ---------- full-text search over the cited stories, notes and write-ups ---------- */
+let PIDX=null,QHL=null,STORYD=null;
+const qnorm=t=>t.replace(/ou|oo/g,'o').replace(/uu/g,'u');
+function passIndex(D){if(PIDX)return PIDX;const out=[],strip=t=>String(t).replace(/\[\[[^\]]*\]\]/g,'').replace(/\s+/g,' ').trim();
+  const add=(k,id,title,sub,t)=>{t=strip(t);if(t.length>20)out.push({k,id,title,sub,t,f:fold(t)})};
+  for(const s of S){(D&&D.smith[s.id]?D.smith[s.id].p:[]).forEach(p=>add('smith',s.id,s.name,s.school,p));if(s.note)add('smith',s.id,s.name,s.school,s.note)}
+  for(const sc of SCHOOLS){(D&&D.school[sc.id]?D.school[sc.id].p:[]).forEach(p=>add('school',sc.id,sc.n,'school',p));for(const k of ['hist','vs','mem'])if(sc[k])add('school',sc.id,sc.n,'school',sc[k])}
+  if(FIT)for(const f of FIT.schools)(f.p||[]).forEach(p=>add('fit',f.id,f.n,'fittings',p));
+  if(FIT)PIDX=out;return out}
+/* the folded form of each character, so a match in the folded text maps back to the original */
+/* where word w starts in folded text f at or after i (a start, not the middle of a word) */
+function wordAt(f,w,i=0){let j=f.indexOf(w,i);while(j>0&&/[a-z0-9]/.test(f[j-1]))j=f.indexOf(w,j+1);return j}
+function foldAt(t){const m=[];let f='';for(let i=0;i<t.length;i++){const c=fold(t[i]);if(c.length!==1)return null;f+=c;m.push(i)}return f}
+function snip(p,qw){const f=foldAt(p.t);let at=-1,len=0;if(f)for(const w of qw){const i=wordAt(f,w);if(i>=0&&(at<0||i<at)){at=i;len=w.length}}
+  const s=Math.max(0,at<0?0:at-70),e=Math.min(p.t.length,(at<0?0:at)+150);let x=p.t.slice(s,e);
+  let html=esc(x);if(f){const fx=f.slice(s,e),marks=[];qw.forEach(w=>{let i=wordAt(fx,w);while(i>=0){marks.push([i,i+w.length]);i=wordAt(fx,w,i+w.length)}});
+    marks.sort((a,b)=>a[0]-b[0]);let o='',c=0;for(const [a,b] of marks){if(a<c)continue;o+=esc(x.slice(c,a))+'<mark>'+esc(x.slice(a,b))+'</mark>';c=b}html=o+esc(x.slice(c))}
+  return (s?'… ':'')+html+(e<p.t.length?' …':'')}
+/* after a story result opens its card: find the passage, mark the words and bring it into view */
+function qhlApply(){if(!QHL)return;const {qw}=QHL,box=$('#dbody');if(!box)return;
+  const els=[...box.querySelectorAll('p,li,dd')].filter(el=>{const t=qnorm(fold(el.textContent));return qw.every(w=>wordAt(t,qnorm(w))>=0)});if(!els.length)return;const el=els[0];QHL=null;
+  const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+  for(const n of nodes){const f=foldAt(n.data);if(!f)continue;const hits=[];qw.forEach(w=>{let i=wordAt(f,w);while(i>=0){hits.push([i,i+w.length]);i=wordAt(f,w,i+w.length)}});if(!hits.length)continue;
+    hits.sort((a,b)=>b[0]-a[0]);for(const [a,b] of hits){n.splitText(b);const mid=n.splitText(a);const mk=document.createElement('mark');mk.className='qhl';mid.replaceWith(mk);mk.appendChild(mid)}}
+  el.classList.add('qhit');setTimeout(()=>el.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'}),RM?0:380)}
+function quickJump(){fitData();if(!STORYD)storyData().then(D=>{STORYD=D;$('#qji')&&$('#qji').dispatchEvent(new Event('input'))});if(!FIT)fitData().then(()=>{PIDX=null;$('#qji')&&$('#qji').dispatchEvent(new Event('input'))});if(!WK)worksData().then(()=>{$('#qji')&&$('#qji').dispatchEvent(new Event('input'))});storyData().then(D=>{if(D&&D.named&&!NAMED){NAMED=D.named;$('#qji')&&$('#qji').dispatchEvent(new Event('input'))}});
+  openDlg('','Search','Smiths, schools, named swords, features and the stories',`<input class="inp" id="qji" type="search" placeholder="Name, kanji, school, sword or feature" aria-label="Search everything" style="width:100%" autocomplete="off"><ul class="qjr" id="qjr" role="listbox"></ul>`);
   const run=()=>{const q=fold($('#qji').value.trim()),qw=q.split(/\s+/).filter(Boolean).map(w=>w.replace(/ou|oo/g,'o').replace(/uu/g,'u')),hit=s=>{const t=fold(s).replace(/ou|oo/g,'o').replace(/uu/g,'u');return qw.every(w=>t.includes(w))};if(!q){$('#qjr').innerHTML='<li class="note" style="padding:8px 10px">Type to search '+S.length+' smiths, '+SCHOOLS.length+' schools, named swords and every kantei feature. Enter opens the first.</li>'+(RECENT.length?'<li class="note" style="padding:10px 10px 2px;letter-spacing:.12em;text-transform:uppercase;font-size:11px">Recently viewed</li>'+RECENT.slice(0,8).map(r=>`<li><button data-recent="${esc(r.h)}"><span class="k">${esc(({smith:'Smith',school:'School',feature:'Feature',province:'Province',fitting:'Fittings',sword:'Sword',compare:'Compare'})[r.h.slice(1).split('/')[0]]||'')}</span><span>${esc(r.t)}<small>${esc(r.s)}</small></span></button></li>`).join(''):'');return}
     const sm=S.filter(x=>hit(x.name+' '+x.jp+' '+x.school)).map(x=>{const n=fold(x.name).replace(/ou|oo/g,'o').replace(/uu/g,'u');return[x,(n.includes(qw.join(' '))?0:2)+(qw.every(w=>n.includes(w))?0:1),-Object.keys(x.own||{}).length,x.name.length]}).sort((a,b)=>a[1]-b[1]||a[2]-b[2]||a[3]-b[3]).map(r=>r[0]).slice(0,8);
     const sc=SCHOOLS.filter(x=>hit(x.n+' '+(x.jp||''))).slice(0,4);
     const ft=Object.entries(FEAT).filter(([c,f])=>!c.startsWith('mei_')&&hit(f.n+' '+(f.d||''))).sort((a,b)=>fold(a[1].n).includes(q)?-1:1).slice(0,5);
     const fw=FIT?FIT.schools.filter(x=>hit(x.n+' '+x.jp+' tsuba fittings kodogu')).slice(0,3):[];
     const nw=(NAMED||[]).filter(x=>BY[x.id]&&hit(x.n+' '+x.jp)).slice(0,5);
+    const PI=STORYD&&q.length>=3?passIndex(STORYD):[],qn=qw.map(qnorm),qre=qn.map(w=>new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'))),ps=[];if(PI.length){const seenP=new Set();for(const p of PI){const t=qnorm(p.f);if(qre.every(r=>r.test(t))){const k=p.k+p.id;if(seenP.has(k))continue;seenP.add(k);ps.push(p);if(ps.length>=8)break}}}
     const it=(k,a,t,sub)=>`<li><button ${a}><span class="k">${k}</span><span>${t}<small>${sub}</small></span></button></li>`;
     $('#qjr').innerHTML=sm.map(x=>it('Smith',`data-qs="${x.id}"`,`${esc(x.name)} <span class="jp">${esc(x.jp)}</span>`,`${esc(x.school)} · ${esc(x.yrs)}${nPh(x.id)?' · '+nPh(x.id)+' photo'+(nPh(x.id)>1?'s':''):''}`)).join('')
       +sc.map(x=>it('School',`data-qc="${x.id}"`,`${esc(x.n)} <span class="jp">${esc(x.jp||'')}</span>`,`${x.den} · ${esc(x.yrs)}`)).join('')
       +nw.map(x=>it('Sword',`data-sword="${esc(x.jp)}"`,`${esc(x.n)} <span class="jp">${esc(x.jp)}</span>`,`named sword · ${esc(BY[x.id].name)}${x.d?' · '+esc(x.d):''}${namedPhoto(x)?' · photo':''}`)).join('')
       +fw.map(x=>it('Fittings',`data-fit="${x.id}"`,`${esc(x.n)} <span class="jp">${esc(x.jp)}</span>`,`${esc(x.era)} · ${esc(x.mat)}`)).join('')
-      +ft.map(([c,f])=>it('Feature',`data-qf="${esc(f.n)}" data-qfc="${c}"`,esc(f.n),`${esc(f.g)} · open its card`)).join('')||'<li class="note" style="padding:8px 10px">Nothing matches.</li>';
+      +ft.map(([c,f])=>it('Feature',`data-qf="${esc(f.n)}" data-qfc="${c}"`,esc(f.n),`${esc(f.g)} · open its card`)).join('')
+      +(ps.length?`<li class="qjh" role="presentation">In the stories</li>`+ps.map(p=>`<li><button data-qp="${p.k}:${esc(p.id)}" class="qjp"><span class="k">${p.k==='fit'?'Fittings':p.k==='school'?'School':'Smith'}</span><span><b>${esc(p.title)}</b><small class="qsn">${snip(p,qw)}</small></span></button></li>`).join(''):'')||'<li class="note" style="padding:8px 10px">Nothing matches.</li>';
     $('#qjr button')?.classList.add('on')};
   $('#qji').addEventListener('input',run);run();$('#qji').focus();
   $('#qji').addEventListener('keydown',e=>{const bs=[...document.querySelectorAll('#qjr button')],i=bs.findIndex(b=>b.classList.contains('on'));
@@ -1429,7 +1465,7 @@ function decorNamed(id){if(!WK)return;document.querySelectorAll('#dstory .nml li
 const nPh=id=>WK&&WK[id]?WK[id].length:0;
 function fillWorks(id){worksData().then(W=>{decorNamed(id);const el=$('#dworks');if(!el||el.dataset.k!==id||!W||!W[id])return;
   el.innerHTML=`<section class="works"><h4>Works on record</h4><div class="wgal">${W[id].map(w=>`<figure><a href="${esc(w.f)}" target="_blank" rel="noopener"><img src="${esc(w.u)}" alt="${esc(w.c)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption><b>${esc(w.c)}</b>${w.m?`<span>${esc(w.m)}</span>`:''}${meiText(w.m)?`<button type="button" class="linkbtn" data-readmei="${esc(meiText(w.m))}">Read this mei</button>`:''}<span class="note">${esc(w.by?w.by+' · ':'')}${esc(w.lic)} · <a href="${esc(w.f)}" target="_blank" rel="noopener">${esc(w.src)} ↗</a></span></figcaption></figure>`).join('')}</div><p class="note">Photos are openly licensed and shown from their source; click one for the full record. Attributions follow the source’s own catalogue.</p></section>`})}
-function fillStory(kind,id){storyData().then(D=>{if(D&&D.named&&!NAMED)NAMED=D.named;const el=$('#dstory');if(el&&el.dataset.k===kind+'/'+id){el.innerHTML=storyHTML(D,kind,id);if(kind==='smith')decorNamed(id)}})}
+function fillStory(kind,id){storyData().then(D=>{if(D&&D.named&&!NAMED)NAMED=D.named;const el=$('#dstory');if(el&&el.dataset.k===kind+'/'+id){el.innerHTML=storyHTML(D,kind,id);if(kind==='smith')decorNamed(id);qhlApply()}})}
 let mine=store.get('shinogi.mine',{});
 const isMine=id=>!!(mine[id]&&(mine[id].s||mine[id].n));
 function saveMine(id){const m=mine[id];if(m&&!m.s&&!m.n)delete mine[id];store.set('shinogi.mine',mine)}
@@ -1765,7 +1801,7 @@ function lsize(W,H){const svg=$('#lsvg');svg.dataset.w=W;svg.dataset.h=H;lz=Math
 function lzLab(){const b=$('#lz0');if(b)b.textContent=Math.round(lz*100)+'%';const i=$('#lzin'),o=$('#lzout');if(i)i.disabled=lz>=LZMAX-1e-6;if(o)o.disabled=lz<=lzMin()+1e-3}
 function lzoom(z,cx,cy){const w=$('#lwrap'),svg=$('#lsvg'),nz=Math.min(LZMAX,Math.max(lzMin(),z));if(Math.abs(nz-lz)<1e-4)return;
   if(cx==null){cx=w.clientWidth/2;cy=w.clientHeight/2}const wr=w.getBoundingClientRect(),r0=svg.getBoundingClientRect(),ax=wr.left+cx,ay=wr.top+cy,px=(ax-r0.left)/lz,py=(ay-r0.top)/lz;lz=nz;
-  svg.setAttribute('width',Math.round(svg.dataset.w*lz));svg.setAttribute('height',Math.round(svg.dataset.h*lz));const r1=svg.getBoundingClientRect();w.scrollLeft+=r1.left+px*lz-ax;w.scrollTop+=r1.top+py*lz-ay;lzLab();lmVP()}
+  svg.setAttribute('width',Math.round(svg.dataset.w*lz));svg.setAttribute('height',Math.round(svg.dataset.h*lz));const r1=svg.getBoundingClientRect();w.scrollLeft+=r1.left+px*lz-ax;w.scrollTop+=r1.top+py*lz-ay;lzLab();lmVP();lOverlay()}
 /* zoom glides to its target, anchored where it was asked for; a flick of the chart keeps moving, then eases out */
 let lzT=null,lgl=null;
 function lzoomTo(z,cx,cy){z=Math.min(LZMAX,Math.max(lzMin(),z));if(RM){lzoom(z,cx,cy);return}lStop();
@@ -1774,6 +1810,20 @@ function lzoomTo(z,cx,cy){z=Math.min(LZMAX,Math.max(lzMin(),z));if(RM){lzoom(z,c
 function lStop(){if(lgl){cancelAnimationFrame(lgl);lgl=null}}
 function lGlide(vx,vy){lStop();if(RM)return;const w=$('#lwrap');let t0=performance.now();
   const step=now=>{const dt=Math.min(40,now-t0);t0=now;const k=Math.pow(.94,dt/16.7);vx*=k;vy*=k;w.scrollLeft-=vx*dt;w.scrollTop-=vy*dt;if(Math.hypot(vx,vy)<.02){lgl=null;return}lgl=requestAnimationFrame(step)};lgl=requestAnimationFrame(step)}
+/* timeline map: periods and years pinned along the top, tradition names pinned on the left, both following the chart */
+let LMAP=null;
+function lOverlay(){const top=$('#lper'),side=$('#llane');if(!top)return;if(!LMAP||lmode!=='map'){top.hidden=side.hidden=true;return}top.hidden=side.hidden=false;
+  const w=$('#lwrap'),sv=$('#lsvg'),cw=w.clientWidth,ch=w.clientHeight,sx=w.scrollLeft-Math.max(0,(cw-+sv.getAttribute('width'))/2),sy=w.scrollTop,X=y=>LMAP.X(y)*lz-sx;
+  const pers=(REF.periods||[]).map(p=>({n:p[1],a:p[3],b:p[4]}));let ph='';
+  pers.forEach((p,i)=>{const x0=X(p.a),x1=X(Math.min(p.b,LMAP.BR[LMAP.BR.length-1]));if(x1<0||x0>cw)return;const vis0=Math.max(x0,0),vis1=Math.min(x1,cw),tw=p.n.length*6.6+16;
+    const lab=vis1-vis0>=tw?`<span style="left:${Math.min(Math.max(vis0-x0,0),x1-x0-tw)+8}px">${esc(p.n)}</span>`:vis1-vis0>=28?`<span style="left:${Math.max(vis0-x0,0)+6}px" title="${esc(p.n)}">${esc(p.n.slice(0,Math.max(1,Math.floor((vis1-vis0-14)/6.6))))}…</span>`:'';
+    ph+=`<i class="${i%2?'b':''}" style="left:${x0}px;width:${x1-x0}px">${lab}</i>`});
+  const yrs=LMAP.BR.slice(0,-1).map(y=>{const x=X(y);return x>-40&&x<cw?`<b style="left:${x}px">${y}</b>`:''}).join('');
+  top.innerHTML=`<div class="lpr">${ph}</div><div class="lyr">${yrs}</div>`;
+  const H0=top.offsetHeight;let sh='';const show=sx>(LMAP.L0-30)*lz;side.classList.toggle('on',show);
+  LMAP.lanes.forEach(l=>{const y0=l.y*lz-sy,y1=(l.y+l.h)*lz-sy;if(y1<H0+8||y0>ch)return;const t=Math.min(Math.max(y0,H0)+6,y1-40);
+    sh+=`<div class="ll" style="top:${t}px"><span class="jp">${DEN[l.d]}</span><small>${l.d==='Soshu'?'Sōshū':l.d}</small></div>`});
+  side.innerHTML=sh}
 /* minimap: every node as a speck, and the part of the chart in view */
 let LMI=null;
 function lmini(W,H,items){LMI={W,H,items};const m=$('#lmini');if(!m)return;const mw=170,mh=Math.min(120,Math.max(40,mw*H/W));m.setAttribute('viewBox',`0 0 ${W} ${H}`);m.style.width=mw+'px';m.style.height=mh+'px';m.setAttribute('preserveAspectRatio','none');
@@ -1806,19 +1856,20 @@ function renderMap(){
   const svg=$('#lsvg');const BR=[950,1150,1250,1350,1450,1550,1650,1750,1850,1950,2030],SEG=300,L0=130;
   const X=y=>{for(let i=0;i<BR.length-1;i++)if(y<BR[i+1])return L0+i*SEG+(Math.max(y,BR[i])-BR[i])/(BR[i+1]-BR[i])*SEG;return L0+(BR.length-1)*SEG};
   const linked=id=>(LIN.up[id]||LIN.down[id]);const only=$('#lonly').checked;
-  const P={};let top=34,bands='',labels='';
+  const P={};let top=34,bands='',labels='';const lanes=[];
   LANES.forEach((d,li)=>{const xs=S.filter(s=>s.den===d&&(!only||linked(s.id))).map(s=>({s,x:X(yearOf(s))})).sort((a,b)=>a.x-b.x);const rows=[];
     xs.forEach(o=>{const w=o.s.name.length*6.3+18;let r=rows.findIndex(e=>e<o.x-6);if(r<0){r=rows.length;rows.push(0)}rows[r]=o.x+w;P[o.s.id]={x:o.x,y:top+16+r*20}});
-    const hgt=Math.max(1,rows.length)*20+18;bands+=`<rect x="0" y="${top}" width="100%" height="${hgt}" fill="${li%2?'#141110':'#100e0d'}"/><text x="14" y="${top+22}" fill="#d23a2c" font-size="13" font-family="Shippori Mincho B1,serif">${DEN[d]}</text><text x="14" y="${top+38}" fill="#a39990" font-size="12">${d}</text>`;top+=hgt});
+    const hgt=Math.max(1,rows.length)*20+18;bands+=`<rect x="0" y="${top}" width="100%" height="${hgt}" fill="${li%2?'#141110':'#100e0d'}"/><text x="14" y="${top+22}" fill="#d23a2c" font-size="13" font-family="Shippori Mincho B1,serif">${DEN[d]}</text><text x="14" y="${top+38}" fill="#a39990" font-size="12">${d}</text>`;lanes.push({d,y:top,h:hgt});top+=hgt});
   const W=L0+(BR.length-1)*SEG+40,H=top+10;
   const ticks=BR.slice(0,-1).map(y=>`<line x1="${X(y)}" x2="${X(y)}" y1="26" y2="${H}" stroke="#2b2624"/><text x="${X(y)+4}" y="20" fill="#908680" font-size="12">${y}</text>`).join('');
   const es=LIN.edges.filter(e=>P[e.a]&&P[e.b]).map(e=>{const a=P[e.a],b=P[e.b],m=(a.x+b.x)/2;return `<path class="med e-${e.k}" data-a="${e.a}" data-b="${e.b}" d="M${a.x},${a.y} C${m},${a.y} ${m},${b.y} ${b.x},${b.y}"/>`}).join('');
   const ns=Object.entries(P).map(([id,p])=>`<g class="mdot${linked(id)?' lnk':''}" data-mid="${id}" tabindex="0" role="button"><title>${esc(BY[id].name)}, ${esc(BY[id].yrs)}</title><circle cx="${p.x}" cy="${p.y}" r="4"/><text x="${p.x+7}" y="${p.y+4}">${esc(BY[id].name)}</text></g>`).join('');
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);lsize(W,H);
-  svg.innerHTML=`${bands}${ticks}<g>${es}</g><g>${ns}</g>`;lprev={};lmini(W,H,Object.entries(P).map(([id,p])=>[p.x-3,p.y-3,6,6,0,id]));
+  svg.innerHTML=`${bands}${ticks}<g>${es}</g><g>${ns}</g>`;lprev={};LMAP={lanes,X,BR,L0};lmini(W,H,Object.entries(P).map(([id,p])=>[p.x-3,p.y-3,6,6,0,id]));
   $('#lhead').innerHTML='';
   $('#lcap').textContent=`Every ${only?'linked ':''}smith placed by working date and tradition. Click a smith to light up their whole line; click again to open their tree. Pinch or use the mouse wheel to zoom; drag, or scroll with two fingers, to move around.`;
   if(LPATH)mapPath(LPATH);else if(mapHL)mapHighlight(mapHL);
+  $('#lwrap').closest('figure').classList.add('lmapm');requestAnimationFrame(lOverlay);
 }
 function closure(id){const s=new Set([id]);const walk=(k,dir)=>{(LIN[dir][k]||[]).forEach(e=>{if(!s.has(e.id)){s.add(e.id);walk(e.id,dir)}})};walk(id,'up');const up=new Set(s);walk(id,'down');return s}
 function mapHighlight(id){
@@ -1826,8 +1877,8 @@ function mapHighlight(id){
   svg.querySelectorAll('.mdot').forEach(n=>{n.classList.toggle('hl',set.has(n.dataset.mid));n.classList.toggle('foc',n.dataset.mid===id)});
   svg.querySelectorAll('.med').forEach(n=>n.classList.toggle('hl',set.has(n.dataset.a)&&set.has(n.dataset.b)));
 }
-function renderLineage(){$('#v-lineage').classList.toggle('istree',lmode==='tree');legend();$('#lonlyl').style.display=lmode==='map'?'flex':'none';$('#lsvg').classList.remove('dimall');if(lmode==='tree'){$('#lsvg').innerHTML='';lprev={};renderTree()}else renderMap()}
-function focusLineage(id){if(!BY[id])return;lfocus=id;$('#v-lineage').classList.add('istree');if(lmode!=='tree'){lmode='tree';[...$('#lmode').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.m==='tree'));$('#lsvg').innerHTML='';lprev={}}renderTree();$('#lonlyl').style.display='none'}
+function renderLineage(){if(lmode!=='map'){LMAP=null;$('#lwrap').closest('figure').classList.remove('lmapm');lOverlay()}$('#v-lineage').classList.toggle('istree',lmode==='tree');legend();$('#lonlyl').style.display=lmode==='map'?'flex':'none';$('#lsvg').classList.remove('dimall');if(lmode==='tree'){$('#lsvg').innerHTML='';lprev={};renderTree()}else renderMap()}
+function focusLineage(id){if(!BY[id])return;LMAP=null;$('#lwrap').closest('figure').classList.remove('lmapm');lOverlay();lfocus=id;$('#v-lineage').classList.add('istree');if(lmode!=='tree'){lmode='tree';[...$('#lmode').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.m==='tree'));$('#lsvg').innerHTML='';lprev={}}renderTree();$('#lonlyl').style.display='none'}
 
 /* ---------- name lookup ---------- */
 /* exact (accent-free) name match, else the smiths whose name or kanji contains the text */
@@ -2262,7 +2313,7 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
    w.addEventListener('touchstart',e=>{if(e.touches.length===2)pin={d:tdist(e.touches),z:lz}},{passive:true});
    w.addEventListener('touchmove',e=>{if(!pin||e.touches.length!==2)return;e.preventDefault();const r=w.getBoundingClientRect(),t=e.touches;lzoom(pin.z*tdist(t)/pin.d,(t[0].clientX+t[1].clientX)/2-r.left,(t[0].clientY+t[1].clientY)/2-r.top)},{passive:false});
    w.addEventListener('touchend',e=>{if(e.touches.length<2)pin=null});
-   let lmr=0;w.addEventListener('scroll',()=>{if(!lmr)lmr=requestAnimationFrame(()=>{lmr=0;lmVP()})},{passive:true});addEventListener('resize',()=>{lzoom(lz);lzLab();lmVP()});
+   let lmr=0;w.addEventListener('scroll',()=>{lOverlay();if(!lmr)lmr=requestAnimationFrame(()=>{lmr=0;lmVP()})},{passive:true});addEventListener('resize',()=>{lzoom(lz);lzLab();lmVP()});
    {const m=$('#lmini');let down=false;m.addEventListener('pointerdown',e=>{down=true;m.setPointerCapture(e.pointerId);lmJump(e)});m.addEventListener('pointermove',e=>{if(down)lmJump(e)});m.addEventListener('pointerup',()=>down=false);}
    $('#lfs').addEventListener('click',()=>lFull());document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('#lwrap').closest('figure').classList.contains('lfull'))lFull(false)});
    document.addEventListener('keydown',e=>{if(!location.hash.startsWith('#lineage')||$('#dlg').open||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))return;if(e.key==='f'&&!e.ctrlKey&&!e.metaKey){lFull();e.preventDefault()}else if(e.key==='Escape'&&$('#lwrap').closest('figure').classList.contains('lfull'))lFull(false)});
@@ -2336,7 +2387,8 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
     b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;{const sv=b.querySelector('svg'),sp=sv&&sv.querySelector('.spec');if(sp&&e.pointerType==='mouse'){const q=sv.getBoundingClientRect();sp.setAttribute('transform',`translate(${(e.clientX-q.left+.404*(e.clientY-q.top)).toFixed(0)},0) skewX(-22)`);sp.setAttribute('opacity','.75')}}b.style.setProperty('--mx',x+'px');b.style.setProperty('--my',y+'px');b.style.setProperty('--px',(x/r.width*2-1).toFixed(3));b.style.setProperty('--py',(y/r.height*2-1).toFixed(3))});
     b.addEventListener('pointerleave',()=>{b.style.setProperty('--px',0);b.style.setProperty('--py',0);b.querySelector('.spec')?.setAttribute('opacity','0')})});
   if(!RM){let tk=0;addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;document.querySelectorAll('.bladebox').forEach(b=>{const h=b.offsetHeight||1;b.style.setProperty('--sy',Math.min(1,Math.max(0,scrollY/h)).toFixed(3))})})},{passive:true})}
-  document.addEventListener('click',e=>{const a=e.target.closest('[data-qs],[data-qc],[data-qf]');if(!a||!a.closest('#qjr'))return;
+  document.addEventListener('click',e=>{const a=e.target.closest('[data-qs],[data-qc],[data-qf],[data-qp]');if(!a||!a.closest('#qjr'))return;
+    if(a.dataset.qp){const [k,id]=a.dataset.qp.split(':');QHL={qw:fold($('#qji').value.trim()).split(/\s+/).filter(Boolean)};if(k==='smith')showSmith(BY[id]);else if(k==='school')showSchool(SCH[id]);else showFitting(id);setTimeout(qhlApply,60);return}
     if(a.dataset.qs)showSmith(BY[a.dataset.qs]);else if(a.dataset.qc)showSchool(SCH[a.dataset.qc]);
     else showFeature(a.dataset.qc2||a.dataset.qfc)});
   document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&(e.key==='k'||e.key==='K')){e.preventDefault();quickJump()}});

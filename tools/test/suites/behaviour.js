@@ -53,6 +53,12 @@ __run(async()=>{const P=[],ok=(c,m)=>{if(!c)P.push(m)},key=k=>document.body.disp
     ok(sw>=w.clientWidth-1&&sh>=w.clientHeight-1||sw<=w0&&lz===1,`zooming out should stop when the chart fills the window (${sw}×${sh} in ${w.clientWidth}×${w.clientHeight})`);ok($("#lzout").disabled,"− should be disabled at the limit");
     ok(w.clientHeight===h0,`the chart window should keep its height (${h0} → ${w.clientHeight})`);$("#lz0").click();await __W(900);$('#lmode [data-m="tree"]').click();await __W(500)}
   window.requestAnimationFrame=rafWas;
+  // story search finds passages and highlights them on the card; the timeline keeps periods and traditions pinned
+  document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'k',ctrlKey:true,bubbles:true}));await __W(1200);{const i=$('#qji');i.value='hideyoshi';i.dispatchEvent(new Event('input'));await __W(150);
+    const p=$('#qjr [data-qp]');ok(p&&p.querySelector('mark'),'story search should list passages with the words marked');if(p){p.click();await __W(1200);ok(document.querySelector('#dbody mark.qhl'),'opening a passage should highlight it on the card')}closeDlg();await __W(400)}
+  location.hash='#lineage';await __W(1000);$('#lmode [data-m="map"]').click();await __W(800);{const w=$('#lwrap');w.scrollLeft=1500;w.dispatchEvent(new Event('scroll'));await __W(100);
+    ok(!$('#lper').hidden&&/Muromachi|Sengoku|Shintō/.test($('#lper').textContent),'the timeline should pin period names along the top');ok($('#llane').classList.contains('on')&&$('#llane .ll'),'the tradition names should pin on the left after panning');
+    $('#lmode [data-m="tree"]').click();await __W(500);ok($('#lper').hidden,'the pinned header belongs to the timeline only')}
   // province map, path finder, daily blade, school quiz, fittings filter, opened marks
   location.hash='#reference';await __W(1200);ok(document.querySelectorAll('#pmap .pm').length===47,'the map should show 47 provinces');
   document.querySelector('#pmap .pm[data-prov="Bizen"]').dispatchEvent(new Event('pointerover',{bubbles:true}));ok(/Bizen/.test($('#pinfo').textContent),'hovering a province should preview it');

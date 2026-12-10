@@ -78,7 +78,7 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
     ok(parseListing('Nagasa: 2 shaku 3 sun 5 bu').nagasa===71.2,'shaku-sun-bu should convert to cm');
     const csv='smith,description,dealer,paper,status,date,price,currency\nMasamune,"Tantō, ""Hōchō""",Aoi Art,Juyo,Sold,2025-03-01,3000000,JPY\nSadamune,Katana,,tokubetsu hozon,for sale,2025-06-10,20000,USD';
     let r=importCSV(csv);ok(r.add.length===2&&r.add[0].smithId==='masamune'&&r.add[0].title==='Tantō, "Hōchō"'&&r.add[1].cert==='Tokubetsu Hozon','CSV import should read quoted fields and normalise paper');r.add.forEach(m=>market.push(m));ok(importCSV(csv).dup===2,'re-importing should skip duplicates');
-    renderMarket();const id=r.add[1].id;$(`[data-sold="${id}"]`).click();await __W(50);const f=$('[data-soldf]');f.elements.p.value='18000';f.requestSubmit();await __W(50);const sd=market.find(m=>m.id===id);
+    renderMarket();const id=r.add[1].id;$(`[data-sold="${id}"]`).click();const f=await __until(()=>$('[data-soldf]'));f.elements.p.value='18000';f.requestSubmit();const sd=await __until(()=>{const m=market.find(m=>m.id===id);return m&&m.status==='Sold'?m:null})||market.find(m=>m.id===id);
     ok(sd.status==='Sold'&&sd.price===18000&&sd.ask&&sd.ask.p===20000,'marking sold should keep the asking price');
     $(`[data-edit="${id}"]`).click();await __W(350);ok($('#f_smith').value==='Sadamune'&&$('#f_save').textContent==='Update entry','Edit should load the entry into the form');$('#f_title').value='Katana, shirasaya';$('#mform').requestSubmit();await __W(50);
     ok(market.length===2&&market.find(m=>m.id===id).title==='Katana, shirasaya'&&market.find(m=>m.id===id).ask?.p===20000,'updating should replace the entry and keep its asking price');

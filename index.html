@@ -1361,6 +1361,12 @@ function closeDlg(){
   if(!$('#dlg').open||$('#dlg')._hide)return;dlgHide();
   if(!/^#(smith|school|compare|feature|province|fitting|sword)\//.test(location.hash))return;const d=dlgDepth();if(d)history.go(-d);else history.replaceState(null,'','#'+curView);
 }
+/* close the card, then go somewhere: closing may step back through history, which lands later and would undo a hash set straight away */
+function leaveDlg(fn){
+  const pend=$('#dlg').open&&!$('#dlg')._hide&&/^#(smith|school|compare|feature|province|fitting|sword)\//.test(location.hash)&&dlgDepth()>0;
+  closeDlg();if(!pend){fn();return}
+  let done=false;const go=()=>{if(done)return;done=true;removeEventListener('popstate',go);setTimeout(fn,0)};addEventListener('popstate',go);setTimeout(go,500);
+}
 let NAMED=null;
 /* ---------- full-text search over the cited stories, notes and write-ups ---------- */
 let PIDX=null,QHL=null,STORYD=null;
@@ -1465,7 +1471,7 @@ function linkify(h,ctx){if(!ctx||!S.length)return h;const L=linkIndex();
 const provLinks=p=>provOf({prov:p}).map(x=>`<a href="#province/${encodeURIComponent(x)}" data-prov="${esc(x)}">${esc(x)}</a>`).join(' / ');
 /* sourced stories: data/stories.json, loaded on first pop-up; every sentence carries [[source]] refs */
 let STORY=null;
-function storyData(){return STORY||(STORY=fetch('data/stories.json').then(r=>r.ok?r.json():null).catch(()=>null))}
+function storyData(){return STORY||(STORY=fetch('data/stories.json').then(r=>r.ok?r.json():null).then(D=>{/* an entry may carry only kantei points or only a story */if(D)for(const g of ['smith','school'])for(const e of Object.values(D[g]||{})){e.p=e.p||[];e.k=e.k||[]}return D}).catch(()=>null))}
 function storyHTML(D,kind,id){
   const e0=D&&D[kind]&&D[kind][id],mm=kind==='smith'&&D&&D.mei&&D.mei[id],nm=kind==='smith'&&D&&D.named?D.named.filter(x=>x.id===id):[];if(!e0&&!mm&&!nm.length)return '';const e=e0||{p:[],k:[]};
   const order=[],num=k=>{let i=order.indexOf(k);if(i<0){order.push(k);i=order.length-1}return i+1},lc=lctx(kind+':'+id,kind==='smith'?BY[id]:null);
@@ -2423,16 +2429,16 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
     const crm=e.target.closest('[data-cmprm]');if(crm){e.preventDefault();const ids=($('#cmpw')?.dataset.k||'').split('/').filter(i=>i!==crm.dataset.cmprm).map(i=>BY[i]).filter(Boolean);if(ids.length>=2)showCompare(ids[0],ids[1],false,ids.slice(2));return}
     const ft=e.target.closest('[data-feat]');if(ft&&!ft.closest('#qjr')){e.preventDefault();showFeature(ft.dataset.feat);return}
     const pf=e.target.closest('[data-pickf]');if(pf){const c=pf.dataset.pickf;sel.has(c)?sel.delete(c):sel.add(c);update();pf.textContent=sel.has(c)?'Remove from my picks':'Add to my kantei picks';toast(sel.has(c)?`Added ${FEAT[c].n} to your picks.`:`Removed ${FEAT[c].n} from your picks.`);return}
-    const qf=e.target.closest('[data-quizf]');if(qf){const c=qf.dataset.quizf;closeDlg();location.hash='#kata';setTimeout(()=>{newFQ(c);$('#featq').scrollIntoView({block:'start'})},80);return}
+    const qf=e.target.closest('[data-quizf]');if(qf){const c=qf.dataset.quizf;leaveDlg(()=>{location.hash='#kata';setTimeout(()=>{newFQ(c);$('#featq').scrollIntoView({block:'start'})},80)});return}
     const fa=e.target.closest('[data-fqa]');if(fa){answerFQ(fa.dataset.fqa);return}
     const sc=e.target.closest('[data-school]');if(sc){e.preventDefault();showSchool(SCH[sc.dataset.school]);return}
     const c=e.target.closest('[data-sid]');if(c&&!c.closest('#lsvg')){e.preventDefault();showSmith(BY[c.dataset.sid]);return}
     const ftb=e.target.closest('[data-fit]');if(ftb){e.preventDefault();fitData().then(()=>showFitting(ftb.dataset.fit));return}
     const swb=e.target.closest('[data-sword]');if(swb){e.preventDefault();showSword(swb.dataset.sword);return}
-    if(e.target.closest('[data-fitback]')){e.preventDefault();closeDlg();setTimeout(()=>{location.hash='#fittings'},30);return}
+    if(e.target.closest('[data-fitback]')){e.preventDefault();leaveDlg(()=>{location.hash='#fittings'});return}
     const fsc=e.target.closest('[data-fsrc]');if(fsc){const el=document.getElementById(($('#dlg').open?'fdsrc-':'fsrc-')+fsc.dataset.fsrc);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1200)}return}
     const pv0=e.target.closest('[data-prov]');if(pv0){e.preventDefault();showProvince(pv0.dataset.prov);return}
-    const pv=e.target.closest('[data-provlist]');if(pv){closeDlg();smode='smiths';[...$('#smode').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.m==='smiths'));$('#sq').value=pv.dataset.provlist;$('#sden').value='';$('#sper').value='';smShow=60;location.hash='smiths';return}
+    const pv=e.target.closest('[data-provlist]');if(pv){leaveDlg(()=>{smode='smiths';[...$('#smode').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.m==='smiths'));$('#sq').value=pv.dataset.provlist;$('#sden').value='';$('#sper').value='';smShow=60;location.hash='smiths';if(curView==='smiths')renderSmiths()});return}
     const psc=e.target.closest('[data-printschool]');if(psc){printSchool(SCH[psc.dataset.printschool]);return}
     const shi=e.target.closest('[data-shimg]');if(shi){e.preventDefault();shareImg(BY[shi.dataset.shimg],shi);return}
     const cab=e.target.closest('[data-cmpab]');if(cab){const[x,y]=cab.dataset.cmpab.split('/');showCompare(BY[x],BY[y]);return}
@@ -2552,7 +2558,7 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
   $('#dyform').addEventListener('submit',e=>{e.preventDefault();const v=$('#dyguess').value.trim();if(v)dailyGuess(v)});$('#dyres').addEventListener('click',e=>{if(e.target.id==='dyshare')dailyShare()});
   $('#schopts').addEventListener('click',e=>{const b=e.target.closest('[data-sqa]');if(b)answerSQ(b.dataset.sqa)});$('#schnext').onclick=newSQ;
   $('#taopts').addEventListener('click',e=>{const b=e.target.closest('[data-taa]');if(b)answerTA(b.dataset.taa)});$('#tanext').onclick=newTA;
-  document.addEventListener('click',e=>{const b=e.target.closest('[data-readmei]');if(!b)return;e.preventDefault();const t=b.dataset.readmei;if($('#dlg').open)closeDlg();location.hash='#reference';setTimeout(()=>{const i=$('#mei');if(!i)return;i.value=t;meiRead();i.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})},120)});
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-readmei]');if(!b)return;e.preventDefault();const t=b.dataset.readmei;leaveDlg(()=>{location.hash='#reference';setTimeout(()=>{const i=$('#mei');if(!i)return;i.value=t;meiRead();i.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})},120)})});
   $('#srsshow').onclick=()=>{$('#srsback').hidden=false;$('#srsshow').hidden=true;$('#srsgrade').hidden=false;$('#srsgrade [data-g="1"]').focus()};
   $('#srsgrade').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)srsGrade(+b.dataset.g)});
   $('#srsdeck').addEventListener('click',e=>{const b=e.target.closest('[data-deck]');if(!b)return;srsDeck=b.dataset.deck;$('#srsdeck').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));srsNext()});

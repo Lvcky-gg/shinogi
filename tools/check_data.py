@@ -78,6 +78,22 @@ if '--links' in sys.argv:  # slow: fetch every image once
             if not r.headers.get('Content-Type', '').startswith('image'): err.append(f'images {sid}: not an image {u}')
         except Exception as e: err.append(f'images {sid}: {e} {u}')
         time.sleep(.4)
+# stories: known ids, list-shaped entries, every [[citation]] has a source
+import re as _re
+ST = json.load(open('data/stories.json', encoding='utf-8'))
+_ids = {'smith': set(ids), 'school': set(sch)}
+for g in ('smith', 'school'):
+    for i, e in ST.get(g, {}).items():
+        if i not in _ids[g]: err.append(f'stories {g} {i}: unknown id')
+        for k in ('p', 'k'):
+            if k in e and not isinstance(e[k], list): err.append(f'stories {g} {i}: {k} is not a list')
+        if not e.get('p') and not e.get('k'): warn.append(f'stories {g} {i}: empty entry')
+_txt = [t for g in ('smith', 'school') for e in ST.get(g, {}).values() for k in ('p', 'k') for t in e.get(k, [])]
+_txt += [t for x in ST.get('named', []) for t in x.get('p', [])]
+for t in _txt:
+    for ks in _re.findall(r'\[\[([^\]]+)\]\]', t):
+        for k in ks.split(','):
+            if k.strip() not in ST['src']: err.append(f'stories: citation {k.strip()} has no source')
 for w in warn: print('warn:', w)
 for e in err: print('ERROR:', e)
 print(f'{len(S)} smiths, {len(C)} schools, {len(L["edges"])} edges, {len(seen)} photos: {len(err)} errors, {len(warn)} warnings')

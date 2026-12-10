@@ -94,5 +94,10 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
   ok($('#schopts').children.length===4,'the school quiz should offer four schools');
   location.hash='#fittings';await __W(1000);const fb=$('#ffq'),before=document.querySelectorAll('#fsch [data-fit]').length;fb.value='Kinai';fb.dispatchEvent(new Event('input',{bubbles:true}));await __W(200);const aft=document.querySelectorAll('#fsch [data-fit]').length;fb.value='zzqx';fb.dispatchEvent(new Event('input',{bubbles:true}));await __W(100);const none=document.querySelectorAll('#fsch [data-fit]').length;ok(aft>0&&aft<FIT.schools.length&&none===0,`(${FIT.schools.length}→${aft}→${none}) `+'the fittings filter should narrow the list');fb.value='';fb.dispatchEvent(new Event('input',{bubbles:true}));
   location.hash='#smiths';await __W(800);$('#smode [data-m="smiths"]').click();$('#sq').value='Masamune';$('#sq').dispatchEvent(new Event('input',{bubbles:true}));await __W(300);ok(document.querySelector('#smlist .smc.seen[data-sid="masamune"]'),'smiths opened before should be marked');
+  // "read this mei" on a card two deep: closing steps back through history, which used to undo the jump to Reference
+  {location.hash='#smiths';await __W(600);showCompare(BY.masamune,BY.sadamune);await __W(500);
+   let rb=null;for(const x of S){showSmith(x);await __W(120);rb=$('#dbody [data-readmei]');if(rb)break}
+   ok(rb,'some smith card should have a read-this-mei link');
+   if(rb){const t=rb.dataset.readmei;rb.click();await __W(1200);ok(!$('#dlg').open&&location.hash==='#reference'&&$('#mei').value===t,`read-this-mei should close the card and open the reader (hash ${location.hash}, open ${$('#dlg').open})`)}}
   __report({ok:!P.length,detail:P.length?`${P.length} failed`:'all interactions behave',problems:P});
 },5000);

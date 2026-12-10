@@ -1756,15 +1756,24 @@ function renderTree(){
   lprev=P;renderLList();lmini(W,H,Object.entries(P).map(([id,p])=>[p.x,p.y,BW,BH,id===lfocus?2:0]));
   const s=BY[lfocus];const up=LIN.up[lfocus]||[],dn=LIN.down[lfocus]||[];
   $('#lhead').innerHTML=`<div class="card" style="display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline"><span class="jp" style="font-size:22px">${esc(s.jp)}</span><b style="font-family:'Shippori Mincho B1',serif;font-size:24px">${esc(s.name)}</b><span class="note">${esc(s.school)} · ${esc(s.prov)} · ${esc(s.yrs)} · ${up.length} forebear${up.length===1?'':'s'}, ${dn.length} successor${dn.length===1?'':'s'}</span><span class="row" style="width:100%;gap:8px"><button class="btn sm" data-sid="${s.id}">Smith details</button><button class="btn sm" data-school="${s.sid}">School</button></span></div>`;
-  $('#lcap').textContent=`${s.name}'s line: forebears to the left, students and successors to the right, fellow pupils of the same teacher in the centre column. Dashed links are traditional attributions that scholars debate. Scroll or pinch to zoom, drag to move around.`;
+  $('#lcap').textContent=`${s.name}'s line: forebears to the left, students and successors to the right, fellow pupils of the same teacher in the centre column. Dashed links are traditional attributions that scholars debate. Pinch or use the mouse wheel to zoom; drag, or scroll with two fingers, to move around.`;
   requestAnimationFrame(()=>{const w=$('#lwrap'),p=P[lfocus];w.scrollTo({left:(p.x+BW/2)*lz-w.clientWidth/2,top:(p.y+BH/2)*lz-w.clientHeight/2,behavior:RM?'auto':'smooth'})});
 }
-let lz=1;const LZMIN=.3,LZMAX=3;
-function lsize(W,H){const svg=$('#lsvg');svg.dataset.w=W;svg.dataset.h=H;svg.setAttribute('width',Math.round(W*lz));svg.setAttribute('height',Math.round(H*lz));lzLab()}
-function lzLab(){const b=$('#lz0');if(b)b.textContent=Math.round(lz*100)+'%';const i=$('#lzin'),o=$('#lzout');if(i)i.disabled=lz>=LZMAX-1e-6;if(o)o.disabled=lz<=LZMIN+1e-6}
-function lzoom(z,cx,cy){const w=$('#lwrap'),svg=$('#lsvg'),nz=Math.min(LZMAX,Math.max(LZMIN,z));if(Math.abs(nz-lz)<1e-4)return;
+let lz=1;const LZMAX=3;
+function lzMin(){const w=$('#lwrap'),sv=$('#lsvg');const W=+sv.dataset.w,H=+sv.dataset.h;if(!W||!H||!w.clientWidth)return .3;return Math.min(1,Math.max(w.clientWidth/W,w.clientHeight/H))}
+function lsize(W,H){const svg=$('#lsvg');svg.dataset.w=W;svg.dataset.h=H;lz=Math.max(lz,lzMin());svg.setAttribute('width',Math.round(W*lz));svg.setAttribute('height',Math.round(H*lz));lzLab()}
+function lzLab(){const b=$('#lz0');if(b)b.textContent=Math.round(lz*100)+'%';const i=$('#lzin'),o=$('#lzout');if(i)i.disabled=lz>=LZMAX-1e-6;if(o)o.disabled=lz<=lzMin()+1e-3}
+function lzoom(z,cx,cy){const w=$('#lwrap'),svg=$('#lsvg'),nz=Math.min(LZMAX,Math.max(lzMin(),z));if(Math.abs(nz-lz)<1e-4)return;
   if(cx==null){cx=w.clientWidth/2;cy=w.clientHeight/2}const wr=w.getBoundingClientRect(),r0=svg.getBoundingClientRect(),ax=wr.left+cx,ay=wr.top+cy,px=(ax-r0.left)/lz,py=(ay-r0.top)/lz;lz=nz;
   svg.setAttribute('width',Math.round(svg.dataset.w*lz));svg.setAttribute('height',Math.round(svg.dataset.h*lz));const r1=svg.getBoundingClientRect();w.scrollLeft+=r1.left+px*lz-ax;w.scrollTop+=r1.top+py*lz-ay;lzLab();lmVP()}
+/* zoom glides to its target, anchored where it was asked for; a flick of the chart keeps moving, then eases out */
+let lzT=null,lgl=null;
+function lzoomTo(z,cx,cy){z=Math.min(LZMAX,Math.max(lzMin(),z));if(RM){lzoom(z,cx,cy);return}lStop();
+  if(lzT){lzT.z=z;if(cx!=null){lzT.cx=cx;lzT.cy=cy}return}lzT={z,cx,cy};
+  const step=()=>{if(!lzT)return;const d=Math.log(lzT.z/lz);if(Math.abs(d)<.004){lzoom(lzT.z,lzT.cx,lzT.cy);lzT=null;return}lzoom(lz*Math.exp(d*.24),lzT.cx,lzT.cy);requestAnimationFrame(step)};requestAnimationFrame(step)}
+function lStop(){if(lgl){cancelAnimationFrame(lgl);lgl=null}}
+function lGlide(vx,vy){lStop();if(RM)return;const w=$('#lwrap');let t0=performance.now();
+  const step=now=>{const dt=Math.min(40,now-t0);t0=now;const k=Math.pow(.94,dt/16.7);vx*=k;vy*=k;w.scrollLeft-=vx*dt;w.scrollTop-=vy*dt;if(Math.hypot(vx,vy)<.02){lgl=null;return}lgl=requestAnimationFrame(step)};lgl=requestAnimationFrame(step)}
 /* minimap: every node as a speck, and the part of the chart in view */
 let LMI=null;
 function lmini(W,H,items){LMI={W,H,items};const m=$('#lmini');if(!m)return;const mw=170,mh=Math.min(120,Math.max(40,mw*H/W));m.setAttribute('viewBox',`0 0 ${W} ${H}`);m.style.width=mw+'px';m.style.height=mh+'px';m.setAttribute('preserveAspectRatio','none');
@@ -1775,7 +1784,7 @@ function lmVP(){const m=$('#lmini'),w=$('#lwrap'),v=$('#lmvp');if(!m||!LMI||!v)r
   v.setAttribute('x',(w.scrollLeft-ox)/lz);v.setAttribute('y',(w.scrollTop-oy)/lz);v.setAttribute('width',Math.min(LMI.W,w.clientWidth/lz));v.setAttribute('height',Math.min(LMI.H,w.clientHeight/lz))}
 function lmJump(e){const m=$('#lmini'),r=m.getBoundingClientRect(),w=$('#lwrap');const x=(e.clientX-r.left)/r.width*LMI.W,y=(e.clientY-r.top)/r.height*LMI.H;w.scrollLeft=x*lz-w.clientWidth/2;w.scrollTop=y*lz-w.clientHeight/2}
 function lFull(on){const f=$('#lwrap').closest('figure');on=on??!f.classList.contains('lfull');f.classList.toggle('lfull',on);document.documentElement.classList.toggle('lfullon',on);$('#lfs').setAttribute('aria-pressed',on);$('#lfs').setAttribute('aria-label',on?'Leave full screen':'Full screen');
-  if(on&&f.requestFullscreen&&!document.fullscreenElement)f.requestFullscreen().catch(()=>{});if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});requestAnimationFrame(lmVP)}
+  if(on&&f.requestFullscreen&&!document.fullscreenElement)f.requestFullscreen().catch(()=>{});if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});requestAnimationFrame(()=>{lzoom(lz);lzLab();lmVP()})}
 /* shortest line between two smiths: teacher, family and attribution links first, influence only if needed */
 let LPATH=null;
 function linePath(a,b){for(const withI of [false,true]){const prev=new Map([[a,null]]),q=[a];
@@ -1808,7 +1817,7 @@ function renderMap(){
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);lsize(W,H);
   svg.innerHTML=`${bands}${ticks}<g>${es}</g><g>${ns}</g>`;lprev={};lmini(W,H,Object.entries(P).map(([id,p])=>[p.x-3,p.y-3,6,6,0,id]));
   $('#lhead').innerHTML='';
-  $('#lcap').textContent=`Every ${only?'linked ':''}smith placed by working date and tradition. Click a smith to light up their whole line; click again to open their tree. Scroll or pinch to zoom, drag to move around.`;
+  $('#lcap').textContent=`Every ${only?'linked ':''}smith placed by working date and tradition. Click a smith to light up their whole line; click again to open their tree. Pinch or use the mouse wheel to zoom; drag, or scroll with two fingers, to move around.`;
   if(LPATH)mapPath(LPATH);else if(mapHL)mapHighlight(mapHL);
 }
 function closure(id){const s=new Set([id]);const walk=(k,dir)=>{(LIN[dir][k]||[]).forEach(e=>{if(!s.has(e.id)){s.add(e.id);walk(e.id,dir)}})};walk(id,'up');const up=new Set(s);walk(id,'down');return s}
@@ -2239,19 +2248,21 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
   /* drag to pan the lineage chart with a mouse or pen; touch already scrolls natively.
      A drag of more than 5px swallows the click that follows, so letting go over a smith doesn't re-centre the tree. */
   {const w=$('#lwrap');let dr=null,swallow=false;
-   w.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button!==0)return;dr={x:e.clientX,y:e.clientY,l:w.scrollLeft,t:w.scrollTop,moved:false,id:e.pointerId}});
+   w.addEventListener('pointerdown',e=>{lStop();if(e.pointerType==='touch'||e.button!==0)return;dr={x:e.clientX,y:e.clientY,l:w.scrollLeft,t:w.scrollTop,moved:false,id:e.pointerId,hist:[[performance.now(),e.clientX,e.clientY]]}});
    w.addEventListener('pointermove',e=>{if(!dr||e.pointerId!==dr.id)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;
      if(!dr.moved&&Math.hypot(dx,dy)>5){dr.moved=true;w.classList.add('dragging');try{w.setPointerCapture(e.pointerId)}catch{}}
-     if(dr.moved){w.scrollLeft=dr.l-dx;w.scrollTop=dr.t-dy;e.preventDefault()}});
-   const end=e=>{if(!dr)return;if(dr.moved){swallow=true;setTimeout(()=>swallow=false,0)}w.classList.remove('dragging');dr=null};
+     if(dr.moved){w.scrollLeft=dr.l-dx;w.scrollTop=dr.t-dy;e.preventDefault();dr.hist.push([performance.now(),e.clientX,e.clientY]);if(dr.hist.length>6)dr.hist.shift()}});
+   const end=e=>{if(!dr)return;if(dr.moved){swallow=true;setTimeout(()=>swallow=false,0);const H=dr.hist,a=H[0],b=H[H.length-1],now=performance.now();if(H.length>1&&now-b[0]<60&&b[0]>a[0])lGlide((b[1]-a[1])/(b[0]-a[0]),(b[2]-a[2])/(b[0]-a[0]))}w.classList.remove('dragging');dr=null};
    w.addEventListener('pointerup',end);w.addEventListener('pointercancel',end);
-   w.addEventListener('wheel',e=>{if(e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)&&!e.ctrlKey)return;e.preventDefault();const r=w.getBoundingClientRect(),d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1);
-     lzoom(lz*Math.exp(-Math.max(-120,Math.min(120,d))*(e.ctrlKey?.01:.0022)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+   w.addEventListener('wheel',e=>{lStop();if(e.shiftKey)return;
+     const pad=!e.ctrlKey&&e.deltaMode===0&&(e.deltaX!==0||!Number.isInteger(e.deltaY)||Math.abs(e.deltaY)<40);if(pad)return; /* trackpad scrolling: let it pan */
+     e.preventDefault();const r=w.getBoundingClientRect(),d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1);
+     lzoomTo((lzT?lzT.z:lz)*Math.exp(-Math.max(-150,Math.min(150,d))*(e.ctrlKey?.011:.0022)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
    let pin=null;const tdist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
    w.addEventListener('touchstart',e=>{if(e.touches.length===2)pin={d:tdist(e.touches),z:lz}},{passive:true});
    w.addEventListener('touchmove',e=>{if(!pin||e.touches.length!==2)return;e.preventDefault();const r=w.getBoundingClientRect(),t=e.touches;lzoom(pin.z*tdist(t)/pin.d,(t[0].clientX+t[1].clientX)/2-r.left,(t[0].clientY+t[1].clientY)/2-r.top)},{passive:false});
    w.addEventListener('touchend',e=>{if(e.touches.length<2)pin=null});
-   let lmr=0;w.addEventListener('scroll',()=>{if(!lmr)lmr=requestAnimationFrame(()=>{lmr=0;lmVP()})},{passive:true});addEventListener('resize',()=>lmVP());
+   let lmr=0;w.addEventListener('scroll',()=>{if(!lmr)lmr=requestAnimationFrame(()=>{lmr=0;lmVP()})},{passive:true});addEventListener('resize',()=>{lzoom(lz);lzLab();lmVP()});
    {const m=$('#lmini');let down=false;m.addEventListener('pointerdown',e=>{down=true;m.setPointerCapture(e.pointerId);lmJump(e)});m.addEventListener('pointermove',e=>{if(down)lmJump(e)});m.addEventListener('pointerup',()=>down=false);}
    $('#lfs').addEventListener('click',()=>lFull());document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('#lwrap').closest('figure').classList.contains('lfull'))lFull(false)});
    document.addEventListener('keydown',e=>{if(!location.hash.startsWith('#lineage')||$('#dlg').open||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))return;if(e.key==='f'&&!e.ctrlKey&&!e.metaKey){lFull();e.preventDefault()}else if(e.key==='Escape'&&$('#lwrap').closest('figure').classList.contains('lfull'))lFull(false)});
@@ -2259,8 +2270,8 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
    $('#lpathout').addEventListener('click',e=>{const lf=e.target.closest('[data-lfocus]');if(lf){focusLineage(lf.dataset.lfocus);return}if(e.target.closest('[data-lpx]')){LPATH=null;$('#lpath').value='';showPath();if(lmode==='map'){$('#lsvg').classList.remove('dimall');renderMap()}return}
      if(e.target.closest('[data-lpmap]')){const ids=LPATH;lmode='map';[...$('#lmode').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.m==='map'));$('#lonly').checked=true;renderLineage();mapPath(ids);
        const n=$('#lsvg').querySelector(`.mdot[data-mid="${ids[0]}"] circle`);if(n){const w=$('#lwrap');w.scrollTo({left:n.cx.baseVal.value*lz-w.clientWidth/3,top:n.cy.baseVal.value*lz-w.clientHeight/2,behavior:RM?'auto':'smooth'})}}});
-   $('#lzin').addEventListener('click',()=>lzoom(lz*1.25));$('#lzout').addEventListener('click',()=>lzoom(lz/1.25));$('#lz0').addEventListener('click',()=>lzoom(1));
-   w.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='+'||e.key==='='){lzoom(lz*1.25);e.preventDefault()}else if(e.key==='-'){lzoom(lz/1.25);e.preventDefault()}else if(e.key==='0'){lzoom(1);e.preventDefault()}});
+   $('#lzin').addEventListener('click',()=>lzoomTo((lzT?lzT.z:lz)*1.35));$('#lzout').addEventListener('click',()=>lzoomTo((lzT?lzT.z:lz)/1.35));$('#lz0').addEventListener('click',()=>lzoomTo(1));
+   w.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='+'||e.key==='='){lzoomTo((lzT?lzT.z:lz)*1.35);e.preventDefault()}else if(e.key==='-'){lzoomTo((lzT?lzT.z:lz)/1.35);e.preventDefault()}else if(e.key==='0'){lzoomTo(1);e.preventDefault()}});
    w.addEventListener('click',e=>{if(swallow){e.stopPropagation();e.preventDefault();swallow=false}},true);}
   $('#pmper').addEventListener('click',e=>{const b=e.target.closest('[data-pp]');if(!b)return;PMP=b.dataset.pp;[...$('#pmper').children].forEach(x=>x.setAttribute('aria-pressed',x===b));renderPmap()});
   $('#tl').addEventListener('click',e=>{const b=e.target.closest('[data-perk]');if(b)showPer(b.getAttribute('aria-pressed')==='true'?null:b.dataset.perk)});

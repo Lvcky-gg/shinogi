@@ -42,11 +42,17 @@ __run(async()=>{const P=[],ok=(c,m)=>{if(!c)P.push(m)},key=k=>document.body.disp
   // blank worksheet
   const pr=window.print;let printed=0;window.print=()=>{printed=document.querySelectorAll('#pblank li').length};location.hash='#kantei';await __W(400);$('#kblank').click();window.print=pr;
   ok(printed>150,'the blank worksheet should list every feature');
-  // lineage: the wheel zooms around the pointer, the buttons step and reset
-  location.hash="#lineage";await __W(1500);{const w=$("#lwrap"),sv=$("#lsvg"),w0=+sv.getAttribute("width"),h0=w.clientHeight,r=w.getBoundingClientRect(),cx=200,cy=150,sp=()=>(r.left+cx-sv.getBoundingClientRect().left)/lz,px=sp();
-    w.dispatchEvent(new WheelEvent("wheel",{deltaY:-100,clientX:r.left+cx,clientY:r.top+cy,bubbles:true,cancelable:true}));await __W(100);
-    ok(+sv.getAttribute("width")>w0*1.1,"scrolling up over the chart should zoom in");ok(Math.abs(sp()-px)<3,"the zoom should stay centred on the pointer");
-    $("#lz0").click();ok(+sv.getAttribute("width")===w0&&$("#lz0").textContent==="100%","100% should reset the zoom");$("#lzout").click();$("#lzout").click();$("#lzout").click();ok(+sv.getAttribute("width")<w0,"− should zoom out");ok(w.clientHeight===h0,`the chart window should keep its height (${h0} → ${w.clientHeight})`);$("#lz0").click()}
+  // lineage timeline: the wheel glides the zoom around the pointer; it never zooms out past filling the window; the window keeps its height
+  const rafWas=window.requestAnimationFrame;window.requestAnimationFrame=f=>setTimeout(()=>f(performance.now()),16); /* headless virtual time barely runs animation frames */
+  location.hash="#lineage";await __W(1200);$('#lmode [data-m="map"]').click();await __W(800);{const w=$("#lwrap"),sv=$("#lsvg"),w0=+sv.getAttribute("width"),h0=w.clientHeight,r=w.getBoundingClientRect(),cx=200,cy=150,sp=()=>(r.left+cx-sv.getBoundingClientRect().left)/lz,px=sp();
+    w.dispatchEvent(new WheelEvent("wheel",{deltaY:-100,clientX:r.left+cx,clientY:r.top+cy,bubbles:true,cancelable:true}));await __W(900);
+    ok(+sv.getAttribute("width")>w0*1.1,"the mouse wheel should zoom in");ok(Math.abs(sp()-px)<3,"the zoom should stay centred on the pointer");
+    const tp=new WheelEvent("wheel",{deltaY:13.5,deltaX:2,clientX:r.left+cx,clientY:r.top+cy,bubbles:true,cancelable:true});w.dispatchEvent(tp);ok(!tp.defaultPrevented,"trackpad scrolling should pan, not zoom");
+    $("#lz0").click();await __W(900);ok(Math.abs(+sv.getAttribute("width")-w0)<=1&&$("#lz0").textContent==="100%","100% should reset the zoom");
+    for(let i=0;i<12;i++){$("#lzout").click();await __W(120)}await __W(900);const sw=+sv.getAttribute("width"),sh=+sv.getAttribute("height");
+    ok(sw>=w.clientWidth-1&&sh>=w.clientHeight-1||sw<=w0&&lz===1,`zooming out should stop when the chart fills the window (${sw}×${sh} in ${w.clientWidth}×${w.clientHeight})`);ok($("#lzout").disabled,"− should be disabled at the limit");
+    ok(w.clientHeight===h0,`the chart window should keep its height (${h0} → ${w.clientHeight})`);$("#lz0").click();await __W(900);$('#lmode [data-m="tree"]').click();await __W(500)}
+  window.requestAnimationFrame=rafWas;
   // province map, path finder, daily blade, school quiz, fittings filter, opened marks
   location.hash='#reference';await __W(1200);ok(document.querySelectorAll('#pmap .pm').length===47,'the map should show 47 provinces');
   document.querySelector('#pmap .pm[data-prov="Bizen"]').dispatchEvent(new Event('pointerover',{bubbles:true}));ok(/Bizen/.test($('#pinfo').textContent),'hovering a province should preview it');

@@ -70,6 +70,20 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
     ok(document.activeElement.dataset.pm==='Harima'&&document.querySelectorAll('#pmap .pm[tabindex="0"]').length===1,'→ from Bizen should move to Harima, keeping one tab stop')}
   {let sheet='';const pw=window.print;window.print=()=>{sheet=$('#pblank').innerText};showSchool(SCH.soshu);await __W(500);$('[data-printschool]').click();await __W(700);window.print=pw;document.body.classList.remove('blankprint');
     ok(/Kantei points/.test(sheet)&&/Masamune/.test(sheet)&&/Smiths by date/.test(sheet),'a school should print a study sheet');closeDlg();await __W(400)}
+  // market: paste a listing, import CSV, mark sold (asking kept), edit, price picture
+  {const keep=market;market=[];location.hash='#market';await __W(800);
+    const o=parseListing('Katana: Bizen Osafune Sukesada (Hikobei)\nNBTHK Tokubetsu Hozon\nNagasa 70.6 cm\nPrice: ¥2,800,000\nhttps://www.aoijapan.com/x/');
+    ok(o.smith==='Sukesada (Hikobei)'&&o.cert==='Tokubetsu Hozon'&&o.nagasa===70.6&&o.price===2800000&&o.cur==='JPY'&&o.dealer==='Aoi Art','a pasted listing should yield smith, paper, nagasa, price and dealer: '+JSON.stringify(o));
+    const j=parseListing('短刀 銘 来国俊\n特別重要刀剣\n刃長：25.2センチ\n商談中');ok(j.smith==='Rai Kunitoshi'&&j.cert==='Tokubetsu Juyo'&&j.nagasa===25.2&&j.status==='On hold'&&j.title==='Tantō','a Japanese listing should parse too: '+JSON.stringify(j));
+    ok(parseListing('Nagasa: 2 shaku 3 sun 5 bu').nagasa===71.2,'shaku-sun-bu should convert to cm');
+    const csv='smith,description,dealer,paper,status,date,price,currency\nMasamune,"Tantō, ""Hōchō""",Aoi Art,Juyo,Sold,2025-03-01,3000000,JPY\nSadamune,Katana,,tokubetsu hozon,for sale,2025-06-10,20000,USD';
+    let r=importCSV(csv);ok(r.add.length===2&&r.add[0].smithId==='masamune'&&r.add[0].title==='Tantō, "Hōchō"'&&r.add[1].cert==='Tokubetsu Hozon','CSV import should read quoted fields and normalise paper');r.add.forEach(m=>market.push(m));ok(importCSV(csv).dup===2,'re-importing should skip duplicates');
+    renderMarket();const id=r.add[1].id;$(`[data-sold="${id}"]`).click();await __W(50);const f=$('[data-soldf]');f.elements.p.value='18000';f.requestSubmit();await __W(50);const sd=market.find(m=>m.id===id);
+    ok(sd.status==='Sold'&&sd.price===18000&&sd.ask&&sd.ask.p===20000,'marking sold should keep the asking price');
+    $(`[data-edit="${id}"]`).click();await __W(350);ok($('#f_smith').value==='Sadamune'&&$('#f_save').textContent==='Update entry','Edit should load the entry into the form');$('#f_title').value='Katana, shirasaya';$('#mform').requestSubmit();await __W(50);
+    ok(market.length===2&&market.find(m=>m.id===id).title==='Katana, shirasaya'&&market.find(m=>m.id===id).ask?.p===20000,'updating should replace the entry and keep its asking price');
+    ok($('#mprice .mpt')&&/Juyo/.test($('#mprice').textContent),'the price picture should summarise by paper');
+    market=keep;renderMarket()}
   // province map, path finder, daily blade, school quiz, fittings filter, opened marks
   location.hash='#reference';await __W(1200);ok(document.querySelectorAll('#pmap .pm').length===47,'the map should show 47 provinces');
   document.querySelector('#pmap .pm[data-pm="Bizen"]').dispatchEvent(new Event('pointerover',{bubbles:true}));ok(/Bizen/.test($('#pinfo').textContent),'hovering a province should preview it');

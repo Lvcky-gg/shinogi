@@ -260,7 +260,11 @@ kbd{font:13px/1.4 "Zen Kaku Gothic New",system-ui,sans-serif;border:1px solid va
 .pcert,.pcfoot,.pframe{display:none}
 @media print{
   html,body{background:#fbf8f1!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .pframe{display:block;position:fixed;inset:0;border:3px double #8f2219;border-radius:2px;pointer-events:none}
+  /* the frame is drawn on the sheet itself, not a fixed overlay: fixed elements land differently in each phone's print, and text ran into them at page breaks */
+  .pframe{display:none!important}
+  #v-kantei.view.on{border:3px double #8f2219;padding:3mm 0 4mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  #v-kantei .band{padding:0 4mm!important}#v-kantei .wrap{padding:0!important;max-width:none!important}
+  #kbox{box-shadow:none!important;max-width:100%}
   .pcert{display:flex!important;justify-content:space-between;align-items:end;margin:4mm 6mm 4mm;padding-bottom:3mm;border-bottom:.5pt solid #8f2219}
   .pcert b{display:block;font:700 20pt/1.1 "Shippori Mincho B1",serif;color:#1a1210;letter-spacing:.02em}
   .pcert span{font-size:8.5pt;letter-spacing:.2em;text-transform:uppercase;color:#7a6a5e}
@@ -284,6 +288,10 @@ kbd{font:13px/1.4 "Zen Kaku Gothic New",system-ui,sans-serif;border:1px solid va
 .hd h1{font-size:clamp(36px,5vw,60px);letter-spacing:-.02em}.hd h1 .hk{font-size:.42em;color:var(--shu);margin-left:.45em;letter-spacing:.08em;font-weight:500;vertical-align:.35em}
 .hd p{margin:6px 0 0;color:var(--mute);max-width:64ch}
 .field{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+.mpaste{padding:4px 16px 10px}.mpaste textarea{width:100%;box-sizing:border-box;margin-top:4px;padding:10px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--bg2);font-size:15px;color:var(--ink);resize:vertical}
+.mpt{width:100%;border-collapse:collapse;font-size:14px}.mpt th,.mpt td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.mpt td.n,.mpt th.n{text-align:right;font-variant-numeric:tabular-nums}.sw{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:baseline}.sw.ask{border:2px solid #2fa6c8;box-sizing:border-box}.sw.sold{background:#e2503f}
+.mpc{position:relative;margin:14px 0 4px}.mpc svg{display:block;max-width:100%;overflow:visible}.mpc .gl{stroke:var(--line);stroke-width:1}.mpc .ax{fill:var(--mute);font-size:11px}.mpc .pa{fill:none;stroke:#2fa6c8;stroke-width:2}.mpc .ps{fill:#e2503f;stroke:#171311;stroke-width:2}.mpc .hit{fill:transparent;cursor:pointer}.mpc .hit:hover+circle,.mpc .hit:focus+circle{stroke-width:3}.mptip{position:absolute;pointer-events:none;background:rgba(20,16,14,.94);border:1px solid var(--line2);border-radius:8px;padding:6px 9px;font-size:13px;white-space:nowrap;transform:translate(-50%,calc(-100% - 10px));z-index:3}.mplg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:6px 0 0}.mplg>span:not(:last-child){white-space:nowrap}.mphd{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.msoldr td{background:var(--bg2)}.msoldf{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.msoldf .field input,.msoldf .field select{min-height:40px}
 .field input,.field select{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--bg2);font-size:16px;color:var(--ink)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
 table{width:100%;border-collapse:collapse;font-size:15px}
@@ -694,6 +702,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
   <div class="hd"><div><h1>Market ledger<span class="hk" aria-hidden="true">市場</span></h1><p>Blades for sale, on hold, watched and sold, kept against the smith database so kantei results show what is on the market. Add entries as you see them, or ask Claude to log listings for you.</p></div></div>
   <div class="stats" id="mstats"></div>
   <details class="panel" style="margin-bottom:16px"><summary class="btn addbar" style="list-style:none;border:0"><span class="plus" aria-hidden="true">+</span>Add a listing or sale<span class="chev" aria-hidden="true">▾</span></summary>
+    <div class="mpaste"><label class="field" for="f_paste">Paste a listing <span class="note">the text of a dealer page or auction lot; it stays in your browser</span></label><textarea id="f_paste" rows="3" placeholder="Select all on the listing page, copy, and paste here"></textarea><div class="row" style="margin-top:8px"><button type="button" class="btn" id="f_fill">Fill the form</button><span class="note" id="f_found" aria-live="polite"></span></div></div>
     <form id="mform" style="padding:4px 16px 16px" class="row">
       <label class="field" style="flex:2 1 220px">Smith<input id="f_smith" list="smithlist" required></label>
       <label class="field" style="flex:2 1 220px">Description<input id="f_title" placeholder="Katana, koshirae"></label>
@@ -705,13 +714,14 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
       <label class="field" style="flex:0 1 110px">Nagasa cm<input id="f_nagasa" type="number" step="0.1" min="0"></label>
       <label class="field" style="flex:1 1 140px">Date<input id="f_date" type="date"></label>
       <label class="field" style="flex:3 1 260px">Link (https)<input id="f_url" type="url" placeholder="https://"></label>
-      <button class="btn pri" type="submit">Save entry</button>
+      <button class="btn pri" type="submit" id="f_save">Save entry</button><button class="btn gh" type="button" id="f_cancel" hidden>Cancel edit</button>
     </form>
     <datalist id="smithlist"></datalist>
   </details>
-  <div class="row" style="margin-bottom:12px"><input class="inp" id="mq" type="search" placeholder="Filter by smith, dealer, paper" aria-label="Filter ledger" style="flex:1 1 220px"><select class="inp" id="mst" aria-label="Status filter"><option value="">All statuses</option><option>For sale</option><option>On hold</option><option>Sold</option><option>Watching</option></select><select class="inp" id="mden" aria-label="Tradition filter"></select><button class="btn" id="mcopy">Copy as CSV</button></div>
+  <div class="row" style="margin-bottom:12px"><input class="inp" id="mq" type="search" placeholder="Filter by smith, dealer, paper" aria-label="Filter ledger" style="flex:1 1 220px"><select class="inp" id="mst" aria-label="Status filter"><option value="">All statuses</option><option>For sale</option><option>On hold</option><option>Sold</option><option>Watching</option></select><select class="inp" id="mden" aria-label="Tradition filter"></select><select class="inp" id="mdisp" aria-label="Show prices in"><option value="">Prices as listed</option><option value="JPY">Prices in JPY</option><option value="USD">Prices in USD</option><option value="EUR">Prices in EUR</option><option value="GBP">Prices in GBP</option><option value="AUD">Prices in AUD</option></select><button class="btn" id="mcopy">Copy as CSV</button><button class="btn" id="mimp">Import CSV</button><input type="file" id="mimpf" accept=".csv,text/csv" hidden></div>
   <div class="panel scroll"><table class="stack" id="mtable"><thead><tr><th>Smith</th><th>Description</th><th>Dealer</th><th>Paper</th><th>Status</th><th>Date</th><th style="text-align:right">Price</th><th><span class="srh">Actions</span></th></tr></thead><tbody></tbody></table></div>
-  <p class="note" id="msync"></p>
+  <p class="note" id="msync"></p><p class="note" id="mfx"></p>
+  <h2 style="font-size:26px;margin:28px 0 6px">Price picture</h2><p class="note" style="margin:0 0 12px">Built only from your own entries: what was asked and what sold, by paper and over time.</p><div id="mprice"></div>
   <h2 style="font-size:26px;margin:28px 0 10px">Where to look</h2>
   <div class="links" id="dealers" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"></div>
 </div></div></section>
@@ -996,7 +1006,7 @@ function smithDetail(x){
   <div class="note">Key points: ${prof.slice(0,10).map(fl).join(' · ')}</div>
   <div class="note" style="margin-top:4px">${esc(s.yrs)} · ${s.per.map(p=>PER[p].n).join(', ')} · ${esc(s.prov)} · ${DEN[s.den]} · <a href="#" data-school="${s.sid}">${esc(sc.n)} school</a></div>
   ${linBlock(s)}
-  ${mk.length?`<div style="margin-top:10px"><b style="font-size:14px">In your ledger</b>${mk.slice(0,6).map(m=>`<div class="note">${esc(m.status)} · ${esc(m.title||'')} · ${esc(m.dealer||'')} ${m.price?'· '+esc(fmt(m.price,m.cur)):''}</div>`).join('')}</div>`:''}
+  ${mk.length?`<div style="margin-top:10px"><b style="font-size:14px">In your ledger</b>${ledgerSum(mk)}${mk.slice(0,6).map(m=>`<div class="note">${esc(m.status)} · ${esc(m.title||'')} · ${esc(m.dealer||'')} ${m.price?'· '+esc(fmt(m.price,m.cur)):''}</div>`).join('')}</div>`:''}
   ${linkBlock(s.name,s.per)}
   ${np.src?`<p class="note" style="margin-top:12px">Source: ${esc(np.src.replace(/\bHawley ([A-Z]+\d+)\./,'Hawley index $1 (Nihonto Club).'))}</p>`:''}`;
 }
@@ -2054,12 +2064,116 @@ function renderPst(){const mi=(pst.miss||[]).length,by=pst.by||{},wr=['Right tra
 /* ---------- market ---------- */
 const fmt=(p,c)=>{try{return new Intl.NumberFormat('en',{style:'currency',currency:c||'JPY',maximumFractionDigits:0}).format(p)}catch{return p+' '+(c||'')}};
 const DEALERS=[['NihontoWatch','https://nihontowatch.com','Aggregates dealer listings worldwide'],['Aoi Art','https://www.aoijapan.com','Tokyo dealer with large stock'],['Iida Koendo','https://www.iidakoendo.com','Tokyo dealer'],['Seiyudo','https://www.seiyudo.com','Tokyo dealer'],['Ginza Seikodo','https://www.ginzaseikodo.com','Tokyo dealer'],['Nihonto.com','https://nihonto.com','Yamasaki family, US'],['Grey Doffin','https://japaneseswordbooksandtsuba.com','Books, tsuba, fittings and swords; Minnesota'],['Bonhams','https://www.bonhams.com','Auction results for Japanese art'],['eBay sold','https://www.ebay.com/sch/i.html?_nkw=nihonto&LH_Sold=1&LH_Complete=1','Recent completed sales; use with care']];
+/* ---- currency: ECB reference rates (via Frankfurter), cached for a day; your own rates override; fetched only when you choose a currency */
+const CURS=['JPY','USD','EUR','GBP','AUD'];
+let FX=store.get('shinogi.fx',{date:'',got:0,rates:null,mine:{}});if(!FX.mine)FX.mine={};
+let dispCur=store.get('shinogi.mcur','');
+const fxRate=c=>c==='EUR'?1:(+FX.mine[c]||+FX.rates?.[c]||0); /* units of c to one euro */
+function conv(p,from,to){if(!p)return null;from=from||'JPY';if(!to||from===to)return p;const a=fxRate(from),b=fxRate(to);return a&&b?p/a*b:null}
+async function fxLoad(){if(FX.rates&&Date.now()-FX.got<864e5)return;try{const r=await fetch('https://api.frankfurter.dev/v1/latest?base=EUR&symbols=JPY,USD,GBP,AUD');if(!r.ok)throw 0;const j=await r.json();if(!j.rates)throw 0;FX={...FX,date:j.date,got:Date.now(),rates:j.rates};store.set('shinogi.fx',FX)}catch{}}
+/* a price shown in the chosen currency, with the listed price underneath when converted */
+function priceCell(p,c){if(!p)return '';const v=conv(p,c,dispCur);if(!dispCur||dispCur===(c||'JPY'))return esc(fmt(p,c));return v==null?esc(fmt(p,c))+'<div class="note">no rate yet</div>':`≈ ${esc(fmt(v,dispCur))}<div class="note">${esc(fmt(p,c))}</div>`}
+function fxNote(){const el=$('#mfx');if(!el)return;if(!dispCur){el.innerHTML='';return}
+  const mine=Object.keys(FX.mine).filter(k=>+FX.mine[k]);
+  el.innerHTML=`${FX.rates?`Converted at the European Central Bank's reference rates of ${esc(FX.date)} (via frankfurter.dev)`:'Exchange rates could not be loaded; set your own below'}${mine.length?`; your own rate for ${mine.join(', ')}`:''}. <details class="fxd" style="display:inline"><summary style="display:inline;cursor:pointer;text-decoration:underline">Set my own rates</summary><span class="row" style="margin-top:8px">${CURS.filter(c=>c!=='EUR').map(c=>`<label class="field" style="flex:0 1 120px">${c} per €1<input type="number" min="0" step="any" data-fx="${c}" value="${esc(FX.mine[c]||'')}" placeholder="${esc(FX.rates?.[c]??'')}"></label>`).join('')}</span></details>`}
+
+/* ---- paste a listing: read smith, type, paper, nagasa, price, status and link from pasted text; nothing is fetched */
+function parseListing(T){const o={},t=T.replace(/ |　/g,' '),f=fold(t);
+  const u=t.match(/https:\/\/[^\s"'<>）)]+/);if(u){o.url=u[0];try{const hn=x=>new URL(x).hostname.replace(/^www\./,''),hh=hn(o.url),d=DEALERS.find(([,du])=>hn(du)===hh);o.dealer=d?d[0]:hh}catch{}}
+  const PAP=[['Tokubetsu Juyo',/tokubetsu[\s-]*j[yu]u?y[oō]|特別重要刀剣|特重/],['Juyo',/\bj[yu]u?y[oō]\b|重要刀剣/],['Tokubetsu Hozon',/tokubetsu[\s-]*hozon|\btokuho\b|特別保存/],['Hozon',/\bhozon\b|保存刀剣/],['NTHK',/\bnthk\b|日本刀剣保存会/],['Kicho / Koshu',/\bkich[oō]\b|\bkoshu\b|貴重刀剣|甲種/]];
+  for(const [n,re] of PAP)if(re.test(f)||re.test(t)){o.cert=n;break}
+  let m=t.match(/(?:nagasa|刃長|blade length|length of (?:the )?blade)[^0-9\n]{0,24}(\d{2,3}(?:[.,]\d+)?)\s*(?:cm|センチ|㎝)/i);
+  if(m)o.nagasa=+m[1].replace(',','.');else{m=t.match(/(?:nagasa|刃長)[^0-9\n]{0,24}(\d)\s*(?:尺|shaku)\s*(?:(\d{1,2})\s*(?:寸|sun))?\s*(?:(\d)\s*(?:分|bu))?/i);if(m)o.nagasa=Math.round((m[1]*30.303+(+m[2]||0)*3.0303+(+m[3]||0)*.30303)*10)/10}
+  const num=s=>+String(s).replace(/,/g,''),cands=[];
+  const add=(re,cur,k=1)=>{for(const x of t.matchAll(re)){const v=num(x[1]||x[2])*k;if(v>=50)cands.push({v,cur,at:x.index})}};
+  add(/([\d,]+(?:\.\d+)?)\s*万\s*円/g,'JPY',1e4);add(/(?:¥|￥|JPY\s?)\s*([\d,]{3,})|([\d,]{4,})\s*(?:円|yen\b|JPY\b)/gi,'JPY');
+  add(/(?:A\$|AU\$|AUD\s?)\s*([\d,]+(?:\.\d\d)?)|([\d,]+(?:\.\d\d)?)\s*AUD\b/g,'AUD');add(/(?:€|EUR\s?)\s*([\d.,]+)|([\d,]+(?:\.\d\d)?)\s*(?:€|EUR\b)/g,'EUR');
+  add(/(?:£|GBP\s?)\s*([\d,]+(?:\.\d\d)?)|([\d,]+(?:\.\d\d)?)\s*GBP\b/g,'GBP');add(/(?:US\$|USD\s?|(?<![A-Za-z])\$)\s*([\d,]+(?:\.\d\d)?)|([\d,]+(?:\.\d\d)?)\s*USD\b/g,'USD');
+  for(const c of cands){const pre=t.slice(Math.max(0,c.at-48),c.at);c.sc=c.at-(/price|価格|販売|税込|asking|sold for|hammer|落札|realised|realized/i.test(pre)?1e6:0)}
+  /* A$ also matches $: drop a USD reading that sits inside an AUD one */
+  const best=cands.filter(c=>!(c.cur==='USD'&&cands.some(d=>d.cur==='AUD'&&Math.abs(d.at-c.at)<3))).sort((a,b)=>a.sc-b.sc)[0];if(best){o.price=Math.round(best.v*100)/100;o.cur=best.cur}
+  o.status=/\bSOLD\b|sold for|hammer price|売約済|売却済|落札/.test(t)?'Sold':/on hold|reserved|商談中/i.test(t)?'On hold':'For sale';
+  const TY=[['Naginata',/\bnaginata\b|薙刀/i],['Yari',/\byari\b|槍/i],['Tantō',/\btant[oō]\b|短刀/i],['Wakizashi',/\bwakizashi\b|脇差/i],['Tachi',/\btachi\b|太刀/i],['Katana',/\bkatana\b|(?:^|\s)刀\s/im]];
+  const ty=TY.map(([n,re])=>{const x=t.search(re);return [n,x]}).filter(x=>x[1]>=0).sort((a,b)=>a[1]-b[1])[0];if(ty)o.title=ty[0]+(/koshirae|拵/i.test(t)?', koshirae':'');
+  /* smith: the longest name in the atlas found in the text, romaji on word edges or kanji as written; a parenthetical (gen, given name) that also appears breaks ties */
+  const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'[\\s-]*');let hits=[];
+  for(const s of S){const base=fold(s.name.replace(/\s*\(.*\)/,'')),par=(s.name.match(/\(([^)]*)\)/)||[])[1];let sc=0,at=1e9,lw='';
+    if(base.length>=4){const mm=f.match(new RegExp('(?:^|[^a-z])'+rx(base)+'(?:$|[^a-z])'));if(mm){sc=base.length;at=mm.index}}
+    if(s.jp&&s.jp.length>=2){const i=t.indexOf(s.jp);if(i>=0&&s.jp.length*3>=sc){sc=Math.max(sc,s.jp.length*3);at=Math.min(at,i)}}
+    /* listings often give only the smith's own name (Kotetsu for Nagasone Kotetsu): a weaker match on the last word */
+    if(!sc){const last=base.split(' ').pop();if(last.length>=5&&last!==base){const mm=f.match(new RegExp('(?:^|[^a-z])'+rx(last)+'(?:$|[^a-z])'));if(mm){sc=last.length/2;at=mm.index;lw=last}}}
+    if(sc&&par&&f.includes(fold(par)))sc+=2;if(sc)hits.push({s,sc,at,lw})}
+  hits.sort((a,b)=>b.sc-a.sc||a.at-b.at);
+  if(hits.length){const top=hits.filter(x=>x.sc===hits[0].sc),b0=top.length>1&&top[0].lw&&top.some(x=>x.s.name.replace(/\s*\(.*\)/,'')!==top[0].s.name.replace(/\s*\(.*\)/,''))?top[0].s.name.split(' ').pop().replace(/\W+$/,''):top[0].s.name.replace(/\s*\(.*\)/,'');o.smith=top.length===1?top[0].s.name:b0;o.smithN=top.length}
+  return o}
+
+let mEdit=null;
+function mFormSet(m){const set=(k,v)=>{$(k).value=v??''};set('#f_smith',m.smith);set('#f_title',m.title);set('#f_dealer',m.dealer);set('#f_price',m.price||'');set('#f_cur',m.cur||'JPY');set('#f_status',m.status||'For sale');set('#f_cert',m.cert||'None');set('#f_nagasa',m.nagasa||'');set('#f_date',m.date||today());set('#f_url',m.url)}
+function editMarket(id){const m=market.find(x=>x.id===id);if(!m)return;mEdit=id;mFormSet(m);$('#f_save').textContent='Update entry';$('#f_cancel').hidden=false;const d=$('#mform').closest('details');d.open=true;d.scrollIntoView({block:'start',behavior:'smooth'});setTimeout(()=>$('#f_smith').focus({preventScroll:true}),300)}
+function endEdit(){mEdit=null;$('#mform').reset();$('#f_date').value=today();$('#f_save').textContent='Save entry';$('#f_cancel').hidden=true}
+
+/* ---- price picture: asking and sold from your own entries, in one currency */
+const CERTO=['None','Kicho / Koshu','NTHK','Hozon','Tokubetsu Hozon','Juyo','Tokubetsu Juyo'];
+function statCur(xs){if(dispCur)return dispCur;const n={};xs.forEach(m=>{if(m.price)n[m.cur||'JPY']=(n[m.cur||'JPY']||0)+1});return Object.entries(n).sort((a,b)=>b[1]-a[1])[0]?.[0]||'JPY'}
+/* every price point in an entry list: an asking price (listed, or the ask kept when it sold) and a sold price */
+function pricePts(xs,cur){const pts=[];let out=0;
+  for(const m of xs){const push=(kind,p,c,d)=>{if(!p)return;const v=conv(p,c,cur);if(v==null){out++;return}pts.push({kind,v,d:d||m.date||'',m})};
+    if(m.status==='Sold'){push('sold',m.price,m.cur,m.date);if(m.ask)push('ask',m.ask.p,m.ask.c,m.ask.d)}else push('ask',m.price,m.cur,m.date)}
+  return {pts,out}}
+const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),i=s.length>>1;return s.length%2?s[i]:(s[i-1]+s[i])/2};
+function sumCell(vs,cur){if(!vs.length)return '<span class="note">–</span>';const md=median(vs),lo=Math.min(...vs),hi=Math.max(...vs);return `<b>${esc(fmt(md,cur))}</b> <span class="note">median of ${vs.length}${vs.length>1?` · ${esc(fmt(lo,cur))}–${esc(fmt(hi,cur))}`:''}</span>`}
+/* a line for the smith card: what your ledger says about this smith's prices */
+function ledgerSum(mk){const cur=statCur(mk),{pts}=pricePts(mk,cur),a=pts.filter(p=>p.kind==='ask').map(p=>p.v),s=pts.filter(p=>p.kind==='sold').map(p=>p.v);if(!pts.length)return '';
+  return `<div class="note" style="margin:4px 0 2px">${s.length?`Sold: ${s.length}, median ${esc(fmt(median(s),cur))}`:''}${s.length&&a.length?' · ':''}${a.length?`Asking: ${a.length}, median ${esc(fmt(median(a),cur))}`:''}</div>`}
+let MPS=store.get('shinogi.mps','');
+function renderPrice(){const box=$('#mprice');if(!box)return;
+  const priced=market.filter(m=>m.price||m.ask),keyOf=m=>m.smithId||'n:'+fold(m.smith||'');
+  const smiths=[...new Map(priced.map(m=>[keyOf(m),m.smithId&&BY[m.smithId]?BY[m.smithId].name:m.smith])).entries()].sort((a,b)=>String(a[1]).localeCompare(String(b[1])));
+  if(MPS&&!smiths.some(([k])=>k===MPS))MPS='';
+  const xs=priced.filter(m=>!MPS||keyOf(m)===MPS),cur=statCur(xs),{pts,out}=pricePts(xs,cur);
+  if(!priced.length){box.innerHTML='<p class="note">Log a few prices (asking or sold) and they gather here by paper and over time.</p>';return}
+  const rows=CERTO.map(c=>[c,pts.filter(p=>(p.m.cert||'None')===c)]).filter(r=>r[1].length);
+  const tbl=`<div class="panel scroll"><table class="mpt"><thead><tr><th>Paper</th><th><span class="sw ask" aria-hidden="true"></span>Asking</th><th><span class="sw sold" aria-hidden="true"></span>Sold</th></tr></thead><tbody>${rows.map(([c,ps])=>`<tr><td>${esc(c==='None'?'No paper':c)}</td><td>${sumCell(ps.filter(p=>p.kind==='ask').map(p=>p.v),cur)}</td><td>${sumCell(ps.filter(p=>p.kind==='sold').map(p=>p.v),cur)}</td></tr>`).join('')}${rows.length>1?`<tr><td><b>All</b></td><td>${sumCell(pts.filter(p=>p.kind==='ask').map(p=>p.v),cur)}</td><td>${sumCell(pts.filter(p=>p.kind==='sold').map(p=>p.v),cur)}</td></tr>`:''}</tbody></table></div>`;
+  box.innerHTML=`<div class="mphd"><select class="inp" id="mps" aria-label="Price picture for"><option value="">All smiths (${priced.length} priced ${priced.length===1?'entry':'entries'})</option>${smiths.map(([k,n])=>`<option value="${esc(k)}"${k===MPS?' selected':''}>${esc(n)}</option>`).join('')}</select><span class="note">In ${esc(cur)}${out?`; ${out} price${out>1?'s':''} in other currencies left out until a rate loads (choose a currency above)`:''}</span></div>${tbl}${priceChart(pts.filter(p=>/^\d{4}-\d\d/.test(p.d)),cur)}`;
+}
+/* dots over time on a log price scale: hollow teal for asking, filled vermilion for sold */
+function priceChart(pts,cur){if(pts.length<2)return '<p class="note" style="margin-top:10px">The chart appears once two dated prices are logged.</p>';
+  const W=Math.max(300,Math.round($('#mprice')?.clientWidth||720)),H=W<500?200:240,L=W<500?52:64,R=14,T=12,B=28,t=p=>Date.parse(p.d),t0=Math.min(...pts.map(t)),t1=Math.max(...pts.map(t)),pad=Math.max((t1-t0)*.04,15*864e5),x0=t0-pad,x1=t1+pad;
+  const lv=pts.map(p=>Math.log10(p.v)),v0=Math.floor(Math.min(...lv)*2)/2-.05,v1=Math.ceil(Math.max(...lv)*2)/2+.05;
+  const X=d=>L+(d-x0)/(x1-x0)*(W-L-R),Y=v=>T+(1-(Math.log10(v)-v0)/(v1-v0))*(H-T-B);
+  const ticks=[];for(let e=Math.floor(v0);e<=Math.ceil(v1);e++)for(const k of [1,2,5]){const v=k*10**e,l=Math.log10(v);if(l>=v0&&l<=v1)ticks.push(v)}
+  const yrs=[];for(let y=new Date(x0).getFullYear();y<=new Date(x1).getFullYear()+1;y++){const d=Date.UTC(y,0,1);if(d>=x0&&d<=x1)yrs.push([y,d])}
+  const short=v=>new Intl.NumberFormat('en',{style:'currency',currency:cur,notation:'compact',maximumFractionDigits:1}).format(v);
+  const dots=[...pts].sort((a,b)=>(a.kind==='sold')-(b.kind==='sold')).map((p,i)=>{const cx=X(t(p)).toFixed(1),cy=Y(p.v).toFixed(1),lab=`${p.kind==='sold'?'Sold':'Asking'} ${fmt(p.v,cur)} · ${p.m.smith}${p.m.cert&&p.m.cert!=='None'?' · '+p.m.cert:''} · ${p.d}${p.m.dealer?' · '+p.m.dealer:''}`;
+    return `<circle class="hit" r="11" cx="${cx}" cy="${cy}" tabindex="0" role="img" aria-label="${esc(lab)}" data-tip="${esc(lab)}" data-mid="${esc(p.m.id)}"/><circle class="${p.kind==='sold'?'ps':'pa'}" r="${p.kind==='sold'?5:4.5}" cx="${cx}" cy="${cy}"/>`}).join('');
+  return `<div class="mpc"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="Logged prices over time, in ${esc(cur)}">${ticks.map(v=>`<line class="gl" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${L-8}" y="${Y(v)+4}" text-anchor="end">${esc(short(v))}</text>`).join('')}${yrs.map(([y,d])=>`<text class="ax" x="${X(d)}" y="${H-8}" text-anchor="middle">${y}</text>`).join('')}${dots}</svg><div class="mptip" hidden></div></div><div class="mplg"><span><span class="sw ask" aria-hidden="true"></span>Asking</span><span><span class="sw sold" aria-hidden="true"></span>Sold</span><span>Price scale is logarithmic; tap a dot to edit that entry</span></div>`}
+
+/* ---- CSV import, matching the columns Copy as CSV writes (and common alternatives) */
+function parseCSV(t){const rows=[];let row=[],v='',q=false;t=t.replace(/^﻿/,'');
+  for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){v+='"';i++}else q=false}else v+=ch}
+    else if(ch==='"')q=true;else if(ch===','){row.push(v);v=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;row.push(v);rows.push(row);row=[];v=''}else v+=ch}
+  if(v||row.length){row.push(v);rows.push(row)}return rows.filter(r=>r.some(x=>x.trim()))}
+function importCSV(text){const rows=parseCSV(text);if(rows.length<2)return {err:'No rows found. The first line should name the columns, as Copy as CSV writes them.'};
+  const hd=rows[0].map(x=>fold(x).trim()),col=(...ns)=>hd.findIndex(x=>ns.includes(x));
+  const C={smith:col('smith','maker','swordsmith'),title:col('description','title','item'),dealer:col('dealer','house','dealer or house','seller'),cert:col('paper','cert','papers','certificate'),status:col('status'),date:col('date'),price:col('price'),cur:col('currency','cur'),nagasa:col('nagasa','nagasa cm','length'),url:col('url','link'),ap:col('asked','asking','asking price'),ac:col('asked currency'),ad:col('listed','listed date','asked date')};
+  if(C.smith<0)return {err:'There is no "smith" column, so the rows can\'t be matched to smiths.'};
+  const g=(r,k)=>C[k]>=0?String(r[C[k]]??'').trim():'',ST=['For sale','On hold','Sold','Watching'];
+  const pap=s=>{const f=fold(s).replace(/[^a-z]/g,'');return CERTO.find(c=>fold(c).replace(/[^a-z]/g,'')===f)||(/tokubetsujuyo/.test(f)?'Tokubetsu Juyo':/juyo/.test(f)?'Juyo':/tokubetsuhozon|tokuho/.test(f)?'Tokubetsu Hozon':/hozon/.test(f)?'Hozon':/nthk/.test(f)?'NTHK':/kicho|koshu/.test(f)?'Kicho / Koshu':'None')};
+  const key=m=>[fold(m.smith),m.date,m.price,m.cur,m.url,fold(m.title)].join('|'),have=new Set(market.map(key)),add=[];let dup=0,i=0;
+  for(const r of rows.slice(1)){const name=g(r,'smith');if(!name)continue;const fs=findSmiths(name),s=fs.length===1?fs[0]:null;
+    const st=ST.find(x=>fold(x)===fold(g(r,'status')))||'For sale',cur=(g(r,'cur')||'JPY').toUpperCase().slice(0,3),dt=g(r,'date');
+    const m={id:'m'+Date.now()+'i'+(i++),smith:s?.name||name,smithId:s?.id||'',title:g(r,'title'),dealer:g(r,'dealer'),price:+g(r,'price').replace(/[^\d.]/g,'')||0,cur,status:st,cert:pap(g(r,'cert')),nagasa:+g(r,'nagasa')||'',date:/^\d{4}-\d\d-\d\d$/.test(dt)?dt:today(),url:/^https:\/\//.test(g(r,'url'))?g(r,'url'):'',saved:Date.now()};
+    const ap=+g(r,'ap').replace(/[^\d.]/g,'');if(ap)m.ask={p:ap,c:(g(r,'ac')||cur).toUpperCase().slice(0,3),d:g(r,'ad')||''};
+    const k=key(m);if(have.has(k)){dup++;continue}have.add(k);add.push(m)}
+  return {add,dup}}
+
 function renderMarket(){
   const q=fold($('#mq').value.trim()),st=$('#mst').value,dn=$('#mden').value;
   const xs=market.filter(m=>(!st||m.status===st)&&(!dn||BY[m.smithId]?.den===dn)&&(!q||fold([m.smith,m.title,m.dealer,m.cert].join(' ')).includes(q))).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
   const c=s=>market.filter(m=>m.status===s).length;
   $('#mstats').innerHTML=`<div class="stat"><b>${c('For sale')}</b><span>For sale</span></div><div class="stat"><b>${c('Sold')}</b><span>Sold records</span></div><div class="stat"><b>${c('Watching')}</b><span>Watching</span></div><div class="stat"><b>${new Set(market.map(m=>m.smithId).filter(Boolean)).size}</b><span>Smiths covered</span></div>`;
-  $('#mtable tbody').innerHTML=xs.length?xs.map(m=>`<tr><td><b>${esc(m.smith)}</b></td><td>${esc(m.title||'')}${m.nagasa?` <span class="note">${esc(m.nagasa)} cm</span>`:''}</td><td>${esc(m.dealer||'')}</td><td>${esc(m.cert||'')}</td><td><span class="pill ${m.status==='For sale'?'sale':m.status==='Sold'?'sold':''}">${esc(m.status)}</span></td><td style="white-space:nowrap">${esc(m.date||'')}</td><td class="n">${m.price?esc(fmt(m.price,m.cur)):''}</td><td style="white-space:nowrap">${/^https:\/\//.test(m.url||'')?`<a href="${esc(m.url)}" target="_blank" rel="noopener">Open ↗</a> `:''}<button class="btn sm" data-del="${esc(m.id)}">Remove</button></td></tr>`).join(''):`<tr><td colspan="8" class="empty">Nothing logged yet. Add a listing above, or open any smith and use its dealer links to find one.</td></tr>`;
+  $('#mtable tbody').innerHTML=xs.length?xs.map(m=>`<tr><td><b>${esc(m.smith)}</b></td><td>${esc(m.title||'')}${m.nagasa?` <span class="note">${esc(m.nagasa)} cm</span>`:''}</td><td>${esc(m.dealer||'')}</td><td>${esc(m.cert||'')}</td><td><span class="pill ${m.status==='For sale'?'sale':m.status==='Sold'?'sold':''}">${esc(m.status)}</span></td><td style="white-space:nowrap">${esc(m.date||'')}</td><td class="n">${priceCell(m.price,m.cur)}${m.ask?`<div class="note">asked ${esc(fmt(m.ask.p,m.ask.c))}</div>`:''}</td><td style="white-space:nowrap">${/^https:\/\//.test(m.url||'')?`<a href="${esc(m.url)}" target="_blank" rel="noopener">Open ↗</a> `:''}<button class="btn sm" data-edit="${esc(m.id)}" aria-label="Edit ${esc(m.smith)}">Edit</button> ${m.status!=='Sold'?`<button class="btn sm" data-sold="${esc(m.id)}" aria-label="Mark ${esc(m.smith)} sold">Sold…</button> `:''}<button class="btn sm" data-del="${esc(m.id)}">Remove</button></td></tr>`).join(''):`<tr><td colspan="8" class="empty">Nothing logged yet. Add a listing above, or open any smith and use its dealer links to find one.</td></tr>`;
+  renderPrice();fxNote();
 }
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 
@@ -2227,7 +2341,7 @@ document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;co
 document.addEventListener('pointerdown',xHide,true);addEventListener('scroll',xHide,true);addEventListener('keydown',xHide,true);
 
 /* ---------- backup ---------- */
-const BKEYS=['shinogi.mine','shinogi.seen','shinogi.daily','shinogi.market','shinogi.lib','shinogi.custom','shinogi.prac','shinogi.srs','shinogi.sel','shinogi.meas','shinogi.openg'];
+const BKEYS=['shinogi.mine','shinogi.seen','shinogi.daily','shinogi.market','shinogi.lib','shinogi.custom','shinogi.prac','shinogi.srs','shinogi.sel','shinogi.meas','shinogi.openg','shinogi.fx','shinogi.mcur','shinogi.mps'];
 function bkSnap(){const d={};BKEYS.forEach(k=>{const v=store.get(k,null);if(v!==null)d[k]=v});return d}
 function bkApply(d){
   BKEYS.forEach(k=>{if(k in d)store.set(k,d[k])});
@@ -2391,11 +2505,38 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
   ['#mq','#mst','#mden'].forEach(id=>$(id).addEventListener('input',renderMarket));
   $('#f_date').value=today();
   $('#mform').addEventListener('submit',e=>{e.preventDefault();const name=$('#f_smith').value.trim(),fs=findSmiths(name),s=fs.length===1?fs[0]:null;
-    const m={id:'m'+Date.now(),smith:s?.name||name,smithId:s?.id||'',title:$('#f_title').value.trim(),dealer:$('#f_dealer').value.trim(),price:+$('#f_price').value||0,cur:$('#f_cur').value,status:$('#f_status').value,cert:$('#f_cert').value,nagasa:+$('#f_nagasa').value||'',date:$('#f_date').value||today(),url:$('#f_url').value.trim(),saved:Date.now()};
-    market.push(m);saveMarket(m);e.target.reset();$('#f_date').value=today();renderMarket();
+    const old=mEdit?market.find(x=>x.id===mEdit):null;
+    const m={id:old?old.id:'m'+Date.now(),smith:s?.name||name,smithId:s?.id||'',title:$('#f_title').value.trim(),dealer:$('#f_dealer').value.trim(),price:+$('#f_price').value||0,cur:$('#f_cur').value,status:$('#f_status').value,cert:$('#f_cert').value,nagasa:+$('#f_nagasa').value||'',date:$('#f_date').value||today(),url:$('#f_url').value.trim(),saved:Date.now()};
+    if(old){m.saved=old.saved||m.saved;if(old.ask)m.ask=old.ask;else if(old.status!=='Sold'&&m.status==='Sold'&&old.price&&(old.price!==m.price||old.cur!==m.cur))m.ask={p:old.price,c:old.cur,d:old.date};market=market.map(x=>x.id===old.id?m:x);saveMarket(m);endEdit();renderMarket();toast(`Updated ${m.smith}.`,()=>{market=market.map(x=>x.id===old.id?old:x);saveMarket(old);renderMarket()});return}
+    market.push(m);saveMarket(m);e.target.reset();$('#f_date').value=today();$('#f_paste').value='';$('#f_found').textContent='';renderMarket();
     if(!s)toast(fs.length?`Saved. "${name}" matches ${fs.length} smiths, so it isn't linked to kantei; pick a name from the list to link it.`:`Saved. "${name}" isn't in the smith database, so it isn't linked to kantei.`)});
-  $('#mtable').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.dataset.del,gone=market.find(m=>m.id===id);market=market.filter(m=>m.id!==id);delMarket(id);renderMarket();if(gone)toast(`Deleted ${gone.smith||'entry'}${gone.title?' · '+gone.title:''}.`,()=>{market.push(gone);saveMarket(gone);renderMarket()})});
-  $('#mcopy').onclick=async()=>{const rows=[['smith','description','dealer','paper','status','date','price','currency','nagasa','url'],...market.map(m=>[m.smith,m.title,m.dealer,m.cert,m.status,m.date,m.price,m.cur,m.nagasa,m.url])];const csv=rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');try{await navigator.clipboard.writeText(csv);$('#mcopy').textContent='Copied'}catch{$('#mcopy').textContent='Copy blocked'}setTimeout(()=>$('#mcopy').textContent='Copy as CSV',1600)};
+  $('#f_cancel').onclick=endEdit;
+  $('#f_fill').onclick=()=>{const t=$('#f_paste').value;if(!t.trim()){$('#f_found').textContent='Paste the listing text first.';return}const o=parseListing(t),got=[];
+    if(o.smith){$('#f_smith').value=o.smith;got.push(o.smithN>1?`${o.smith} (${o.smithN} smiths share this name; pick one from the list)`:o.smith)}
+    if(o.title){$('#f_title').value=o.title;got.push(o.title)}if(o.cert){$('#f_cert').value=o.cert;got.push(o.cert)}if(o.nagasa){$('#f_nagasa').value=o.nagasa;got.push(o.nagasa+' cm')}
+    if(o.price){$('#f_price').value=o.price;$('#f_cur').value=o.cur;got.push(fmt(o.price,o.cur))}if(o.dealer){$('#f_dealer').value=o.dealer;got.push(o.dealer)}if(o.url)$('#f_url').value=o.url;$('#f_status').value=o.status;if(o.status!=='For sale')got.push(o.status);
+    $('#f_found').textContent=got.length?`Found: ${got.join(' · ')}. Check each field, then save.`:'Nothing recognised; fill the form by hand.';if(!o.smith)$('#f_smith').focus()};
+  $('#mdisp').value=dispCur;$('#mdisp').addEventListener('change',async()=>{dispCur=$('#mdisp').value;store.set('shinogi.mcur',dispCur);renderMarket();if(dispCur){await fxLoad();renderMarket()}});
+  if(dispCur)fxLoad().then(()=>renderMarket());
+  $('#mfx').addEventListener('change',e=>{const i=e.target.closest('[data-fx]');if(!i)return;const v=+i.value;if(v>0)FX.mine[i.dataset.fx]=v;else delete FX.mine[i.dataset.fx];store.set('shinogi.fx',FX);renderMarket();const d=$('#mfx details');if(d)d.open=true});
+  {let rt=0,lw=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const w=$('#mprice')?.clientWidth;if(w&&w!==lw&&$('#v-market').classList.contains('on')){lw=w;renderPrice()}},200)})}
+  $('#mprice').addEventListener('change',e=>{if(e.target.id==='mps'){MPS=e.target.value;store.set('shinogi.mps',MPS);renderPrice()}});
+  {const tipAt=e=>{const c=e.target.closest?.('.hit'),box=e.target.closest?.('.mpc'),tp=box?.querySelector('.mptip');if(!tp)return;if(!c){tp.hidden=true;return}const r=box.getBoundingClientRect(),cr=c.getBoundingClientRect();tp.textContent=c.dataset.tip;tp.hidden=false;const x=cr.left+cr.width/2-r.left;tp.style.left=Math.min(Math.max(x,tp.offsetWidth/2),r.width-tp.offsetWidth/2)+'px';tp.style.top=(cr.top-r.top)+'px'};
+   const mp=$('#mprice');mp.addEventListener('pointerover',tipAt);mp.addEventListener('focusin',tipAt);mp.addEventListener('pointerleave',()=>{const tp=mp.querySelector('.mptip');if(tp)tp.hidden=true});mp.addEventListener('focusout',()=>{const tp=mp.querySelector('.mptip');if(tp)tp.hidden=true});
+   mp.addEventListener('click',e=>{const c=e.target.closest('.hit');if(c)editMarket(c.dataset.mid)});mp.addEventListener('keydown',e=>{const c=e.target.closest('.hit');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();editMarket(c.dataset.mid)}})}
+  $('#mimp').onclick=()=>$('#mimpf').click();
+  $('#mimpf').addEventListener('change',async()=>{const f=$('#mimpf').files[0];$('#mimpf').value='';if(!f)return;const r=importCSV(await f.text());if(r.err){toast(r.err);return}
+    r.add.forEach(m=>{market.push(m);saveMarket(m)});renderMarket();const ids=new Set(r.add.map(m=>m.id));
+    toast(`Imported ${r.add.length} ${r.add.length===1?'entry':'entries'}${r.dup?`; skipped ${r.dup} already in the ledger`:''}.`,r.add.length?()=>{market=market.filter(m=>!ids.has(m.id));r.add.forEach(m=>delMarket(m.id));renderMarket()}:undefined)});
+  $('#mtable').addEventListener('submit',e=>{const f=e.target.closest('[data-soldf]');if(!f)return;e.preventDefault();const m=market.find(x=>x.id===f.dataset.soldf);if(!m)return;const before={...m},p=+f.elements.p.value||0,c=f.elements.c.value,d=f.elements.d.value||today();
+    if(m.price&&!m.ask)m.ask={p:m.price,c:m.cur,d:m.date};m.price=p;m.cur=c;m.status='Sold';m.date=d;saveMarket(m);renderMarket();toast(`Marked ${m.smith} sold${p?' for '+fmt(p,c):''}.`,()=>{Object.keys(m).forEach(k=>delete m[k]);Object.assign(m,before);saveMarket(m);renderMarket()})});
+  $('#mtable').addEventListener('click',e=>{
+    const ed=e.target.closest('[data-edit]');if(ed){editMarket(ed.dataset.edit);return}
+    if(e.target.closest('[data-soldx]')){e.target.closest('tr').remove();return}
+    const sb=e.target.closest('[data-sold]');if(sb){const tr=sb.closest('tr'),id=sb.dataset.sold,m=market.find(x=>x.id===id);if(!m)return;$('#mtable').querySelectorAll('.msoldr').forEach(x=>x.remove());
+      tr.insertAdjacentHTML('afterend',`<tr class="msoldr"><td colspan="8"><form class="msoldf" data-soldf="${esc(id)}"><label class="field">Sold for<input name="p" type="number" min="0" step="any" value="${esc(m.price||'')}"></label><label class="field">Currency<select name="c">${CURS.map(c=>`<option${c===(m.cur||'JPY')?' selected':''}>${c}</option>`).join('')}</select></label><label class="field">Date sold<input name="d" type="date" value="${today()}"></label><button class="btn pri sm">Mark sold</button><button type="button" class="btn sm gh" data-soldx>Cancel</button><span class="note">The asking price ${m.price?esc(fmt(m.price,m.cur))+' ':''}is kept alongside.</span></form></td></tr>`);tr.nextElementSibling.querySelector('input').focus();return}
+    const b=e.target.closest('[data-del]');if(!b)return;const id=b.dataset.del,gone=market.find(m=>m.id===id);market=market.filter(m=>m.id!==id);delMarket(id);renderMarket();if(gone)toast(`Deleted ${gone.smith||'entry'}${gone.title?' · '+gone.title:''}.`,()=>{market.push(gone);saveMarket(gone);renderMarket()})});
+  $('#mcopy').onclick=async()=>{const rows=[['smith','description','dealer','paper','status','date','price','currency','nagasa','url','asked','asked currency','listed'],...market.map(m=>[m.smith,m.title,m.dealer,m.cert,m.status,m.date,m.price,m.cur,m.nagasa,m.url,m.ask?.p??'',m.ask?.c??'',m.ask?.d??''])];const csv=rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');try{await navigator.clipboard.writeText(csv);$('#mcopy').textContent='Copied'}catch{$('#mcopy').textContent='Copy blocked'}setTimeout(()=>$('#mcopy').textContent='Copy as CSV',1600)};
   ['#lq','#lt','#ls'].forEach(id=>$(id).addEventListener('input',renderLib));
   $('#books').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const id=b.dataset.b,k=b.dataset.s;lib[id]={s:lib[id]?.s===k?'none':k};saveLib(id);renderLib()});
   $('#shelf').addEventListener('click',e=>{const b=e.target.closest('[data-spine]');if(!b)return;document.getElementById('bk-'+b.dataset.spine)?.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})});

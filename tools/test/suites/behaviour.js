@@ -69,7 +69,7 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
   location.hash='#reference';await __W(1000);{const b=document.querySelector('#pmap .pm[data-pm="Bizen"]');b.focus();b.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));await __W(50);
     ok(document.activeElement.dataset.pm==='Harima'&&document.querySelectorAll('#pmap .pm[tabindex="0"]').length===1,'→ from Bizen should move to Harima, keeping one tab stop')}
   {let sheet='';const pw=window.print;window.print=()=>{sheet=$('#pblank').innerText};showSchool(SCH.soshu);await __W(500);$('[data-printschool]').click();await __W(700);window.print=pw;document.body.classList.remove('blankprint');
-    ok(/Kantei points/.test(sheet)&&/Masamune/.test(sheet)&&/Smiths by date/.test(sheet),'a school should print a study sheet');closeDlg();await __W(400)}
+    ok(/Kantei points/.test(sheet)&&/The story/.test(sheet)&&/leading smith: Masamune/.test(sheet)&&/Lines in the lineage/.test(sheet)&&/Sources/.test(sheet)&&$('#pblank svg path')&&/Smiths by date/.test(sheet),'a school should print a study sheet with its story, leading smith, map and lineage');closeDlg();await __W(400)}
   // market: paste a listing, import CSV, mark sold (asking kept), edit, price picture
   {const keep=market;market=[];location.hash='#market';await __W(800);
     const o=parseListing('Katana: Bizen Osafune Sukesada (Hikobei)\nNBTHK Tokubetsu Hozon\nNagasa 70.6 cm\nPrice: ¥2,800,000\nhttps://www.aoijapan.com/x/');

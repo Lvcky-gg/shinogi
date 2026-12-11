@@ -90,6 +90,14 @@ for g in ('smith', 'school'):
         if not e.get('p') and not e.get('k'): warn.append(f'stories {g} {i}: empty entry')
 _txt = [t for g in ('smith', 'school') for e in ST.get(g, {}).values() for k in ('p', 'k') for t in e.get(k, [])]
 _txt += [t for x in ST.get('named', []) for t in x.get('p', [])]
+for x in ST.get('apart', []):
+    g = x.get('k')
+    if g not in _ids: err.append(f'stories apart: bad kind {g}'); continue
+    for i in (x.get('a'), x.get('b')):
+        if i not in _ids[g]: err.append(f'stories apart: unknown {g} {i}')
+    if x.get('a') == x.get('b'): err.append(f'stories apart: {x.get("a")} paired with itself')
+    if not _re.search(r'\[\[[^\]]+\]\]', x.get('t', '')): err.append(f'stories apart {x.get("a")}/{x.get("b")}: no citation')
+    _txt.append(x.get('t', ''))
 for t in _txt:
     for ks in _re.findall(r'\[\[([^\]]+)\]\]', t):
         for k in ks.split(','):

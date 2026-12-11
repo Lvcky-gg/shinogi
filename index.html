@@ -1472,14 +1472,18 @@ const provLinks=p=>provOf({prov:p}).map(x=>`<a href="#province/${encodeURICompon
 /* sourced stories: data/stories.json, loaded on first pop-up; every sentence carries [[source]] refs */
 let STORY=null;
 function storyData(){return STORY||(STORY=fetch('data/stories.json').then(r=>r.ok?r.json():null).then(D=>{/* an entry may carry only kantei points or only a story */if(D)for(const g of ['smith','school'])for(const e of Object.values(D[g]||{})){e.p=e.p||[];e.k=e.k||[]}return D}).catch(()=>null))}
+/* telling apart: cited pairs from the sources, data/stories.json "apart" */
+const apartFor=(D,kind,id)=>((D&&D.apart)||[]).filter(x=>x.k===kind&&(x.a===id||x.b===id)&&(kind==='smith'?BY[x.a]&&BY[x.b]:SCH[x.a]&&SCH[x.b]));
+const apartLink=(kind,o)=>kind==='smith'?`<a href="#smith/${o}" data-sid="${o}">${esc(BY[o].name)}</a>`:`<a href="#school/${o}" data-school="${o}">${esc(SCH[o].n)}</a>`;
 function storyHTML(D,kind,id){
-  const e0=D&&D[kind]&&D[kind][id],mm=kind==='smith'&&D&&D.mei&&D.mei[id],nm=kind==='smith'&&D&&D.named?D.named.filter(x=>x.id===id):[];if(!e0&&!mm&&!nm.length)return '';const e=e0||{p:[],k:[]};
+  const e0=D&&D[kind]&&D[kind][id],mm=kind==='smith'&&D&&D.mei&&D.mei[id],nm=kind==='smith'&&D&&D.named?D.named.filter(x=>x.id===id):[],ap=apartFor(D,kind,id);if(!e0&&!mm&&!nm.length&&!ap.length)return '';const e=e0||{p:[],k:[]};
   const order=[],num=k=>{let i=order.indexOf(k);if(i<0){order.push(k);i=order.length-1}return i+1},lc=lctx(kind+':'+id,kind==='smith'?BY[id]:null);
   const cite=t=>linkify(esc(t),lc).replace(/\s*\[\[([^\]]+)\]\]/g,(m,ks)=>'<sup class="cite">'+ks.split(',').map(k=>{const n=num(k.trim());return `<button type="button" data-cite="${n}" title="${esc(D.src[k.trim()][0])}">${n}</button>`}).join('')+'</sup>');
   const mei=mm?`<h4>Mei on record</h4><ul class="meil">${mm.m.map(([k,r])=>`<li><span lang="ja">${esc(k)}</span> <span class="note">${esc(r)}</span></li>`).join('')}</ul>${cite(' [[nc-'+mm.h+']]')}`:'';
   const nms=nm.length?`<h4>Named swords${cite(' [['+[...new Set(nm.flatMap(x=>x.s.split(',')))].join(',')+']]')}</h4><ul class="meil nml">${nm.map(x=>`<li id="named-${esc(x.jp)}"><button type="button" class="linkbtn nmb" data-sword="${esc(x.jp)}">${esc(x.n)}</button> <span lang="ja">${esc(x.jp)}</span> <span class="note">${[x.t,x.d,x.h,x.a?'unsigned or attributed':'',x.lost?'lost or whereabouts unknown':''].filter(Boolean).map(esc).join(' · ')}</span></li>`).join('')}</ul>`:'';
   const p=(e.p||[]).map(t=>`<p>${cite(t)}</p>`).join(''),k=(e.k||[]).length?`<h4>Kantei notes from the sources</h4><ul class="pts">${e.k.map(t=>`<li>${cite(t)}</li>`).join('')}</ul>`:'';
-  return `<section class="story"><h3><span lang="ja">由来</span> The story</h3>${p}${k}${nms}${mei}<h4>Sources</h4><ol class="srcs">${order.map((k,i)=>{const[t,u]=D.src[k];return `<li id="cite-${i+1}">${esc(t)}${u?` · <a href="${esc(u)}" target="_blank" rel="noopener">link ↗</a>`:''}</li>`}).join('')}</ol></section>`;
+  const apl=ap.length?`<h4>Telling apart</h4><ul class="pts apart">${ap.map(x=>{const o=x.a===id?x.b:x.a;return `<li><b>From ${apartLink(kind,o)}.</b> ${cite(x.t)}${kind==='smith'?` <button type="button" class="linkbtn" data-cmpab="${id}/${o}">Compare</button>`:''}</li>`}).join('')}</ul>`:'';
+  return `<section class="story"><h3><span lang="ja">由来</span> The story</h3>${p}${k}${apl}${nms}${mei}<h4>Sources</h4><ol class="srcs">${order.map((k,i)=>{const[t,u]=D.src[k];return `<li id="cite-${i+1}">${esc(t)}${u?` · <a href="${esc(u)}" target="_blank" rel="noopener">link ↗</a>`:''}</li>`}).join('')}</ol></section>`;
 }
 /* works: data/images.json, openly licensed photos (Wikimedia Commons, The Met open access), hotlinked with credit */
 let WORKS=null;
@@ -1539,11 +1543,17 @@ function showCompare(a,b,nav,more){
   const add=L.length<4?`<div class="tools" style="margin-top:12px"><input class="inp" id="cmpadd" list="smithlist" placeholder="Add a smith (up to four)…" aria-label="Add another smith to the comparison" style="flex:1 1 180px"><button class="btn" data-cmpadd="${key}">Add</button></div>`:'';
   const names=L.map(s=>s.name),title=names.length===2?names.join(' and '):names.slice(0,-1).join(', ')+' and '+names.at(-1);
   openDlg('','Compare',title,`${lin}<div class="cmpx"><table class="cmp"${mw}>${cg}<thead><tr><th><span class="srh">Detail</span></th>${L.map(s=>`<th>${nm(s)}</th>`).join('')}</tr></thead><tbody>
-    ${info('Dates',s=>esc(s.yrs))}${info('School',s=>esc(s.school))}${info('Tradition',s=>s.den)}${info('Province',s=>esc(s.prov))}</tbody></table></div>${add}<div id="cmpw" data-k="${key}"></div>
+    ${info('Dates',s=>esc(s.yrs))}${info('School',s=>esc(s.school))}${info('Tradition',s=>s.den)}${info('Province',s=>esc(s.prov))}</tbody></table></div>${add}<div id="cmpw" data-k="${key}"></div><div id="cmpb" data-k="${key}"></div>
     <p class="note" style="margin:14px 0 0">● to ●●● is how typical a feature is for each smith, from their own points and their school's; “rare” means it counts against them.</p>${sum}
     <h3 style="font-size:19px;margin:12px 0 4px">${diff.length?(L.length===2?'What tells them apart':'Where they differ'):'They look alike'}</h3>
     ${diff.length?`<div class="cmpx"><table class="cmp"${mw}>${cg}${hd}<tbody>${diff.map(tr).join('')}</tbody></table></div>`:''}
     ${same.length?`<h3 style="font-size:17px;margin:16px 0 4px">Much the same</h3><div class="cmpx"><table class="cmp"${mw}>${cg}${hd}<tbody>${same.map(tr).join('')}</tbody></table></div>`:''}`);
+  storyData().then(D=>{const el=$('#cmpb');if(!el||el.dataset.k!==key||!D||!D.apart)return;
+    const ids=L.map(s=>s.id),sids=L.map(s=>s.sid),xs=D.apart.filter(x=>x.k==='smith'?ids.includes(x.a)&&ids.includes(x.b):sids.includes(x.a)&&sids.includes(x.b)&&SCH[x.a]&&SCH[x.b]);if(!xs.length)return;
+    const order=[],num=k=>{let i=order.indexOf(k);if(i<0){order.push(k);i=order.length-1}return i+1};
+    const cite=t=>esc(t).replace(/\s*\[\[([^\]]+)\]\]/g,(m,ks)=>'<sup class="cite">'+ks.split(',').map(k=>{const n=num(k.trim());return `<button type="button" data-cite="${n}" title="${esc(D.src[k.trim()][0])}">${n}</button>`}).join('')+'</sup>');
+    const who=x=>x.k==='smith'?`${esc(BY[x.a].name)} and ${esc(BY[x.b].name)}`:`The ${esc(SCH[x.a].n)} and ${esc(SCH[x.b].n)} schools`;
+    el.innerHTML=`<section class="story"><h3>From the sources</h3><ul class="pts apart">${xs.map(x=>`<li><b>${who(x)}.</b> ${cite(x.t)}</li>`).join('')}</ul><h4>Sources</h4><ol class="srcs">${order.map((k,i)=>{const[t,u]=D.src[k];return `<li id="cite-${i+1}">${esc(t)}${u?` · <a href="${esc(u)}" target="_blank" rel="noopener">link ↗</a>`:''}</li>`}).join('')}</ol></section>`});
   worksData().then(W=>{const el=$('#cmpw');if(!el||el.dataset.k!==key||!W||!L.some(s=>W[s.id]))return;
     const one=(s)=>{const w=(W[s.id]||[])[0];return w?`<figure><a href="${esc(w.f)}" target="_blank" rel="noopener"><img src="${esc(w.u)}" alt="${esc(w.c)} by ${esc(s.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption><b>${esc(w.c)}</b><span class="note">${esc(w.m)}</span><span class="note">${esc(w.lic)} · ${esc(w.src)}</span></figcaption></figure>`:`<p class="note">No openly licensed photo of ${esc(s.name)}’s work yet.</p>`};
     el.innerHTML=`<div class="cmpw${L.length>2?' cmpw3':''}">${L.map(s=>`<div>${one(s)}</div>`).join('')}</div>`});

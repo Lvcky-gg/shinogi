@@ -14779,6 +14779,34 @@
 "tkd-121": [
 "Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tōken-dan (刀劍談), 1910, National Diet Library, frame 121",
 "https://dl.ndl.go.jp/pid/854220/1/121"
+],
+"sdi-6": [
+"Saitō Yuoji (斎藤酉男治), Shintō Kantei Ichiran (新刀鑑定一覽), revised ed., 1918, National Diet Library, frame 6",
+"https://dl.ndl.go.jp/pid/1182578/1/6"
+],
+"sdi-7": [
+"Saitō Yuoji (斎藤酉男治), Shintō Kantei Ichiran (新刀鑑定一覽), revised ed., 1918, National Diet Library, frame 7",
+"https://dl.ndl.go.jp/pid/1182578/1/7"
+],
+"sdi-12": [
+"Saitō Yuoji (斎藤酉男治), Shintō Kantei Ichiran (新刀鑑定一覽), revised ed., 1918, National Diet Library, frame 12",
+"https://dl.ndl.go.jp/pid/1182578/1/12"
+],
+"sdi-37": [
+"Saitō Yuoji (斎藤酉男治), Shintō Kantei Ichiran (新刀鑑定一覽), revised ed., 1918, National Diet Library, frame 37",
+"https://dl.ndl.go.jp/pid/1182578/1/37"
+],
+"sdi-56": [
+"Saitō Yuoji (斎藤酉男治), Shintō Kantei Ichiran (新刀鑑定一覽), revised ed., 1918, National Diet Library, frame 56",
+"https://dl.ndl.go.jp/pid/1182578/1/56"
+],
+"sdi-60": [
+"Saitō Yuoji (斎藤酉男治), Shintō Kantei Ichiran (新刀鑑定一覽), revised ed., 1918, National Diet Library, frame 60",
+"https://dl.ndl.go.jp/pid/1182578/1/60"
+],
+"sdi-61": [
+"Saitō Yuoji (斎藤酉男治), Shintō Kantei Ichiran (新刀鑑定一覽), revised ed., 1918, National Diet Library, frame 61",
+"https://dl.ndl.go.jp/pid/1182578/1/61"
 ]
 },
 "apart": [
@@ -15589,6 +15617,120 @@
 "kongobyoe"
 ],
 "s": "kdk-37"
+},
+{
+"k": "smith",
+"ids": [
+"kunihiro",
+"kuniyasu_hk",
+"masahiro_horikawa",
+"kuniyasu_horikawa",
+"kunimichi",
+"kunisada1",
+"kunisuke1",
+"kunikiyo_yamashiro"
+],
+"s": "sdi-6"
+},
+{
+"k": "smith",
+"ids": [
+"kinmichi",
+"kinmichi_izumi",
+"yoshimichi_kyo",
+"masatoshi"
+],
+"s": "sdi-6"
+},
+{
+"k": "smith",
+"ids": [
+"yoshimichi_kyo",
+"yoshimichi_osaka",
+"yoshimichi_kyo2"
+],
+"s": "sdi-7"
+},
+{
+"k": "smith",
+"ids": [
+"kunisuke1",
+"kunisuke2",
+"kuniyasu_higo",
+"sukehiro1"
+],
+"s": "sdi-12"
+},
+{
+"k": "smith",
+"ids": [
+"kunisuke2",
+"kunisuke3",
+"kunishige_kishinmaru",
+"sukenobu_dewa"
+],
+"s": "sdi-12"
+},
+{
+"k": "smith",
+"ids": [
+"sukehiro1",
+"sukehiro",
+"sukehiro_maru",
+"sukenao"
+],
+"s": "sdi-12"
+},
+{
+"k": "smith",
+"ids": [
+"masahide",
+"naotane",
+"sadayoshi_gassan"
+],
+"s": "sdi-37"
+},
+{
+"k": "smith",
+"ids": [
+"tsunahide",
+"tsunatoshi"
+],
+"s": "sdi-37"
+},
+{
+"k": "smith",
+"ids": [
+"tadayoshi1",
+"tadahiro2",
+"yoshinaga_hizen"
+],
+"s": "sdi-56"
+},
+{
+"k": "smith",
+"ids": [
+"masahiro_hizen",
+"yukihiro_hizen"
+],
+"s": "sdi-56"
+},
+{
+"k": "smith",
+"ids": [
+"ujifusa",
+"masafusa"
+],
+"s": "sdi-60"
+},
+{
+"k": "smith",
+"ids": [
+"masafusa",
+"kunihira_satsuma",
+"masakiyo"
+],
+"s": "sdi-61"
 }
 ]
 }

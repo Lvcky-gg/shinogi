@@ -38,7 +38,8 @@ __run(async()=>{const P=[],ok=(c,m)=>{if(!c)P.push(m)},key=k=>document.body.disp
   ok([...document.querySelectorAll('#smlist .smc')].length===1,'My smiths should list the starred smith');$('#ssort').value='name';$('#ssort').dispatchEvent(new Event('input',{bubbles:true}));
   // weak spots after a few missed votes
   location.hash='#kata';await __W(1000);await storyData();pq.s=BY.unji;pq.done=false;$('#pguess').value='Unrui Unsho';$('#pguess').form.requestSubmit();await __W(300);ok(/当同然/.test($('#presult').textContent),'a vote for Unshō on an Unji blade should be graded atari-dōzen');$('#pskip').click();await __W(300);
-  pq.s=BY.kunisada1;pq.done=false;$('#pguess').value=BY.kunihiro.name;$('#pguess').form.requestSubmit();await __W(300);ok(/当同然.*teacher/.test($('#presult').textContent),'a vote for Kunihiro on a blade by his pupil Kunisada should be graded atari-dōzen');$('#pskip').click();await __W(300);
+  pq.s=BY.kinmichi;pq.done=false;$('#pguess').value=BY.kanemichi.name;$('#pguess').form.requestSubmit();await __W(300);ok(/当同然.*family/.test($('#presult').textContent),'a vote for Kanemichi on a blade by his son Kinmichi should be graded atari-dōzen');$('#pskip').click();await __W(300);
+  pq.s=BY.kunisada1;pq.done=false;$('#pguess').value=BY.kunisuke1.name;$('#pguess').form.requestSubmit();await __W(300);ok(/当同然.*Saitō/.test($('#presult').textContent),'a vote for Kunisuke on a Kunisada blade (fellow Horikawa pupils, one Saitō group) should be graded atari-dōzen');$('#pskip').click();await __W(300);
   for(let i=0;i<4;i++){$('#pguess').value='Masamune';$('#pguess').form.requestSubmit();await __W(200);$('#pskip').click();await __W(200)}
   ok(/Smiths you miss/.test($('#weakb').textContent)&&$('#weakb .chip[data-sid]'),'missed blades should appear under weak spots');
   // Anki export of the feature deck

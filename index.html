@@ -1984,8 +1984,8 @@ function judge(g,id){
   if(pq.done)return;pq.done=true;
   let v,cls;
   pst.miss=pst.miss||[];pst.by=pst.by||{};
-  let sk;if(guess.id===s.id){v='Atari 当';sk='当';cls='ok';pst.atari++;pst.streak++}
-  else if(((STORYD&&STORYD.dozen)||[]).some(x=>x.k==='smith'&&x.ids.includes(guess.id)&&x.ids.includes(s.id))){v='Atari-dōzen 当同然: counted as one with the maker (Kondō, 1934)';sk='当同然';cls='ok';pst.atari++;pst.streak++}
+  let sk,dzg;if(guess.id===s.id){v='Atari 当';sk='当';cls='ok';pst.atari++;pst.streak++}
+  else if((dzg=((STORYD&&STORYD.dozen)||[]).find(x=>x.k==='smith'&&x.ids.includes(guess.id)&&x.ids.includes(s.id)))){v='Atari-dōzen 当同然: counted as one with the maker ('+(dzg.s.startsWith('sdi-')?'Saitō, 1918':'Kondō, 1934')+')';sk='当同然';cls='ok';pst.atari++;pst.streak++}
   else if([...(LIN.up[s.id]||[]),...(LIN.down[s.id]||[])].some(e=>e.id===guess.id&&(e.k==='f'||e.k==='s'))){v='Atari-dōzen 当同然: teacher, pupil or family of the maker (Kondō, 1934)';sk='当同然';cls='ok';pst.atari++;pst.streak++}
   else if(guess.sid===s.sid){v='Dōzen 同然, same school';sk='同然';cls='ok';pst.dozen++;pst.streak++}
   else if(guess.den===s.den&&guess.per.some(p=>s.per.includes(p))){v='Right tradition and period';sk='伝時代';cls='mid';pst.streak=0}

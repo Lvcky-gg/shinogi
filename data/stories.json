@@ -14260,6 +14260,34 @@
 "kss-121": [
 "Kūchūsai Hidensho (空中齋祕傳書), an Edo-period appraisal manuscript, printed in Ukō Inshi (ed.), Kantō Shūsei (鑑刀集成), 1913, National Diet Library, frame 121",
 "https://dl.ndl.go.jp/pid/951154/1/121"
+],
+"kss-104": [
+"Kūchūsai Hidensho (空中齋祕傳書), an Edo-period appraisal manuscript, printed in Ukō Inshi (ed.), Kantō Shūsei (鑑刀集成), 1913, National Diet Library, frame 104",
+"https://dl.ndl.go.jp/pid/951154/1/104"
+],
+"kss-105": [
+"Kūchūsai Hidensho (空中齋祕傳書), an Edo-period appraisal manuscript, printed in Ukō Inshi (ed.), Kantō Shūsei (鑑刀集成), 1913, National Diet Library, frame 105",
+"https://dl.ndl.go.jp/pid/951154/1/105"
+],
+"kss-107": [
+"Kūchūsai Hidensho (空中齋祕傳書), an Edo-period appraisal manuscript, printed in Ukō Inshi (ed.), Kantō Shūsei (鑑刀集成), 1913, National Diet Library, frame 107",
+"https://dl.ndl.go.jp/pid/951154/1/107"
+],
+"kss-110": [
+"Kūchūsai Hidensho (空中齋祕傳書), an Edo-period appraisal manuscript, printed in Ukō Inshi (ed.), Kantō Shūsei (鑑刀集成), 1913, National Diet Library, frame 110",
+"https://dl.ndl.go.jp/pid/951154/1/110"
+],
+"kss-111": [
+"Kūchūsai Hidensho (空中齋祕傳書), an Edo-period appraisal manuscript, printed in Ukō Inshi (ed.), Kantō Shūsei (鑑刀集成), 1913, National Diet Library, frame 111",
+"https://dl.ndl.go.jp/pid/951154/1/111"
+],
+"kss-112": [
+"Kūchūsai Hidensho (空中齋祕傳書), an Edo-period appraisal manuscript, printed in Ukō Inshi (ed.), Kantō Shūsei (鑑刀集成), 1913, National Diet Library, frame 112",
+"https://dl.ndl.go.jp/pid/951154/1/112"
+],
+"kss-115": [
+"Kūchūsai Hidensho (空中齋祕傳書), an Edo-period appraisal manuscript, printed in Ukō Inshi (ed.), Kantō Shūsei (鑑刀集成), 1913, National Diet Library, frame 115",
+"https://dl.ndl.go.jp/pid/951154/1/115"
 ]
 },
 "apart": [
@@ -14550,6 +14578,78 @@
 "a": "naminohira",
 "b": "etchu",
 "t": "The Kūchūsai Hidensho, an Edo appraisal manuscript, says Naminohira and Norishige are said to be confused, but they are far apart: Norishige has uzu-hada in the ji with plenty of nie kasure and sunagashi in nie inside the hamon, where Naminohira's sunagashi is in the ji only. [[kss-121]]"
+},
+{
+"k": "smith",
+"a": "mitsutada",
+"b": "nagamitsu",
+"t": "The Kūchūsai Hidensho, an Edo appraisal manuscript, says Mitsutada and Nagamitsu get confused. Nagamitsu's chōji are angular, with the ashi running upward, while Mitsutada's slant downward; Mitsutada has ryūgo chōji and Nagamitsu none. Nagamitsu's hamon is a little irregular in the point, with a kaeri of about 3 mm; Mitsutada's is straight there. Both put square chōji about 9 cm below the yokote, but only Nagamitsu's have yō in them. [[kss-107]]"
+},
+{
+"k": "school",
+"a": "kobizen",
+"b": "fukuoka",
+"t": "The Kūchūsai Hidensho, an Edo appraisal manuscript, says what sets Ichimonji apart from Ko-Bizen is chōji set in threes, lined up like Nobukuni's paired gunome; Ko-Bizen just makes chōji with nothing of that. [[kss-107]]"
+},
+{
+"k": "school",
+"a": "fukuoka",
+"b": "osafune",
+"t": "The Kūchūsai Hidensho, an Edo appraisal manuscript, says Ichimonji and Osafune differ in chōji set in threes, which Ichimonji has, and in the yō within the hamon: thick in Ichimonji, very thin in Osafune. [[kss-111]]"
+},
+{
+"k": "smith",
+"a": "motoshige",
+"b": "kanemitsu",
+"t": "The Kūchūsai Hidensho, an Edo appraisal manuscript, says a blade that looks like Motoshige but has Kanemitsu's yokome (“sideways”) pattern is not Motoshige: that is the difference between the two. Motoshige mostly has a bōhi and a thin, wavering bōshi. [[kss-110]]"
+},
+{
+"k": "school",
+"a": "koaoe",
+"b": "osafune",
+"t": "The Kūchūsai Hidensho, an Edo appraisal manuscript, says Aoe and Bizen get confused, but Bizen has utsuri where Aoe has sumigane, dark, very clear patches in a bluish ji. Aoe also has a long kaeri and Bizen a short one, and Aoe's nioi spreads from the hamon toward the ji where Bizen's spreads into the hamon. If a poor polish has hidden the sumigane, look at the yō in the hamon, and failing that the bōshi. [[kss-112]]"
+},
+{
+"k": "school",
+"a": "koaoe",
+"b": "mihara",
+"t": "The Kūchūsai Hidensho, an Edo appraisal manuscript, says Aoe and Mihara get confused in suguha, but Mihara's bōshi is very round and nie'd from inside, while Aoe's bōshi has little nie, and Mihara lacks Aoe's sumigane. [[kss-112]]"
+},
+{
+"k": "school",
+"a": "shizu",
+"b": "naoe",
+"t": "The Kūchūsai Hidensho, an Edo appraisal manuscript, says a Shizu-looking blade with tsunagi-dama, small tama lined up five or six at a time along the habuchi, is Naoe Shizu (Kanetoshi). Naoe work also has pointed midare and a pointed bōshi, and half-moon shapes in the ashi near the base. [[kss-104]]"
+},
+{
+"k": "school",
+"a": "shizu",
+"b": "zenjo",
+"t": "The Kūchūsai Hidensho, an Edo appraisal manuscript, says Shizu sometimes makes a narrow suguha that is taken for Zenjō, but Zenjō's habuchi has no nie and Shizu's does, and Shizu's ji is then very fine. [[kss-104]]"
+},
+{
+"k": "school",
+"a": "uda",
+"b": "zenjo",
+"t": "The Kūchūsai Hidensho, an Edo appraisal manuscript, says late Uda work in narrow suguha is confused with Seki Zenjō, but Uda makes the hamon wider above the fukura, with a little midare near the fukura or the habaki and then a rougher ji, and its ji has glittering specks like scattered spider-young; Seki has none of this. [[kss-103]]"
+},
+{
+"k": "school",
+"a": "zenjo",
+"b": "osafune",
+"t": "The Kūchūsai Hidensho, an Edo appraisal manuscript, says Zenjō is mostly suguha. When a Zenjō midare is taken for Bizen, look at the point: Zenjō runs straight there, not following the yokote, with a round, drooping bōshi, while Bizen turns its hamon along the yokote. [[kss-105]]"
+},
+{
+"k": "school",
+"a": "sueseki",
+"b": "suebizen",
+"t": "The Kūchūsai Hidensho, an Edo appraisal manuscript, says Magoroku sometimes shows utsuri-like patches and can be taken for Bizen, but his midare comes in groups of five or three with pointed, harsh ashi, and Bizen has no pointed elements. Akasaka and Shiga work can have mokume and be mistaken for Bizen too, but Seki always puts a pointed element in the point. [[kss-105]]"
+},
+{
+"k": "school",
+"a": "kohoki",
+"b": "kobizen",
+"t": "The Kūchūsai Hidensho, an Edo appraisal manuscript, says a blade that looks like Ko-Bizen but has sunagashi glittering through a nashiji ji with a strong shine is Yasutsuna; his ji is purplish beneath and blue on top. [[kss-115]]"
 }
 ]
 }

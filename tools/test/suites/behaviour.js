@@ -14,6 +14,8 @@ __run(async()=>{const P=[],ok=(c,m)=>{if(!c)P.push(m)},key=k=>document.body.disp
   showSmith(BY.shinkai);await __W(900);const apb=$('#dstory .apart [data-cmpab="shinkai/sukehiro"]');ok(apb&&/Sukehiro/.test($('#dstory .apart').textContent)&&$('#dstory .apart sup.cite'),'Shinkai should have a cited telling-apart note against Sukehiro');
   if(apb){apb.click();await __W(900);ok(title()==='Compare'&&/Shinkai is strong in nie/.test($('#cmpb').textContent)&&$('#cmpb .srcs li'),'its Compare button should open the comparison with the cited note and its source')}
   showSchool(SCH.sa);await __W(900);ok(/Kongōbyōe/.test($('#dstory .apart')?.textContent||''),'the Sa school card should have its telling-apart note against Kongōbyōe');
+  showSmith(BY.unsho);await __W(900);const dzb=$('#dstory .dozen [data-cmpab="unsho/unji/unju"]');ok(dzb&&/Unji/.test($('#dstory .dozen').textContent)&&$('#dstory .dozen sup.cite'),'Unshō should list Unji and Unju as counted as one, with a citation');
+  if(dzb){dzb.click();await __W(900);ok(title()==='Compare'&&/counted as one/.test($('#cmpb').textContent),'its Compare button should open all three with the dōzen note')}
   closeDlg();await __W(500);
   // stepping through a school with the arrow keys
   showSmith(BY.sadamune);await __W(600);key('ArrowRight');await __W(500);ok(title()==='Sekishū Naotsuna','→ should open the next smith of the school');

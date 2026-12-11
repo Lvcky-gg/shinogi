@@ -14401,6 +14401,14 @@
 "kkh-186": [
 "Suishinshi Masahide, Kenkō Hidenshi (劒工祕傳志), his own secret forging text for his pupils, printed in Ukō Inshi (ed.), Kantō Shūsei (鑑刀集成), 1913, National Diet Library, frame 186",
 "https://dl.ndl.go.jp/pid/951154/1/186"
+],
+"kdk-36": [
+"Kondō Kakudō, Kantō Hikkei (鑑刀必携), revised edition 1934, National Diet Library, frame 36 (table of tō-dōzen, kotō)",
+"https://dl.ndl.go.jp/pid/1118505/1/36"
+],
+"kdk-37": [
+"Kondō Kakudō, Kantō Hikkei (鑑刀必携), revised edition 1934, National Diet Library, frame 37 (table of tō-dōzen, kotō, continued)",
+"https://dl.ndl.go.jp/pid/1118505/1/37"
 ]
 },
 "apart": [
@@ -14775,6 +14783,388 @@
 "a": "tsuguyoshi",
 "b": "kunimitsu_rai",
 "t": "The Kūchūsai Hidensho (1653), attributed to Hon'ami Kōho, says Aoe Tsuguyoshi at his best resembles Rai Kunimitsu, but his bōshi is more pointed, his wakizashi have a deep sori, and his very fine, beautiful masame is accompanied by Aoe sumigane. [[kss-113]]"
+}
+],
+"dozen": [
+{
+"k": "smith",
+"ids": [
+"munechika",
+"yoshiie_sanjo"
+],
+"s": "kdk-36"
+},
+{
+"k": "smith",
+"ids": [
+"yoshiie_sanjo",
+"sadatoshi",
+"kanenaga_gojo"
+],
+"s": "kdk-36"
+},
+{
+"k": "smith",
+"ids": [
+"kuniyuki_rai",
+"nijikunitoshi"
+],
+"s": "kdk-36"
+},
+{
+"k": "smith",
+"ids": [
+"kunitoshi_rai",
+"mitsukane"
+],
+"s": "kdk-36"
+},
+{
+"k": "smith",
+"ids": [
+"kunitoshi_rai",
+"ryokai"
+],
+"s": "kdk-36"
+},
+{
+"k": "smith",
+"ids": [
+"kunitoshi_rai",
+"kunitoki_enju"
+],
+"s": "kdk-36"
+},
+{
+"k": "smith",
+"ids": [
+"kunimitsu_rai",
+"kuninaga_rai",
+"kunizane"
+],
+"s": "kdk-36"
+},
+{
+"k": "smith",
+"ids": [
+"kunitoshi_rai",
+"kunitsugu_rai",
+"kunimitsu_rai"
+],
+"s": "kdk-36"
+},
+{
+"k": "smith",
+"ids": [
+"kuninaga_rai",
+"tomokuni_rai"
+],
+"s": "kdk-36"
+},
+{
+"k": "smith",
+"ids": [
+"kuninaga_rai",
+"nobukuni_shodai"
+],
+"s": "kdk-36"
+},
+{
+"k": "smith",
+"ids": [
+"kunitomo",
+"norikuni",
+"kuniyoshi"
+],
+"s": "kdk-36"
+},
+{
+"k": "smith",
+"ids": [
+"kunitomo",
+"kuniyasu",
+"hisakuni"
+],
+"s": "kdk-36"
+},
+{
+"k": "smith",
+"ids": [
+"kuniyoshi",
+"kunimitsu_awa"
+],
+"s": "kdk-36"
+},
+{
+"k": "school",
+"ids": [
+"taima",
+"shikkake"
+],
+"s": "kdk-36"
+},
+{
+"k": "smith",
+"ids": [
+"masamune",
+"yukimitsu",
+"sadamune"
+],
+"s": "kdk-36"
+},
+{
+"k": "smith",
+"ids": [
+"sadamune",
+"sadamune_takagi"
+],
+"s": "kdk-36"
+},
+{
+"k": "smith",
+"ids": [
+"yukimitsu",
+"shintogo"
+],
+"s": "kdk-36"
+},
+{
+"k": "smith",
+"ids": [
+"shintogo",
+"kunihiro_shinto"
+],
+"s": "kdk-36"
+},
+{
+"k": "smith",
+"ids": [
+"sadamune",
+"hiromitsu"
+],
+"s": "kdk-36"
+},
+{
+"k": "smith",
+"ids": [
+"akihiro",
+"hiromitsu"
+],
+"s": "kdk-36"
+},
+{
+"k": "smith",
+"ids": [
+"tsunahiro",
+"fusamune",
+"tsunaie_soshu"
+],
+"s": "kdk-36"
+},
+{
+"k": "smith",
+"ids": [
+"kaneuji",
+"kanetsugu_naoe"
+],
+"s": "kdk-36"
+},
+{
+"k": "smith",
+"ids": [
+"kunifusa_uda",
+"kunimune_uda"
+],
+"s": "kdk-36"
+},
+{
+"k": "smith",
+"ids": [
+"yukimitsu_fuji",
+"kiyomitsu_kaga"
+],
+"s": "kdk-36"
+},
+{
+"k": "smith",
+"ids": [
+"yasutsuna",
+"sanemori"
+],
+"s": "kdk-37"
+},
+{
+"k": "smith",
+"ids": [
+"tomonari",
+"takahira_kobizen",
+"kanehira"
+],
+"s": "kdk-37"
+},
+{
+"k": "smith",
+"ids": [
+"sukefusa_fukuoka",
+"sukeyoshi_ichi"
+],
+"s": "kdk-37"
+},
+{
+"k": "school",
+"ids": [
+"fukuoka",
+"yoshioka"
+],
+"s": "kdk-37"
+},
+{
+"k": "smith",
+"ids": [
+"kagehide",
+"sukezane"
+],
+"s": "kdk-37"
+},
+{
+"k": "smith",
+"ids": [
+"moriie",
+"sanemori_hatakeda"
+],
+"s": "kdk-37"
+},
+{
+"k": "smith",
+"ids": [
+"yoshihira",
+"yoshimune_fukuoka"
+],
+"s": "kdk-37"
+},
+{
+"k": "smith",
+"ids": [
+"mitsutada",
+"nagamitsu",
+"kagehide"
+],
+"s": "kdk-37"
+},
+{
+"k": "smith",
+"ids": [
+"nagamitsu",
+"kagemitsu",
+"sanenaga"
+],
+"s": "kdk-37"
+},
+{
+"k": "smith",
+"ids": [
+"kagemitsu",
+"kagemasa"
+],
+"s": "kdk-37"
+},
+{
+"k": "smith",
+"ids": [
+"motoshige",
+"chikakage"
+],
+"s": "kdk-37"
+},
+{
+"k": "smith",
+"ids": [
+"kanemitsu",
+"yoshimitsu_soden"
+],
+"s": "kdk-37"
+},
+{
+"k": "smith",
+"ids": [
+"masamitsu",
+"tomomitsu"
+],
+"s": "kdk-37"
+},
+{
+"k": "smith",
+"ids": [
+"kagemitsu",
+"kanemitsu"
+],
+"s": "kdk-37"
+},
+{
+"k": "smith",
+"ids": [
+"chogi",
+"kanenaga_chogi",
+"nagashige"
+],
+"s": "kdk-37"
+},
+{
+"k": "smith",
+"ids": [
+"iesuke",
+"toshimitsu_osa"
+],
+"s": "kdk-37"
+},
+{
+"k": "smith",
+"ids": [
+"yasumitsu",
+"morimitsu"
+],
+"s": "kdk-37"
+},
+{
+"k": "smith",
+"ids": [
+"unsho",
+"unji",
+"unju"
+],
+"s": "kdk-37"
+},
+{
+"k": "smith",
+"ids": [
+"norimitsu",
+"katsumitsu_ukyo"
+],
+"s": "kdk-37"
+},
+{
+"k": "smith",
+"ids": [
+"sairen_kobungo",
+"jitsua"
+],
+"s": "kdk-37"
+},
+{
+"k": "school",
+"ids": [
+"enju",
+"rai"
+],
+"s": "kdk-37"
+},
+{
+"k": "school",
+"ids": [
+"naminohira",
+"kongobyoe"
+],
+"s": "kdk-37"
 }
 ]
 }

@@ -98,6 +98,15 @@ for x in ST.get('apart', []):
     if x.get('a') == x.get('b'): err.append(f'stories apart: {x.get("a")} paired with itself')
     if not _re.search(r'\[\[[^\]]+\]\]', x.get('t', '')): err.append(f'stories apart {x.get("a")}/{x.get("b")}: no citation')
     _txt.append(x.get('t', ''))
+for x in ST.get('dozen', []):
+    g = x.get('k')
+    if g not in _ids: err.append(f'stories dozen: bad kind {g}'); continue
+    ids = x.get('ids', [])
+    if len(ids) < 2 or len(set(ids)) != len(ids): err.append(f'stories dozen {ids}: needs two or more distinct ids')
+    for i in ids:
+        if i not in _ids[g]: err.append(f'stories dozen: unknown {g} {i}')
+    if not x.get('s'): err.append(f'stories dozen {ids}: no source')
+    _txt.append(f"[[{x.get('s', '')}]]")
 for t in _txt:
     for ks in _re.findall(r'\[\[([^\]]+)\]\]', t):
         for k in ks.split(','):

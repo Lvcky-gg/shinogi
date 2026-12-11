@@ -95,7 +95,7 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
     ok($('#mprice .mpt')&&/Juyo/.test($('#mprice').textContent),'the price picture should summarise by paper');
     market=keep;renderMarket()}
   // province map, path finder, daily blade, school quiz, fittings filter, opened marks
-  location.hash='#reference';await __W(1200);ok(document.querySelectorAll('#pmap .pm').length===47,'the map should show 47 provinces');
+  location.hash='#reference';await __W(1200);ok(document.querySelectorAll('#pmap .pm').length===48,'the map should show 48 provinces');
   document.querySelector('#pmap .pm[data-pm="Bizen"]').dispatchEvent(new Event('pointerover',{bubbles:true}));ok(/Bizen/.test($('#pinfo').textContent),'hovering a province should preview it');
   document.querySelector('#pmap .pm[data-pm="Mino"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));$('#pmap').dispatchEvent(new Event('pointerleave'));await __W(50);ok(/Mino/.test($('#pinfo').textContent)&&$('#pinfo [data-prov="Mino"]'),'a clicked province should stay pinned after the pointer leaves');$('#pinfo [data-pmunpin]').click();ok(!/Mino/.test($('#pinfo h3').textContent),'Unpin should return to the summary');
   $('#pmper [data-pp="shinto"]').click();await __W(100);ok(/Shintō/.test($('#pinfo').textContent),'the period filter should change the summary');$('#pmper [data-pp="all"]').click();

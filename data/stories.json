@@ -14807,6 +14807,18 @@
 "sdi-61": [
 "Saitō Yuoji (斎藤酉男治), Shintō Kantei Ichiran (新刀鑑定一覽), revised ed., 1918, National Diet Library, frame 61",
 "https://dl.ndl.go.jp/pid/1182578/1/61"
+],
+"sdi-13": [
+"Saitō Yuoji (斎藤酉男治), Shintō Kantei Ichiran (新刀鑑定一覽), revised ed., 1918, National Diet Library, frame 13",
+"https://dl.ndl.go.jp/pid/1182578/1/13"
+],
+"sdi-14": [
+"Saitō Yuoji (斎藤酉男治), Shintō Kantei Ichiran (新刀鑑定一覽), revised ed., 1918, National Diet Library, frame 14",
+"https://dl.ndl.go.jp/pid/1182578/1/14"
+],
+"sdi-26": [
+"Saitō Yuoji (斎藤酉男治), Shintō Kantei Ichiran (新刀鑑定一覽), revised ed., 1918, National Diet Library, frame 26",
+"https://dl.ndl.go.jp/pid/1182578/1/26"
 ]
 },
 "apart": [
@@ -15731,6 +15743,74 @@
 "masakiyo"
 ],
 "s": "sdi-61"
+},
+{
+"k": "smith",
+"ids": [
+"yoshimichi_osaka",
+"yoshimichi_osaka2",
+"naomichi_tango"
+],
+"s": "sdi-13"
+},
+{
+"k": "smith",
+"ids": [
+"kanesada_settsu_echigo_no_kami",
+"terukane"
+],
+"s": "sdi-14"
+},
+{
+"k": "smith",
+"ids": [
+"tameyasu",
+"yasuhiro_bitchu"
+],
+"s": "sdi-14"
+},
+{
+"k": "smith",
+"ids": [
+"yasuhiro_bitchu",
+"yasunaga_kawachi"
+],
+"s": "sdi-14"
+},
+{
+"k": "smith",
+"ids": [
+"naotane",
+"naokatsu",
+"masatsugu_suishin"
+],
+"s": "sdi-26"
+},
+{
+"k": "smith",
+"ids": [
+"masayoshi_hosokawa",
+"masamori_hosokawa",
+"tadayoshi_hosokawa"
+],
+"s": "sdi-26"
+},
+{
+"k": "smith",
+"ids": [
+"tsunahide",
+"tsunatoshi",
+"munetsugu"
+],
+"s": "sdi-26"
+},
+{
+"k": "smith",
+"ids": [
+"tsunatoshi",
+"korekazu7"
+],
+"s": "sdi-26"
 }
 ]
 }

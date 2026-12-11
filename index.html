@@ -1471,7 +1471,7 @@ function linkify(h,ctx){if(!ctx||!S.length)return h;const L=linkIndex();
 const provLinks=p=>provOf({prov:p}).map(x=>`<a href="#province/${encodeURIComponent(x)}" data-prov="${esc(x)}">${esc(x)}</a>`).join(' / ');
 /* sourced stories: data/stories.json, loaded on first pop-up; every sentence carries [[source]] refs */
 let STORY=null;
-function storyData(){return STORY||(STORY=fetch('data/stories.json').then(r=>r.ok?r.json():null).then(D=>{/* an entry may carry only kantei points or only a story */if(D)for(const g of ['smith','school'])for(const e of Object.values(D[g]||{})){e.p=e.p||[];e.k=e.k||[]}return D}).catch(()=>null))}
+function storyData(){return STORY||(STORY=fetch('data/stories.json').then(r=>r.ok?r.json():null).then(D=>{STORYD=D;/* an entry may carry only kantei points or only a story */if(D)for(const g of ['smith','school'])for(const e of Object.values(D[g]||{})){e.p=e.p||[];e.k=e.k||[]}return D}).catch(()=>null))}
 /* telling apart: cited pairs from the sources, data/stories.json "apart" */
 const apartFor=(D,kind,id)=>((D&&D.apart)||[]).filter(x=>x.k===kind&&(x.a===id||x.b===id)&&(kind==='smith'?BY[x.a]&&BY[x.b]:SCH[x.a]&&SCH[x.b]));
 /* counted as one: groups a kantei judge scores as interchangeable (tō-dōzen), data/stories.json "dozen" */
@@ -1962,7 +1962,7 @@ function newQ(){
   const review=$('#prev').checked&&miss.length&&Math.random()<.34;
   const s=review?BY[miss[Math.floor(Math.random()*miss.length)]]:pool[Math.floor(Math.random()*pool.length)];
   const order=Object.entries(s.f).filter(([c,w])=>FEAT[c]&&w>=2&&!c.startsWith('mei_')).map(([c,w])=>[c,w+Math.random()*1.4]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
-  pq={s,order,review};showQ();
+  pq={s,order,review};showQ();storyData();
   $('#pguess').value='';$('#presult').innerHTML='<p class="note">Type the smith you think made this blade and press Submit vote. Stuck? Generous difficulty gives more hints, or try New blade.</p>';
 }
 /* draw the current blade at the current difficulty; a difficulty change re-cuts the same blade */
@@ -1985,6 +1985,8 @@ function judge(g,id){
   let v,cls;
   pst.miss=pst.miss||[];pst.by=pst.by||{};
   let sk;if(guess.id===s.id){v='Atari 当';sk='当';cls='ok';pst.atari++;pst.streak++}
+  else if(((STORYD&&STORYD.dozen)||[]).some(x=>x.k==='smith'&&x.ids.includes(guess.id)&&x.ids.includes(s.id))){v='Atari-dōzen 当同然: counted as one with the maker (Kondō, 1934)';sk='当同然';cls='ok';pst.atari++;pst.streak++}
+  else if([...(LIN.up[s.id]||[]),...(LIN.down[s.id]||[])].some(e=>e.id===guess.id&&(e.k==='f'||e.k==='s'))){v='Atari-dōzen 当同然: teacher, pupil or family of the maker (Kondō, 1934)';sk='当同然';cls='ok';pst.atari++;pst.streak++}
   else if(guess.sid===s.sid){v='Dōzen 同然, same school';sk='同然';cls='ok';pst.dozen++;pst.streak++}
   else if(guess.den===s.den&&guess.per.some(p=>s.per.includes(p))){v='Right tradition and period';sk='伝時代';cls='mid';pst.streak=0}
   else if(guess.den===s.den){v='Jidai-chigai 時代違い';sk='時代違';cls='mid';pst.streak=0}
@@ -2083,7 +2085,7 @@ function answerPhoto(id){
   $('#phstat').textContent=`${st.ok} of ${st.n} right`;$('#phnext').focus();
 }
 function renderPst(){const mi=(pst.miss||[]).length,by=pst.by||{},wr=['Right tradition and period','Jidai-chigai 時代違い','Kuni-chigai 国違い','Hazure 外れ'].filter(k=>by[k]);
-  $('#pstats').innerHTML=`<div class="stat"><b>${pst.n}</b><span>Votes</span></div><div class="stat" title="Right smith"><b>${pst.atari}</b><span>Atari</span></div><div class="stat" title="Right school, wrong smith"><b>${pst.dozen}</b><span>Dōzen</span></div><div class="stat" title="Correct calls in a row"><b>${pst.streak}</b><span>Streak</span></div><div class="stat" title="Missed blades waiting to come back"><b>${mi}</b><span>Review</span></div><p class="note plegend">Atari: right smith · Dōzen: right school · Review: missed blades that will come back.</p>`+(wr.length?`<p class="note" style="grid-column:1/-1;margin:4px 0 0">Misses: ${wr.map(k=>`${esc(k)} ${by[k]}`).join(' · ')}</p>`:'');}
+  $('#pstats').innerHTML=`<div class="stat"><b>${pst.n}</b><span>Votes</span></div><div class="stat" title="Right smith, or one counted as one with him (atari-dōzen)"><b>${pst.atari}</b><span>Atari</span></div><div class="stat" title="Right school, wrong smith"><b>${pst.dozen}</b><span>Dōzen</span></div><div class="stat" title="Correct calls in a row"><b>${pst.streak}</b><span>Streak</span></div><div class="stat" title="Missed blades waiting to come back"><b>${mi}</b><span>Review</span></div><p class="note plegend">Atari: right smith · Dōzen: right school · Review: missed blades that will come back.</p>`+(wr.length?`<p class="note" style="grid-column:1/-1;margin:4px 0 0">Misses: ${wr.map(k=>`${esc(k)} ${by[k]}`).join(' · ')}</p>`:'');}
 
 /* ---------- market ---------- */
 const fmt=(p,c)=>{try{return new Intl.NumberFormat('en',{style:'currency',currency:c||'JPY',maximumFractionDigits:0}).format(p)}catch{return p+' '+(c||'')}};

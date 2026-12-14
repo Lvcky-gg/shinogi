@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shinogi Nihonto Atlas</title>
 <link rel="artifact-thumbnail" href="thumb.png">
-<meta name="description" content="Shinogi: a free study atlas of Japanese swords. Kantei by features, 656 smiths and 78 schools with cited stories, lineage, fittings, museum photos and spaced review.">
+<meta name="description" content="Shinogi: a free study atlas of Japanese swords. Kantei by features, over 650 smiths in nearly 80 schools with cited stories, lineage, fittings, museum photos and spaced review.">
 <meta property="og:title" content="Shinogi Nihonto Atlas">
-<meta property="og:description" content="Kantei study for Japanese swords: an animated blade, a reasoned kantei sheet ranking over 600 smiths, lineage, kata and a market ledger.">
+<meta property="og:description" content="Learn kantei, the Japanese way of attributing a sword from the blade itself. Over 650 smiths with sources, practice, lineage, fittings and museum photos. Free.">
 <meta property="og:image" content="https://lvcky-gg.github.io/shinogi/thumb.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A dark, lacquer-black nihonto study app: the blade sits on a lit stage with the leading smith named and sealed in vermilion, their kanji ghosted large behind it. Pick sugata, blade type, measurements, jigane, hamon, bōshi, nakago and mei features and it draws them on an animated blade, writes a step-by-step kantei, ranks over 600 smiths and 78 schools, and suggests which features to check next. It also has kantei practice, school write-ups, a nengō date converter and mei kanji reader, a market ledger with dealer search links, and a library tracker of major and rare Japanese sword books.">
@@ -614,6 +614,8 @@ a.brand{text-decoration:none;color:inherit;border-radius:6px;transition:opacity 
 .hstats dd{margin:0;font:700 clamp(28px,3vw,40px)/1 "Shippori Mincho B1",serif;letter-spacing:-.02em;font-variant-numeric:lining-nums}
 .hstats dt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:8px;font-weight:600}
 .hstats div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.hback{margin:22px 0 0;font-size:14.5px;color:var(--mute);max-width:62ch}.hback b{color:var(--ink);font-weight:600}.hback a{color:var(--ink);text-decoration-color:var(--shu);text-underline-offset:3px}
+.hdtry{margin:18px 0 0 18px;vertical-align:baseline}@media(max-width:760px){.hdtry{display:block;margin:14px 0 0}}
 .hsec{padding:clamp(64px,9vw,128px) 0;border-top:1px solid var(--line)}
 .hsec h2{font-size:clamp(30px,4.2vw,54px);line-height:1.08;letter-spacing:-.025em;max-width:20ch;margin:0}
 .hp{max-width:62ch;font-size:clamp(16px,1.3vw,18px);line-height:1.7;color:#cfc7bf;margin:22px 0 0}
@@ -696,6 +698,7 @@ a.brand{text-decoration:none;color:inherit;border-radius:6px;transition:opacity 
    <h1 id="hh1">Who made<br><span>this sword?</span></h1>
    <p class="hlede">Shinogi helps you work that out from the blade itself: its shape, its grain, the temper line, the point and the tang. In Japan this is called <em>kantei</em>, and it’s how sword appraisal has been taught for centuries. The site is free and works offline.</p>
    <div class="hcta"><a class="btn pri" href="#kantei">Start a kantei</a><a class="btn" href="#kata">Practice in Kata</a><button type="button" class="lnk hmore" data-hgo="hs-idea">New to Japanese swords? Read this first ↓</button></div>
+   <p class="hback" id="hback" hidden></p>
   </div>
   <div class="bladebox hbox" id="hbox"><svg id="hblade" role="img" aria-label="A drawing of a Kamakura-period tachi: deep koshi-zori, small kissaki, a chōji-midare temper line in nioi, with midare-utsuri"></svg></div>
   <div class="hwrap"><p class="hcap">This is a drawing, not a photo. The site draws each blade from the features you choose. This one is a Kamakura-period tachi with a deep koshi-zori curve, a small point, and chōji-midare in nioi with midare-utsuri.</p>
@@ -2749,7 +2752,11 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
   $('#pdiff').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pd=+b.dataset.d;[...$('#pdiff').children].forEach(x=>x.setAttribute('aria-pressed',x===b));pq&&!pq.done?showQ():newQ()});
   ['#nq','#ny'].forEach(id=>$(id).addEventListener('input',nengo));$('#mei').addEventListener('input',meiRead);$('#pq').addEventListener('input',renderProv);$('#ffq').addEventListener('input',fschList);$('#gq').addEventListener('input',renderGloss);
   window.addEventListener('hashchange',route);
+  $('#hden').addEventListener('keydown',e=>{if(!/^(ArrowLeft|ArrowRight|Home|End)$/.test(e.key))return;const bs=[...$('#hden').children],i=bs.indexOf(document.activeElement);if(i<0)return;e.preventDefault();
+    const j=e.key==='Home'?0:e.key==='End'?bs.length-1:(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length;bs[j].focus();bs[j].click()});
   document.addEventListener('click',e=>{const d=e.target.closest('#hden [data-den]');if(d){if(d.dataset.den!==hden)homeDen(d.dataset.den,true);return}
+    const tr=e.target.closest('[data-htry]');if(tr){const d=HDEN.find(x=>x.k===tr.dataset.htry);if(!d)return;const was=snap();sel=fset(d.f);M.forEach(k=>meas[k]='');syncMeas();location.hash='kantei';update();toast(`Loaded a typical ${d.k==='Soshu'?'Sōshū':d.k}-den blade into Kantei.`,()=>restore(was));return}
+    const ht=e.target.closest('[data-hto]');if(ht){setTimeout(()=>{const t=document.getElementById(ht.dataset.hto);if(t)t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})},160);return}
     const g=e.target.closest('[data-hgo]');if(g){const t=document.getElementById(g.dataset.hgo);if(t)t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}});
   /* shortcuts: / search · 1–7 sections · N next kata blade · ? this list; never while typing or with a modifier */
   const SEARCH={kantei:'#fq',practice:'#pguess',smiths:'#sq',lineage:'#lsearch',market:'#mq',library:'#lq',reference:'#gq'};
@@ -2871,8 +2878,17 @@ function homeDen(k,anim){const d=HDEN.find(x=>x.k===k)||HDEN[0];hden=d.k;
   $('#hden').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.den===d.k));
   const gb=$('#gblade');if(!anim)R.cur.delete(gb);R.set(target(null,fset(d.f)),gb);
   const look=d.f.split(' ').filter(c=>FEAT[c]&&/^[hjuab]_/.test(c)).slice(0,6);
-  $('#hdtx').innerHTML=`<div><div class="hdk" lang="ja" aria-hidden="true">${d.jp}</div><div class="hdn">${d.k==='Soshu'?'Sōshū':d.k}-den</div><div class="hdw">${esc(d.w)}</div></div><div><p>${esc(d.d)}</p><div class="hlf"><small>Look for</small>${look.map(c=>`<a href="#feature/${c}">${esc(FEAT[c].n)}</a>`).join('')}</div>${SCH[d.sch]?`<a class="hds" href="#school/${d.sch}">The ${esc(d.sn)} school</a>`:''}</div>`}
+  $('#hdtx').innerHTML=`<div><div class="hdk" lang="ja" aria-hidden="true">${d.jp}</div><div class="hdn">${d.k==='Soshu'?'Sōshū':d.k}-den</div><div class="hdw">${esc(d.w)}</div></div><div><p>${esc(d.d)}</p><div class="hlf"><small>Look for</small>${look.map(c=>`<a href="#feature/${c}">${esc(FEAT[c].n)}</a>`).join('')}</div>${SCH[d.sch]?`<a class="hds" href="#school/${d.sch}">The ${esc(d.sn)} school</a>`:''}<button type="button" class="btn sm hdtry" data-htry="${d.k}">Try this blade in Kantei</button></div>`}
+/* for returning visitors: what is waiting for them, from what is already stored on this device */
+function homeBack(){const el=$('#hback');if(!el)return;const t=srsDay(),out=[];
+  const dd=store.get('shinogi.daily',{}).days||{},s=dailyPick(t),me=dd[t]||{g:[]};
+  if(s&&Object.keys(dd).length&&!(me.g.includes(s.id)||me.g.length>=DMAX))out.push(`<a href="#kata" data-hto="dailyq">Today’s blade</a> is waiting.`);
+  const due=Object.values(srs).filter(v=>Array.isArray(v)&&v[1]<=t).length;
+  if(due)out.push(`<a href="#kata" data-hto="srsq">${due} review card${due===1?' is':'s are'} due</a>.`);
+  if(sel.size&&!(sel.size===DEFSEL.length&&DEFSEL.every(c=>sel.has(c))))out.push(`Your <a href="#kantei">kantei</a> has ${sel.size} feature${sel.size===1?'':'s'} picked.`);
+  el.hidden=!out.length;el.innerHTML=out.length?'<b>Welcome back.</b> '+out.join(' '):''}
 function renderHome(){
+  homeBack();
   const hb=$('#hblade');if(R.cur.has(hb))R.redraw(hb);else R.set(target(null,fset(HERO_F)),hb);
   if(!$('#hden').innerHTML){$('#hden').innerHTML=HDEN.map(d=>`<button type="button" data-den="${d.k}" aria-pressed="false"><b lang="ja">${d.jp}</b>${d.k==='Soshu'?'Sōshū':d.k}</button>`).join('');homeDen('Yamashiro')}else R.redraw($('#gblade'));
   if(!$('#hrooms').innerHTML)$('#hrooms').innerHTML=HROOMS.map(([h,k,n,t],i)=>`<a class="hroom" href="#${h}" data-k="${k}"><small><span lang="ja">${k}</span><kbd aria-label="shortcut ${i+1}">${i+1}</kbd></small><h3>${esc(n)}</h3><p>${esc(t)}</p><span class="go">Open</span></a>`).join('');

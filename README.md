@@ -2,7 +2,7 @@
 
 A dark, single-page study app for Japanese swords (nihontō).
 
-- **Home** (`#home`, or no hash): what kantei is, the five things to look at, the five traditions with a blade that redraws for each, the eight sections, where to start, and where the information comes from. The **Shinogi** wordmark and `H` go back to it.
+- **Home** (`#home`, or no hash): what kantei is, the five things to look at, the five traditions with a blade that redraws for each (and loads into Kantei), the eight sections, where to start, and where the information comes from. The **Shinogi** wordmark and `H` go back to it.
 
 - **Kantei**:
   - Enter measurements (nagasa, sori, motohaba, sakihaba, kasane) and pick what you see in the sugata, jigane, hamon, bōshi, nakago and mei.

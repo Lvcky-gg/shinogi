@@ -2,6 +2,8 @@
 
 A dark, single-page study app for Japanese swords (nihontō).
 
+- **Home** (`#home`, or no hash): what kantei is, the five things to look at, the five traditions with a blade that redraws for each, the eight sections, where to start, and where the information comes from. The **Shinogi** wordmark and `H` go back to it.
+
 - **Kantei**:
   - Enter measurements (nagasa, sori, motohaba, sakihaba, kasane) and pick what you see in the sugata, jigane, hamon, bōshi, nakago and mei.
   - An animated blade redraws to match.
@@ -13,7 +15,7 @@ A dark, single-page study app for Japanese swords (nihontō).
   - A timeline map of family lines and stylistic influences.
 - **Market ledger and library tracker**: kept in your browser (localStorage); back up and restore them from Reference → Your data.
 - **Links**: `#smith/<id>` and `#school/<id>` open a smith or school directly. **Share** on the Kantei toolbar copies a link that reopens your picks and measurements.
-- **Keys**: `/` search, `1`–`7` sections, `N` next practice blade, `?` the full list.
+- **Keys**: `/` search, `1`–`8` sections, `H` home, `N` next practice blade, `?` the full list.
 - **Reference**: periods, the Gokaden, a nengō converter, a mei reader, provinces, papers, care, a glossary, and study resources, including [Grey Doffin](https://japaneseswordbooksandtsuba.com).
 
 Plain HTML. No build step. `index.html` loads `data/*.json`.

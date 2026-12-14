@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT, CACHE = os.path.join(HERE, '.out'), os.path.join(HERE, '.cache')
 AXE_URL = 'https://unpkg.com/axe-core@4.10.2/axe.min.js'
 BLOCK = '<script>\n{\nconst $=s=>document.querySelector(s);'
-DEFAULT = ['sweep', 'links', 'behaviour', 'rank', 'axe']
+DEFAULT = ['sweep', 'links', 'behaviour', 'home', 'rank', 'axe']
 
 
 def browser():
@@ -126,6 +126,7 @@ RUNNERS = {
     'sweep': lambda: run_page('sweep', page(suite('sweep'))),
     'links': lambda: run_page('links', page(suite('links'))),
     'behaviour': lambda: run_page('behaviour', page(suite('behaviour')), budget=120000, timeout=300),
+    'home': lambda: run_page('home', page(suite('home'))),
     'rank': lambda: run_page('rank', page(suite('rank'))),
     'axe': run_axe,
     'offline': run_offline,

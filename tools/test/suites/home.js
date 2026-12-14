@@ -1,0 +1,23 @@
+/* the home page: opens with no hash, the brand links to it, H goes there, the tradition picker redraws the blade,
+   the counts fill in, the room cards and in-page links work */
+__run(async()=>{const P=[],ok=(c,m)=>{if(!c)P.push(m)},key=k=>document.body.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true}));
+  ok(curView==='home'&&$('#v-home').classList.contains('on'),'no hash does not open home (got '+curView+')');
+  ok($('#hblade [data-k="body"]'),'hero blade not drawn');
+  await __until(()=>!/…/.test($('#hstats').textContent));
+  ok(/\d/.test($('#hstats').textContent)&&!/…|NaN|undefined/.test($('#hstats').textContent),'counts did not fill: '+$('#hstats').textContent);
+  ok($('#hden').children.length===5,'expected 5 tradition buttons');
+  $('#hden [data-den="Mino"]').click();await __W(300);
+  ok($('#hden [data-den="Mino"]').getAttribute('aria-pressed')==='true','Mino not pressed');
+  ok(/Mino-den/.test($('#hdtx').textContent),'Mino text not shown');
+  /* the redraw itself runs on animation frames, which headless --dump-dom does not give; check it by eye */
+  ok([...document.querySelectorAll('#hdtx .hlf a')].every(a=>FEAT[a.getAttribute('href').slice(9)]),'a Look-for link points at an unknown feature');
+  ok(SCH[$('#hdtx .hds').getAttribute('href').slice(8)],'school link points at an unknown school');
+  ok($('#hrooms').children.length===8&&[...document.querySelectorAll('#hrooms a')].every(a=>ALLV.includes(a.getAttribute('href').slice(1))||a.getAttribute('href')==='#kata'),'room cards wrong');
+  location.hash='#lineage';await __W(500);ok(curView==='lineage','left home');
+  $('a.brand').click();await __W(500);ok(curView==='home','brand does not go home');
+  location.hash='#reference';await __W(400);key('h');await __W(500);ok(curView==='home','H does not go home');
+  $('#hden [data-den="Yamashiro"]').click();$('.hdtx .hlf a').click();await __W(700);ok($('#dlg').open&&/^#feature\//.test(location.hash),'Look-for link does not open the feature');
+  $('#dclose').click();await __W(500);ok(curView==='home'&&!$('#dlg').open,'closing the card does not return home');
+  location.hash='#nonsense';await __W(400);ok(curView==='home','unknown hash does not fall back to home');
+  __report({ok:!P.length,detail:P.length?P.length+' problems':'home page behaves',problems:P});
+});

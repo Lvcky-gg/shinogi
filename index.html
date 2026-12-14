@@ -259,7 +259,7 @@ kbd{font:13px/1.4 "Zen Kaku Gothic New",system-ui,sans-serif;border:1px solid va
   .cand .bar{border:1px solid #999}.cand .bar i{background:#8f2219!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 #printpicks{display:none;margin:0 0 12px;font-size:13px}
-.pstory{display:none}
+.pstory{display:none}.pk{display:none}#pstage{position:fixed;left:-10000px;top:0;width:900px;visibility:hidden;pointer-events:none}#pstage svg{display:block;width:900px;height:150px}
 @media print{
   .pstory{display:block;break-before:page;padding:0 6mm;color:#111;font-size:10pt;line-height:1.5}
   .pstory:empty{display:none}
@@ -281,6 +281,27 @@ kbd{font:13px/1.4 "Zen Kaku Gothic New",system-ui,sans-serif;border:1px solid va
   body.cardprint #v-kantei{display:block!important;border:0!important;padding:0!important;min-height:0!important}
   body.cardprint #v-kantei>*:not(#pstory){display:none!important}
   body.cardprint .pstory{break-before:auto}
+  .pcard *{background:transparent!important;box-shadow:none!important;color:#111!important;text-shadow:none!important;-webkit-text-fill-color:currentColor!important}
+  .pcard .jp,.pcard [lang=ja]{color:#8f2219!important}.pcard .note,.pcard figcaption span{color:#555!important}
+  .pcard h3{font:700 11.5pt "Shippori Mincho B1",serif;margin:4mm 0 1mm}
+  .pcard img{display:block;max-width:100%;height:auto!important;max-height:55mm;object-fit:contain;border:0!important}
+  .pcard figure{break-inside:avoid;margin:0 0 3mm}.pcard .wgal,.pcard .cmpw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm}.pcard .cmpw{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pcard figcaption{font-size:8pt;display:flex;flex-direction:column;gap:.5mm}
+  .pcard table{border-collapse:collapse;width:100%;font-size:8.5pt;margin:2mm 0}.pcard th,.pcard td{border:.4pt solid #bbb;padding:1mm 1.5mm;text-align:left;vertical-align:top}
+  .pcard tr{break-inside:avoid}.pcard td::before{display:none!important}
+  .pchip{display:inline-block;border:.4pt solid #bbb;border-radius:3mm;padding:0 2mm;margin:0 1mm 1mm 0;font-size:8.5pt}
+  .pcard ul,.pcard ol{padding-left:5mm}.pcard li{margin:.6mm 0}
+  .pcard a{text-decoration:none}.pcard .srcs a{font-size:0}
+  .pcard .smgrid,.pcard .tags{display:block}
+  .pk{display:block!important;margin:0 5mm 2mm}#kbox>svg#blade,#kbox>.plight,#kbox>.hghost,#kbox>.hcall,#kbox>.motes{display:none!important}
+  .oshi .pbg{display:none!important}
+  .poshi{margin:0 0 5mm;padding:3mm 3mm 2mm;border-radius:2mm;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .poshi svg{width:100%!important;height:auto!important;max-height:42mm}
+  .poshi figcaption{font-size:7.5pt!important}
+  .poshis .pcmp{margin-bottom:3mm}
+  .poutline [data-k="yak"],.poutline [data-k="hline"],.poutline [data-k="deco"],.poutline [data-k="hglow"],.poutline [data-k="shin"],.poutline [data-k="yok"]{display:none}
+  .poutline svg{filter:grayscale(1) brightness(1.9) contrast(.9)!important}
+  body.blankprint #pblank .poshi{display:block!important}
   .phd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.6pt solid #8f2219;padding-bottom:2mm;margin-bottom:5mm}.phd b{font:700 15pt "Shippori Mincho B1",serif;color:#000}.phd b span{color:#8f2219}.phd>span{font-size:8pt;color:#7a6a5e;letter-spacing:.04em}
   .pst button,.pst .linkbtn,.pst .nmb{all:unset;color:#111!important;font-weight:600}.pst .meil [lang=ja]{color:#8f2219!important}
   .pst h4,.pst .story h4{color:#5a4a40!important;font-family:inherit;font-size:8pt;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
@@ -708,6 +729,7 @@ a.brand{text-decoration:none;color:inherit;border-radius:6px;transition:opacity 
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<div id="pstage" aria-hidden="true"></div>
 <div class="loading" id="loading"><div><svg class="lsv" viewBox="0 0 200 200" aria-hidden="true"><text x="100" y="160" text-anchor="middle">鎬</text></svg><b class="wm">Shinogi</b><span class="wmj" aria-hidden="true">日本刀の鑑定</span><div class="note" id="ldtxt">Loading smiths and schools…</div><i><b id="ldbar"></b></i></div></div>
 <header class="top">
   <a class="brand" href="#home" aria-label="Shinogi, home"><b>Shinogi</b><span aria-hidden="true"><em>鎬</em> 日本刀</span></a>
@@ -799,7 +821,7 @@ a.brand{text-decoration:none;color:inherit;border-radius:6px;transition:opacity 
  <div class="hclose"><b lang="ja" aria-hidden="true">鎬</b><p>Shinogi is the ridge line that runs along the side of a blade.</p><a class="btn pri" href="#kantei">Start a kantei</a></div>
 </section>
 <section id="v-kantei" class="view"><h1 class="srh">Kantei: identify a blade from its features</h1><h2 class="srh">Features, measurements and ranking</h2><div class="pframe" aria-hidden="true"></div><div class="pcert" aria-hidden="true"><div><b>鑑定 · Kantei study sheet</b><span>shinogi.art</span></div><div class="pcd" id="pcdate"></div></div>
-  <div class="bladebox" id="kbox"><i class="plight" aria-hidden="true"></i><div class="hghost" id="hghost" aria-hidden="true"></div><div class="hcall" id="hcall" aria-live="off"></div><svg id="blade" role="img" aria-label="Animated drawing of a blade showing the chosen shape, hamon, bōshi, hada and nakago"></svg><div class="scale" id="scale"></div><div class="reading" id="reading"></div></div>
+  <div class="bladebox" id="kbox"><div class="pk" id="pkoshi"></div><i class="plight" aria-hidden="true"></i><div class="hghost" id="hghost" aria-hidden="true"></div><div class="hcall" id="hcall" aria-live="off"></div><svg id="blade" role="img" aria-label="Animated drawing of a blade showing the chosen shape, hamon, bōshi, hada and nakago"></svg><div class="scale" id="scale"></div><div class="reading" id="reading"></div></div>
   <div class="band"><div class="wrap kgrid">
     <div>
       <div class="howto" id="khow" hidden><button class="hx" id="howx" type="button" aria-label="Hide these tips">×</button><ol><li><b>Pick</b> what you see on the blade: shape, hamon, hada, bōshi. Hover or long-press a feature for what it means.</li><li><b>Measure</b> it if you can. Lengths and widths narrow the period.</li><li><b>Read</b> the ranking: the smiths whose work fits your picks best. Open any name for its story and kantei points.</li></ol><p id="howex" hidden>You are looking at an example blade. <button class="lnk" id="howclr" type="button">Clear it</button> to start your own.</p></div>
@@ -1424,8 +1446,40 @@ function inkRipple(x,y,on){if(RM)return;const d=document.createElement('i');d.cl
 function placeNav(){const a=document.querySelector('nav a[aria-current]'),b=document.querySelector('.navbar');if(!b)return;if(!a){b.style.width='0';return}b.style.width=a.offsetWidth+'px';b.style.transform=`translateX(${a.offsetLeft}px)`}
 /* print only: the leading smith's full story, their school's full write-up and story, every source and further reading.
    Filled just before printing (stories.json is loaded ahead, since printing cannot wait for it) and emptied after. */
-let PFOR=null;/* {k:'smith'|'school',id} while a card is being printed */
-function printStory(){const el=$('#pstory');if(!el)return;el.innerHTML='';if(document.body.classList.contains('blankprint'))return;
+/* every print opens with the same paper oshigata the smith cards show. The blade renderer needs a laid-out SVG,
+   so it draws in an off-screen stage at a fixed size, gets a viewBox so it scales to the page, then moves into place. */
+let POSN=0;
+function oshiFig(T,cap,cls){const fig=document.createElement('figure');fig.className='oshi poshi'+(cls?' '+cls:'');const id='po'+(++POSN);
+  fig.innerHTML=`<svg id="${id}" role="img" aria-label="Oshigata drawing"></svg>${cap?`<figcaption><span lang="ja">押形</span> ${esc(cap)}</figcaption>`:''}`;
+  $('#pstage').appendChild(fig);const sv=fig.querySelector('svg');R.cur.delete(sv);R.set(T,sv);sv.setAttribute('viewBox',`0 0 ${sv.clientWidth} ${sv.clientHeight}`);R.cur.delete(sv);fig.remove();return fig}
+const strongF=f=>new Set(Object.entries(f||{}).filter(([,w])=>w>=2).map(([c])=>c));
+/* the oshigata(s) for whatever is printing */
+function printOshi(){const k=PFOR&&PFOR.k,id=PFOR&&PFOR.id,out=[];
+  if(!PFOR){const top=last&&last[0]&&last[0].s;out.push(oshiFig(target(top),'Oshigata · the blade as picked on this sheet'))}
+  else if(k==='smith'&&BY[id])out.push(oshiFig(target(null,strongF(BY[id].f)),`Oshigata · a typical blade drawn from ${BY[id].name}’s kantei points`));
+  else if(k==='school'&&SCH[id])out.push(oshiFig(target(null,strongF(SCH[id].fm)),`Oshigata · a typical ${SCH[id].n} blade, drawn from the school’s profile`));
+  else if(k==='feature'&&FEAT[id])out.push(oshiFig(target(null,new Set([id])),`Oshigata · ${FEAT[id].n}`));
+  else if(k==='compare')id.split('/').map(i=>BY[i]).filter(Boolean).forEach(x=>out.push(oshiFig(target(null,strongF(x.f)),`Oshigata · ${x.name}`,'pcmp')));
+  else if(k==='sword'){const n=(NAMED||[]).find(x=>x.jp===id),x=n&&BY[n.id];if(x)out.push(oshiFig(target(null,strongF(x.f)),`Oshigata · a typical blade by ${x.name}; not this sword itself`))}
+  return out}
+let PFOR=null,PAUTO=false;/* {k,id} while a card is being printed; PAUTO when the browser's own Print caught a card open */
+const PCARD=/^#(smith|school|compare|feature|sword|province|fitting)\/(.+)$/,PKIND={compare:'Comparison',feature:'Feature',sword:'Named sword',province:'Province',fitting:'Fittings school'};
+/* the open card as it reads on screen, made fit for paper: controls dropped, buttons turned to text, citations to numbers */
+function cardPrintHTML(){const b=$('#dbody').cloneNode(true);
+  b.querySelectorAll('svg,script,input,textarea,select,.sibnav,.mine,.skel,.oshi,[hidden]').forEach(e=>e.remove());
+  b.querySelectorAll('details').forEach(d=>d.open=true);
+  b.querySelectorAll('button').forEach(x=>{const t=x.textContent.trim();
+    if(x.closest('sup.cite')){const n=document.createElement('span');n.textContent=t;x.replaceWith(n);return}
+    if(x.classList.contains('btn')||/^(Compare|Read this mei|Copy|Print|Show|More|Load|Drill|Quiz|Open)\b/.test(t)){x.remove();return}
+    const n=document.createElement('span');if(x.classList.contains('chip')||x.classList.contains('pairb'))n.className='pchip';n.innerHTML=x.innerHTML;x.replaceWith(n)});
+  b.querySelectorAll('[id]').forEach(e=>e.id='pd-'+e.id);
+  b.querySelectorAll('img').forEach(i=>{i.loading='eager';i.removeAttribute('onerror')});
+  return b.innerHTML}
+function printStory(){const el=$('#pstory');if(!el)return;if(document.body.classList.contains('blankprint')){el.innerHTML='';return}
+  if(!PFOR&&$('#dlg').open){const m=location.hash.match(PCARD);if(m){PFOR={k:m[1],id:decodeURIComponent(m[2])};PAUTO=true;document.body.classList.add('cardprint')}}
+  const key=PFOR?PFOR.k+'/'+PFOR.id:'kantei';if(el.innerHTML&&el.dataset.for===key)return;el.dataset.for=key;el.innerHTML='';
+  if(PFOR&&PKIND[PFOR.k]){const sub=$('#dsub').textContent.trim(),jp=$('#djp').textContent.trim();
+    el.innerHTML=`<header class="phd"><b>Shinogi <span lang="ja">鎬</span></b><span>${SITEH}/${esc(decodeURIComponent(location.hash))} · ${esc(new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'}))}</span></header><section class="pst pcard"><p class="pek">${PKIND[PFOR.k]}</p><h2>${esc($('#dtitle').textContent)}${jp?` <span class="jp" lang="ja">${esc(jp)}</span>`:''}</h2>${sub?`<p class="note">${esc(sub)}</p>`:''}${cardPrintHTML()}</section>`;const hd=el.querySelector('.phd'),os=printOshi();if(os.length){const w=document.createElement('div');w.className='poshis';os.forEach(f=>w.appendChild(f));hd.after(w)}return}
   const card=!!PFOR,s=PFOR?(PFOR.k==='smith'?BY[PFOR.id]:null):last&&last[0]&&last[0].s,sc=PFOR&&PFOR.k==='school'?SCH[PFOR.id]:s&&SCH[s.sid],D=STORYD;if(!s&&!sc)return;
   const clean=(h,pfx)=>h.replace(/<button[^>]*data-cmpab[^>]*>[\s\S]*?<\/button>/g,'').replace(/id="(cite|named)-/g,`id="${pfx}$1-`).replace(/<button type="button" data-cite="(\d+)"[^>]*>\d+<\/button>/g,'<span>$1</span>');
   const st=(kind,id)=>D?clean(storyHTML(D,kind,id),'p'+kind[0]):'';
@@ -1436,9 +1490,11 @@ function printStory(){const el=$('#pstory');if(!el)return;el.innerHTML='';if(doc
   const bk=bookRefs(s?s.per:sc.pers);
   const books=bk.length?`<section class="pst"><p class="pek">Further reading</p><ul>${bk.map(b=>`<li>${esc(b.a)}, <i>${esc(b.t)}</i> (${esc(String(b.y))})</li>`).join('')}</ul></section>`:'';
   const head=card?`<header class="phd"><b>Shinogi <span lang="ja">鎬</span></b><span>${SITEH}/#${PFOR.k}/${esc(PFOR.id)} · ${esc(new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'}))}</span></header>`:'';
-  el.innerHTML=head+smith+school+books+(D?'':'<p class="note">The cited stories had not loaded when this was printed. Print again in a moment to include them.</p>')}
+  el.innerHTML=(card?head:'')+smith+school+books+(D?'':'<p class="note">The cited stories had not loaded when this was printed. Print again in a moment to include them.</p>');
+  if(card){const os=printOshi();if(os[0])(el.querySelector('.phd')||el).after?.(os[0])}}
 addEventListener('beforeprint',printStory);
-addEventListener('afterprint',()=>{const el=$('#pstory');if(el)el.innerHTML=''});
+addEventListener('beforeprint',()=>{const k=$('#pkoshi');if(!k)return;k.innerHTML='';if(PFOR||document.body.classList.contains('blankprint'))return;const f=printOshi()[0];if(f)k.appendChild(f)});
+addEventListener('afterprint',()=>{const el=$('#pstory');if(el){el.innerHTML='';delete el.dataset.for}{const k=$('#pkoshi');if(k)k.innerHTML=''}if(PAUTO){PAUTO=false;PFOR=null;document.body.classList.remove('cardprint')}});
 addEventListener('beforeprint',()=>{const d=$('#pcdate');if(d)d.textContent=new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})});
 addEventListener('resize',()=>{const b=document.querySelector('.navbar');b?.classList.add('instant');placeNav();requestAnimationFrame(()=>b?.classList.remove('instant'))});document.fonts?.ready.then(placeNav);
 function decor(svg,P,D){
@@ -1639,7 +1695,7 @@ function trailSync(t){const dep=Math.max(1,dlgDepth());TRAIL=TRAIL.slice(0,dep-1
   const from=Math.max(0,n-4);el.innerHTML=(from?'<span>…</span><span>›</span>':'')+TRAIL.slice(from,-1).map((x,i)=>`<button type="button" data-trail="${from+i-(n-1)}" title="${esc(x.t)}">${esc(x.t)}</button><span aria-hidden="true">›</span>`).join('');el.hidden=false}
 function openDlg(jp,t,sub,html){
   const d=$('#dlg');if(d._hide){d._hide.cancel();d._hideB?.cancel();d._hide=d._hideB=null}const was=d.open?d.getBoundingClientRect().height:0;xHide();lbClose(true);if(!was)TRAIL=[];
-  $('#dback').hidden=dlgDepth()<2;$('#dprint').hidden=!/^#(smith|school)\//.test(location.hash);$('#dlink').hidden=!/^#(smith|school|compare|feature|province|fitting|sword)\//.test(location.hash);$('#djp').textContent=(jp||'').replace(/\(.*?\)|（.*?）|\s/g,'').slice(0,8);{const gk=$('#djp').textContent.slice(0,3),dh=$('.dh');if(gk)dh.dataset.gk=gk;else delete dh.dataset.gk}$('#dtitle').textContent=t;setTitle(t);if(sub&&sub.h!=null)$('#dsub').innerHTML=sub.h;else $('#dsub').textContent=sub;trailSync(t);noteRecent(t,sub);$('#dbody').innerHTML=html;if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0;$('#dtitle').focus({preventScroll:true});
+  $('#dback').hidden=dlgDepth()<2;$('#dprint').hidden=!PCARD.test(location.hash);$('#dlink').hidden=!/^#(smith|school|compare|feature|province|fitting|sword)\//.test(location.hash);$('#djp').textContent=(jp||'').replace(/\(.*?\)|（.*?）|\s/g,'').slice(0,8);{const gk=$('#djp').textContent.slice(0,3),dh=$('.dh');if(gk)dh.dataset.gk=gk;else delete dh.dataset.gk}$('#dtitle').textContent=t;setTitle(t);if(sub&&sub.h!=null)$('#dsub').innerHTML=sub.h;else $('#dsub').textContent=sub;trailSync(t);noteRecent(t,sub);$('#dbody').innerHTML=html;if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0;$('#dtitle').focus({preventScroll:true});
   if(was&&!RM&&d.animate){const now=d.getBoundingClientRect().height,dx=navDir==='back'?-1:1,ez='cubic-bezier(.2,.85,.2,1)';
     if(Math.abs(now-was)>4){d.classList.add('swap');d.animate([{height:was+'px'},{height:now+'px'}],{duration:300,easing:ez}).finished.then(()=>d.classList.remove('swap'),()=>d.classList.remove('swap'))}
     [$('.dh'),$('#dbody')].forEach((p,i)=>p.animate([{opacity:0,transform:`translateX(${16*dx}px)`},{opacity:1,transform:'none'}],{duration:340,delay:i*45,easing:ez,fill:'backwards'}))}
@@ -2680,9 +2736,11 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
   });
   $('#dclose').onclick=closeDlg;
   $('#dback').onclick=()=>history.back();
-  $('#dprint').onclick=()=>{const m=location.hash.match(/^#(smith|school)\/(.+)$/);if(!m)return;PFOR={k:m[1],id:decodeURIComponent(m[2])};if(PFOR.k==='smith'&&BY[PFOR.id])PFOR.id=BY[PFOR.id].id;
+  /* fill the print section first and give its photos a moment to load, since the browser prints at once */
+  $('#dprint').onclick=()=>{const m=location.hash.match(PCARD);if(!m)return;if(m[1]==='school'&&SCH[decodeURIComponent(m[2])]){printSchool(SCH[decodeURIComponent(m[2])]);return}PFOR={k:m[1],id:decodeURIComponent(m[2])};if(PFOR.k==='smith'&&BY[PFOR.id])PFOR.id=BY[PFOR.id].id;
     document.body.classList.add('cardprint');const done=()=>{document.body.classList.remove('cardprint');PFOR=null;removeEventListener('afterprint',done)};addEventListener('afterprint',done);
-    storyData().finally(()=>{try{window.print()}catch{done();toast('Printing is not available here; use your browser\'s Print.')}})};
+    storyData().finally(()=>{printStory();const im=[...$('#pstory').querySelectorAll('img')].filter(i=>!i.complete);
+      Promise.race([Promise.all(im.map(i=>new Promise(r=>{i.onload=i.onerror=r}))),new Promise(r=>setTimeout(r,3000))]).then(()=>{try{window.print()}catch{done();toast('Printing is not available here; use your browser\'s Print.')}})})};
   $('#dlink').onclick=()=>{const u=SITE+location.hash;(navigator.clipboard?.writeText(u)??Promise.reject()).then(()=>toast('Link copied.'),()=>toast('Copy this address: '+u))};
   /* closing by ✕, Esc or the backdrop steps back past the pop-up addresses; if a link inside the pop-up already moved to a page, leave history alone */
   let mineT=0;document.addEventListener('input',e=>{if(e.target.id!=='mynote')return;const id=e.target.dataset.id,m=mine[id]=mine[id]||{};m.n=e.target.value.trim()?e.target.value:'';clearTimeout(mineT);mineT=setTimeout(()=>{saveMine(id);if(curView==='smiths')renderSmiths()},400)});
@@ -2851,6 +2909,7 @@ const VIEWS=['kantei','practice','smiths','lineage','market','library','fittings
 /* a blank worksheet to fill in by hand: every feature group with tick boxes, measurements and votes */
 function printBlank(){const fs=Object.values(FEAT).filter(f=>!f.c.startsWith('mei_')),G=[...new Set(fs.map(f=>f.g))];
   $('#pblank').innerHTML=`<header><b>Kantei worksheet</b><span>鑑定 · shinogi.art</span></header><div class="pbf"><span>Date</span><span>Blade / lot</span><span>Session</span></div><div class="pbf"><span>Nagasa ______ cm</span><span>Sori ______ cm</span><span>Moto-haba ______</span><span>Saki-haba ______</span><span>Kasane ______</span></div><div class="pwg">${G.map(g=>`<section><h3>${esc(g)}</h3><ul>${fs.filter(f=>f.g===g).map(f=>`<li>☐ ${esc(f.n)}</li>`).join('')}</ul></section>`).join('')}</div><div class="pbn">Notes</div><div class="pbf"><span>First vote</span><span>Second vote</span><span>Answer</span></div>`;
+  $('#pblank header').after(oshiFig(target(null,new Set(['h_suguha','b_komaru'])),'Oshigata · sketch the hamon, bōshi and hada you see over this outline','poutline'));
   document.body.classList.add('blankprint');const done=()=>{document.body.classList.remove('blankprint');removeEventListener('afterprint',done)};addEventListener('afterprint',done);
   try{window.print()}catch{done();toast('Printing is not available here; use your browser\'s Print.')}}
 /* one printed page per school: its points, its smiths by date and their named swords, for study away from the screen */
@@ -2887,6 +2946,7 @@ async function printSchool(sc){const [D,G]=await Promise.all([storyData(),geoDat
    ${nm.length?`<h3>Named swords by its smiths</h3><ul class="psm">${nm.map(x=>`<li><b>${esc(x.n)}</b> <span class="pj">${esc(x.jp)}</span> · ${esc(BY[x.id].name)}${x.d?' · '+esc(x.d):''}${x.h?' · '+esc(x.h):''}</li>`).join('')}</ul>`:''}
    ${order.length?`<h3>Sources</h3><ol class="psrc">${order.map(k=>{const [t,u]=D.src[k]||[k,''];let du=u;try{du=decodeURI(u)}catch{}return `<li>${esc(t)}${u?` · ${esc(du)}`:''}</li>`}).join('')}</ol>`:''}
    <footer>From Shinogi, ${SITEH}/#school/${esc(sc.id)} · the named swords, mei and kantei notes are cited on the cards</footer>`;
+  $('#pblank header').after(oshiFig(target(null,strongF(sc.fm)),`Oshigata · a typical ${sc.n} blade, drawn from the school’s profile`));
   document.body.classList.add('blankprint');const done=()=>{document.body.classList.remove('blankprint');removeEventListener('afterprint',done)};addEventListener('afterprint',done);
   try{window.print()}catch{done();toast('Printing is not available here; use your browser\'s Print.')}}
 /* a shared kantei travels in the address: #kantei?f=code.code…&m=nagasa,sori,moto,saki,kasane */

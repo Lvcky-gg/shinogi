@@ -118,13 +118,22 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
    ok(ps.querySelectorAll('.srcs').length>=1&&ps.querySelectorAll('.srcs a[href^="http"]').length>0,'print has no sources');
    ok(!ps.querySelector('[id^="cite-"]'),'print copies the card citation ids');}
   dispatchEvent(new Event('afterprint'));ok(!$('#pstory').innerHTML,'print section not emptied afterwards');
-  // a school card prints its own pack, not the kantei leader's
-  location.hash='#school/rai';await __W(600);ok(!$('#dprint').hidden,'no Print button on a school card');
-  {const wp=window.print;let txt='';window.print=()=>{dispatchEvent(new Event('beforeprint'));txt=$('#pstory').textContent;dispatchEvent(new Event('afterprint'))};
-   $('#dprint').click();await __W(400);window.print=wp;
-   ok(txt.includes(SCH.rai.hist.slice(0,40))&&txt.includes('shinogi.art/#school/rai')&&!/Leading smith/.test(txt),'school card print is wrong');
+  // a smith card prints its own pack (oshigata first), not the kantei leader's
+  location.hash='#smith/nagamitsu';await __W(600);ok(!$('#dprint').hidden,'no Print button on a smith card');
+  {const wp=window.print;let txt='',osh=0;window.print=()=>{dispatchEvent(new Event('beforeprint'));txt=$('#pstory').textContent;osh=$('#pstory').querySelectorAll('.poshi svg [data-k="body"]').length;dispatchEvent(new Event('afterprint'))};
+   $('#dprint').click();await __W(500);window.print=wp;
+   ok(txt.includes(BY.nagamitsu.name)&&txt.includes('shinogi.art/#smith/nagamitsu')&&!/Leading smith/.test(txt),'smith card print is wrong');
+   ok(osh===1,'smith card print has no drawn oshigata');
    ok(!document.body.classList.contains('cardprint'),'card print mode left on');}
-  location.hash='#feature/h_choji';await __W(500);ok($('#dprint').hidden,'Print button shows on a feature card');
+  // a school card's Print gives the school sheet, which opens with the school's oshigata
+  location.hash='#school/rai';await __W(600);
+  {const wp=window.print;let osh=0,txt='';window.print=()=>{osh=$('#pblank').querySelectorAll('.poshi svg [data-k="body"]').length;txt=$('#pblank').textContent};$('#dprint').click();await __W(1500);window.print=wp;
+   ok(osh===1&&txt.includes(SCH.rai.n),'school sheet lacks its oshigata');document.body.classList.remove('blankprint')}
+  // the Kantei sheet's own oshigata, and other cards
+  location.hash='#kantei';await __W(400);dispatchEvent(new Event('beforeprint'));ok($('#pkoshi .poshi svg [data-k="body"]'),'kantei print lacks the oshigata');dispatchEvent(new Event('afterprint'));ok(!$('#pkoshi').innerHTML,'kantei oshigata not cleared');
+  location.hash='#compare/masamune/sadamune';await __W(700);
+  {const wp=window.print;let n=0;window.print=()=>{dispatchEvent(new Event('beforeprint'));n=$('#pstory').querySelectorAll('.poshi svg [data-k="body"]').length;dispatchEvent(new Event('afterprint'))};$('#dprint').click();await __W(3500);window.print=wp;ok(n===2,'compare print should have one oshigata per smith, got '+n)}
+  location.hash='#feature/h_choji';await __W(500);ok(!$('#dprint').hidden,'no Print button on a feature card');
   $('#dclose').click();await __W(400);
   __report({ok:!P.length,detail:P.length?`${P.length} failed`:'all interactions behave',problems:P});
 },5000);

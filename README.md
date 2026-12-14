@@ -14,7 +14,7 @@ A dark, single-page study app for Japanese swords (nihontō), at **[shinogi.art]
   - A teacher–student tree centred on any smith.
   - A timeline map of family lines and stylistic influences.
 - **Market ledger and library tracker**: kept in your browser (localStorage); back up and restore them from Reference → Your data.
-- **Printing**: Print on the Kantei toolbar adds the leading smith's full story, their school's write-up and story, every source with its address, and further reading. Smith and school cards have their own Print button for the same pack.
+- **Printing**: Print on the Kantei toolbar adds the leading smith's full story, their school's write-up and story, every source with its address, and further reading. Every card (smith, school, comparison, feature, named sword, province, fittings) has a Print button, and the browser's own Print prints the open card. Every print opens with a paper oshigata of the blade in question; the blank worksheet gets an outline to sketch on.
 - **Links**: `#smith/<id>` and `#school/<id>` open a smith or school directly. **Share** on the Kantei toolbar copies a link that reopens your picks and measurements.
 - **Keys**: `/` search, `1`–`8` sections, `H` home, `N` next practice blade, `?` the full list.
 - **Reference**: periods, the Gokaden, a nengō converter, a mei reader, provinces, papers, care, a glossary, and study resources, including [Grey Doffin](https://japaneseswordbooksandtsuba.com).

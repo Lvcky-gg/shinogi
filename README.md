@@ -1,6 +1,6 @@
 # Shinogi — Nihonto Atlas 鎬
 
-A dark, single-page study app for Japanese swords (nihontō).
+A dark, single-page study app for Japanese swords (nihontō), at **[shinogi.art](https://shinogi.art)**.
 
 - **Home** (`#home`, or no hash): what kantei is, the five things to look at, the five traditions with a blade that redraws for each (and loads into Kantei), the eight sections, where to start, and where the information comes from. The **Shinogi** wordmark and `H` go back to it.
 
@@ -14,6 +14,7 @@ A dark, single-page study app for Japanese swords (nihontō).
   - A teacher–student tree centred on any smith.
   - A timeline map of family lines and stylistic influences.
 - **Market ledger and library tracker**: kept in your browser (localStorage); back up and restore them from Reference → Your data.
+- **Printing**: Print on the Kantei toolbar adds the leading smith's full story, their school's write-up and story, every source with its address, and further reading. Smith and school cards have their own Print button for the same pack.
 - **Links**: `#smith/<id>` and `#school/<id>` open a smith or school directly. **Share** on the Kantei toolbar copies a link that reopens your picks and measurements.
 - **Keys**: `/` search, `1`–`8` sections, `H` home, `N` next practice blade, `?` the full list.
 - **Reference**: periods, the Gokaden, a nengō converter, a mei reader, provinces, papers, care, a glossary, and study resources, including [Grey Doffin](https://japaneseswordbooksandtsuba.com).

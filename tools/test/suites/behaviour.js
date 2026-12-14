@@ -109,5 +109,22 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
    let rb=null;for(const x of S){showSmith(x);await __W(120);rb=$('#dbody [data-readmei]');if(rb)break}
    ok(rb,'some smith card should have a read-this-mei link');
    if(rb){const t=rb.dataset.readmei;rb.click();await __W(1200);ok(!$('#dlg').open&&location.hash==='#reference'&&$('#mei').value===t,`read-this-mei should close the card and open the reader (hash ${location.hash}, open ${$('#dlg').open})`)}}
+  // printing the kantei sheet adds the leading smith's whole story, their school's write-up and story, every source and further reading
+  location.hash='#kantei';await __W(400);await storyData();dispatchEvent(new Event('beforeprint'));
+  {const ps=$('#pstory'),top=last[0].s,sc=SCH[top.sid],D=STORYD;
+   ok(ps.textContent.includes(top.name)&&ps.textContent.includes(sc.hist.slice(0,40)),'print lacks the leading smith or the school write-up');
+   const want=(D.smith[top.id]?.p||[]).concat(D.school[sc.id]?.p||[]).map(t=>t.replace(/\s*\[\[[^\]]+\]\]/g,'').slice(0,30));
+   ok(want.every(t=>ps.textContent.includes(t)),'print lacks part of a story');
+   ok(ps.querySelectorAll('.srcs').length>=1&&ps.querySelectorAll('.srcs a[href^="http"]').length>0,'print has no sources');
+   ok(!ps.querySelector('[id^="cite-"]'),'print copies the card citation ids');}
+  dispatchEvent(new Event('afterprint'));ok(!$('#pstory').innerHTML,'print section not emptied afterwards');
+  // a school card prints its own pack, not the kantei leader's
+  location.hash='#school/rai';await __W(600);ok(!$('#dprint').hidden,'no Print button on a school card');
+  {const wp=window.print;let txt='';window.print=()=>{dispatchEvent(new Event('beforeprint'));txt=$('#pstory').textContent;dispatchEvent(new Event('afterprint'))};
+   $('#dprint').click();await __W(400);window.print=wp;
+   ok(txt.includes(SCH.rai.hist.slice(0,40))&&txt.includes('shinogi.art/#school/rai')&&!/Leading smith/.test(txt),'school card print is wrong');
+   ok(!document.body.classList.contains('cardprint'),'card print mode left on');}
+  location.hash='#feature/h_choji';await __W(500);ok($('#dprint').hidden,'Print button shows on a feature card');
+  $('#dclose').click();await __W(400);
   __report({ok:!P.length,detail:P.length?`${P.length} failed`:'all interactions behave',problems:P});
 },5000);

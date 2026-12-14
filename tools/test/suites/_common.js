@@ -3,5 +3,7 @@ const __ERR=[];addEventListener('error',e=>__ERR.push(e.message));addEventListen
 const __W=ms=>new Promise(r=>setTimeout(r,ms));
 /* wait until fn() gives something truthy (or the time runs out), instead of guessing a delay */
 const __until=async(fn,ms=3000)=>{const t=Date.now();let v;while(!(v=fn())&&Date.now()-t<ms)await __W(25);return v};
-function __report(o){if(__ERR.length){o.ok=false;o.problems=[...(o.problems||[]),...__ERR.map(e=>'page error: '+e)]}document.title='RESULT '+JSON.stringify(o)}
+function __report(o){if(__ERR.length){o.ok=false;o.problems=[...(o.problems||[]),...__ERR.map(e=>'page error: '+e)]}const t='RESULT '+JSON.stringify(o);document.title=t;
+  /* the app retitles the tab as views open; keep the result where run.py reads it */
+  Object.defineProperty(document,'title',{configurable:true,get:()=>t,set:()=>{}})}
 function __run(fn,delay){setTimeout(async()=>{try{await fn()}catch(e){__report({ok:false,detail:'threw: '+e.message,problems:[String(e.stack||'').split('\n').slice(0,3).join(' ')]})}},delay||4500)}

@@ -200,5 +200,14 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
   // the drawing stays light: the nie points twinkle as at most three groups, with none lost
   location.hash='#kantei';await __until(()=>curView==='kantei');sel=new Set(DEFSEL);update();R.redraw(blade);/* redrawn mid-morph on purpose: it must land on the new shape */
   if(!RM)ok(blade.querySelectorAll('.tw').length===3&&blade.querySelectorAll('.tw circle').length>30&&!blade.querySelector('.tw circle[style]'),'nie should twinkle in three groups, got '+blade.querySelectorAll('.tw').length+' groups, '+blade.querySelectorAll('.tw circle').length+' points, hash '+location.hash+', view '+curView+', dialog '+$('#dlg').open+', picks '+[...sel]);
+  // long cards start short, open in place, and print whole
+  {const print=()=>{$('#pstory').innerHTML='';PFOR=null;printStory();const h=$('#pstory').innerHTML,d=document.createElement('div');d.innerHTML=h;document.body.classList.remove('cardprint');PFOR=null;$('#pstory').innerHTML='';return d};
+   location.hash='#province/Bizen';await __until(()=>$('#dlg').open&&$('#dbody [data-provlist]'));await __W(300);
+   const all=document.querySelectorAll('#dbody [data-sid]').length,pr=print();ok($('#dbody .xtra[hidden]'),'a long province card should start trimmed');
+   ok(pr.querySelectorAll('[hidden]').length===0&&!pr.querySelector('[data-xmore]')&&S.filter(s=>provOf(s).includes('Bizen')).every(s=>pr.textContent.includes(s.name)),'a printed province should list every smith');
+   $('#dbody [data-xmore]').click();ok($('#dbody .xtra:not([hidden])')&&document.querySelectorAll('#dbody [data-sid]').length===all,'Show more should open the rest');
+   location.hash='#compare/masamune/sadamune';await __until(()=>$('#dbody .cmp')&&$('#dbody .fsec'));await __W(200);ok(!$('#dbody .fsec').open,'what is much the same should start folded');
+   const pc=print();ok(/Much the same/.test(pc.textContent)&&!pc.querySelector('details')&&pc.querySelectorAll('.cmp tr').length>=document.querySelectorAll('#dbody .cmp tr').length,'a printed comparison should keep every row')}
+  $('#dlg').close();{const was=market;market=[];location.hash='#market';await __until(()=>curView==='market');await __W(200);renderMarket();ok($('.mzero').offsetParent&&!$('#mtable').offsetParent,'an empty ledger should say so instead of showing an empty table');$('#mzadd').click();ok($('#mform').closest('details').open&&document.activeElement===$('#f_smith'),'Add the first one should open the form');market=was;renderMarket()}
   __report({ok:!P.length,detail:P.length?`${P.length} failed`:'all interactions behave',problems:P});
 },5000);

@@ -1583,7 +1583,7 @@ const R={cur:new Map(),raf:new Map(),
     if(!from||RM){const D=draw(svg,T,null);decor(svg,T,D);this.cur.set(svg,T);fades.forEach(e=>e.style.opacity=1);this.info(svg,T);return}
     fades.forEach(e=>e.style.opacity=0);
     const t0=performance.now(),dur=820;
-    const step=now=>{const k=Math.min(1,(now-t0)/dur),e=k<.5?4*k*k*k:1-((-2*k+2)**3)/2;const P=mix(from,T,e);this.cur.set(svg,P);draw(svg,P,k);
+    const step=now=>{const k=Math.max(0,Math.min(1,(now-t0)/dur)),e=k<.5?4*k*k*k:1-((-2*k+2)**3)/2;const P=mix(from,T,e);this.cur.set(svg,P);draw(svg,P,k);
       if(k<1)this.raf.set(svg,requestAnimationFrame(step));else{const D=draw(svg,T,null);decor(svg,T,D);this.cur.set(svg,T);fades.forEach(el=>el.style.opacity=1);this.info(svg,T)}};
     this.raf.set(svg,requestAnimationFrame(step));
   },

@@ -36,7 +36,7 @@
 /* no visible scrollbars anywhere; areas still scroll by wheel, trackpad, touch, keys and (lineage) drag */
 *{scrollbar-width:none}*::-webkit-scrollbar{display:none;width:0;height:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font:16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;background-image:var(--grain);background-attachment:fixed}
+body{font:16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;background-image:var(--grain)}
 h1,h2,h3{font-family:"Shippori Mincho B1",Georgia,serif;font-weight:700;letter-spacing:-.015em;line-height:1.08;margin:0}
 ::selection{background:rgba(210,58,44,.45);color:#fff}
 a{color:var(--ink);text-decoration-color:var(--shu);text-underline-offset:3px}
@@ -107,9 +107,9 @@ nav a{transition:color .2s}nav a:hover{color:var(--ink)}nav a[aria-current=page]
 .reading b{color:var(--ink);font-weight:500}
 .scale{position:absolute;right:max(4vw,16px);top:12px;font-size:13px;color:var(--dim);text-align:right}
 .fade{transition:opacity .35s}.pbg{display:none}
-.tw circle{animation:tw 2.8s ease-in-out infinite}
+.tw{animation:tw 2.8s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
-@media(prefers-reduced-motion:reduce){.tw circle{animation:none}.fade{transition:none}}
+@media(prefers-reduced-motion:reduce){.tw{animation:none}.fade{transition:none}}
 .kgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:26px;align-items:start}
 .panel{background:linear-gradient(180deg,#1b1816,#151211 140px);border:1px solid var(--line);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.045)}
 .grp{border-bottom:1px solid var(--line)}
@@ -133,7 +133,7 @@ nav a{transition:color .2s}nav a:hover{color:var(--ink)}nav a[aria-current=page]
 .btn.gh{background:transparent;border-color:transparent;box-shadow:none;color:var(--mute);min-height:36px;padding:6px 10px;font-size:14px}
 .btn.gh:hover{color:var(--ink);background:rgba(255,255,255,.04);border-color:var(--line2);box-shadow:none}
 .tsep{width:1px;height:18px;background:var(--line2);margin:0 6px}
-@media(min-width:900px){.ktools{position:sticky;top:61px;z-index:6;background:var(--bg) var(--grain);background-attachment:fixed;padding:8px 0;margin-top:-8px}}
+@media(min-width:900px){.ktools{position:sticky;top:61px;z-index:6;background:var(--bg) var(--grain);padding:8px 0;margin-top:-8px}}
 kbd{font:13px/1.4 "Zen Kaku Gothic New",system-ui,sans-serif;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--ink)}
 .more{grid-column:1/-1;display:flex;gap:12px;align-items:center;justify-content:center;padding:8px 0}
 .picks{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-4px 0 14px;font-size:13px;color:var(--mute)}
@@ -643,7 +643,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
 a.brand{text-decoration:none;color:inherit;border-radius:6px;transition:opacity .25s}a.brand:hover{opacity:.82}a.brand:focus-visible{outline:2px solid var(--shu);outline-offset:4px}
 #v-home{--hw:1180px}
 #v-home .hwrap{max-width:var(--hw);margin:0 auto;padding:0 max(4vw,16px);position:relative;z-index:1}
-#v-home .heb{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--dim);margin:0 0 18px}
+#v-home .heb{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--dim);margin:0 0 18px}
 #v-home .heb [lang=ja]{letter-spacing:.3em;color:var(--parch)}
 .hhero{position:relative;overflow:hidden;padding-top:clamp(48px,9vw,128px);background:radial-gradient(60% 520px at 70% 0,rgba(255,196,150,.075),transparent 72%)}
 .hgk{position:absolute;right:-.04em;top:-.12em;font:800 clamp(240px,38vw,560px)/1 "Shippori Mincho B1",serif;color:rgba(240,228,214,.03);pointer-events:none;user-select:none;z-index:0}
@@ -661,7 +661,7 @@ a.brand{text-decoration:none;color:inherit;border-radius:6px;transition:opacity 
 .hstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0;margin:clamp(30px,4vw,52px) 0 0;padding:0 0 clamp(40px,6vw,80px)}
 .hstats div{padding:14px 18px 4px 0;border-top:1px solid var(--line)}
 .hstats dd{margin:0;font:700 clamp(28px,3vw,40px)/1 "Shippori Mincho B1",serif;letter-spacing:-.02em;font-variant-numeric:lining-nums}
-.hstats dt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:8px;font-weight:600}
+.hstats dt{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:8px;font-weight:600}
 .hstats div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
 .hback{margin:22px 0 0;font-size:14.5px;color:var(--mute);max-width:62ch}.hback b{color:var(--ink);font-weight:600}.hback a{color:var(--ink);text-decoration-color:var(--shu);text-underline-offset:3px}
 .hdtry{margin:18px 0 0 18px;vertical-align:baseline}@media(max-width:760px){.hdtry{display:block;margin:14px 0 0}}
@@ -691,7 +691,7 @@ a.brand{text-decoration:none;color:inherit;border-radius:6px;transition:opacity 
 .hdtx .hdw{font-size:13px;color:var(--dim);margin-top:4px}
 .hdtx p{margin:0;font-size:16px;line-height:1.7;color:#cfc7bf}
 .hdtx .hlf{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
-.hdtx .hlf small{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:600;margin-right:6px}
+.hdtx .hlf small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:600;margin-right:6px}
 .hdtx .hlf a{font-size:13.5px;padding:4px 11px;border:1px solid var(--line2);border-radius:999px;text-decoration:none;color:#e6ddd4;transition:border-color .25s,color .25s}.hdtx .hlf a:hover{border-color:#a99d91;color:#fff}
 .hdtx .hds{display:inline-block;margin-top:18px;font-size:14.5px}
 .view.on .hdtx>*{animation:hdin .6s var(--ez) both}.hdtx>*+*{animation-delay:.06s}
@@ -701,7 +701,7 @@ a.brand{text-decoration:none;color:inherit;border-radius:6px;transition:opacity 
 .hroom::before{content:attr(data-k);position:absolute;right:-6px;bottom:-20px;font:800 104px/1 "Shippori Mincho B1",serif;color:rgba(240,228,214,.028);transition:color .5s;pointer-events:none;z-index:0}.hroom>*{position:relative;z-index:1}@media(pointer:coarse){.hroom small kbd{display:none}}
 .hroom:hover{border-color:#5a4c46;transform:translateY(-2px);box-shadow:0 14px 32px rgba(0,0,0,.4)}.hroom:hover::before{color:rgba(240,228,214,.06)}
 .hroom:focus-visible{outline:2px solid var(--shu);outline-offset:2px}
-.hroom small{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:600;display:flex;justify-content:space-between}
+.hroom small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:600;display:flex;justify-content:space-between}
 .hroom small kbd{font:600 11px system-ui,sans-serif;color:var(--dim);border:1px solid var(--line2);border-radius:4px;padding:1px 6px;letter-spacing:0}
 .hroom h3{font-size:23px;margin:18px 0 8px}
 .hroom p{margin:0;font-size:14.5px;line-height:1.55;color:var(--mute);position:relative}
@@ -730,7 +730,7 @@ a.brand{text-decoration:none;color:inherit;border-radius:6px;transition:opacity 
 .cjump,.rjump{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}.rjump{margin:0 0 18px}
 .cact{margin:14px 0 4px}.ckey{font-size:15px;line-height:1.6;margin:8px 0 4px}.ckey b{color:var(--parch);font-weight:600;margin-right:6px}
 .xmore{margin:2px 0 14px}.srcd{margin:12px 0}.srcd summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:36px;display:flex;align-items:center}.srcd summary::before{content:"▸";margin-right:8px}.srcd[open] summary::before{content:"▾"}
-.ktabs{padding:14px 0}.kquiz{grid-column:1/-1}
+.kquiz{grid-column:1/-1}
 #v-practice .card,#v-reference .card,#titles,#care{scroll-margin-top:84px}#dworks,#dstory [data-sec]{scroll-margin-top:96px}#dbody [tabindex="-1"]:focus{outline:none}
 @media(max-width:600px){#v-practice .card,#v-reference .card,#titles,#care{scroll-margin-top:124px}#dworks,#dstory [data-sec]{scroll-margin-top:150px}}
 .glg{border-top:1px solid var(--line)}.glg summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}.glg summary::before{content:"▸";color:var(--mute)}.glg[open] summary::before{content:"▾"}
@@ -772,6 +772,21 @@ a.brand{text-decoration:none;color:inherit;border-radius:6px;transition:opacity 
 #books .more{grid-column:1/-1}
 @media screen{.verdict .lab,.sec h4,.sec2>summary h4,.sec h3,.sec2>summary h3,.hcall small,.stat span{font-size:12px!important;letter-spacing:.12em!important}#pstats .stat span{font-size:12px!important;letter-spacing:.04em!important}}
 @media(max-width:600px){.smd{-webkit-line-clamp:2}.smc{padding:12px 14px}.links .dlr,.links a{min-height:38px}}
+/* polish: stats as one strip, quiet motion, phone sheets */
+.bladebox.still *,.away .bladebox *{animation-play-state:paused!important}
+@media screen{.view.on{animation-duration:.42s}
+.stats:not(#pstats){gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#1b1816,#141110)}
+.stats:not(#pstats) .stat{border:0;border-radius:0;background:none;box-shadow:1px 0 0 var(--line),0 1px 0 var(--line)}}
+@supports(interpolate-size:allow-keywords){@media screen and (prefers-reduced-motion:no-preference){:root{interpolate-size:allow-keywords}
+:is(.grp,.sec2,.srcd,.kset,.glg,.panel)::details-content{height:0;overflow:clip;overflow-clip-margin:6px;transition:height .28s var(--ez),content-visibility .28s allow-discrete}:is(.grp,.sec2,.srcd,.kset,.glg,.panel)[open]::details-content{height:auto}}}
+.xtra:not([hidden]){animation:hdin .35s var(--ez)}@media(prefers-reduced-motion:reduce){.xtra:not([hidden]){animation:none}}
+.book{transition:border-color .25s}.book:hover{border-color:#4a3f3a}
+@media(pointer:coarse){.chip{min-height:40px}}
+@media(max-width:600px){.top nav.atend{-webkit-mask-image:none;mask-image:none}
+.stats:not(#pstats){grid-template-columns:repeat(4,minmax(0,1fr))}.stats:not(#pstats) .stat{padding:11px 6px 10px;text-align:center}.stats:not(#pstats) .stat b{font-size:23px}.stats:not(#pstats) .stat b small{font-size:13px!important}.stats .stat span{display:block;font-size:12px!important;letter-spacing:0!important;text-transform:none!important;line-height:1.25;margin-top:3px}
+#dlg{width:100%;max-width:100%;margin:auto 0 0;border-radius:18px 18px 0 0;border-width:1px 0 0;padding-bottom:env(safe-area-inset-bottom)}#dlg[open]{animation:sheet .38s cubic-bezier(.2,.85,.2,1)}}
+@keyframes sheet{from{transform:translateY(100%)}}
+@media(max-width:600px) and (prefers-reduced-motion:reduce){#dlg[open]{animation:none}}
 /* Kantei: one part of the blade at a time */
 .kparts{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:0 0 10px;border-bottom:1px solid var(--line);scroll-margin-top:170px}
 .kparts button{position:relative;background:none;border:0;padding:8px 2px 11px;min-height:58px;color:var(--mute);font-size:13px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:3px}
@@ -1257,7 +1272,9 @@ const mark=(t,q)=>{const f=fold(t),i=f.indexOf(q);if(i<0)return t;const cs=[...t
 const PARTS=[['shape','姿','Shape',['Form','Type & length','Sugata & period','Sori','Proportions','Kissaki','Mune']],['steel','地','Steel',['Jigane & hada','Utsuri']],['hamon','刃','Hamon',['Yakidashi','Hamon','Habuchi','Hataraki']],['boshi','帽','Bōshi',['Bōshi']],['tang','茎','Tang',['Nakago','Nakagojiri','Yasurime']],['mei','銘','Mei, carving',['Mei','Horimono']],['all','全','All',null]];
 let kpart=store.get('shinogi.part','shape');if(!PARTS.some(p=>p[0]===kpart))kpart='shape';
 const partOf=c=>(PARTS.find(p=>p[3]&&p[3].includes(FEAT[c]?.g))||[])[0];
-function setPart(k,move){kpart=k;store.set('shinogi.part',k);renderPicker();if(move){const t=$('#kparts');if(t.getBoundingClientRect().top<60||t.getBoundingClientRect().top>innerHeight*.6)t.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});t.querySelector('[aria-pressed=true]').focus({preventScroll:true})}}
+/* what a tab brings in eases into place */
+const easeIn=e=>{if(!RM&&e?.animate)e.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'})};
+function setPart(k,move){const ch=k!==kpart;kpart=k;store.set('shinogi.part',k);renderPicker();if(ch)easeIn($('#picker'));if(move){const t=$('#kparts');if(t.getBoundingClientRect().top<60||t.getBoundingClientRect().top>innerHeight*.6)t.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});t.querySelector('[aria-pressed=true]').focus({preventScroll:true})}}
 function renderPicker(){
   const d=derived();
   /* a search shows only the matching chips, every matching group open; folded groups name what is picked in them */
@@ -1639,9 +1656,11 @@ function decor(svg,P,D){
   const mks=[nIn(x0+(xN-x0)*.62,.45),...(P.nMk>1?[nIn(x0+(xN-x0)*.3,.45)]:[])];
   let mei='';if(P.top&&!has('mei_mumei')&&!has('n_osuriage')){const chars=[...P.top.jp.replace(/\(.*?\)|（.*?）|[\s()（）・/]|二代|三代|新刀|後代/g,'')].slice(0,6);const fs=Math.max(9,Math.min(16,wid(xN)*.42));chars.forEach((c,i)=>{const p=nIn(x0+(xN-x0)*.5-i*fs*1.15,.5);mei+=`<text x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}" font-size="${fs.toFixed(1)}" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 ${p[0].toFixed(1)} ${p[1].toFixed(1)})">${esc(c)}</text>`})}
   svg.querySelector('[data-k="deco"]').innerHTML=`${uts?`<path d="${uts}" stroke="#b3bcc3" stroke-width="${(wid(xN)*.14).toFixed(1)}" fill="none" opacity=".16" filter="url(#${svg.id}hz)"/>`:''}<path d="${hada}" stroke="#97a0a7" stroke-width=".7" fill="none" opacity=".32"/><path d="${chik}" stroke="#cfd6db" stroke-width=".9" fill="none" opacity=".42"/><g fill="#e6ebee" opacity=".5">${dots}</g>${hi}${carve}`;
-  svg.querySelector('[data-k="deco2"]').innerHTML=`<g fill="#eef1f3" opacity=".75" filter="url(#${svg.id}sf)">${tob}</g><path d="${ashi}" stroke="#fff" stroke-width="1" opacity=".5" fill="none"/><path d="${kin}" stroke="#262c31" stroke-width=".9" opacity=".6" fill="none"/>${ex}<g fill="#fff" class="${RM?'':'tw'}">${nie}</g>`;
+  svg.querySelector('[data-k="deco2"]').innerHTML=`<g fill="#eef1f3" opacity=".75" filter="url(#${svg.id}sf)">${tob}</g><path d="${ashi}" stroke="#fff" stroke-width="1" opacity=".5" fill="none"/><path d="${kin}" stroke="#262c31" stroke-width=".9" opacity=".6" fill="none"/>${ex}${twinkle(nie)}`;
   svg.querySelector('[data-k="naked"]').innerHTML=`<path d="${yas}" stroke="#120d0b" stroke-width=".9" fill="none" opacity=".75"/>${mks.map(mk=>`<circle cx="${mk[0].toFixed(1)}" cy="${mk[1].toFixed(1)}" r="${(wid(xN)*.1).toFixed(1)}" fill="#070606" stroke="#5a3b2c"/>`).join('')}<g fill="#120c0a" stroke="#6b4a3a" stroke-width=".4" font-family="'Shippori Mincho B1',serif">${mei}</g>`;
 }
+/* the nie points twinkle as three groups, not one animation per point: the same look for a fraction of the work */
+function twinkle(s){const g=['','',''];s.split(/(?=<circle)/).forEach((c,i)=>{g[i%3]+=c.replace(/ style="[^"]*"/,'')});return g.map((x,i)=>`<g fill="#fff"${RM?'':` class="tw" style="animation-delay:-${(i*.95).toFixed(2)}s"`}>${x}</g>`).join('')}
 function skeleton(svg){
   const id=svg.id;
   svg.innerHTML=`<defs>
@@ -1673,8 +1692,8 @@ function skeleton(svg){
    <path data-k="outline" fill="none" stroke="#e8ecef" stroke-width=".7" opacity=".45"/>
    <path data-k="hab" fill="url(#${id}hb)" stroke="#5a3c12" stroke-width=".6"/>`;
 }
-const R={cur:new Map(),raf:new Map(),
-  set(T,svg){
+const R={cur:new Map(),raf:new Map(),to:new WeakMap(),/* to: the shape a morph is heading for, so a redraw part-way finishes it instead of freezing it */
+  set(T,svg){this.to.set(svg,T);
     if(!svg.clientWidth){this.cur.set(svg,T);return}
     if(!svg.querySelector('[data-k="body"]'))skeleton(svg);
     const from=this.cur.get(svg);cancelAnimationFrame(this.raf.get(svg));
@@ -1686,7 +1705,7 @@ const R={cur:new Map(),raf:new Map(),
       if(k<1)this.raf.set(svg,requestAnimationFrame(step));else{const D=draw(svg,T,null);decor(svg,T,D);this.cur.set(svg,T);fades.forEach(el=>el.style.opacity=1);this.info(svg,T)}};
     this.raf.set(svg,requestAnimationFrame(step));
   },
-  redraw(svg){const P=this.cur.get(svg);if(!P||!svg.clientWidth)return;cancelAnimationFrame(this.raf.get(svg));skeleton(svg);const D=draw(svg,P,null);decor(svg,P,D);this.info(svg,P)},
+  redraw(svg){const P=this.to.get(svg)||this.cur.get(svg);if(!P||!svg.clientWidth)return;this.cur.set(svg,P);cancelAnimationFrame(this.raf.get(svg));skeleton(svg);const D=draw(svg,P,null);decor(svg,P,D);this.info(svg,P)},
   info(svg,P){if(svg.id!=='blade')return;const T={t_tanto:'Tantō',t_wakizashi:'Wakizashi',long:'Katana / tachi'}[P.ty]||'';$('#scale').textContent=`${T} · drawn to scale at ${P.nag.toFixed(1)} cm, sori ${P.sori.toFixed(1)} cm`;
     const nm=c=>c&&FEAT[c]?FEAT[c].n:'—';const j=P.has.find(c=>c.startsWith('j_'));const u=P.has.find(c=>c.startsWith('u_'));
     $('#reading').innerHTML=`<span>Hamon <b>${nm(P.hc)}</b></span><span>Bōshi <b>${nm(P.bc)}</b></span><span>Hada <b>${nm(j)}</b></span>${u?`<span>Utsuri <b>${nm(u)}</b></span>`:''}<span>Form <b>${P.hira>.5?'Hira-zukuri':'Shinogi-zukuri'}</b></span>`}
@@ -1808,7 +1827,7 @@ function openDlg(jp,t,sub,html){
   navDir='fwd'}
 /* closing fades the dialog and its backdrop out; reopening mid-fade cancels it */
 function dlgHide(){const d=$('#dlg');xHide();if(!d.open||d._hide)return;if(RM||!d.animate){d.close();return}
-  const a=d.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(10px) scale(.985)'}],{duration:200,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});d._hide=a;
+  const a=d.animate(matchMedia('(max-width:600px)').matches?[{transform:'none'},{transform:'translateY(100%)'}]:[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(10px) scale(.985)'}],{duration:200,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});d._hide=a;
   try{d._hideB=d.animate([{opacity:1},{opacity:0}],{duration:220,easing:'ease-in',fill:'forwards',pseudoElement:'::backdrop'})}catch{d._hideB=null}
   const done=()=>{if(d._hide!==a)return;d._hide=null;d.close();a.cancel();d._hideB?.cancel();d._hideB=null};a.finished.then(done,()=>{});setTimeout(done,320)}
 /* names in prose become links: each smith, school, named sword, province (and, in fittings text, fittings school)
@@ -3038,6 +3057,11 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
   $('#ktabs').addEventListener('click',e=>{const b=e.target.closest('[data-ktab]');if(b)kataTab(b.dataset.ktab)});
   $('#kquiz').addEventListener('click',e=>{const b=e.target.closest('[data-kq]');if(b)kataTab('quiz',b.dataset.kq)});
   document.querySelectorAll('.rjump').forEach(nv=>nv.addEventListener('click',e=>{const b=e.target.closest('[data-rgo]');if(!b)return;const t=document.getElementById(b.dataset.rgo),c=t&&(b.dataset.self!=null?t:t.closest('.card'));if(!c)return;c.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});const hd=c.querySelector('h2');if(hd&&b.dataset.self==null){hd.tabIndex=-1;hd.focus({preventScroll:true})}}));
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle('still',!x.isIntersecting)),{rootMargin:'80px'});document.querySelectorAll('.bladebox').forEach(b=>io.observe(b))}
+  document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('away',document.hidden));
+  /* photographs fade in as they arrive; small icons and the drawings do not */
+  if(!RM)document.addEventListener('load',e=>{const i=e.target;if(i.tagName==='IMG'&&i.animate&&i.offsetHeight>60)i.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-out'})},true);
+  {const nv=document.querySelector('.top nav'),end=()=>nv.classList.toggle('atend',nv.scrollLeft+nv.clientWidth>=nv.scrollWidth-6);nv.addEventListener('scroll',end,{passive:true});addEventListener('resize',end);end()}
   document.querySelectorAll('.bladebox').forEach(b=>{
     if(!RM){const m=document.createElement('div');m.className='motes';m.setAttribute('aria-hidden','true');
       for(let i=0;i<12;i++){const d=document.createElement('i');d.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;top:${(25+Math.random()*75).toFixed(1)}%;--s:${(1+Math.random()*2.4).toFixed(1)}px;--d:${(10+Math.random()*14).toFixed(1)}s;--dl:-${(Math.random()*24).toFixed(1)}s;--dx:${Math.round(Math.random()*80-40)}px`;m.append(d)}
@@ -3182,12 +3206,13 @@ function renderHome(){
 /* Kata shows one exercise at a time; the last one used is remembered on this device */
 const KTABS=['vote','daily','quiz','review'],KQ={photoq:'#phnext',pairq:'#tanext',schq:'#schnext',featq:'#fqnext',meiq:'#mnext'};
 let ktab=store.get('shinogi.kata','vote'),kquiz=store.get('shinogi.kquiz','photoq');if(!KTABS.includes(ktab))ktab='vote';if(!KQ[kquiz])kquiz='photoq';
-function kataTab(t,q){if(t)ktab=t;if(q)kquiz=q;store.set('shinogi.kata',ktab);store.set('shinogi.kquiz',kquiz);
+function kataTab(t,q){const ch=curView==='practice'&&((t&&t!==ktab)||(q&&q!==kquiz));if(t)ktab=t;if(q)kquiz=q;store.set('shinogi.kata',ktab);store.set('shinogi.kquiz',kquiz);
   document.querySelectorAll('#v-practice [data-kt]').forEach(e=>e.classList.toggle('koff',e.dataset.kt!==ktab||(ktab==='quiz'&&!!KQ[e.id]&&e.id!==kquiz)));
   document.querySelectorAll('#ktabs [data-ktab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ktab===ktab));
   document.querySelectorAll('#kquiz [data-kq]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kq===kquiz));
   const due=Object.values(srs).filter(v=>Array.isArray(v)&&v[1]<=srsDay()).length;$('#ktn').textContent=due?` · ${due} due`:'';
-  if(curView==='practice'){if(ktab==='vote'&&pq)R.redraw(pblade);if(ktab==='daily'&&dq)R.redraw($('#dyblade'));if(ktab==='review')renderWeak()}}
+  if(curView==='practice'){if(ktab==='vote'&&pq)R.redraw(pblade);if(ktab==='daily'&&dq)R.redraw($('#dyblade'));if(ktab==='review')renderWeak()}
+  if(ch)document.querySelectorAll('#v-practice .card[data-kt]:not(.koff)').forEach(easeIn)}
 /* open the tab holding a given exercise card */
 function kataShow(id){const e=document.getElementById(id);if(e&&e.dataset.kt)kataTab(e.dataset.kt,KQ[id]?id:null)}
 function route(){

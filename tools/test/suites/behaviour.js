@@ -37,7 +37,7 @@ __run(async()=>{const P=[],ok=(c,m)=>{if(!c)P.push(m)},key=k=>document.body.disp
   closeDlg();await __W(400);location.hash='#smiths';await __W(500);$('#smode [data-m="smiths"]').click();await __W(200);$('#ssort').value='mine';$('#ssort').dispatchEvent(new Event('input',{bubbles:true}));await __W(300);
   ok([...document.querySelectorAll('#smlist .smc')].length===1,'My smiths should list the starred smith');$('#ssort').value='name';$('#ssort').dispatchEvent(new Event('input',{bubbles:true}));
   // weak spots after a few missed votes
-  location.hash='#kata';await __W(1000);await storyData();pq.s=BY.unji;pq.done=false;$('#pguess').value='Unrui Unsho';$('#pguess').form.requestSubmit();await __W(300);ok(/当同然/.test($('#presult').textContent),'a vote for Unshō on an Unji blade should be graded atari-dōzen');$('#pskip').click();await __W(300);
+  location.hash='#kata';await __W(1000);await storyData();await __until(()=>pq);pq.s=BY.unji;pq.done=false;$('#pguess').value='Unrui Unsho';$('#pguess').form.requestSubmit();await __W(300);ok(/当同然/.test($('#presult').textContent),'a vote for Unshō on an Unji blade should be graded atari-dōzen');$('#pskip').click();await __W(300);
   pq.s=BY.kinmichi;pq.done=false;$('#pguess').value=BY.kanemichi.name;$('#pguess').form.requestSubmit();await __W(300);ok(/当同然.*family/.test($('#presult').textContent),'a vote for Kanemichi on a blade by his son Kinmichi should be graded atari-dōzen');$('#pskip').click();await __W(300);
   pq.s=BY.kunisada1;pq.done=false;$('#pguess').value=BY.kunisuke1.name;$('#pguess').form.requestSubmit();await __W(300);ok(/当同然.*Saitō/.test($('#presult').textContent),'a vote for Kunisuke on a Kunisada blade (fellow Horikawa pupils, one Saitō group) should be graded atari-dōzen');$('#pskip').click();await __W(300);
   for(let i=0;i<4;i++){$('#pguess').value='Masamune';$('#pguess').form.requestSubmit();await __W(200);$('#pskip').click();await __W(200)}
@@ -197,5 +197,8 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
   // schools stand under their tradition; the library starts short and a spine still finds its book
   location.hash='#smiths';await __until(()=>curView==='smiths');$('#smode [data-m="schools"]').click();await __W(150);ok(document.querySelectorAll('#smlist .smh').length===6&&document.querySelectorAll('#smlist [data-school]').length===SCHOOLS.length,'schools should stand under six headings');
   location.hash='#library';await __until(()=>curView==='library');await __W(200);{const n=()=>document.querySelectorAll('#books .book').length,b=allBooks();ok(n()===12,'the library should start with 12 books, got '+n());document.querySelectorAll('#shelf .spine')[b.length-1].click();ok(n()===b.length&&document.getElementById('bk-'+b[b.length-1].id),'a spine should bring up its book')}
+  // the drawing stays light: the nie points twinkle as at most three groups, with none lost
+  location.hash='#kantei';await __until(()=>curView==='kantei');sel=new Set(DEFSEL);update();R.redraw(blade);/* redrawn mid-morph on purpose: it must land on the new shape */
+  if(!RM)ok(blade.querySelectorAll('.tw').length===3&&blade.querySelectorAll('.tw circle').length>30&&!blade.querySelector('.tw circle[style]'),'nie should twinkle in three groups, got '+blade.querySelectorAll('.tw').length+' groups, '+blade.querySelectorAll('.tw circle').length+' points, hash '+location.hash+', view '+curView+', dialog '+$('#dlg').open+', picks '+[...sel]);
   __report({ok:!P.length,detail:P.length?`${P.length} failed`:'all interactions behave',problems:P});
 },5000);

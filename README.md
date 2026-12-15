@@ -5,7 +5,7 @@ A dark, single-page study app for Japanese swords (nihontō), at **[shinogi.art]
 - **Home** (`#home`, or no hash): what kantei is, the five things to look at, the five traditions with a blade that redraws for each (and loads into Kantei), the eight sections, where to start, and where the information comes from. The **Shinogi** wordmark and `H` go back to it.
 
 - **Kantei**:
-  - **Guided** asks nine plain questions, one at a time, each answered with a small drawing. **Full list** has every feature and measurement. Both share the same picks.
+  - **Guided** asks nine plain questions, one at a time, each answered with a small drawing. At the end it keeps narrowing with one yes/no question at a time. **Full list** has every feature and measurement. Both share the same picks.
   - Enter measurements (nagasa, sori, motohaba, sakihaba, kasane) and pick what you see in the sugata, jigane, hamon, bōshi, nakago and mei.
   - The features come one part of the blade at a time (shape, steel, hamon, bōshi, tang, mei), or all at once, with a few words of plain English beside each Japanese term (Hide English turns it off).
   - An animated blade redraws to match.

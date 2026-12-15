@@ -183,5 +183,19 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
    const i=$('#m_sori');i.value='2.1';i.dispatchEvent(new Event('input',{bubbles:true}));ok(!sel.size&&blank(meas.nagasa)&&meas.sori===2.1,'a first measurement should replace the example');
    $('#picker [data-c="h_choji"]').click();$('#picker [data-c="a_nioi"]').click();ok(sel.size===2,'later picks should add up');ok($('#kparts [data-part="hamon"] b')?.textContent==='2','the Hamon part should count its picks');
    kpart='shape';store.set('shinogi.part','shape');renderPicker()}
+  // a section opened by a link starts at its top; Back returns to the place you left
+  {$('#dlg').open&&$('#dlg').close();location.hash='#reference';await __until(()=>curView==='reference');await __W(300);scrollTo(0,1500);await __W(100);const at=scrollY;
+   location.hash='#fittings';await __until(()=>curView==='fittings');await __W(200);ok(at>500&&scrollY===0,`a new section should open at its top, was ${scrollY}`);
+   history.back();await __until(()=>curView==='reference');await __W(200);ok(Math.abs(scrollY-at)<5,`Back should return to ${at}, got ${scrollY}`);
+   const ids=[...$('#rjump').children].map(b=>document.getElementById(b.dataset.rgo).getBoundingClientRect().top);ok(ids.every(Number.isFinite),'every Reference jump needs a target')}
+  location.hash='#kata/daily';await __until(()=>curView==='practice');ok(ktab==='daily','#kata/daily should open today’s blade');
+  // Enter in the feature search picks the closest match
+  location.hash='#kantei';await __until(()=>curView==='kantei');
+  {const f=$('#fq');sel.clear();M.forEach(k=>meas[k]='');syncMeas();update();f.value='suguha';f.dispatchEvent(new Event('input',{bubbles:true}));ok(!$('#fqtop').hidden&&/Suguha/.test($('#fqtop').textContent),'the search should say what Enter picks');
+   f.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));ok(sel.size===1&&sel.has('h_suguha')&&!f.value&&$('#fqtop').hidden,'Enter should pick Suguha, got '+[...sel]);
+   const n=()=>[...document.querySelectorAll('#cands .cand')].filter(e=>e.offsetParent).length;ok(n()===5,'the ranking should start with 5 names, got '+n());$('#candmore').click();ok(n()>5,'Show more should lengthen the ranking');$('#candmore').click();ok(n()===5,'and fold again')}
+  // schools stand under their tradition; the library starts short and a spine still finds its book
+  location.hash='#smiths';await __until(()=>curView==='smiths');$('#smode [data-m="schools"]').click();await __W(150);ok(document.querySelectorAll('#smlist .smh').length===6&&document.querySelectorAll('#smlist [data-school]').length===SCHOOLS.length,'schools should stand under six headings');
+  location.hash='#library';await __until(()=>curView==='library');await __W(200);{const n=()=>document.querySelectorAll('#books .book').length,b=allBooks();ok(n()===12,'the library should start with 12 books, got '+n());document.querySelectorAll('#shelf .spine')[b.length-1].click();ok(n()===b.length&&document.getElementById('bk-'+b[b.length-1].id),'a spine should bring up its book')}
   __report({ok:!P.length,detail:P.length?`${P.length} failed`:'all interactions behave',problems:P});
 },5000);

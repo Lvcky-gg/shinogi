@@ -765,6 +765,13 @@ a.brand{text-decoration:none;color:inherit;border-radius:6px;transition:opacity 
 .mq .btn:disabled{opacity:1;color:var(--dim);cursor:default;box-shadow:none;transform:none}.mq .btn.ok,.mq .btn.bad{color:var(--ink)}.mq .btn.ok::before{content:"✓";color:#8fcf8f}.mq .btn.bad::before{content:"✕";color:#ff9b8f}
 .knext{background:none;border-color:transparent;box-shadow:none;color:var(--mute)}.card:has(.mq .btn:disabled) .knext{background:linear-gradient(180deg,#d8402f,#9c2418);border-color:#e0503f;color:#fff}
 #srsgrade:not([hidden]){display:flex;gap:8px;flex:1 1 100%}#srsgrade .btn{flex:1 1 0}
+@media screen{.cands:not(.all) .cx{display:none}}.candmore{display:block;margin:4px auto 10px}.candmore[hidden]{display:none}@media print{.candmore,.fqtop{display:none!important}}
+.fqtop{margin:-4px 0 10px}.fqtop kbd{margin-right:2px}@media(hover:none){.fqtop{display:none}}
+.nwhat{display:inline-flex;align-items:center;min-height:36px}.fcop{margin-left:auto;font-size:14px;display:inline-flex;align-items:center;min-height:40px}
+.smd{font-size:14px;line-height:1.5;color:#cfc7bf;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#books .more{grid-column:1/-1}
+@media screen{.verdict .lab,.sec h4,.sec2>summary h4,.sec h3,.sec2>summary h3,.hcall small,.stat span{font-size:12px!important;letter-spacing:.12em!important}#pstats .stat span{font-size:12px!important;letter-spacing:.04em!important}}
+@media(max-width:600px){.smd{-webkit-line-clamp:2}.smc{padding:12px 14px}.links .dlr,.links a{min-height:38px}}
 /* Kantei: one part of the blade at a time */
 .kparts{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:0 0 10px;border-bottom:1px solid var(--line);scroll-margin-top:170px}
 .kparts button{position:relative;background:none;border:0;padding:8px 2px 11px;min-height:58px;color:var(--mute);font-size:13px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:3px}
@@ -852,7 +859,7 @@ a.brand{text-decoration:none;color:inherit;border-radius:6px;transition:opacity 
     <li><a href="#kata">Try Kata</a> with hints on. Blades you miss come back later.</li></ol></div>
    <div><h3>If you’re studying kantei</h3><ol>
     <li><a href="#kantei">Work through a blade in Kantei</a> and check why it ranked the smiths it did.</li>
-    <li>Play <a href="#kata">today’s blade</a> in Kata, and the “tell them apart” pairs.</li>
+    <li>Play <a href="#kata" data-hto="dailyq">today’s blade</a> in Kata, then tell <a href="#kata" data-hto="pairq">look-alikes</a> apart.</li>
     <li>Print a blank worksheet from Kantei for a study group or a sword show.</li></ol></div>
    <div><h3>If you collect</h3><ol>
     <li><a href="#smiths">Look up a smith</a> for their history, signatures on record, museum photos and dealer links.</li>
@@ -882,7 +889,8 @@ a.brand{text-decoration:none;color:inherit;border-radius:6px;transition:opacity 
         <select class="inp" id="preset" aria-label="Load a study preset" style="flex:1 1 210px"><option value="">Load a study preset…</option></select>
         <div class="tacts"><button class="btn gh" id="bReset">Clear all</button><button class="btn gh" id="fall">Open all</button><span class="tsep" aria-hidden="true"></span><button class="btn gh" id="kshare" title="Copy a link that opens these picks and measurements">Share</button><button class="btn gh" id="kprint" title="Print the kantei sheet">Print</button><button class="btn gh" id="kblank" title="Print a blank worksheet to fill in by hand">Blank sheet</button></div>
       </div>
-      <p class="sr" id="fqhint">Type to show only matching features. Enter picks the match when there is just one; Escape clears.</p>
+      <p class="sr" id="fqhint">Type to show only matching features. Enter picks the closest match; Escape clears.</p>
+      <p class="note fqtop" id="fqtop" hidden></p>
       <div class="picks" id="picks" aria-label="Your picks"></div>
       <div id="printpicks"></div>
       <div class="kparts" id="kparts" role="group" aria-label="Part of the blade"></div>
@@ -905,7 +913,7 @@ a.brand{text-decoration:none;color:inherit;border-radius:6px;transition:opacity 
       <div class="verdict" id="verdict"></div>
       <div class="sr" role="status" aria-live="polite" id="status"></div>
       <div class="sec" style="padding-bottom:0"><h3>Ranking <span class="note" style="font-weight:400">· fit to your picks, best first</span></h3></div>
-      <ol class="cands" id="cands"></ol>
+      <ol class="cands" id="cands"></ol><button type="button" class="btn gh candmore" id="candmore" aria-controls="cands" hidden></button>
       <div class="sec" id="nextsec" style="border-top:1px solid var(--line)"><h3>Check next to separate the leaders</h3><ul class="next" id="next"></ul></div>
       <details class="sec2" data-sec="why" open><summary><h3>Reasoning</h3></summary><div class="sec" style="border:0;padding-top:0"><ul class="chain" id="chain"></ul></div></details>
       <details class="sec2" data-sec="era" open><summary><h3>Period and tradition</h3></summary><div class="sec" style="border:0;padding-top:0"><div class="era" id="era"></div><div class="eralab" id="eralab"></div><h3 style="margin:14px 0 8px;font-size:13.5px;color:var(--mute);font-weight:500">Tradition lean</h3><div class="dens" id="dens"></div></div></details>
@@ -962,6 +970,7 @@ a.brand{text-decoration:none;color:inherit;border-radius:6px;transition:opacity 
   <div class="hd"><div><h1>Smiths &amp; schools<span class="hk" aria-hidden="true">刀工</span></h1><p id="smintro"></p></div>
   <div class="row"><div class="seg2" id="smode"><button data-m="schools" aria-pressed="true">Schools</button><button data-m="smiths" aria-pressed="false">Smiths</button></div><input class="inp" id="sq" type="search" placeholder="Search name, school, province" aria-label="Search"><select class="inp" id="sden" aria-label="Tradition"></select><select class="inp" id="sper" aria-label="Period"></select><select class="inp" id="ssort" aria-label="Sort smiths" hidden><option value="name">A–Z</option><option value="date">Oldest first</option><option value="school">By school</option><option value="own">Best documented first</option><option value="photo">With photos</option><option value="mine">My smiths</option><option value="unseen">Not opened yet</option></select></div></div>
   <div id="sotd"></div>
+  <h2 class="srh">List</h2>
   <div class="smgrid" id="smlist"></div>
 </div></div></section>
 
@@ -977,7 +986,7 @@ a.brand{text-decoration:none;color:inherit;border-radius:6px;transition:opacity 
 </div></div></section>
 
 <section id="v-market" class="view"><div class="band" data-gk="市場"><div class="wrap">
-  <div class="hd"><div><h1>Market ledger<span class="hk" aria-hidden="true">市場</span></h1><p>Blades for sale, on hold, watched and sold, kept against the smith database so kantei results show what is on the market. Add entries as you see them, or ask Claude to log listings for you.</p></div></div>
+  <div class="hd"><div><h1>Market ledger<span class="hk" aria-hidden="true">市場</span></h1><p>Blades for sale, on hold, watched and sold, kept against the smith database so kantei results show what is on the market. Add entries as you see them. They stay in this browser.</p></div></div>
   <div class="stats" id="mstats"></div>
   <details class="panel" style="margin-bottom:16px"><summary class="btn addbar" style="list-style:none;border:0"><span class="plus" aria-hidden="true">+</span>Add a listing or sale<span class="chev" aria-hidden="true">▾</span></summary>
     <div class="mpaste"><label class="field" for="f_paste">Paste a listing <span class="note">the text of a dealer page or auction lot; it stays in your browser</span></label><textarea id="f_paste" rows="3" placeholder="Select all on the listing page, copy, and paste here"></textarea><div class="row" style="margin-top:8px"><button type="button" class="btn" id="f_fill">Fill the form</button><span class="note" id="f_found" aria-live="polite"></span></div></div>
@@ -1023,6 +1032,7 @@ a.brand{text-decoration:none;color:inherit;border-radius:6px;transition:opacity 
 
 <section id="v-fittings" class="view"><div class="band" data-gk="刀装"><div class="wrap">
   <div class="hd"><div><h1>Fittings<span class="hk" aria-hidden="true">刀装</span></h1><p>Tosōgu and koshirae: how the guard and its companions changed, what each part is called, and the schools and masters who made them. Every line is cited.</p></div></div>
+  <nav class="rjump" aria-label="On this page"><button type="button" class="chip" data-rgo="fera">How fittings changed</button><button type="button" class="chip" data-rgo="fparts">Parts of a mounting</button><button type="button" class="chip" data-rgo="fkosh">Kinds of koshirae</button><button type="button" class="chip" data-rgo="fsch">Schools and masters</button></nav>
   <div class="card" style="margin-bottom:16px"><h2>How fittings changed</h2><div class="fera" id="fera"></div></div>
   <div class="refgrid" style="margin-bottom:16px">
     <div class="card"><h2>Parts of a mounting</h2><div class="fparts" id="fparts"></div></div>
@@ -1033,7 +1043,8 @@ a.brand{text-decoration:none;color:inherit;border-radius:6px;transition:opacity 
 </div></div></section>
 <section id="v-reference" class="view"><div class="band" data-gk="資料"><div class="wrap">
   <div class="hd"><div><h1>Reference<span class="hk" aria-hidden="true">資料</span></h1><p>Periods at true scale, the five traditions, how to read a mei and its date, provinces, papers, anatomy, care, and every term the engine uses.</p></div></div>
-  <nav class="rjump" id="rjump" aria-label="On this page"><button type="button" class="chip" data-rgo="gloss">Glossary</button><button type="button" class="chip" data-rgo="mei">Mei reader</button><button type="button" class="chip" data-rgo="nq">Date converter</button><button type="button" class="chip" data-rgo="tl">Periods</button><button type="button" class="chip" data-rgo="gk">Five traditions</button><button type="button" class="chip" data-rgo="anat">Blade anatomy</button><button type="button" class="chip" data-rgo="papers">Papers</button><button type="button" class="chip" data-rgo="titles" data-self>Titles</button><button type="button" class="chip" data-rgo="pmap">Map</button><button type="button" class="chip" data-rgo="howto">How to kantei</button><button type="button" class="chip" data-rgo="care" data-self>Care</button><button type="button" class="chip" data-rgo="prov">Provinces</button><button type="button" class="chip" data-rgo="res">Study resources</button><button type="button" class="chip" data-rgo="bkexp">Your data</button><button type="button" class="chip" data-rgo="contact">Contact</button></nav>
+  <nav class="rjump" id="rjump" aria-label="On this page"><button type="button" class="chip" data-rgo="gloss">Glossary</button><button type="button" class="chip" data-rgo="tl">Periods</button><button type="button" class="chip" data-rgo="gk">Five traditions</button><button type="button" class="chip" data-rgo="nq">Date converter</button><button type="button" class="chip" data-rgo="mei">Mei reader</button><button type="button" class="chip" data-rgo="anat">Blade anatomy</button><button type="button" class="chip" data-rgo="papers">Papers</button><button type="button" class="chip" data-rgo="titles" data-self>Titles</button><button type="button" class="chip" data-rgo="pmap">Map</button><button type="button" class="chip" data-rgo="howto">How to kantei</button><button type="button" class="chip" data-rgo="care" data-self>Care</button><button type="button" class="chip" data-rgo="prov">Provinces</button><button type="button" class="chip" data-rgo="res">Study resources</button><button type="button" class="chip" data-rgo="contact">Contact</button><button type="button" class="chip" data-rgo="bkexp">Your data</button></nav>
+  <div class="card" style="margin-bottom:16px"><div class="hd" style="margin-bottom:8px"><h2>Glossary</h2><input class="inp" id="gq" type="search" placeholder="Search terms" aria-label="Search glossary"></div><div id="gloss"></div></div>
   <div class="card" style="margin-bottom:16px"><h2>Periods</h2><div id="tl"></div><div id="perdet" style="margin-top:14px"></div></div>
   <div class="card" style="margin-bottom:16px"><h2>The five traditions</h2><div class="gk" id="gk"></div></div>
   <div class="refgrid" style="margin-bottom:16px">
@@ -1051,10 +1062,9 @@ a.brand{text-decoration:none;color:inherit;border-radius:6px;transition:opacity 
     <div class="card"><h2>How to kantei</h2><div id="howto"></div><h2 style="margin-top:16px">Care</h2><div id="care"></div></div>
     <div class="card"><h2>Provinces</h2><input class="inp" id="pq" placeholder="Filter provinces" style="width:100%;margin-bottom:8px" aria-label="Filter provinces"><div class="scroll" tabindex="0" role="region" aria-label="Province list" style="max-height:520px;overflow-y:auto"><table><thead><tr><th>Province</th><th>Circuit</th><th>Schools</th></tr></thead><tbody id="prov"></tbody></table></div></div>
   </div>
+  <div class="card" style="margin-bottom:16px"><h2>Study resources</h2><div class="links" id="res" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px"></div></div>
   <div class="card" style="margin-bottom:16px" id="contact"><h2>Contact</h2><p class="note" style="margin:6px 0 0">Found a mistake, a missing smith or a better source? Ideas, bug reports and questions are welcome at <a href="mailto:mail@johnodonnell.xyz?subject=Shinogi">mail@johnodonnell.xyz</a>.</p></div>
   <div class="card" style="margin-bottom:16px" id="backup"><h2>Your data</h2><p class="note" style="margin:6px 0 12px">Your market ledger, library, practice score and current kantei are kept in this browser. Clearing site data or changing device loses them, so save a backup now and then.</p><div class="row"><button class="btn pri" id="bkexp">Download backup</button><button class="btn" id="bkimp">Restore from a backup…</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div><p class="note" id="bkmsg" role="status" style="margin-top:8px"></p></div>
-  <div class="card" style="margin-bottom:16px"><h2>Study resources</h2><div class="links" id="res" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px"></div></div>
-  <div class="card"><div class="hd" style="margin-bottom:8px"><h2>Glossary</h2><input class="inp" id="gq" type="search" placeholder="Search terms" aria-label="Search glossary"></div><div id="gloss"></div></div>
 </div></div></section>
 </main>
 <footer class="sitefoot"><p>Recommendations, bugs or questions: <a href="mailto:mail@johnodonnell.xyz?subject=Shinogi">mail@johnodonnell.xyz</a></p></footer>
@@ -1232,6 +1242,7 @@ function summary(r){
 }
 
 /* ---------- picker ---------- */
+let candAll=false;
 let openG=new Set(store.get('shinogi.openg',['Type & length','Sugata & period','Jigane & hada','Hamon','Hataraki','Bōshi']));
 /* groups where only one answer can be true: picking one replaces the other */
 const EXCL=new Set(['Form','Type & length','Kissaki','Mune','Nakagojiri']);
@@ -1259,6 +1270,7 @@ function renderPicker(){
   $('#picker').innerHTML=vis.map(({g,items})=>{const pk=g.items.filter(i=>sel.has(i[0])),n=pk.length,nd=g.items.filter(i=>d.has(i[0])).length,inf=infoC&&items.some(i=>i[0]===infoC),op=q||part[3]||openG.has(g.g);
     return `<details class="grp${inPart(g)?'':' koff'}" data-g="${g.g}" ${op?'open':''}><summary><h3>${g.g}</h3><small>${EXCL.has(g.g)?'<span class="excl">pick one · </span>':''}${g.jp}${n?(op?` · <b>${n}</b>`:` · <i>${pk.map(i=>i[1]).join(', ')}</i>`):''}${nd?` · ${nd} from size`:''}</small></summary><div class="chips">${items.map(i=>`<button class="chip${d.has(i[0])?' der':''}" data-c="${i[0]}" aria-pressed="${sel.has(i[0])}" aria-describedby="gi-${g.items[0][0]}" title="${esc(i[2])}${d.has(i[0])?' (from '+esc(d.get(i[0]))+')':''}">${q?mark(i[1],q):i[1]}</button>`).join('')}</div><p class="ginfo" id="gi-${g.items[0][0]}" ${inf?'':'hidden'}>${inf?infoHTML(infoC):''}</p></details>`}).join('');
   if(q&&!vis.length)$('#picker').innerHTML=`<p class="empty" style="padding:16px">No feature matches "${esc($('#fq').value.trim())}".</p>`;
+  {const b=bestHit(),t=$('#fqtop');t.hidden=!b;if(b)t.innerHTML=`<kbd>Enter</kbd> picks <b>${esc(FEAT[b].n)}</b>`}
   const order=GROUPS.flatMap(g=>g.items.map(i=>i[0]));
   $('#picks').innerHTML=sel.size?`<span>${sel.size} pick${sel.size>1?'s':''}:</span>`+[...sel].sort((a,b)=>order.indexOf(a)-order.indexOf(b)).map(c=>`<button class="chip" aria-pressed="true" data-unpick="${c}" aria-label="Remove ${esc(FEAT[c].n)}">${FEAT[c].n}</button>`).join(''):'';
   const mtxt=M.filter(k=>!blank(meas[k])).map(k=>`${{nagasa:'nagasa',sori:'sori',moto:'motohaba',saki:'sakihaba',kasane:'kasane'}[k]} ${meas[k]} cm`).join(', ');
@@ -1267,6 +1279,9 @@ function renderPicker(){
   const tc=typeConflict();
   $('#dernote').innerHTML=(tc?`<div class="warnline">${esc(tc)}</div>`:'')+(d.size?'From measurements: '+[...d].map(([c,w])=>`<b style="color:var(--steel);font-weight:500">${FEAT[c].n}</b> <span class="note">(${esc(w)})</span>`).join(', '):'Leave blank if unknown. Measurements set the blade type, period fit and proportions, and the drawing is made to scale.');
 }
+/* what Enter picks while searching: the closest name among the matches not picked yet */
+function bestHit(){const q=fold($('#fq').value.trim());if(!q)return null;const rk=i=>{const n=fold(i[1]);return n===q?0:n.startsWith(q)?1:n.split(/[\s,/()-]+/).some(w=>w.startsWith(q))?2:n.includes(q)?3:4};
+  const m=GROUPS.flatMap(g=>g.items).filter(i=>!sel.has(i[0])&&fold(i[1]+' '+i[2]).includes(q)).sort((a,b)=>rk(a)-rk(b));return m.length?m[0][0]:null}
 function showInfo(chip){const c=chip.dataset.c,p=chip.closest('details')?.querySelector('.ginfo');if(!p||!FEAT[c])return;infoC=c;p.innerHTML=infoHTML(c);p.hidden=false}
 /* the example shown on a first visit is not the visitor's blade: their own first pick or measurement starts a new one */
 const onExample=()=>!loaded&&sel.size===DEFSEL.length&&DEFSEL.every(c=>sel.has(c))&&+meas.nagasa===71.2;
@@ -1331,9 +1346,10 @@ function update(){howtoSync();
   const ds=denScores(r),dmx=Math.max(.01,...Object.values(ds)),top=Object.entries(ds).sort((a,b)=>b[1]-a[1])[0][0];
   $('#dens').innerHTML=DENS.map(d=>`<div class="den${r.length&&d===top?' lead':''}"><i style="--h:${Math.round(ds[d]/dmx*100)}%"></i>${d}</div>`).join('');
   const dis=discriminators(r);$('#nextsec').style.display=dis.length?'':'none';
-  $('#next').innerHTML=dis.map(x=>`<li><button data-add="${x.c}">+ ${FEAT[x.c].n}</button><span class="note">if present: ${esc(x.fav.slice(0,3).join(', '))}${x.fav.length>3?' and others':''}; if absent: ${esc(x.neg.slice(0,3).join(', '))}${x.neg.length>3?' and others':''}</span> <a href="#feature/${x.c}" data-feat="${x.c}" class="note">what is it?</a></li>`).join('');
+  $('#next').innerHTML=dis.map(x=>`<li><button data-add="${x.c}">+ ${FEAT[x.c].n}</button><span class="note">if present: ${esc(x.fav.slice(0,3).join(', '))}${x.fav.length>3?' and others':''}; if absent: ${esc(x.neg.slice(0,3).join(', '))}${x.neg.length>3?' and others':''}</span> <a href="#feature/${x.c}" data-feat="${x.c}" class="note nwhat">what is it?</a></li>`).join('');
   const oldPos={},oldPct={};document.querySelectorAll('#cands>li>button').forEach(b=>{oldPos[b.dataset.id]=b.getBoundingClientRect().top;oldPct[b.dataset.id]=parseInt(b.querySelector('.pct')?.textContent)||0});
-  const rg=groupCands(r);$('#cands').innerHTML=r.length?rg.slice(0,12).map((x,i)=>`<li class="cand"><button data-id="${x.s.id}" aria-expanded="${open===x.s.id}"><span class="rk" ${tie(rg,i)?'title="Tied with neighbouring candidates"':''}>${rkl(rg,i)}</span><span class="cn"><b>${esc(x.s.name)}</b> <span>${esc(x.s.jp)}</span><small>${esc(x.s.school)} · ${esc(x.s.yrs)} · ${x.hit.length} of ${x.hit.length+x.miss.length+x.anti.length} picks fit${x.anti.length?`, ${x.anti.length} against`:''}${Object.keys(x.s.own).length?'':' · <span class="sponly" title="No individual kantei points on record: this smith is scored on the school profile alone, so schoolmates will tie">school profile only</span>'}</small>${x.same.length?`<small class="same">Tied with ${x.same.length} more ${esc(x.s.school)} smith${x.same.length>1?'s':''}: ${x.same.slice(0,4).map(s=>esc(s.name)).join(', ')}${x.same.length>4?` and ${x.same.length-4} more`:''}. These picks don’t separate them.</small>`:''}</span><span class="pct" title="Fit: how strongly this smith's known work shows your picks and measurements, where 100% means every one is a hallmark">${Math.round(x.sc*100)}%<div class="bar"><i style="width:${Math.round(x.sc*100)}%"></i></div></span></button>${open===x.s.id?`<div class="detail">${smithDetail(x)}${(o=>o?`<button class="btn sm" data-cmpab="${x.s.id}/${o.s.id}">Compare with ${esc(o.s.name)}</button>`:'')(rg[i===0?1:0])}</div>`:''}</li>`).join(''):`<li class="empty">Nothing chosen yet. Pick what you see on the left, or start from an example:<div class="tags" style="margin-top:10px">${PRESETS.slice(0,4).map((p,i)=>`<button class="btn sm" data-preset="${i}">${esc(p[0])}</button>`).join('')}</div></li>`;
+  const rg=groupCands(r);$('#cands').innerHTML=r.length?rg.slice(0,12).map((x,i)=>`<li class="cand${i>=5?' cx':''}"><button data-id="${x.s.id}" aria-expanded="${open===x.s.id}"><span class="rk" ${tie(rg,i)?'title="Tied with neighbouring candidates"':''}>${rkl(rg,i)}</span><span class="cn"><b>${esc(x.s.name)}</b> <span>${esc(x.s.jp)}</span><small>${esc(x.s.school)} · ${esc(x.s.yrs)} · ${x.hit.length} of ${x.hit.length+x.miss.length+x.anti.length} picks fit${x.anti.length?`, ${x.anti.length} against`:''}${Object.keys(x.s.own).length?'':' · <span class="sponly" title="No individual kantei points on record: this smith is scored on the school profile alone, so schoolmates will tie">school profile only</span>'}</small>${x.same.length?`<small class="same">Tied with ${x.same.length} more ${esc(x.s.school)} smith${x.same.length>1?'s':''}: ${x.same.slice(0,4).map(s=>esc(s.name)).join(', ')}${x.same.length>4?` and ${x.same.length-4} more`:''}. These picks don’t separate them.</small>`:''}</span><span class="pct" title="Fit: how strongly this smith's known work shows your picks and measurements, where 100% means every one is a hallmark">${Math.round(x.sc*100)}%<div class="bar"><i style="width:${Math.round(x.sc*100)}%"></i></div></span></button>${open===x.s.id?`<div class="detail">${smithDetail(x)}${(o=>o?`<button class="btn sm" data-cmpab="${x.s.id}/${o.s.id}">Compare with ${esc(o.s.name)}</button>`:'')(rg[i===0?1:0])}</div>`:''}</li>`).join(''):`<li class="empty">Nothing chosen yet. Pick what you see on the left, or start from an example:<div class="tags" style="margin-top:10px">${PRESETS.slice(0,4).map((p,i)=>`<button class="btn sm" data-preset="${i}">${esc(p[0])}</button>`).join('')}</div></li>`;
+  {const n=Math.min(12,rg.length)-5,c=$('#cands');if(open&&rg.slice(5,12).some(x=>x.s.id===open))candAll=true;c.classList.toggle('all',candAll);const b=$('#candmore');b.hidden=!r.length||n<1;b.setAttribute('aria-expanded',candAll);b.textContent=candAll?'Show the top 5 only':`Show ${n} more`}
   R.set(target(r[0]?.s),blade);
   if(!RM&&Object.keys(oldPos).length)document.querySelectorAll('#cands>li>button').forEach(b=>{const id=b.dataset.id,li=b.parentNode;
     if(oldPos[id]!=null){const dy=oldPos[id]-b.getBoundingClientRect().top;if(Math.abs(dy)>2){li.style.transition='none';li.style.transform=`translateY(${dy}px)`;requestAnimationFrame(()=>{li.style.transition='transform .45s cubic-bezier(.3,.7,.2,1)';li.style.transform=''})}}
@@ -1692,7 +1708,8 @@ function renderSmiths(){
   const q=fold($('#sq').value.trim()),d=$('#sden').value,p=$('#sper').value;
   if(smode==='schools'){
     const xs=SCHOOLS.filter(s=>(!d||s.den===d)&&(!p||s.pers.includes(p))&&(!q||fold(s.n+' '+s.jp+' '+s.prov+' '+s.hist+' '+s.mem).includes(q)));
-    $('#smlist').innerHTML=xs.map(s=>{const ms=S.filter(x=>x.sid===s.id),k=ms.filter(x=>seen[x.id]).length;return `<button class="smc" data-school="${s.id}">${k?`<span class="seenb" title="You have opened ${k} of ${ms.length}"><i style="width:${Math.round(100*k/ms.length)}%"></i></span>`:''}<span class="jp">${esc(s.jp)}</span><b style="font-size:18px">${esc(s.n)}</b><span class="note">${s.den===s.prov?s.den:s.den+' · '+esc(s.prov)} · ${esc(s.yrs)}</span><span style="font-size:14px;color:#cfc7bf">${esc(s.hist.slice(0,150))}…</span><span class="note">${(n=>n+(n===1?' smith':' smiths'))(S.filter(x=>x.sid===s.id).length)} in database</span></button>`}).join('');
+    const DH={Yamashiro:['Yamashiro','山城伝'],Yamato:['Yamato','大和伝'],Bizen:['Bizen','備前伝'],Soshu:['Sōshū','相州伝'],Mino:['Mino','美濃伝'],Wakimono:['Wakimono','脇物 · outside the five traditions']},dk=Object.keys(DH);let pd0=null;xs.sort((a,b)=>dk.indexOf(a.den)-dk.indexOf(b.den));
+    $('#smlist').innerHTML=xs.map(s=>{const hd=s.den!==pd0?(pd0=s.den,`<h3 class="smh">${DH[s.den][0]}<small>${DH[s.den][1]}</small></h3>`):'';const ms=S.filter(x=>x.sid===s.id),k=ms.filter(x=>seen[x.id]).length;return hd+`<button class="smc" data-school="${s.id}">${k?`<span class="seenb" title="You have opened ${k} of ${ms.length}"><i style="width:${Math.round(100*k/ms.length)}%"></i></span>`:''}<span class="jp">${esc(s.jp)}</span><b style="font-size:18px">${esc(s.n)}</b><span class="note">${s.den===s.prov?s.den:s.den+' · '+esc(s.prov)} · ${esc(s.yrs)} · ${ms.length} smith${ms.length===1?'':'s'}</span><span class="smd">${esc(s.hist.slice(0,150).replace(/\s+\S*$/,''))}…</span></button>`}).join('');
     /* a smith's name typed while Schools is chosen still finds the smith */
     const sm=q?S.filter(s=>(!d||s.den===d)&&(!p||s.per.includes(p))&&fold(s.name+' '+s.jp).includes(q)).sort((a,b)=>Object.keys(b.own).length-Object.keys(a.own).length||yr(a)-yr(b)):[];
     if(sm.length)$('#smlist').insertAdjacentHTML(xs.length?'beforeend':'afterbegin',`<h3 class="smh">Smiths<small>${sm.length} by that name</small></h3>`+sm.slice(0,9).map(s=>`<button class="smc" data-sid="${s.id}"><span class="jp">${esc(s.jp)}</span><b style="font-size:18px">${esc(s.name)}</b><span class="note">${esc(s.school)} · ${esc(s.prov)} · ${esc(s.yrs)}</span></button>`).join('')+(sm.length>9?`<div class="more"><button class="btn" id="small" type="button">Show all ${sm.length} smiths</button></div>`:''));
@@ -1703,7 +1720,7 @@ function renderSmiths(){
     const xs=S.filter(s=>(!d||s.den===d)&&(!p||s.per.includes(p))&&(so!=='photo'||nPh(s.id))&&(so!=='mine'||isMine(s.id))&&(so!=='unseen'||!seen[s.id])&&(!q||fold(s.name+' '+s.school+' '+s.prov+' '+s.jp+' '+s.note).includes(q))).sort(cmp);
     const hk=so==='date'?s=>PERK.find(k=>yr(s)<PER[k].b)||PERK[PERK.length-1]:so==='school'?s=>s.sid:null,hn=so==='date'?k=>`${PER[k].n}<small>${PER[k].r}</small>`:k=>`${esc(SCH[k].n)}<small>${esc(SCH[k].jp||'')}</small>`;let prevK=null;
     const head=s=>{if(!hk)return '';const k=hk(s);if(k===prevK)return '';prevK=k;return `<h3 class="smh">${hn(k)}</h3>`};
-    $('#smlist').innerHTML=(xs.slice(0,smShow).map(s=>head(s)+`<button class="smc${seen[s.id]?' seen':''}" data-sid="${s.id}"${seen[s.id]?' aria-description="opened before"':''}><span class="jp">${esc(s.jp)}</span><b style="font-size:18px">${esc(s.name)}</b><span class="note">${esc(s.school)} · ${esc(s.prov)} · ${esc(s.yrs)}${nPh(s.id)?` · <span class="phmark">◉</span> ${nPh(s.id)} photo${nPh(s.id)>1?'s':''}`:''}${mine[s.id]?.s?' · <span class="phmark" aria-label="starred">★</span>':''}${mine[s.id]?.n?' · ✎ your note':''}</span><span style="font-size:14px;color:#cfc7bf">${esc(noteParts(s.note).main)}</span></button>`).join('')+(xs.length>smShow?`<div class="more"><span class="note">Showing ${smShow} of ${xs.length}</span><button class="btn" id="smmore">Show ${Math.min(60,xs.length-smShow)} more</button></div>`:xs.length>12?`<p class="note more">All ${xs.length} shown.</p>`:''))||'<p class="empty">No smith matches.</p>';
+    $('#smlist').innerHTML=(xs.slice(0,smShow).map(s=>head(s)+`<button class="smc${seen[s.id]?' seen':''}" data-sid="${s.id}"${seen[s.id]?' aria-description="opened before"':''}><span class="jp">${esc(s.jp)}</span><b style="font-size:18px">${esc(s.name)}</b><span class="note">${esc(s.school)} · ${esc(s.prov)} · ${esc(s.yrs)}${nPh(s.id)?` · <span class="phmark">◉</span> ${nPh(s.id)} photo${nPh(s.id)>1?'s':''}`:''}${mine[s.id]?.s?' · <span class="phmark" aria-label="starred">★</span>':''}${mine[s.id]?.n?' · ✎ your note':''}</span><span class="smd">${esc(noteParts(s.note).main)}</span></button>`).join('')+(xs.length>smShow?`<div class="more"><span class="note">Showing ${smShow} of ${xs.length}</span><button class="btn" id="smmore">Show ${Math.min(60,xs.length-smShow)} more</button></div>`:xs.length>12?`<p class="note more">All ${xs.length} shown.</p>`:''))||'<p class="empty">No smith matches.</p>';
     if(so==='mine'&&!xs.length)$('#smlist').innerHTML='<p class="empty">No smiths of yours yet. Open a smith and press ☆ Star, or write a note on the card.</p>';
   }
   {const el=$('#sotd');if(el){el.hidden=!!(q||d||p);if(!el.innerHTML&&!el.hidden)sotd()}}
@@ -2090,7 +2107,7 @@ function dailyGuess(v){if(!dq)return;const {s,me}=dq;if(me.g.includes(s.id)||me.
   if(done){const sk=st.streak||{c:0,b:0,last:null};if(won){sk.c=sk.last===dq.day-1?sk.c+1:1;sk.b=Math.max(sk.b,sk.c)}else sk.c=0;sk.last=dq.day;st.streak=sk;logDay(won)}
   store.set('shinogi.daily',st);$('#dyguess').value='';dailyShow();if(done)$('#dyres a')?.focus()}
 function dailyShare(){const {s,me,day}=dq,won=me.g.includes(s.id);const d=new Date(day*864e5).toISOString().slice(0,10);
-  const t=`Shinogi · today’s blade ${d}\n${me.g.map(g=>g===s.id?'🟥':BY[g]&&BY[g].sid===s.sid?'🟨':'⬛').join('')} ${won?me.g.length:'X'}/${DMAX}\n${SITE}#kata`;
+  const t=`Shinogi · today’s blade ${d}\n${me.g.map(g=>g===s.id?'🟥':BY[g]&&BY[g].sid===s.sid?'🟨':'⬛').join('')} ${won?me.g.length:'X'}/${DMAX}\n${SITE}#kata/daily`;
   (navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>{$('#dyshare').textContent='Copied'},()=>{prompt('Copy your result',t)})}
 /* ---------- which school: a school's strongest profile points, four schools to choose from ---------- */
 let sq=null;
@@ -2607,13 +2624,15 @@ const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMon
 /* ---------- library ---------- */
 const allBooks=()=>[...BOOKS,...custom];
 const SPC=['#3b1d1a','#5a1f18','#22282d','#2e2622','#1d2a2a','#40332a','#2b1e2e','#6b2a1f'];
+let libAll=false;
 function renderLib(){
   const q=$('#lq').value.toLowerCase(),t=$('#lt').value,s=$('#ls').value,bs=allBooks();
   const st=b=>lib[b.id]?.s||'none';
   $('#lstats').innerHTML=`<div class="stat"><b>${bs.filter(b=>st(b)==='own').length}<small style="font-size:16px;color:var(--mute)"> / ${bs.length}</small></b><span>On your shelf</span></div><div class="stat"><b>${bs.filter(b=>st(b)==='want').length}</b><span>Wanted</span></div><div class="stat"><b>${bs.filter(b=>st(b)==='read').length}</b><span>Read or borrowed</span></div><div class="stat"><b>${bs.filter(b=>(b.tier==='rare'||b.tier==='archival')&&st(b)==='own').length}</b><span>Rare titles owned</span></div>`;
   $('#shelf').innerHTML=bs.map((b,i)=>`<button class="spine ${st(b)}" data-spine="${esc(b.id)}" title="${esc(b.t)}" style="--w:${22+(b.t.length%4)*6}px;--h:${120+((i*37)%55)}px;--c:${b.tier==='rare'||b.tier==='archival'?'#7a2418':SPC[i%SPC.length]}"><span>${esc(b.t)}</span></button>`).join('');
   const xs=bs.filter(b=>(!t||b.tier===t)&&(!s||st(b)===s)&&(!q||(b.t+' '+b.a).toLowerCase().includes(q)));
-  $('#books').innerHTML=xs.map(b=>`<div class="book" id="bk-${esc(b.id)}"><div class="meta"><span class="tier ${esc(b.tier)}">${esc(b.tier)}</span> ${esc(b.lang||'')} · ${esc(b.y||'')}</div><h3>${esc(b.t)}</h3><div class="meta">${esc(b.a||'')}</div>${b.note?`<p>${esc(b.note)}</p>`:''}<div class="seg">${['own','want','read'].map(k=>`<button data-b="${esc(b.id)}" data-s="${k}" aria-pressed="${st(b)===k}">${{own:'Own',want:'Want',read:'Read'}[k]}</button>`).join('')}<a style="margin-left:auto;font-size:13px;align-self:center" href="${G(b.t+' '+(b.a||'')+' book')}" target="_blank" rel="noopener">Find copies ↗</a></div></div>`).join('')||'<p class="empty">No books match.</p>';
+  const few=!libAll&&!q&&!t&&!s&&xs.length>15;
+  $('#books').innerHTML=(few?xs.slice(0,12):xs).map(b=>`<div class="book" id="bk-${esc(b.id)}"><div class="meta"><span class="tier ${esc(b.tier)}">${esc(b.tier)}</span> ${esc(b.lang||'')} · ${esc(b.y||'')}</div><h3>${esc(b.t)}</h3><div class="meta">${esc(b.a||'')}</div>${b.note?`<p>${esc(b.note)}</p>`:''}<div class="seg">${['own','want','read'].map(k=>`<button data-b="${esc(b.id)}" data-s="${k}" aria-pressed="${st(b)===k}">${{own:'Own',want:'Want',read:'Read'}[k]}</button>`).join('')}<a class="fcop" href="${G(b.t+' '+(b.a||'')+' book')}" target="_blank" rel="noopener">Find copies ↗</a></div></div>`).join('')+(few?`<div class="more"><span class="note">Showing 12 of ${xs.length}</span><button class="btn" type="button" id="libmore">Show all ${xs.length} books</button></div>`:'')||'<p class="empty">No books match.</p>';
 }
 
 /* ---------- reference ---------- */
@@ -2818,13 +2837,14 @@ const PRESETS=[
 /* ---------- wiring ---------- */
 function syncMeas(){M.forEach(k=>{$('#m_'+k).value=blank(meas[k])?'':meas[k]})}
 function bind(){
-  $('#picker').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;infoC=b.dataset.c;const c=b.dataset.c;if(onExample()&&!sel.has(c)){const was=snap();sel.clear();M.forEach(k=>meas[k]='');syncMeas();toggleFeat(c);update();toast('Example cleared. This is your blade now.',()=>restore(was));return}toggleFeat(c);update()});
+  $('#picker').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;infoC=b.dataset.c;pickFeat(b.dataset.c)});
+  function pickFeat(c){if(onExample()&&!sel.has(c)){const was=snap();sel.clear();M.forEach(k=>meas[k]='');syncMeas();toggleFeat(c);update();toast('Example cleared. This is your blade now.',()=>restore(was));return}toggleFeat(c);update()}
   if(!RM&&matchMedia('(hover:hover) and (pointer:fine)').matches){document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.smc');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--ry',((x-.5)*7).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-y)*6).toFixed(2)+'deg');c.style.setProperty('--gx',(x*100).toFixed(1)+'%');c.style.setProperty('--gy',(y*100).toFixed(1)+'%')});document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.smc');if(c&&!c.contains(e.relatedTarget)){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}})}
   $('#picker').addEventListener('focusin',e=>{const b=e.target.closest&&e.target.closest('.chip');if(b)showInfo(b)});
   $('#kparts').addEventListener('click',e=>{const b=e.target.closest('[data-part]');if(!b)return;$('#fq').value='';setPart(b.dataset.part);$('#kparts [aria-pressed=true]').focus({preventScroll:true})});$('#kpnext').onclick=e=>setPart(e.currentTarget.dataset.part,true);
   $('#picks').addEventListener('click',e=>{const b=e.target.closest('[data-unpick]');if(!b)return;const c=b.dataset.unpick,nx=b.nextElementSibling?.dataset.unpick||b.previousElementSibling?.dataset?.unpick;sel.delete(c);update();(nx&&$(`[data-unpick="${nx}"]`)||$('#fq')).focus()});
   $('#fq').addEventListener('input',()=>renderPicker());
-  $('#fq').addEventListener('keydown',e=>{if(e.key==='Escape'&&e.target.value){e.target.value='';renderPicker()}else if(e.key==='Enter'){e.preventDefault();const cs=[...$('#picker').querySelectorAll('.chip')];if(cs.length===1){toggleFeat(cs[0].dataset.c);e.target.value='';update()}}});
+  $('#fq').addEventListener('keydown',e=>{if(e.key==='Escape'&&e.target.value){e.target.value='';renderPicker()}else if(e.key==='Enter'){e.preventDefault();const c=bestHit();if(c){e.target.value='';pickFeat(c)}}});
   $('#kshare').onclick=()=>{const u=kLink();(navigator.clipboard?.writeText(u)??Promise.reject()).then(()=>toast('Link to this kantei copied.'),()=>toast('Copy this address: '+u))};
   $('#kblank').onclick=printBlank;$('#srsanki').onclick=srsAnki;
   $('#kprint').onclick=()=>storyData().finally(()=>{try{window.print()}catch{toast('Printing is not available here; use your browser\'s Print.')}});
@@ -2840,6 +2860,7 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
   $('#preset').onchange=e=>{if(e.target.value==='')return;const p=PRESETS[+e.target.value],was=snap();sel=new Set(p[1]);meas={...p[2]};syncMeas();e.target.value='';update();if(was.sel.size)toast(`Loaded preset: ${p[0]}.`,()=>restore(was))};
   $('#toastu').onclick=()=>{const u=toastUndo;toastUndo=null;$('#toast').classList.remove('on');u?.()};
   $('#next').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b){sel.add(b.dataset.add);update()}});
+  $('#candmore').onclick=()=>{candAll=!candAll;if(!candAll)open=null;update();if(candAll)$('#cands .cx button')?.focus({preventScroll:true})};
   $('#cands').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;open=open===b.dataset.id?null:b.dataset.id;update()});
   document.addEventListener('click',e=>{
     const stb=e.target.closest('[data-star]');if(stb){const id=stb.dataset.star,m=mine[id]=mine[id]||{};m.s=!m.s;saveMine(id);stb.setAttribute('aria-pressed',!!m.s);stb.textContent=m.s?'★ Starred':'☆ Star';if(curView==='smiths')renderSmiths();return}
@@ -2982,7 +3003,8 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
   $('#mcopy').onclick=async()=>{const rows=[['smith','description','dealer','paper','status','date','price','currency','nagasa','url','asked','asked currency','listed'],...market.map(m=>[m.smith,m.title,m.dealer,m.cert,m.status,m.date,m.price,m.cur,m.nagasa,m.url,m.ask?.p??'',m.ask?.c??'',m.ask?.d??''])];const csv=rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');try{await navigator.clipboard.writeText(csv);$('#mcopy').textContent='Copied'}catch{$('#mcopy').textContent='Copy blocked'}setTimeout(()=>$('#mcopy').textContent='Copy as CSV',1600)};
   ['#lq','#lt','#ls'].forEach(id=>$(id).addEventListener('input',renderLib));
   $('#books').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const id=b.dataset.b,k=b.dataset.s;lib[id]={s:lib[id]?.s===k?'none':k};saveLib(id);renderLib()});
-  $('#shelf').addEventListener('click',e=>{const b=e.target.closest('[data-spine]');if(!b)return;document.getElementById('bk-'+b.dataset.spine)?.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})});
+  $('#books').addEventListener('click',e=>{if(e.target.id!=='libmore')return;libAll=true;renderLib();$('#books').children[12]?.querySelector('button')?.focus()});
+  $('#shelf').addEventListener('click',e=>{const b=e.target.closest('[data-spine]');if(!b)return;if(!document.getElementById('bk-'+b.dataset.spine)){libAll=true;$('#lq').value=$('#lt').value=$('#ls').value='';renderLib()}document.getElementById('bk-'+b.dataset.spine)?.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})});
   $('#bform').addEventListener('submit',e=>{e.preventDefault();const b={id:'c'+Date.now(),t:$('#b_t').value.trim(),a:$('#b_a').value.trim(),y:$('#b_y').value.trim(),lang:'',tier:$('#b_tier').value,tags:[],note:'',custom:true};custom.push(b);lib[b.id]={s:'own'};saveLib(b.id,b);e.target.reset();renderLib()});
   $('#presult').addEventListener('click',e=>{const b=e.target.closest('[data-guess]');if(b&&pq)judge('',b.dataset.guess)});
   $('#pform').addEventListener('submit',e=>{e.preventDefault();if(pq&&$('#pguess').value.trim())judge($('#pguess').value)});
@@ -3015,7 +3037,7 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
   $('#qjb').onclick=quickJump;
   $('#ktabs').addEventListener('click',e=>{const b=e.target.closest('[data-ktab]');if(b)kataTab(b.dataset.ktab)});
   $('#kquiz').addEventListener('click',e=>{const b=e.target.closest('[data-kq]');if(b)kataTab('quiz',b.dataset.kq)});
-  $('#rjump').addEventListener('click',e=>{const b=e.target.closest('[data-rgo]');if(!b)return;const t=document.getElementById(b.dataset.rgo),c=t&&(b.dataset.self!=null?t:t.closest('.card'));if(!c)return;c.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});const hd=c.querySelector('h2');if(hd&&b.dataset.self==null){hd.tabIndex=-1;hd.focus({preventScroll:true})}});
+  document.querySelectorAll('.rjump').forEach(nv=>nv.addEventListener('click',e=>{const b=e.target.closest('[data-rgo]');if(!b)return;const t=document.getElementById(b.dataset.rgo),c=t&&(b.dataset.self!=null?t:t.closest('.card'));if(!c)return;c.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});const hd=c.querySelector('h2');if(hd&&b.dataset.self==null){hd.tabIndex=-1;hd.focus({preventScroll:true})}}));
   document.querySelectorAll('.bladebox').forEach(b=>{
     if(!RM){const m=document.createElement('div');m.className='motes';m.setAttribute('aria-hidden','true');
       for(let i=0;i<12;i++){const d=document.createElement('i');d.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;top:${(25+Math.random()*75).toFixed(1)}%;--s:${(1+Math.random()*2.4).toFixed(1)}px;--d:${(10+Math.random()*14).toFixed(1)}s;--dl:-${(Math.random()*24).toFixed(1)}s;--dx:${Math.round(Math.random()*80-40)}px`;m.append(d)}
@@ -3169,6 +3191,7 @@ function kataTab(t,q){if(t)ktab=t;if(q)kquiz=q;store.set('shinogi.kata',ktab);st
 /* open the tab holding a given exercise card */
 function kataShow(id){const e=document.getElementById(id);if(e&&e.dataset.kt)kataTab(e.dataset.kt,KQ[id]?id:null)}
 function route(){
+  if(location.hash==='#kata/daily'){kataTab('daily');if($('#dlg').open)dlgHide();showView('practice');return}
   if(location.hash.startsWith('#kantei?')){kOpen(location.hash.slice(8));showView('kantei');return}
   const h=decodeURIComponent(location.hash.slice(1)),dm=h.match(/^(smith|school)\/(.+)$/),pm=h.match(/^province\/(.+)$/),ftm=h.match(/^fitting\/(.+)$/),swm=h.match(/^sword\/(.+)$/),fm=h.match(/^feature\/(.+)$/),cm=h.match(/^compare\/(.+)$/),cL=cm?cm[1].split('/').map(i=>BY[i]).filter(Boolean):[];
   if(cL.length>=2){if(!$('#v-'+curView).classList.contains('on'))showView(curView);showCompare(cL[0],cL[1],true,cL.slice(2));return}
@@ -3183,9 +3206,13 @@ function route(){
 /* the tab title follows the view and any open card, for tabs, history, bookmarks and screen readers */
 const VNAME={home:'',kantei:'Kantei',practice:'Kata',smiths:'Smiths & schools',lineage:'Lineage',market:'Market',library:'Library',fittings:'Fittings',reference:'Reference'};
 function setTitle(t){if(t==null)t=$('#dlg').open?$('#dtitle').textContent:VNAME[curView];document.title=t?`${t} · Shinogi`:'Shinogi · Japanese sword study and kantei'}
+/* a section opened by a link starts at its top; Back and Forward return to the place you left. A history entry that has been shown before carries pv. */
+const vpos={};history.scrollRestoration='manual';addEventListener('pagehide',()=>{history.scrollRestoration='auto'});
 function showView(v){
-  const prev=curView;curView=v;if(prev!==v&&(prev==='home'||v==='home'))scrollTo(0,0);
+  const prev=curView,been=!!history.state?.pv;if(prev!==v)vpos[prev]=scrollY;curView=v;
   ALLV.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+  if(prev!==v)scrollTo({top:been?vpos[v]||0:0,behavior:'instant'});
+  if(!been)history.replaceState({...history.state,pv:1},'');
   document.querySelectorAll('nav a').forEach(a=>{a.getAttribute('href')==='#'+(v==='practice'?'kata':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   document.querySelector('nav a[aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});placeNav();
   requestAnimationFrame(()=>{

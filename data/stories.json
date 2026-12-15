@@ -4614,7 +4614,8 @@
 "s": "wj-日本刀一覧",
 "t": "tantō",
 "p": [
-"The Meibutsu-chō gives it as 9 sun 7 bu 5 rin (about 29.5 cm), valued at 300 mai, and named because its work differs from Mitsukane's usual. The Maeda presented it to the shōgun Tsunayoshi together with the Tsuda Tōtōmi Nagamitsu; the annotator notes from Imamura Chōga that after the Restoration it was given to Ōkubo Ichiō. [[mbc-101]]"
+"The Meibutsu-chō gives it as 9 sun 7 bu 5 rin (about 29.5 cm), valued at 300 mai, and named because its work differs from Mitsukane's usual. The Maeda presented it to the shōgun Tsunayoshi together with the Tsuda Tōtōmi Nagamitsu; the annotator notes from Imamura Chōga that after the Restoration it was given to Ōkubo Ichiō. [[mbc-101]]",
+"Imamura: after the Restoration the Tokugawa let Ōkubo Ichiō, once a high official of the shogunate, have it for his lifetime only. Imamura saw it several times there, and believed it had since gone back to the Tokugawa. [[kdt-16]]"
 ]
 },
 {
@@ -6651,6 +6652,52 @@
 "p": [
 "The name means “plum blossom sword”. A plum tree is carved in relief on the back, and a three-pronged ken inside the groove on the front. It is 34 cm long, the work of the first Shigetaka. [[sog-55]]"
 ]
+},
+{
+"jp": "トクヨウ守家",
+"n": "Tokuyō Moriie",
+"s": "kdt-37",
+"t": "tachi",
+"id": "moriie",
+"h": "given to Emperor Meiji by the Uesugi",
+"p": [
+"Imamura: Ieyasu sent it to Uesugi Kenshin as a New Year present in the Genki era (1570–73). A mountain ascetic called Gongendō carried it north with the letter. The Uesugi were at their height and the Tokugawa were still small, and the letter is very polite. [[kdt-37]]",
+"The Uesugi gave it to Emperor Meiji at Yonezawa when he toured the north. Imamura describes thick-headed chōji mixed with kawazuko, rising almost over the ridge near the monouchi, and an uncut tang with one hole, signed 守家造. [[kdt-37]]"
+]
+},
+{
+"jp": "阿蘇嶽守家",
+"n": "Aso-ga-take Moriie",
+"s": "kdt-37",
+"t": "katana",
+"id": "moriie",
+"p": [
+"Imamura saw it with Baron Kawada: slightly shortened, the three-character signature still there, two grooves on each side, and a very showy hamon. He does not explain the name, which is written like Mount Aso. [[kdt-37]]"
+]
+},
+{
+"jp": "兵庫守家",
+"n": "Hyōgo Moriie",
+"s": "kdt-38",
+"t": "",
+"id": "moriie",
+"h": "Owari Tokugawa in Imamura's time",
+"u": 1,
+"p": [
+"Imamura only calls it famous and says the Owari Tokugawa had it, with two or three other good Moriie. [[kdt-38]]"
+]
+},
+{
+"jp": "彫貫西蓮",
+"n": "Horinuki Sairen",
+"s": "kdt-56",
+"t": "tantō",
+"id": "sairen",
+"h": "Maeda in Imamura's time",
+"u": 1,
+"p": [
+"A dagger of 8 sun 9 bu (about 27 cm) with a dragon cut right through the blade inside a panel, a wide groove above it and one Sanskrit letter in relief. The lacquered paper scabbard has the name in gold, after the handwriting of Kobori Enshū, the tea master and garden designer. [[kdt-56]]"
+]
 }
 ],
 "school": {
@@ -6758,7 +6805,8 @@
 "Nipponica traces the school's name to Kunimura, who called himself Enju Tarō; his father was said to be Rai Kuniyuki's son-in-law, and Heibonsha's encyclopedia makes Kunimura a pupil of Rai Kunitoshi. Kunitomo, Kunisuke, Kunitoki and Kuninobu are other well-known names; all but Kunimura and Kunitomo ran through several generations. [[kb-延寿派,kb-山城物]]",
 "NBTHK: an old sword book finds the school closer to Awataguchi than to Rai. [[tb-809]]",
 "A family genealogy in Takase (1915): in the 16th century the line turned to farm tools, and some of them never made a sword. One descendant tried to go back to swords and failed. The next generations managed it, and one learned the forging of Masafusa of Satsuma. [[tiw-145]]",
-"The “thousand spears of Kikuchi” were daggers with a triangular section mounted on poles. The story is that Kikuchi Takeshige used the idea in the Hakone campaign of 1335 and had Enju Kunimura make more when he got home. Most are 18–21 cm. A few are twice as long, and one of those is supposed to have marked each hundred. [[nmt-93]]"
+"The “thousand spears of Kikuchi” were daggers with a triangular section mounted on poles. The story is that Kikuchi Takeshige used the idea in the Hakone campaign of 1335 and had Enju Kunimura make more when he got home. Most are 18–21 cm. A few are twice as long, and one of those is supposed to have marked each hundred. [[nmt-93]]",
+"Imamura describes a tachi of 2 shaku 9 sun 3 bu (about 89 cm) signed by Fujiwara Kunitomo of Kikuchi and dated in the Shōchū era (1324–26). It has a midare hamon, not the usual Enju suguha, and was without a flaw for its size. It came down in the Ogasawara of Katsuyama. [[kdt-58]]"
 ]
 },
 "etchu": {
@@ -7161,7 +7209,8 @@
 ],
 "p": [
 "The Mōgusa smiths of Mutsu (present Ichinoseki, Iwate) are counted among the oldest smith groups in Japan, and Mōgusa swords are considered one of the sources of the Japanese sword. Ichinoseki City Museum keeps examples on permanent display. [[wj-一関市]]",
-"Sesko lists the Mōgusa school (Yasufusa, Takeyasu, Morifusa) among early northern Ōshū-mono for the late-Heian sugata. He notes that the Hōju smiths, also of Ōshū, had a certain connection to Yamato. [[sk:1330,sk:1077]]"
+"Sesko lists the Mōgusa school (Yasufusa, Takeyasu, Morifusa) among early northern Ōshū-mono for the late-Heian sugata. He notes that the Hōju smiths, also of Ōshū, had a certain connection to Yamato. [[sk:1330,sk:1077]]",
+"A samurai of Okazaki owned a sword signed “made at Mōgusa in Ōshū”, with 君萬歳, “ten thousand years to my lord”, on the other side. An ancestor had worn it at the siege of Osaka. Imamura looked hard for signs that the signature was added later and found none. He dated it after Ōei (1394–1428). [[kdt-18]]"
 ]
 },
 "naminohira": {
@@ -7178,7 +7227,8 @@
 "The Naminohira school of Satsuma (near present Kagoshima) is said to begin with Masakuni, who came from Yamato, but none of his work survives, so his son Yukiyasu of the late Heian period is the effective founder. The main line held the name Yukiyasu until the Meiji period; it worked continuously into early Meiji, the longest-lived school of all. The jūyō-bunkazai Sasanuki is its most famous tachi. [[wj-波平行安]]",
 "Betsuyaku (lecture of 1899): the first Naminohira, Masakuni, came from Yamato in the Eien era (987–89), the time of Tomonari and Masatsune in Bizen, Sanpei in Bungo and Munechika in Kyoto. The line grew large, with about 150 kotō smiths and many shintō smiths after them, and still had descendants in his day. It kept to the Yamato tradition throughout. Yukiyasu is the best-known name and ran several generations, and blades under that name differ widely in age. [[tkw1-131]]",
 "Imamura: when the daimyō crossed the sea, a sword or dagger by Naminohira Yukiyasu was often carried on board as a charm. [[kw2-10]]",
-"Yasuharu (安張), Ōmi no Kami, went to Korea with Shimazu Yoshihiro as a young man and made swords for the army there. He died in 1642. [[ssz-99]]"
+"Yasuharu (安張), Ōmi no Kami, went to Korea with Shimazu Yoshihiro as a young man and made swords for the army there. He died in 1642. [[ssz-99]]",
+"Shigeyoshi of Takakuma in Ōsumi was known as the deaf man of Takakuma. Imamura says the people of Satsuma and Ōsumi prized his swords because they cut so well. [[kdt-59]]"
 ]
 },
 "naoe": {
@@ -7360,11 +7410,13 @@
 "Yasuyo: well-packed itame, hiro-suguha and the like, with ara-nie: a showy style. Sesko lists Yasuyo among the shintō notare smiths. [[wj-一平安代,sk:1630]]",
 "Nagayama: Maruta Bingo no Kami Ujifusa, a pupil of Wakasa no Kami Ujifusa of Mino, founded Satsuma shintō; his second son Izu no Kami Masafusa and Masafusa's pupils Masakiyo and Ichi no Hira Yasusada (father of Yasuyo) followed. Satsuma kept the grand Keichō shape and developed its own Sōshū style: dense but weak jigane with “Satsuma-gane”, long thick black chikei-like lines; a midare yakidashi; ō-midare of ara-nie with togari-ba and nie-kuzure, ha-nie and ji-nie hard to tell apart; and thick inazuma called “imozuru”, the key Satsuma sign. Masakiyo's line favoured midare, Yasuyo's hiro-suguha. [[nag-shinto]]",
 "Betsuyaku (lecture of 1899 on the Saikaidō provinces): Satsuma shintō generally has plenty of ara-nie and a large, very showy hamon, but a kind of black streak runs within the hamon, unlike other provinces' work; even Masakiyo and the others do not escape this quirk, and it is a key point for appraisal. Masakiyo and Yasuyo, working around Kyōhō, were summoned to Edo to forge for the shōgun and allowed to cut a single hollyhock leaf below the habaki on the tang; Yasuyo descends from Naminohira as Yasuyuki's pupil, Masakiyo from Ujifusa's line as Masafusa's pupil. [[tkw1-134]]",
-"Betsuyaku (lecture, printed 1926): Satsuma blades have a peculiar sunagashi-like activity with black streaks, unlike anywhere else. Masakiyo and Yasuyo, both said to have been called to Edo by the shōgun, each cut a single hollyhock (aoi) leaf at the habaki-moto, and both favour large midare full of coarse nie. [[kdn-64]]"
+"Betsuyaku (lecture, printed 1926): Satsuma blades have a peculiar sunagashi-like activity with black streaks, unlike anywhere else. Masakiyo and Yasuyo, both said to have been called to Edo by the shōgun, each cut a single hollyhock (aoi) leaf at the habaki-moto, and both favour large midare full of coarse nie. [[kdn-64]]",
+"Masayoshi (1775): the Hon'ami took blades by the third Masafusa for Norishige again and again, because the steel looks the same. He says Masafusa never tried for that; it came from his hand. [[ksz-159]]"
 ],
 "p": [
 "Mondo no Shō Masakiyo and Ichi no Hira Yasuyo were called to Edo by shōgun Yoshimune in 1721 to forge at the Hama Palace. Their work earned them the right to chisel the single aoi leaf on their tangs. Masakiyo was a pupil of Maruta Masafusa. [[wj-主水正正清,wj-一平安代]]",
-"Weissberg: the style barely changed from shintō into shinshintō, so shape and signature matter more than usual for dating. [[nt-yasusada]]"
+"Weissberg: the style barely changed from shintō into shinshintō, so shape and signature matter more than usual for dating. [[nt-yasusada]]",
+"Masayoshi counted seventeen sword-making families in Satsuma in 1775. All of them said they followed Masamune, and each had its own way of preparing the steel. [[ksz-155]]"
 ]
 },
 "satsuma_ss": {
@@ -7526,7 +7578,8 @@
 "All Osafune work after the Ōei period is called Sue-Bizen; among its leading names are Norimitsu, Tadamitsu, Katsumitsu, Munemitsu, Sukesada and Kiyomitsu. In the Sengoku period workshops mass-produced so-called kazu-uchi. [[wj-長船派]]",
 "Tradition says the Bizen tradition was wiped out by a great flood of the Yoshii River. Sesko narrows it to 1590–91. The real cause was a landslide on Mt. Kumayama whose mudslide broke the Tennōbara dikes and destroyed Osafune, Hatakeda and Fukuoka. Local histories say only the family of Yokoyama Tōshirō Sukesada survived, but dated work shows Jūrōzaemon Harumitsu, Saemonshichirō Harumitsu and Yosabei Sukesada also lived on. [[sk-yoshiiflood]]",
 "The shintō-era Bizen style goes back to Bizen smiths who had long since moved to Ishidō in Ōmi. [[sk-laterbizen]]",
-"Weissberg: tens of thousands of cheap Bizen swords were shipped to Ming China in this period. [[nt-muromachi]]"
+"Weissberg: tens of thousands of cheap Bizen swords were shipped to Ming China in this period. [[nt-muromachi]]",
+"Imamura once made a special trip to Osafune. Many people there were called Yokoyama. They lived by farming and set out cheap daggers and blades for sword canes at the front of the house for travellers to buy. One family proudly brought out a sword by an ancestor. It was a rough dagger by Genbei Sukesada, and Imamura did not know what to say. [[kdt-51]]"
 ]
 },
 "sueseki": {
@@ -8048,15 +8101,26 @@
 ],
 "p": [
 "The Hōju smiths of Ōshū had a certain connection to Yamato, and two Ōshū kakikudashi-mei in Sesko's survey are on Hōju blades. [[sk:1077]]",
-"Bunka Isan Online, Japan's national cultural-properties database, lists designated works by this smith, including: tachi “銘宝寿” (Important Cultural Property); tachi “銘宝寿”; wakizashi “銘宝寿”. [[bk-298589,bk-243358,bk-154198]]"
+"Bunka Isan Online, Japan's national cultural-properties database, lists designated works by this smith, including: tachi “銘宝寿” (Important Cultural Property); tachi “銘宝寿”; wakizashi “銘宝寿”. [[bk-298589,bk-243358,bk-154198]]",
+"The name means “treasure” and “long life”, so his swords were used at celebrations. Most of those Imamura met were coarse. One with the Takatsukasa was so fine that nobody could have guessed the maker. [[kdt-19]]",
+"The shrine at Mitake in Musashi has his great tachi: 3 shaku 9 sun 2 bu (about 119 cm), with a dragon on a sword carved near the hilt. Imamura dated it to the second generation, about 1345–60. [[kdt-19]]"
 ]
 },
 "hosoda": {
 "p": [
 "Hosoda Naomitsu, known as Kajihei (Hosoda Heijirō), also used the art name Sōryūshi. He came from a wealthy family with an official role at Kashima Shrine, trained under Naotane's successor Naokatsu, and lived at least until Meiji 30 (1897). He is famous as a forger of great names; Sesko's lecture sets out what is actually known about him. [[sk:3778,wj-細田直光]]",
-"Nagayama: Hosoda Naomitsu, “Kajihei”, the well-known forger, was a pupil of Jirōtarō Naokatsu. [[nag-ssh]]"
+"Nagayama: Hosoda Naomitsu, “Kajihei”, the well-known forger, was a pupil of Jirōtarō Naokatsu. [[nag-ssh]]",
+"An Osaka book of 1936 explains how he became a forger. He was just reaching his best as a smith when the wearing of swords was banned in 1876. He also drank, and his drinking friends were no help. His own work did not sell, so he turned to copying. [[kjo-5]]",
+"The same book makes him a pupil of Naotane himself and admires his own blades, mostly daggers. He also made good tsuba in the style of Nobuie, signed Naomitsu. [[kjo-5]]",
+"Dealers in Kanda and Nihonbashi brought him signed swords by Hōjōji smiths, Kazusa no Suke Kaneshige, Izumo Daijō Yoshitake, Yasusada and Yasutomo of Sendai, and asked for a Kotetsu. He hammered out the old name and cut a new one. A Hōjōji sword was worth 2 ryō then and a Kotetsu 10. [[kjo-7]]",
+"He fooled Imamura Chōga. Imamura saw a Kotetsu with a gold cutting test dated 1669. He thought the test was right and the signature strange, but decided it must have been recut long ago, because it looked so settled. Naomitsu's own notebook lists that sword among the Kotetsu he did after October 1890. [[kjo-6]]",
+"The notebook was called Kotetsu Meishū, “collected signatures of Kotetsu”, and had 65 blades in it, some of them copied from sword books. The book says it was burned in the earthquake of 1923. [[kjo-6]]",
+"Most of his Kotetsu were sent to the provinces, because the chisel marks still looked new. The 1936 book warns that fifty years of rust had since made them much harder to spot. [[kjo-7]]"
 ],
-"k": []
+"k": [
+"How to tell his Kotetsu, from the 1936 book: the file marks stand too steep, and he started the signature below the peg hole even on blades with Kanbun dates, when Kotetsu himself no longer did. [[kjo-7]]",
+"His own work, from the 1936 book: in Sōshū style, itame with a large nie midare like tōran; in Bizen style, ko-mokume with small chōji in deep nioi. [[kjo-5]]"
+]
 },
 "ichijo": {
 "k": [],
@@ -8117,7 +8181,8 @@
 "p": [
 "Jitsu’a was Ō-Sa's father. Sesko notes that tradition makes him Sairen's son and the last Chikuzen master in the classical Ko-Kyūshū style, close to Yamato, and that he used kakikudashi-mei. [[wj-左文字源慶,sk:1077]]",
 "Bunka Isan Online, Japan's national cultural-properties database, lists a designated work by this smith: tantō “銘実阿”. [[bk-609170]]",
-"Weissberg: dated works of 1333 and 1357 are known, but signed pieces are few. Two, both signed “Jitsua saku”, are Jūyō Bijutsuhin. [[nt-jitsua]]"
+"Weissberg: dated works of 1333 and 1357 are known, but signed pieces are few. Two, both signed “Jitsua saku”, are Jūyō Bijutsuhin. [[nt-jitsua]]",
+"Imamura knew of rubbings and blades signed Jitsua, but not one that he would vouch for as the work of Samonji's father. [[kdt-52]]"
 ]
 },
 "jumyo": {
@@ -8978,7 +9043,9 @@
 "p": [
 "Sesko uses a katana by Gorōzaemon Kiyomitsu dated Tenbun 24 (1555) to illustrate late Sue-Bizen work. [[sk-laterbizen]]",
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「五郎左衛門清光」 is listed as wazamono. [[wj-刀剣の業物一覧]]",
-"Imamura says Iesuke, Tsuneie, Harumitsu, Yukimitsu, Tadamitsu, Norimitsu (法光), Kiyomitsu and many more Sue-Bizen names each ran to several generations and are hard to tell apart. Work up to Eishō (1504–21) is often good; by Eiroku to Tenshō (1558–92) it is much weaker. [[tkw4-145]]"
+"Imamura says Iesuke, Tsuneie, Harumitsu, Yukimitsu, Tadamitsu, Norimitsu (法光), Kiyomitsu and many more Sue-Bizen names each ran to several generations and are hard to tell apart. Work up to Eishō (1504–21) is often good; by Eiroku to Tenshō (1558–92) it is much weaker. [[tkw4-145]]",
+"The Mōri had a sword of 1554 signed on one side by Akamatsu Masahide, “at the wish of Mōri Motonari”, and on the other by Gorōzaemon Kiyomitsu. They also had an iron tsuba with a bamboo design and the same two names. Later a second sword turned up, signed by Kiyomitsu alone, “made for Masahide”, and the Mōri bought that too. [[kdt-23]]",
+"Imamura's guess about the three: Kiyomitsu did the forging and Masahide helped a little. The sword with both names was the present for Motonari, and Masahide kept the other. The bamboo on the tsuba was beyond Kiyomitsu, so a tsuba maker must have cut it. [[kdt-23]]"
 ],
 "k": [
 "Nagayama: many smiths used the name; Sue-Bizen shapes including long katana of about 75 cm with deep saki-zori, rustic sunzumari and moroha tantō; hi and horimono rare; coarse mokume; a busy koshi-no-hiraita with yaki-kuzure and nioi-kuzure; bōshi different on each side or ichimai. [[nag-bs]]",
@@ -9131,7 +9198,8 @@
 "NBTHK: near the tang the skin steel often thins and shows the core (teko-gane). The ji is always very clear. [[tb-665]]",
 "NBTHK: early work has a long yakidashi and then “hyōtan-ba”, a large and a small gunome joined like a gourd. [[tb-688]]",
 "NBTHK: early work has a long straight yakidashi, hyōtan-ba, uneven nie and a Jizō-like bōshi. Rough patches of core steel, teko-gane, show in the ji, but ji and hamon are always clear. [[tb-747]]",
-"Wakabayashi Tōsui (1799) calls Kotetsu, Shinkai and Sukehiro equals: Kotetsu the master of steel, Shinkai of nie, Sukehiro of nioi. Kotetsu's steel is very tight, blue-black and clear, with a hint of red underneath. [[ksz-86]]"
+"Wakabayashi Tōsui (1799) calls Kotetsu, Shinkai and Sukehiro equals: Kotetsu the master of steel, Shinkai of nie, Sukehiro of nioi. Kotetsu's steel is very tight, blue-black and clear, with a hint of red underneath. [[ksz-86]]",
+"The 1936 book on Kajihei dates signatures by where 長 begins. From about 1652 to 1657 it starts at the lower left of the peg hole. From about 1660 its sixth stroke just touches the hole. From autumn 1664 the hole usually cuts the left middle of the character, and from about 1667 almost always. [[kjo-7]]"
 ],
 "p": [
 "Nagasone Okisato (died 1678) took the Buddhist name Kotetsu and is regarded as the foremost shintō smith. He is ranked saijō ō-wazamono in the Kaihō Kenshaku (1797). From a Nagasone family of armourers, of Ōmi or Echizen origin, he moved to Edo at about fifty. The standard view makes Izumi no Kami Kaneshige his teacher. [[wj-長曽祢興里,wj-上総介兼重]]",
@@ -9151,7 +9219,8 @@
 "Imamura searched the temple registers at Ueno for Kotetsu's grave and did not find it. [[kw2-24]]",
 "Takase (1912): Inaba Masayasu kept Kotetsu on a stipend and ordered the wakizashi from him. Kotetsu brought three and tested each in front of him by stabbing through a new iron hoe. Inaba chose the sharpest and practised every morning on bundles of straw. The murder was in 1684, and Kotetsu is usually said to have died in 1678, so the two do not fit. [[eih-112]]",
 "Takase (1912): Tokugawa Mitsukuni asked the three elders who had cut Inaba down whether he had resisted. The dagger was still in the victim's body, so he plainly had not. Mitsukuni told them they should have taken him alive. [[eih-114]]",
-"Wakabayashi Tōsui (1799): “If you had to fight a man today, whose sword would you want? I would carry a Kotetsu.” He thought buyers were dazzled by pretty hamon and nie and forgot to look at the steel. He also said most of the Kotetsu in the shops were fakes. [[ksz-85]]"
+"Wakabayashi Tōsui (1799): “If you had to fight a man today, whose sword would you want? I would carry a Kotetsu.” He thought buyers were dazzled by pretty hamon and nie and forgot to look at the steel. He also said most of the Kotetsu in the shops were fakes. [[ksz-85]]",
+"Imamura had looked for the grave because two dealers were planning a memorial service for Kotetsu. They had got as far as the menu when both of them died, and it was never held. [[kdt-20]]"
 ]
 },
 "kunihira": {
@@ -9204,7 +9273,8 @@
 "The site of his family's house at Furuya in Hyūga was still marked by a cycad in the 1930s. Under it were clay pipes from the bellows with iron slag stuck to them. The farmers who owned the land had never moved them. [[nmt-139]]",
 "He was no ordinary craftsman. He looked after the young Itō Sukemasu, known in Europe as Mancio, until the boy left for Rome at thirteen. [[nmt-139]]",
 "Why did he go to the Ashikaga school? Murotsu (1925) searched its records and found that the head at about that time, the priest Sōgin, also came from Hyūga. He thought Kunihiro went to a man from home. [[tzw-42]]",
-"He carved Hotei, Ebisu and Daikoku on swords, gods of luck and money. Murotsu (1925) admired the carving and hated the subjects. He blamed Kunihiro for starting the fashion. [[tzw-48]]"
+"He carved Hotei, Ebisu and Daikoku on swords, gods of luck and money. Murotsu (1925) admired the carving and hated the subjects. He blamed Kunihiro for starting the fashion. [[tzw-48]]",
+"Imamura saw a short sword from his Hyūga days, signed 日州古屋住國廣 with “the sword of Hattori Motouji” on the back. A dragon on a sword is carved on one side and Fudō on the other, and the upper half is hardened all over. [[kdt-58]]"
 ]
 },
 "kunihiro_aomori_showa": {
@@ -9430,7 +9500,8 @@
 "Another Kokuhō, at Terukuni Shrine, vanished after the war and was returned in 1963 by an American collector named Compton who had acquired it by chance. A shikomi-zue staff Uesugi Kenshin is said to have carried to Kōyasan holds a Kunimune blade. [[wj-国宗]]",
 "Bunka Isan Online, Japan's national cultural-properties database, lists designated works by this smith, including: tachi “銘国宗” (National Treasure). [[bk-178062,bk-188946,bk-125524,bk-52445]]",
 "Imamura (lecture of 1899) gives the Naomune line as Nakahara Naomune (Kenkyū–Shōji, 1190–1201), his son Kunizane, and Kunizane's third son Saburō Kunimune, of about Jōei–Tenpuku (1232–34) and the most famous of the family. He says that when the Kamakura shogunate was at its height Awataguchi Kunitsuna came from Kyōto and Kunimune from Bizen, and that these two sowed the seed of Kamakura swordsmithing. [[tkw4-115]]",
-"Imamura (lecture of 1899) says a second Kunimune made finer work in a smaller ko-chōji with deep nioi and always with utsuri, signing two characters or 備前國長船住国宗, from about Shōō to Enkyō (1288–1311). He takes tachi signed in full as Nakahara Kunimune and dated in Kagen (1303–06), one of them in the Satake family, to be this second Kunimune, since the characters 国宗 match. [[tkw4-117]]"
+"Imamura (lecture of 1899) says a second Kunimune made finer work in a smaller ko-chōji with deep nioi and always with utsuri, signing two characters or 備前國長船住国宗, from about Shōō to Enkyō (1288–1311). He takes tachi signed in full as Nakahara Kunimune and dated in Kagen (1303–06), one of them in the Satake family, to be this second Kunimune, since the characters 国宗 match. [[tkw4-117]]",
+"Masayoshi of Satsuma polished the broken end of a Kunimune to see how it was built. Below the ridge, about 9 mm deep, was a diamond-shaped core of soft iron. He thought it was put there to keep the blade from breaking. [[ksz-145]]"
 ],
 "k": [
 "Nagayama: two generations used the name; slightly coarse jihada with hajimi where the hamon blurs; smaller chōji tending to suguha-chōji with nie, Yamashiro-like, often calmer toward the tip. He went to Kamakura with Ichimonji Sukezane as a pioneer of Sōshū. [[nag-bizen]]",
@@ -9453,7 +9524,8 @@
 ],
 "p": [
 "Nipponica describes Enju as a branch of the Rai school of Yamashiro, founded by Kunimura. His father was said to be Rai Kuniyuki's son-in-law, and Kunimura called himself Enju Tarō, which gave the group its name. Apart from Kunimura and Kunitomo, most Enju names ran through several generations. In the Nanbokuchō period the school served the Kikuchi family, so loyalists of the Southern Court valued its blades. [[kb-延寿派]]",
-"NBTHK: said to be the son of Hiromura of the Yamato Senjuin group, who had married into Rai Kuniyuki's family. He settled in Kikuchi in Higo. [[tb-757]]"
+"NBTHK: said to be the son of Hiromura of the Yamato Senjuin group, who had married into Rai Kuniyuki's family. He settled in Kikuchi in Higo. [[tb-757]]",
+"Imamura put the Kuroda family's Kunimura tachi above everything else by the Enju school. Its chōji-like hamon could pass for Rai. [[kdt-57]]"
 ]
 },
 "kuninaga_akasaka": {
@@ -9973,7 +10045,8 @@
 "The Token Taikai ’79 catalogue dates their summons to Edo by Yoshimune, with Nobukuni Shigekane, to 1721. [[tt79]]",
 "Weissberg gives his birth as 1664, not 1670, and knows of only about five tantō. His sons Masachika and Masamori followed him. [[nt-masakiyo]]",
 "NBTHK: he was a pupil of Maruta Sōzaemon Masafusa, and Yasuyo came from the Naminohira line. The two Satsuma masters did not share a school. [[tb-739]]",
-"A Satsuma history: before they forged, he and Yasuyo were shown four of the shogun's treasures at Edo Castle and were told that only the Hon'ami were ever allowed to see them. Each got ten pieces of silver and a drawing of the aoi leaf. [[ssz-83]]"
+"A Satsuma history: before they forged, he and Yasuyo were shown four of the shogun's treasures at Edo Castle and were told that only the Hon'ami were ever allowed to see them. Each got ten pieces of silver and a drawing of the aoi leaf. [[ssz-83]]",
+"Masayoshi (1775): Masakiyo was a fine smith, but cracks spoiled one in three when he hardened a blade to the full. He grew wary and seldom did it. Those quieter blades are the ones the Hon'ami took for Shizu. [[ksz-150]]"
 ]
 },
 "masakiyo_kanabo": {
@@ -10058,7 +10131,8 @@
 "A tale: a lord stood a Masamune and a Naminohira Yukiyasu in a river and floated paper down to them. Yukiyasu cut every sheet and Masamune none, so he chose Yukiyasu. That night the Masamune told him in a dream that it did not cut what need not be cut, and he changed his mind. [[ssz-63]]",
 "A tale: Hon'ami Kōetsu called a sword a Masamune, and Konoe Nobutada laughed, because it was newly made. Kōetsu stayed home for twenty days, then brought five poem cards and asked if Nobutada remembered writing them. He did. Kōetsu had written them himself. The smith had put his heart into Masamune in the same way, he said. [[ssz-66]]",
 "A masterless samurai in Awa paid 18 silver monme for a rusty blade that turned out to be an unsigned Masamune. He would not give the dealer a share. The Hon'ami valued it at eight hundred gold ryō, and then nobody would buy it. He ran up costs in Edo, pawned it for twenty ryō and died poor. [[ssz-94]]",
-"A tale in Ōmura Kaboku (1684): Yukimitsu folded his steel eleven or twelve times and called himself clumsy for it, because Masamune needed only seven or eight. When he saw what Masamune had made he wept, and said the edge looked like the foam left boiling on a beach when a wave pulls back. Kaboku says that is where the word nie, “boiling”, comes from. [[ksz-116]]"
+"A tale in Ōmura Kaboku (1684): Yukimitsu folded his steel eleven or twelve times and called himself clumsy for it, because Masamune needed only seven or eight. When he saw what Masamune had made he wept, and said the edge looked like the foam left boiling on a beach when a wave pulls back. Kaboku says that is where the word nie, “boiling”, comes from. [[ksz-116]]",
+"Was Masamune's steel really folded a hundred times? Masayoshi of Satsuma, asked in 1775, said that Masamune was a man like anyone else and used iron out of the ground. A hundred only meant that he took trouble. His own count was fifty or sixty. [[ksz-141]]"
 ]
 },
 "masanaga_oshu": {
@@ -10308,7 +10382,8 @@
 "Bunka Isan Online, Japan's national cultural-properties database, lists designated works by this smith, including: tachi “銘守家” (Important Cultural Property); tachi “銘守家造” (Important Cultural Property); tachi “銘備前国長船住守家” (Important Cultural Property). [[bk-194786,bk-194626,bk-155661,bk-164945]]",
 "Takase (1910): a tachi in the Owari Tokugawa collection is signed by both Moriie and Mitsutada, and is thought to have been forged by Moriie and hardened by Mitsutada. [[tdn-99]]",
 "Takase (1912): after the palace in Kyoto burned in 1788, Matsudaira Sadanobu rebuilt it. The emperor sent the shogun a poem in his own hand. The shogun copied it out for Sadanobu and gave him a Moriie with it. [[eih-163]]",
-"Takase (1912): before Sekigahara Maeda Toshinaga sent Nomura Kanbei to Ieyasu in secret. Ieyasu talked with him all night in his bedroom, and whenever anyone came near, they were discussing falcons. Nomura went home with a Moriie. [[eih-210]]"
+"Takase (1912): before Sekigahara Maeda Toshinaga sent Nomura Kanbei to Ieyasu in secret. Ieyasu talked with him all night in his bedroom, and whenever anyone came near, they were discussing falcons. Nomura went home with a Moriie. [[eih-210]]",
+"A Moriie dated 1272 was offered to Imamura. He knew it from an old book of rubbings, but someone had since cut it down by another 2 sun, and the tang was now far too long for the blade. He thought of cutting the tang, could not bring himself to do it, and sent the sword back. Later, when good swords had grown scarce, he saw how spoiled he had been. [[kdt-38]]"
 ]
 },
 "morikage": {
@@ -11064,7 +11139,8 @@
 "p": [
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「長船則光 (初代)」 is listed as yoki-wazamono. [[wj-刀剣の業物一覧]]",
 "Imamura (lecture of 1899) says the first Norimitsu worked in Ōei and Eikyō and the second around Chōroku and Kanshō (1457–66). The second's work is better than the first's and is praised as Kanshō Norimitsu; from the third on the line declines. [[tkw4-140]]",
-"His tachi of 1459 was ordered by Takatori Yasusuke, a landholder of Takatori-no-shō in Mimasaka. The long signature names the place it was forged. The official note calls it the finest of his blades. [[bk-613703]]"
+"His tachi of 1459 was ordered by Takatori Yasusuke, a landholder of Takatori-no-shō in Mimasaka. The long signature names the place it was forged. The official note calls it the finest of his blades. [[bk-613703]]",
+"The Takatori sword of 1459 came to Edo from a Satsuma samurai before the Restoration and was the talk of the town. Ariyoshi, an elder of the Hosokawa, paid more than 200 ryō for it. [[kdt-24]]"
 ]
 },
 "norimitsu_sukeemon": {
@@ -11086,7 +11162,8 @@
 "Norimune is regarded as the founder of Fukuoka Ichimonji and is traditionally dated around Jōgen (1207–1211). Tradition places him first among Go-Toba's goban-kaji. Blades the retired emperor is said to have hardened himself bore the sixteen-petal chrysanthemum, and from this and Norimune's leading role comes the popular name “Kiku-Ichimonji Norimune”. No blade signed “Kiku-Ichimonji” exists, and no Kamakura blade pairs the chrysanthemum with “一”. [[sk-norimune,wj-則宗]]",
 "Only five signed works survive: a gyobutsu presented to Emperor Meiji by the Asano; the Kokuhō at Hie Shrine, given by Tokugawa Tsunayoshi (by tradition at his first shrine visit as a child in 1646); jūyō-bunkazai in the Okayama Prefectural Museum and the Mitsui Memorial Museum; and a tokubetsu-jūyō. A leather-wrapped tachi-koshirae at the Atago Shrine holds a blade only “inscribed” Norimune. [[sk-norimune,wj-則宗]]",
 "Nagayama: half of Gotoba's monthly smiths came from the Fukuoka Ichimonji school; Norimune is sometimes called Kiku Ichimonji and Sukemune Ō-Ichimonji. [[nag-bizen]]",
-"Bunka Isan Online, Japan's national cultural-properties database, lists designated works by this smith, including: tachi “銘則宗” (Important Cultural Property). [[bk-131487,bk-131234]]"
+"Bunka Isan Online, Japan's national cultural-properties database, lists designated works by this smith, including: tachi “銘則宗” (Important Cultural Property). [[bk-131487,bk-131234]]",
+"The Uesugi had a tachi listed as an unsigned Norimune. Going over it, Imamura found a faint chrysanthemum just below the notch, where the habaki covers it. He took it for one of Emperor Go-Toba's own swords, made with Norimune and Yukihira helping. [[kdt-33]]"
 ]
 },
 "norinaga": {
@@ -11434,7 +11511,9 @@
 ],
 "p": [
 "The Ōseki-shō lineage of the Sa school runs Ryōsai (mid-Kamakura) → Sairen (Dangisho Sairen, Kuniyoshi) → Jitsu’a → Sa → Sa Yasuyoshi; Ryōsai and Sairen are listed as successive smiths. [[wj-左文字源慶]]",
-"NBTHK: only one blade with the signature of Ryōsai, founder of the Chikuzen line, is known. [[tb-753]]"
+"NBTHK: only one blade with the signature of Ryōsai, founder of the Chikuzen line, is known. [[tb-753]]",
+"Imamura warns that Sairen is often faked. He was sure of one, a sword said to have been Hideyoshi's, which went from the Itsukushima shrine to the imperial collection. It is small and neat, like old Yamato work, and nothing like the big broad blades usually called Sairen. [[kdt-51]]",
+"That sword still had its old mounting: black scabbard, black-lacquered ray skin under blue leather, and a tsuba with gold scrollwork. Imamura sketched it at Itsukushima. [[kdt-52]]"
 ]
 },
 "sairen_kobungo": {
@@ -11683,7 +11762,8 @@
 "sukehira": {
 "p": [
 "Sukehira was one of the Sanpira with Kanehira and Takahira. Only one tachi by him survives, in the Imperial Household Agency collection. [[wj-包平]]",
-"In Imamura's 1899 survey of Ko-Bizen blades in collections, Sukehira is among the Ko-Bizen smiths most often met. [[tkw4-87]]"
+"In Imamura's 1899 survey of Ko-Bizen blades in collections, Sukehira is among the Ko-Bizen smiths most often met. [[tkw4-87]]",
+"Baron Iwasaki's best sword was a tachi signed 備前國助平. He gave it to Emperor Meiji at the headquarters in Hiroshima during the war of 1894–95. Imamura knew one other Sukehira, an heirloom of the Fushimi princes. [[kdt-29]]"
 ],
 "k": [
 "Kōson's base for Ko-Bizen is Tomonari: tachi with deep koshizori and strong funbari, narrow, full niku, a small kissaki, rarely carved; a narrow hamon of ko-nie, komidare and ko-chōji with deep nioi, ashi, kinsuji and inazuma; a komaru or small midare-komi bōshi with the shallowest kaeri; well-forged steel like Yamashiro work, ko-mokume mixed with large mokume. He groups Takahira, Kanehira and Sukehira, the “Three Hira”: like Tomonari but stronger in shape, the hamon small-patterned yet brilliant and spirited, rarely a wide suguha-chōji, and the steel tight and beautiful. [[ksn-85,ksn-86]]"
@@ -11823,7 +11903,8 @@
 "Bunka Isan Online, Japan's national cultural-properties database, lists designated works by this smith, including: tachi “銘助宗” (Important Cultural Property); tachi “銘助宗”. [[bk-502156,bk-164875]]",
 "Imamura says a signature consisting only of 一 is held to be Sukemune's. [[tkw4-90]]",
 "A tale in Takase (1912): a kitchen servant in Edo gave his savings to a young woman who had gone onto the street to feed her sick father, and later married her. The old man, once a samurai, gave him his only sword. The servant's master had the Hon'ami look at it: Sukemune of the Ichimonji, worth at least fifty gold pieces. A play of 1766 was based on the story. [[eih-105]]",
-"Takase (1912): he owned a Sukemune about which no two experts agreed. He let it go three times, and three times the buyer brought it back. The writer Fukuchi Ōchi came to see it, laughed and wrote on the scabbard “Mikaeri Ichimonji”, the Ichimonji that came back three times. After that Takase would not sell it to anyone. [[eih-175]]"
+"Takase (1912): he owned a Sukemune about which no two experts agreed. He let it go three times, and three times the buyer brought it back. The writer Fukuchi Ōchi came to see it, laughed and wrote on the scabbard “Mikaeri Ichimonji”, the Ichimonji that came back three times. After that Takase would not sell it to anyone. [[eih-175]]",
+"Viscount Tanaka gave Emperor Meiji a Sukemune at Hiroshima in the war of 1894–95. It had come down in the Toki family, masters of ceremony to the shogun. Imamura found it slender and quiet, nothing like the showy blades signed only 一. [[kdt-33]]"
 ]
 },
 "sukemune_shimada": {
@@ -12645,7 +12726,10 @@
 },
 "takahira_kobizen": {
 "p": [
-"Takahira is counted with Kanehira and Sukehira as the Sanpira of Ko-Bizen, but no work by him survives. [[wj-包平]]"
+"Takahira is counted with Kanehira and Sukehira as the Sanpira of Ko-Bizen, but no work by him survives. [[wj-包平]]",
+"Imamura and his fellow collectors told the dealers they would pay any price for a genuine Takahira, and even advertised for one in the newspapers. Nobody brought one. [[kdt-29]]",
+"Imamura went to Yonezawa in the summer of 1891 to sort the Uesugi swords. The list had two Takahira on it and he had been looking forward to them. Both let him down. [[kdt-29]]",
+"The Ogasawara of Kokura had one that had been through a fire and was hardened again. Its tang says it was an Ogasawara heirloom called Kabutowari, “helmet splitter”, and was handed to the Takeda for some reason. Imamura thought it still a fine sight. [[kdt-29]]"
 ],
 "k": [
 "Kōson's base for Ko-Bizen is Tomonari: tachi with deep koshizori and strong funbari, narrow, full niku, a small kissaki, rarely carved; a narrow hamon of ko-nie, komidare and ko-chōji with deep nioi, ashi, kinsuji and inazuma; a komaru or small midare-komi bōshi with the shallowest kaeri; well-forged steel like Yamashiro work, ko-mokume mixed with large mokume. He groups Takahira, Kanehira and Sukehira, the “Three Hira”: like Tomonari but stronger in shape, the hamon small-patterned yet brilliant and spirited, rarely a wide suguha-chōji, and the steel tight and beautiful. [[ksn-85,ksn-86]]"
@@ -12778,7 +12862,8 @@
 ],
 "p": [
 "Tomomitsu is traditionally a pupil of Osafune Kanemitsu. His National Treasure ōdachi dated Jōji 5 (1366), at Futarasan Shrine, is a 126 cm blade of the kind then in fashion; the description praises its forging, its powerful gunome hamon with chōji in the lower half, and its carvings of a kurikara dragon and bonji, and finds no parallel except the ōdachi at Ōyamazumi Shrine. [[bk-125574]]",
-"Bunka Isan Online, Japan's national cultural-properties database, lists a designated work by this smith: ōdachi “銘備州長船倫光 / 貞治五年二月日” (National Treasure). [[bk-125574]]"
+"Bunka Isan Online, Japan's national cultural-properties database, lists a designated work by this smith: ōdachi “銘備州長船倫光 / 貞治五年二月日” (National Treasure). [[bk-125574]]",
+"The best Tomomitsu Imamura knew belonged to the Matsudaira of Echizen. It was shortened and unsigned, with gold inlay on the tang: “A sword for the last age, a treasure for my descendants. Worn by the Echizen Saishō.” [[kdt-45]]"
 ]
 },
 "tomonaga_taima": {
@@ -13115,7 +13200,9 @@
 "Nihonto Club's Hawley-based index (ID UNJ21) records Unrui Unju (雲重) of Bizen, active 1353-1374, Unrui. Ratings: Fujishiro Jo saku; Tōkō Taikan ¥6M; Hawley 90 points. [[nc-UNJ21]]",
 "Imamura (lecture of 1899) gives the Unrui (Ukai) line as Unjō the founder, Unshō (two generations), Unji (three) and Unjū (two). Unjō is dated around Kōchō (1261–64), but Imamura had seen no sure work. [[tkw4-121]]",
 "Imamura (lecture of 1899) describes a katana signed 備前國雲重 and dated Ōan 2 (1369), seventh month, on the back: a bōhi with kaku-dome on both sides, chū-kissaki, mitsu-mune, quiet nioi with saka-ashi and komidare; the bōshi on the front is poor and the nioi breaks in places. [[tkw4-123]]",
-"Weissberg: his dated work runs from the Bunna era to Ōan (1352–1375). [[nt-unrui]]"
+"Weissberg: his dated work runs from the Bunna era to Ōan (1352–1375). [[nt-unrui]]",
+"In the spring of 1885 a Tokyo dealer showed Imamura an Unjū dated 1369 with a bad point and several breaks in the hamon. He sent it back. Some time later another man brought the same sword with a new scabbard and every fault hidden by the polish. Imamura listed the faults for him, and the man took it straight back to the seller. [[kdt-43]]",
+"Imamura never saw that sword again and supposed someone had paid a lot for it. He left a description so that others would know it: the middle hole cuts the character 前 on the front and 應 on the back. [[kdt-43]]"
 ]
 },
 "unsho": {
@@ -13767,7 +13854,8 @@
 ],
 "p": [
 "Nihonto Club's Hawley-based index (ID SAD15) records Bungo Sadahide (豊後定秀) of Bungo, active 1160-1184. Ratings: Fujishiro Sai-jo saku; Tōkō Taikan ¥25M; Hawley 150 points. [[nc-SAD15]]",
-"Sadahide is the oldest Bungo smith with signed work, and the teacher of Yukihira. Old sword books describe him as a scholar-monk of the mountain temples of Hikosan. [[cb-175635]]"
+"Sadahide is the oldest Bungo smith with signed work, and the teacher of Yukihira. Old sword books describe him as a scholar-monk of the mountain temples of Hikosan. [[cb-175635]]",
+"Imamura saw few Sadahide he could believe in. One was with the Mōri. The other, with the Konoe, writes the first character 貞 instead of 定. Both were under such old polish that he could hardly see the hamon. [[kdt-55]]"
 ]
 },
 "yoshisada_sa": {
@@ -13853,7 +13941,8 @@
 "His bellows were kept by a family at Noda, under a big pine. When a new lord of Kitsuki toured his lands he stopped his palanquin there, walked up to the bellows, listened to their history and bowed. [[nmt-136]]",
 "An old sword register says he was banished to Kōzuke for sixteen years and came home in 1199, and that later he was sent away again, to Yui in Sagami. [[nmt-131]]",
 "In 1410 Ōtomo Chikayo entertained the shogun Yoshimochi at his Kyoto house. His present to the shogun was a Yukihira tachi. [[nmt-133]]",
-"Murotsu (1925) did not believe that he was banished to Sagami. The place was Iijima, the harbour of Kamakura, on the doorstep of the government that was supposed to be punishing him. He thought the regent had sent for him because he was good. [[tzw-61]]"
+"Murotsu (1925) did not believe that he was banished to Sagami. The place was Iijima, the harbour of Kamakura, on the doorstep of the government that was supposed to be punishing him. He thought the regent had sent for him because he was good. [[tzw-61]]",
+"Imamura was shown a dagger of only about 7 sun (21 cm), signed Ki Shindayū Yukihira, with a dragon cut right through the blade inside a groove. He thought it a great curiosity, but the polish was too old to see the hamon. [[kdt-55]]"
 ]
 },
 "yukihiro_hizen": {
@@ -14121,14 +14210,23 @@
 "Bunka Isan Online, Japan's national cultural-properties database, lists a designated work by this smith: katana “銘伯耆守平朝臣正幸 / 文化四年卯二月七十五歳造”. [[bk-591770]]",
 "He began work in 1772 signing Masayoshi (正良) like his father and grandfather. On becoming Hōki no Kami in 1789 he passed that name to his heir and signed 正幸. [[cb-173012]]",
 "Weissberg: he lived from 1733 to 1819 and is counted the third Masayoshi. He became Hōki no Kami in 1789, in the same year as Motohira, and from then wrote his name 正幸. His last dated blades are from 1817. More than forty pupils are recorded. [[nt-masayoshi]]",
-"He told a questioner that a shortened sword by Masakiyo had been certified as Kaneuji and valued at a hundred pieces, and that one of his own had passed as Shizu at eighteen. [[ssz-89]]"
+"He told a questioner that a shortened sword by Masakiyo had been certified as Kaneuji and valued at a hundred pieces, and that one of his own had passed as Shizu at eighteen. [[ssz-89]]",
+"In 1775 he wrote down how he tested his own failures. He laid the first across the anvil and it broke at one hammer blow. So did the next. He forged the steel more and tried again, until a blade survived blows from every side. Friends then levered it in a post hole, first one man and then two, and could not bend it. A rough whetstone of some 25 to 30 kilos, swung down on the middle, just bounced off. [[ksz-145]]",
+"He says he made six or seven hundred blades between 1764 and 1775, and that he never knew how a hamon would come out until the polisher's coarse stone had taken the surface off. [[ksz-151]]",
+"Asked how he shaped a hamon, he said that he put the clay on almost straight and watched the fire. Whether it came out wavy or straight was up to heaven, and he knew nothing about it. [[ksz-143]]",
+"“Masamune was no god.” He had heard that Masamune lived to 87, and thought that with forty more years of work he might get a little closer himself. He got them: he was still signing blades in 1817. [[ksz-153]]",
+"A blade he had spoiled in the fire was shown to the Hon'ami without a signature, by someone else. It came back with a paper naming Kinjū, at fifty pieces. [[ksz-148]]",
+"The Hon'ami told him that their family had a secret book on making swords and would let him see it. They talked first. After hearing him out, the Hon'ami said the book was worthless and never showed it. [[ksz-156]]",
+"His grandfather, the first Masayoshi, learned from a smith who came over from Takada in Bungo, then from Naminohira Yasuyuki, and last from Masafusa. [[ksz-155]]",
+"His father lost one blade in three to cracks in the hardening. He lost many too, until six or seven years of work day and night put a stop to it. [[ksz-150]]"
 ],
 "k": [
 "Nagayama: a more visible hada than Motohira's, itame with ō-hada and abundant ji-nie; vigorous wide notare-midare and gunome with nie-tipped tops, sunagashi, nijūba and imozuru. [[nag-ssh]]",
 "Kyushu National Museum on the katana he made at 75 (1807), from the Shimazu family: wide and thick with a slightly long chū-kissaki, tight ko-itame with thick ji-nie, notare with gunome in deep nie with sunagashi and kinsuji, and a bōshi that turns back in ko-maru on the front and is yakizume on the back. [[cb-173012]]",
 "Weissberg: the tang is boat-shaped, swelling on the edge side, with an iriyamagata tip and kiri or slightly katte-agari file marks. An extended kissaki is common on his wakizashi but rare on his katana. [[nt-masayoshi]]",
 "NBTHK: long whitish forging lines in the ji. Motohira's kissaki are usually longer, his ji has almost no white lines, and his nioiguchi narrows near the base. [[tb-734]]",
-"NBTHK: the hamon calms down around the monouchi, and the blade gets thinner there. [[tb-804]]"
+"NBTHK: the hamon calms down around the monouchi, and the blade gets thinner there. [[tb-804]]",
+"From his own account: low on the blade the nioi remains and the hamon looks ordinary. From about 7 or 8 sun up it was fired harder, so the nioi gives way to strong nie. [[ksz-154]]"
 ]
 },
 "arituna": {
@@ -14200,18 +14298,21 @@
 "kagenori": {
 "p": [
 "According to the Nihon Jinmei Daijiten the first Kagenori was a son of Tamenori of the Fukuoka Ichimonji, active around Kōan (1278–88), who moved from Fukuoka to Yoshii and opened the Yoshii school; the name was carried on by later Yoshii smiths. [[kb-景則]]",
-"Heibonsha's encyclopedia names Kagenori and Sanenori as the Yoshii smiths who developed the school's distinctive hamon of small gunome in an even row. [[kb-吉井派]]"
+"Heibonsha's encyclopedia names Kagenori and Sanenori as the Yoshii smiths who developed the school's distinctive hamon of small gunome in an even row. [[kb-吉井派]]",
+"Imamura remembered a Yoshii Kagenori that belonged to Jinbō, a retainer of the shogun. The gunome ran on into the point, two or three of them, like Magoroku Kanemoto's. But the point had been polished away until the hamon was nearly at the edge, and he was sorry about it for years. [[kdt-47]]"
 ],
 "k": []
 },
 "kunishige_mizuta": {
 "p": [
 "The Nihon Jinmei Daijiten sorts out the Mizuta Kunishige line. Kunishige of Ebara in Bitchū (work of 1521–55), a son of Kōno Yodayū Tameie, is held, though not by all, to have founded the Matsuyama Mizuta branch. His eldest son, Sahyōe Kunishige of Matsuyama, was summoned by Mōri Motonari to Kōriyama castle in 1568 and moved to Azae in Aga district in 1574; he is counted the first Mizuta Kunishige. The second, Saburōbyōe (work of 1606–12), and the third, Yogorō, called Ōyogo, of Mizuta in the Kan'ei era (1624–44), followed; Ōyogo is rated the finest of the Mizuta group. All took the family name Ōtsuki. [[kb-国重]]",
-"Fujishiro separates Saburōbei no Jō Kunishige, second of the line. The first, Sahyōe no Jō, still worked close to the Bizen manner; with Saburōbei the hamon became a large, showy midare with nie, nearer to Sōshū. [[fj-s134]]"
+"Fujishiro separates Saburōbei no Jō Kunishige, second of the line. The first, Sahyōe no Jō, still worked close to the Bizen manner; with Saburōbei the hamon became a large, showy midare with nie, nearer to Sōshū. [[fj-s134]]",
+"People said that Mizuta swords break. Masayoshi (1775) answered that it depends which. Yogorō's steel was as good as Masamune's and quite soft, with nie like dew on crystal. The later Mizuta smiths forged carelessly and still fired as hard as he had, and theirs could break. [[ksz-149]]"
 ],
 "k": [
 "Kōson on the Mizuta Kunishige line (the third called Ōyogo): Sōshū work, moderate width with some taper, thick, a high shinogi and a short kissaki; large gunome, ō-midare and ō-notare, vigorous, with pointed or angular elements; very rough nie, fiercest around the monouchi and reaching onto the shinogi-ji; a deep kaeri; ko-mokume with masame, prominent hada; much muneyaki. [[ksn-116]]",
-"Betsuyaku (lecture, printed 1926): Ōtsuki Yogorō Kunishige's best work is easily confused with good Sōshū work or Shizu, so many of his good blades were shortened to unsigned and passed as kotō masterworks; a fine signed one is therefore very rare. [[kdn-64]]"
+"Betsuyaku (lecture, printed 1926): Ōtsuki Yogorō Kunishige's best work is easily confused with good Sōshū work or Shizu, so many of his good blades were shortened to unsigned and passed as kotō masterworks; a fine signed one is therefore very rare. [[kdn-64]]",
+"Masayoshi (1775) on the bent Mizuta bōshi: the smith folded the steel for the point back toward the mune and trimmed it there, so the bōshi follows the grain and looks awkward. [[ksz-149]]"
 ]
 },
 "yoshimitsu_bizen": {
@@ -15216,7 +15317,9 @@
 ]
 },
 "masanori_akamatsu": {
-"k": [],
+"k": [
+"Imamura: like other Bizen work of his time except for the bōshi, which turns back very far. On some daggers the back is hardened almost down to the habaki. [[kdt-22]]"
+],
 "p": [
 "Fujishiro: of the house of Akamatsu Norimura, and lord of Bizen, Harima and Mimasaka. He learned swordmaking from Munemitsu and made blades himself, signing with his court titles: 兵部少輔源朝臣政則作, later 従四位左京大夫源朝臣政則作. Fujishiro rates them highly. [[fj-k153]]",
 "NBTHK: by this account he learned from both Katsumitsu and Munemitsu. The tie lasted: a later Akamatsu lord invited Gorōzaemon no Jō Kiyomitsu to work at his castle in Tatsuno. [[tb-748]]"
@@ -15479,7 +15582,8 @@
 "Fujishiro: ayasugi-hada like the rest of the school. The rubbing shows the wave of the grain just above the tang. [[fj-k134]]"
 ],
 "p": [
-"Fujishiro: one of the Gassan family in Dewa, about 1504. [[fj-k134]]"
+"Fujishiro: one of the Gassan family in Dewa, about 1504. [[fj-k134]]",
+"The name means “the army wins”, and warriors liked it for that. So there are many fakes. Imamura knew a sure one, a dagger of the Date of Sendai. [[kdt-19]]"
 ]
 },
 "kaneuji_yamato": {
@@ -22685,6 +22789,18 @@
 "Uchida Soten and Kashima Isao, Shintō Oshigata-shū (新刀押象集), vol. 1, Osaka, 1935, National Diet Library, frame 55",
 "https://dl.ndl.go.jp/pid/1174337/1/55"
 ],
+"kdt-37": [
+"Chūō Tōken-kai (ed.), Kudan Tōken Dansō (九段刀劍談叢), vol. 1, 1926; here the lectures of Imamura Chōga, National Diet Library, frame 37",
+"https://dl.ndl.go.jp/pid/1182300/1/37"
+],
+"kdt-38": [
+"Chūō Tōken-kai (ed.), Kudan Tōken Dansō (九段刀劍談叢), vol. 1, 1926; here the lectures of Imamura Chōga, National Diet Library, frame 38",
+"https://dl.ndl.go.jp/pid/1182300/1/38"
+],
+"kdt-56": [
+"Chūō Tōken-kai (ed.), Kudan Tōken Dansō (九段刀劍談叢), vol. 1, 1926; here the lectures of Imamura Chōga, National Diet Library, frame 56",
+"https://dl.ndl.go.jp/pid/1182300/1/56"
+],
 "kw1-37": [
 "Betsuyaku Nariyoshi, Kenwaroku (劍話錄), vol. 1, 1912, National Diet Library, frame 37",
 "https://dl.ndl.go.jp/pid/854113/1/37"
@@ -24114,80 +24230,212 @@
 "https://dl.ndl.go.jp/pid/1174337/1/65"
 ],
 "ksz-111": [
-"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 111",
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 111",
 "https://dl.ndl.go.jp/pid/1126926/1/111"
 ],
 "ksz-125": [
-"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 125",
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 125",
 "https://dl.ndl.go.jp/pid/1126926/1/125"
 ],
 "ksz-129": [
-"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 129",
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 129",
 "https://dl.ndl.go.jp/pid/1126926/1/129"
 ],
 "ksz-136": [
-"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 136",
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 136",
 "https://dl.ndl.go.jp/pid/1126926/1/136"
 ],
 "ksz-121": [
-"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 121",
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 121",
 "https://dl.ndl.go.jp/pid/1126926/1/121"
 ],
 "ksz-122": [
-"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 122",
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 122",
 "https://dl.ndl.go.jp/pid/1126926/1/122"
 ],
 "ksz-123": [
-"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 123",
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 123",
 "https://dl.ndl.go.jp/pid/1126926/1/123"
 ],
 "ksz-105": [
-"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 105",
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 105",
 "https://dl.ndl.go.jp/pid/1126926/1/105"
 ],
 "ksz-116": [
-"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 116",
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 116",
 "https://dl.ndl.go.jp/pid/1126926/1/116"
 ],
 "ksz-137": [
-"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 137",
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 137",
 "https://dl.ndl.go.jp/pid/1126926/1/137"
 ],
 "ksz-131": [
-"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 131",
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 131",
 "https://dl.ndl.go.jp/pid/1126926/1/131"
 ],
 "ksz-85": [
-"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 85",
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 85",
 "https://dl.ndl.go.jp/pid/1126926/1/85"
 ],
 "ksz-90": [
-"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 90",
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 90",
 "https://dl.ndl.go.jp/pid/1126926/1/90"
 ],
 "ksz-99": [
-"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 99",
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 99",
 "https://dl.ndl.go.jp/pid/1126926/1/99"
 ],
 "ksz-96": [
-"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 96",
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 96",
 "https://dl.ndl.go.jp/pid/1126926/1/96"
 ],
 "ksz-86": [
-"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 86",
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 86",
 "https://dl.ndl.go.jp/pid/1126926/1/86"
 ],
 "ksz-102": [
-"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 102",
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 102",
 "https://dl.ndl.go.jp/pid/1126926/1/102"
 ],
 "ksz-93": [
-"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 93",
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 93",
 "https://dl.ndl.go.jp/pid/1126926/1/93"
 ],
 "ksz-97": [
-"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 97",
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 97",
 "https://dl.ndl.go.jp/pid/1126926/1/97"
+],
+"kdt-16": [
+"Chūō Tōken-kai (ed.), Kudan Tōken Dansō (九段刀劍談叢), vol. 1, 1926; here the lectures of Imamura Chōga, National Diet Library, frame 16",
+"https://dl.ndl.go.jp/pid/1182300/1/16"
+],
+"kdt-29": [
+"Chūō Tōken-kai (ed.), Kudan Tōken Dansō (九段刀劍談叢), vol. 1, 1926; here the lectures of Imamura Chōga, National Diet Library, frame 29",
+"https://dl.ndl.go.jp/pid/1182300/1/29"
+],
+"kdt-43": [
+"Chūō Tōken-kai (ed.), Kudan Tōken Dansō (九段刀劍談叢), vol. 1, 1926; here the lectures of Imamura Chōga, National Diet Library, frame 43",
+"https://dl.ndl.go.jp/pid/1182300/1/43"
+],
+"kdt-33": [
+"Chūō Tōken-kai (ed.), Kudan Tōken Dansō (九段刀劍談叢), vol. 1, 1926; here the lectures of Imamura Chōga, National Diet Library, frame 33",
+"https://dl.ndl.go.jp/pid/1182300/1/33"
+],
+"kdt-45": [
+"Chūō Tōken-kai (ed.), Kudan Tōken Dansō (九段刀劍談叢), vol. 1, 1926; here the lectures of Imamura Chōga, National Diet Library, frame 45",
+"https://dl.ndl.go.jp/pid/1182300/1/45"
+],
+"kdt-23": [
+"Chūō Tōken-kai (ed.), Kudan Tōken Dansō (九段刀劍談叢), vol. 1, 1926; here the lectures of Imamura Chōga, National Diet Library, frame 23",
+"https://dl.ndl.go.jp/pid/1182300/1/23"
+],
+"kdt-22": [
+"Chūō Tōken-kai (ed.), Kudan Tōken Dansō (九段刀劍談叢), vol. 1, 1926; here the lectures of Imamura Chōga, National Diet Library, frame 22",
+"https://dl.ndl.go.jp/pid/1182300/1/22"
+],
+"kdt-24": [
+"Chūō Tōken-kai (ed.), Kudan Tōken Dansō (九段刀劍談叢), vol. 1, 1926; here the lectures of Imamura Chōga, National Diet Library, frame 24",
+"https://dl.ndl.go.jp/pid/1182300/1/24"
+],
+"kdt-51": [
+"Chūō Tōken-kai (ed.), Kudan Tōken Dansō (九段刀劍談叢), vol. 1, 1926; here the lectures of Imamura Chōga, National Diet Library, frame 51",
+"https://dl.ndl.go.jp/pid/1182300/1/51"
+],
+"kdt-47": [
+"Chūō Tōken-kai (ed.), Kudan Tōken Dansō (九段刀劍談叢), vol. 1, 1926; here the lectures of Imamura Chōga, National Diet Library, frame 47",
+"https://dl.ndl.go.jp/pid/1182300/1/47"
+],
+"kdt-55": [
+"Chūō Tōken-kai (ed.), Kudan Tōken Dansō (九段刀劍談叢), vol. 1, 1926; here the lectures of Imamura Chōga, National Diet Library, frame 55",
+"https://dl.ndl.go.jp/pid/1182300/1/55"
+],
+"kdt-52": [
+"Chūō Tōken-kai (ed.), Kudan Tōken Dansō (九段刀劍談叢), vol. 1, 1926; here the lectures of Imamura Chōga, National Diet Library, frame 52",
+"https://dl.ndl.go.jp/pid/1182300/1/52"
+],
+"kdt-57": [
+"Chūō Tōken-kai (ed.), Kudan Tōken Dansō (九段刀劍談叢), vol. 1, 1926; here the lectures of Imamura Chōga, National Diet Library, frame 57",
+"https://dl.ndl.go.jp/pid/1182300/1/57"
+],
+"kdt-58": [
+"Chūō Tōken-kai (ed.), Kudan Tōken Dansō (九段刀劍談叢), vol. 1, 1926; here the lectures of Imamura Chōga, National Diet Library, frame 58",
+"https://dl.ndl.go.jp/pid/1182300/1/58"
+],
+"kdt-19": [
+"Chūō Tōken-kai (ed.), Kudan Tōken Dansō (九段刀劍談叢), vol. 1, 1926; here the lectures of Imamura Chōga, National Diet Library, frame 19",
+"https://dl.ndl.go.jp/pid/1182300/1/19"
+],
+"kdt-18": [
+"Chūō Tōken-kai (ed.), Kudan Tōken Dansō (九段刀劍談叢), vol. 1, 1926; here the lectures of Imamura Chōga, National Diet Library, frame 18",
+"https://dl.ndl.go.jp/pid/1182300/1/18"
+],
+"kdt-20": [
+"Chūō Tōken-kai (ed.), Kudan Tōken Dansō (九段刀劍談叢), vol. 1, 1926; here the lectures of Imamura Chōga, National Diet Library, frame 20",
+"https://dl.ndl.go.jp/pid/1182300/1/20"
+],
+"kdt-59": [
+"Chūō Tōken-kai (ed.), Kudan Tōken Dansō (九段刀劍談叢), vol. 1, 1926; here the lectures of Imamura Chōga, National Diet Library, frame 59",
+"https://dl.ndl.go.jp/pid/1182300/1/59"
+],
+"kjo-5": [
+"Osaka Tōken-kai (ed.), Kajihei Shingi Oshigata (かぢ平真偽押形), 1936, National Diet Library, frame 5",
+"https://dl.ndl.go.jp/pid/1144559/1/5"
+],
+"kjo-7": [
+"Osaka Tōken-kai (ed.), Kajihei Shingi Oshigata (かぢ平真偽押形), 1936, National Diet Library, frame 7",
+"https://dl.ndl.go.jp/pid/1144559/1/7"
+],
+"kjo-6": [
+"Osaka Tōken-kai (ed.), Kajihei Shingi Oshigata (かぢ平真偽押形), 1936, National Diet Library, frame 6",
+"https://dl.ndl.go.jp/pid/1144559/1/6"
+],
+"ksz-145": [
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 145",
+"https://dl.ndl.go.jp/pid/1126926/1/145"
+],
+"ksz-151": [
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 151",
+"https://dl.ndl.go.jp/pid/1126926/1/151"
+],
+"ksz-143": [
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 143",
+"https://dl.ndl.go.jp/pid/1126926/1/143"
+],
+"ksz-153": [
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 153",
+"https://dl.ndl.go.jp/pid/1126926/1/153"
+],
+"ksz-148": [
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 148",
+"https://dl.ndl.go.jp/pid/1126926/1/148"
+],
+"ksz-156": [
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 156",
+"https://dl.ndl.go.jp/pid/1126926/1/156"
+],
+"ksz-155": [
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 155",
+"https://dl.ndl.go.jp/pid/1126926/1/155"
+],
+"ksz-150": [
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 150",
+"https://dl.ndl.go.jp/pid/1126926/1/150"
+],
+"ksz-154": [
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 154",
+"https://dl.ndl.go.jp/pid/1126926/1/154"
+],
+"ksz-149": [
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 149",
+"https://dl.ndl.go.jp/pid/1126926/1/149"
+],
+"ksz-159": [
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 159",
+"https://dl.ndl.go.jp/pid/1126926/1/159"
+],
+"ksz-141": [
+"Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799, National Diet Library, frame 141",
+"https://dl.ndl.go.jp/pid/1126926/1/141"
 ]
 },
 "apart": [

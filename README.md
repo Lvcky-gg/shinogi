@@ -6,9 +6,12 @@ A dark, single-page study app for Japanese swords (nihontō), at **[shinogi.art]
 
 - **Kantei**:
   - Enter measurements (nagasa, sori, motohaba, sakihaba, kasane) and pick what you see in the sugata, jigane, hamon, bōshi, nakago and mei.
+  - The features come one part of the blade at a time (shape, steel, hamon, bōshi, tang, mei), or all at once.
   - An animated blade redraws to match.
   - A kantei sheet reasons through period, tradition and school, and ranks 819 smiths across 79 schools.
-- **Practice**: nyūsatsu-style guessing, graded atari / dōzen. Narrow it to one tradition or period; blades you miss come back for review.
+- **Kata** (practice): one exercise at a time, in four tabs.
+  - Name the smith: nyūsatsu-style guessing, graded atari / dōzen. Narrow it to one tradition or period; blades you miss come back for review.
+  - Today’s blade, five quizzes (photos, look-alikes, schools, features, signatures), and spaced-repetition review.
 - **Smiths & schools**: full school write-ups, smith notes, and dealer and auction search links.
 - **Lineage**:
   - A teacher–student tree centred on any smith.
@@ -16,7 +19,7 @@ A dark, single-page study app for Japanese swords (nihontō), at **[shinogi.art]
 - **Market ledger and library tracker**: kept in your browser (localStorage); back up and restore them from Reference → Your data.
 - **Printing**: Print on the Kantei toolbar adds the leading smith's full story, their school's write-up and story, every source with its address, and further reading. Every card (smith, school, comparison, feature, named sword, province, fittings) has a Print button, and the browser's own Print prints the open card. Every print opens with a paper oshigata of the blade in question; the blank worksheet gets an outline to sketch on.
 - **Links**: `#smith/<id>` and `#school/<id>` open a smith or school directly. **Share** on the Kantei toolbar copies a link that reopens your picks and measurements.
-- **Keys**: `/` search, `1`–`8` sections, `H` home, `N` next practice blade, `?` the full list.
+- **Keys**: `/` search, `1`–`8` sections, `H` home, `N` next Kata blade or question, `?` the full list.
 - **Reference**: periods, the Gokaden, a nengō converter, a mei reader, provinces, papers, care, a glossary, and study resources, including [Grey Doffin](https://japaneseswordbooksandtsuba.com).
 
 Plain HTML. No build step. `index.html` loads `data/*.json`.

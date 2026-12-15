@@ -100,7 +100,7 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
   document.querySelector('#pmap .pm[data-pm="Mino"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));$('#pmap').dispatchEvent(new Event('pointerleave'));await __W(50);ok(/Mino/.test($('#pinfo').textContent)&&$('#pinfo [data-prov="Mino"]'),'a clicked province should stay pinned after the pointer leaves');$('#pinfo [data-pmunpin]').click();ok(!/Mino/.test($('#pinfo h3').textContent),'Unpin should return to the summary');
   $('#pmper [data-pp="shinto"]').click();await __W(100);ok(/Shintō/.test($('#pinfo').textContent),'the period filter should change the summary');$('#pmper [data-pp="all"]').click();
   location.hash='#lineage';await __W(1200);$('#lpath').value='Rai Kunitoshi';$('#lpath').dispatchEvent(new Event('change'));await __W(100);ok($('#lpathout .lpchain li')?.parentElement.children.length>=2,'a path should be traced between two smiths');
-  location.hash='#practice';await __W(1500);ok($('#dyfeat').children.length>=3&&$('#dyblade').querySelector('path'),'today’s blade should show features and a drawing');
+  location.hash='#practice';await __W(1500);$('#ktabs [data-ktab="daily"]').click();await __W(300);ok($('#dyfeat').children.length>=3&&$('#dyblade').querySelector('path'),'today’s blade should show features and a drawing');
   ok($('#schopts').children.length===4,'the school quiz should offer four schools');
   location.hash='#fittings';await __W(1000);const fb=$('#ffq'),before=document.querySelectorAll('#fsch [data-fit]').length;fb.value='Kinai';fb.dispatchEvent(new Event('input',{bubbles:true}));await __W(200);const aft=document.querySelectorAll('#fsch [data-fit]').length;fb.value='zzqx';fb.dispatchEvent(new Event('input',{bubbles:true}));await __W(100);const none=document.querySelectorAll('#fsch [data-fit]').length;ok(aft>0&&aft<FIT.schools.length&&none===0,`(${FIT.schools.length}→${aft}→${none}) `+'the fittings filter should narrow the list');fb.value='';fb.dispatchEvent(new Event('input',{bubbles:true}));
   location.hash='#smiths';await __W(800);$('#smode [data-m="smiths"]').click();$('#sq').value='Masamune';$('#sq').dispatchEvent(new Event('input',{bubbles:true}));await __W(300);ok(document.querySelector('#smlist .smc.seen[data-sid="masamune"]'),'smiths opened before should be marked');
@@ -135,5 +135,53 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
   {const wp=window.print;let n=0;window.print=()=>{dispatchEvent(new Event('beforeprint'));n=$('#pstory').querySelectorAll('.poshi svg [data-k="body"]').length;dispatchEvent(new Event('afterprint'))};$('#dprint').click();await __W(3500);window.print=wp;ok(n===2,'compare print should have one oshigata per smith, got '+n)}
   location.hash='#feature/h_choji';await __W(500);ok(!$('#dprint').hidden,'no Print button on a feature card');
   $('#dclose').click();await __W(400);
+  // long cards: first entries shown, the rest behind a button; a contents row; sources folded but opened by a citation
+  location.hash='#smith/masahide';await __until(()=>$('#dstory .xtra')&&$('#djump'));
+  {const x=$('#dstory .xtra'),b=x&&x.nextElementSibling,all=$('#dstory').textContent;ok(x&&x.hasAttribute('hidden')&&b&&/^Show \d+ more of the story$/.test(b.textContent),'a long story should fold after the first few paragraphs');
+   ok(STORYD.smith.masahide.p.every(q=>all.includes(q.replace(/\s*\[\[[^\]]+\]\]/g,'').slice(0,40))),'folded paragraphs should still be on the card');
+   if(b){b.click();ok(!x.hasAttribute('hidden')&&!b.isConnected&&x.contains(document.activeElement),'Show more should open the rest and move focus to it')}
+   const cj=$('#djump [data-cj="k"]');ok(cj&&$('#djump [data-cj="src"]'),'the contents row should list kantei notes and sources');
+   const d=$('#dstory .srcd');ok(d&&!d.open,'sources should start folded');$('#dstory [data-cite]').click();ok(d&&d.open,'a citation should open the sources');
+   ok($('#dbody .ckey')&&($('#dbody .ckey').compareDocumentPosition($('#dstory'))&4),'key points should come before the story');
+   dispatchEvent(new Event('beforeprint'));const ps=$('#pstory');ok(!ps.querySelector('[hidden],[data-xmore],details.srcd')&&/Sources/.test(ps.textContent),'a printed card should have nothing folded');dispatchEvent(new Event('afterprint'));}
+  closeDlg();await __W(400);
+  // Kata shows one exercise at a time, and links into it open the right one
+  location.hash='#kata';await __until(()=>curView==='practice');
+  {const vis=()=>[...document.querySelectorAll('#v-practice .card')].filter(e=>e.offsetParent).map(e=>e.id||'vote');
+   $('#ktabs [data-ktab="vote"]').click();ok(vis().join()==='vote,vote','Name the smith should show only the vote, got '+vis());
+   $('#ktabs [data-ktab="daily"]').click();ok(vis().join()==='dailyq','Today’s blade should stand alone, got '+vis());
+   for(const b of document.querySelectorAll('#kquiz [data-kq]')){b.closest('[data-kt]');$('#ktabs [data-ktab="quiz"]').click();b.click();ok(vis().join()===b.dataset.kq,b.dataset.kq+' should stand alone, got '+vis())}
+   $('#ktabs [data-ktab="review"]').click();ok(vis().join()==='srsq,weakq','Review should show the cards and weak spots, got '+vis());
+   ok(store.get('shinogi.kata')==='review','the chosen tab should be remembered');
+   kataShow('dailyq');ok(ktab==='daily','a link to today’s blade should open its tab');
+   location.hash='#feature/h_choji';await __until(()=>$('#dbody [data-quizf]'));$('#dbody [data-quizf]').click();await __until(()=>ktab==='quiz');await __W(300);ok(ktab==='quiz'&&kquiz==='featq'&&$('#featq').offsetParent,'Practise this feature should open the feature quiz');
+   kataTab('vote')}
+  // Reference contents row: every entry has somewhere to go
+  location.hash='#reference';await __until(()=>curView==='reference');
+  document.querySelectorAll('#rjump [data-rgo]').forEach(b=>{const t=document.getElementById(b.dataset.rgo);ok(t&&t.closest('#v-reference')&&t.closest('.card'),'Reference contents: '+b.textContent+' goes nowhere')});
+  ok($('#gloss details.glg')&&!$('#gloss details[open]')&&$('#gloss').querySelectorAll('[data-feat]').length===Object.keys(FEAT).length,'the glossary should be folded by topic with every term in it');
+  $('#gq').value='choji';$('#gq').dispatchEvent(new Event('input',{bubbles:true}));ok(!$('#gloss details')&&/chōji/i.test($('#gloss').textContent),'a glossary search should show matches unfolded, with or without macrons');$('#gq').value='';$('#gq').dispatchEvent(new Event('input',{bubbles:true}));
+  // a smith's name typed while Schools is selected
+  location.hash='#smiths';await __until(()=>curView==='smiths');$('#smode [data-m="schools"]').click();$('#sq').value='okimasa';$('#sq').dispatchEvent(new Event('input',{bubbles:true}));await __W(200);ok($('#smlist [data-sid="okimasa"]'),'searching Schools for a smith should offer the smith');
+  $('#sq').value='zzzz';$('#sq').dispatchEvent(new Event('input',{bubbles:true}));await __W(200);ok(/No school or smith/.test($('#smlist').textContent),'no match should say so');$('#sq').value='';$('#sq').dispatchEvent(new Event('input',{bubbles:true}));
+  // Kata vote: skip before, "Next blade" after, settings summed up while folded
+  location.hash='#kata';await __until(()=>curView==='practice');kataTab('vote');newQ();await __W(100);
+  {ok(!$('#pskip').hidden&&!$('#pnext'),'before a vote there should be Skip and no Next');const id=pq.s.id;judge('',id);ok($('#pskip').hidden&&$('#pnext')&&document.activeElement===$('#pnext'),'after a vote Next blade should be offered and focused');
+   const was=pq;$('#pnext').click();ok(pq!==was&&!pq.done&&!$('#pnext')&&document.activeElement===$('#pguess'),'Next blade should bring a new blade and focus the name box');
+   $('#pdiff [data-d="3"]').click();ok(/No hints/.test($('#psum').textContent),'the folded settings should say what they are set to');$('#pdiff [data-d="7"]').click()}
+  // Kantei picker: one part at a time, counts on the parts, Next walks through them, a search looks everywhere
+  location.hash='#kantei';await __until(()=>curView==='kantei');
+  {const shown=()=>[...document.querySelectorAll('#picker .grp')].filter(e=>e.offsetParent).map(e=>e.dataset.g);const all=PARTS.flatMap(p=>p[3]||[]);
+   ok(GROUPS.every(g=>all.filter(x=>x===g.g).length===1),'every feature group should belong to exactly one part');
+   $('#kparts [data-part="shape"]').click();ok($('#kmeas').offsetParent&&shown().length===7,'Shape should show measurements and 7 groups, got '+shown());
+   $('#kpnext').click();ok(kpart==='steel'&&!$('#kmeas').offsetParent&&shown().join()==='Jigane & hada,Utsuri','Next should go to Steel, got '+shown());
+   $('#fq').value='juka';$('#fq').dispatchEvent(new Event('input',{bubbles:true}));ok(shown().includes('Hamon'),'a search should look in every part');$('#fq').value='';$('#fq').dispatchEvent(new Event('input',{bubbles:true}));
+   $('#kparts [data-part="all"]').click();ok(shown().length===GROUPS.length&&!$('#fall').hidden,'All should show every group');
+   // the example gives way to the visitor's own first pick, and Undo brings it back
+   loaded=null;sel=new Set(DEFSEL);Object.assign(meas,{nagasa:71.2,sori:1.6,moto:3.25,saki:2.7,kasane:.62});syncMeas();update();$('#picker [data-c="h_choji"]').click();
+   ok(sel.size===1&&sel.has('h_choji')&&blank(meas.nagasa),'a first pick should replace the example, got '+[...sel]);$('#toastu').click();ok(sel.size===DEFSEL.length&&+meas.nagasa===71.2,'Undo should bring the example back');
+   const i=$('#m_sori');i.value='2.1';i.dispatchEvent(new Event('input',{bubbles:true}));ok(!sel.size&&blank(meas.nagasa)&&meas.sori===2.1,'a first measurement should replace the example');
+   $('#picker [data-c="h_choji"]').click();$('#picker [data-c="a_nioi"]').click();ok(sel.size===2,'later picks should add up');ok($('#kparts [data-part="hamon"] b')?.textContent==='2','the Hamon part should count its picks');
+   kpart='shape';store.set('shinogi.part','shape');renderPicker()}
   __report({ok:!P.length,detail:P.length?`${P.length} failed`:'all interactions behave',problems:P});
 },5000);

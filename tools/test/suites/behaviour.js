@@ -1,6 +1,7 @@
 /* the interactive parts: links inside cards, Back, the trail, stepping through a school, the photo viewer,
    closing, search, stars and notes, weak spots, Anki export, the year lookup and the blank worksheet */
 __run(async()=>{const P=[],ok=(c,m)=>{if(!c)P.push(m)},key=k=>document.body.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true})),title=()=>$('#dtitle').textContent;
+  ok(kmode==='guide','a first visit should start guided');setMode('full');
   // a link inside a card opens the next card on top (it used to close the dialog)
   location.hash='#smiths';await __W(800);
   showCompare(BY.masamune,BY.sadamune);await __W(600);$('#dbody a[data-sid="sadamune"]').click();await __W(600);
@@ -76,7 +77,7 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
   document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'k',ctrlKey:true,bubbles:true}));await __W(800);$('[data-surprise]').click();await __W(700);ok(/^#smith\//.test(location.hash),'Surprise me should open a smith');closeDlg();await __W(400);
   location.hash='#practice';await __W(1000);ok($('#dyhist').querySelectorAll('.dyc').length===30,'today’s blade should show a 30-day history');
   // the map moves with the arrow keys and keeps one tab stop; a school prints a study sheet
-  location.hash='#reference';await __W(1000);{const b=document.querySelector('#pmap .pm[data-pm="Bizen"]');b.focus();b.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));await __W(50);
+  location.hash='#reference/places';await __W(1000);{const b=document.querySelector('#pmap .pm[data-pm="Bizen"]');b.focus();b.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));await __W(50);
     ok(document.activeElement.dataset.pm==='Harima'&&document.querySelectorAll('#pmap .pm[tabindex="0"]').length===1,'→ from Bizen should move to Harima, keeping one tab stop')}
   {let sheet='';const pw=window.print;window.print=()=>{sheet=$('#pblank').innerText};showSchool(SCH.soshu);await __W(500);$('[data-printschool]').click();await __W(700);window.print=pw;document.body.classList.remove('blankprint');
     ok(/Kantei points/.test(sheet)&&/The story/.test(sheet)&&/leading smith: Masamune/.test(sheet)&&/Lines in the lineage/.test(sheet)&&/Sources/.test(sheet)&&$('#pblank svg path')&&/Smiths by date/.test(sheet),'a school should print a study sheet with its story, leading smith, map and lineage');closeDlg();await __W(400)}
@@ -108,7 +109,7 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
   {location.hash='#smiths';await __W(600);showCompare(BY.masamune,BY.sadamune);await __W(500);
    let rb=null;for(const x of S){showSmith(x);await __W(120);rb=$('#dbody [data-readmei]');if(rb)break}
    ok(rb,'some smith card should have a read-this-mei link');
-   if(rb){const t=rb.dataset.readmei;rb.click();await __W(1200);ok(!$('#dlg').open&&location.hash==='#reference'&&$('#mei').value===t,`read-this-mei should close the card and open the reader (hash ${location.hash}, open ${$('#dlg').open})`)}}
+   if(rb){const t=rb.dataset.readmei;rb.click();await __W(1200);ok(!$('#dlg').open&&location.hash==='#reference'&&$('#mei').value===t&&!$('#mei').closest('[data-rt]').hasAttribute('hidden'),`read-this-mei should close the card and open the reader (hash ${location.hash}, open ${$('#dlg').open})`)}}
   // printing the kantei sheet adds the leading smith's whole story, their school's write-up and story, every source and further reading
   location.hash='#kantei';await __W(400);await storyData();dispatchEvent(new Event('beforeprint'));
   {const ps=$('#pstory'),top=last[0].s,sc=SCH[top.sid],D=STORYD;
@@ -158,14 +159,17 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
    kataTab('vote')}
   // Reference contents row: every entry has somewhere to go
   location.hash='#reference';await __until(()=>curView==='reference');
-  document.querySelectorAll('#rjump [data-rgo]').forEach(b=>{const t=document.getElementById(b.dataset.rgo);ok(t&&t.closest('#v-reference')&&t.closest('.card'),'Reference contents: '+b.textContent+' goes nowhere')});
+  for(const v of ['reference','fittings']){const tabs=[...document.querySelectorAll('#v-'+v+' [data-sect]')],gs=[...document.querySelectorAll('#v-'+v+' [data-rt]')];ok(tabs.map(b=>b.dataset.sect).join()===gs.map(g=>v+'/'+g.dataset.rt).join(),v+' tabs should match its topics');
+   for(const b of tabs){b.click();ok(gs.filter(g=>!g.hasAttribute('hidden')).length===1&&b.getAttribute('aria-pressed')==='true'&&location.hash==='#'+b.dataset.sect,b.dataset.sect+' should show one topic and have an address')}}
+  location.hash='#reference/papers';await __W(300);ok(!$('#papers').closest('[data-rt]').hasAttribute('hidden')&&curView==='reference','a topic address should open that topic');
+  secTab('reference','glossary');
   ok($('#gloss details.glg')&&!$('#gloss details[open]')&&$('#gloss').querySelectorAll('[data-feat]').length===Object.keys(FEAT).length,'the glossary should be folded by topic with every term in it');
   $('#gq').value='choji';$('#gq').dispatchEvent(new Event('input',{bubbles:true}));ok(!$('#gloss details')&&/chōji/i.test($('#gloss').textContent),'a glossary search should show matches unfolded, with or without macrons');$('#gq').value='';$('#gq').dispatchEvent(new Event('input',{bubbles:true}));
   // a smith's name typed while Schools is selected
   location.hash='#smiths';await __until(()=>curView==='smiths');$('#smode [data-m="schools"]').click();$('#sq').value='okimasa';$('#sq').dispatchEvent(new Event('input',{bubbles:true}));await __W(200);ok($('#smlist [data-sid="okimasa"]'),'searching Schools for a smith should offer the smith');
   $('#sq').value='zzzz';$('#sq').dispatchEvent(new Event('input',{bubbles:true}));await __W(200);ok(/No school or smith/.test($('#smlist').textContent),'no match should say so');$('#sq').value='';$('#sq').dispatchEvent(new Event('input',{bubbles:true}));
   // Kata vote: skip before, "Next blade" after, settings summed up while folded
-  location.hash='#kata';await __until(()=>curView==='practice');kataTab('vote');newQ();await __W(100);
+  location.hash='#kata';await __until(()=>curView==='practice');kataTab('vote');kchoice='off';newQ();await __W(100);
   {ok(!$('#pskip').hidden&&!$('#pnext'),'before a vote there should be Skip and no Next');const id=pq.s.id;judge('',id);ok($('#pskip').hidden&&$('#pnext')&&document.activeElement===$('#pnext'),'after a vote Next blade should be offered and focused');
    const was=pq;$('#pnext').click();ok(pq!==was&&!pq.done&&!$('#pnext')&&document.activeElement===$('#pguess'),'Next blade should bring a new blade and focus the name box');
    $('#pdiff [data-d="3"]').click();ok(/No hints/.test($('#psum').textContent),'the folded settings should say what they are set to');$('#pdiff [data-d="7"]').click()}
@@ -184,10 +188,9 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
    $('#picker [data-c="h_choji"]').click();$('#picker [data-c="a_nioi"]').click();ok(sel.size===2,'later picks should add up');ok($('#kparts [data-part="hamon"] b')?.textContent==='2','the Hamon part should count its picks');
    kpart='shape';store.set('shinogi.part','shape');renderPicker()}
   // a section opened by a link starts at its top; Back returns to the place you left
-  {$('#dlg').open&&$('#dlg').close();location.hash='#reference';await __until(()=>curView==='reference');await __W(300);scrollTo(0,1500);await __W(100);const at=scrollY;
+  {$('#dlg').open&&$('#dlg').close();location.hash='#smiths';await __until(()=>curView==='smiths');await __W(300);scrollTo(0,1500);await __W(100);const at=scrollY;
    location.hash='#fittings';await __until(()=>curView==='fittings');await __W(200);ok(at>500&&scrollY===0,`a new section should open at its top, was ${scrollY}`);
-   history.back();await __until(()=>curView==='reference');await __W(200);ok(Math.abs(scrollY-at)<5,`Back should return to ${at}, got ${scrollY}`);
-   const ids=[...$('#rjump').children].map(b=>document.getElementById(b.dataset.rgo).getBoundingClientRect().top);ok(ids.every(Number.isFinite),'every Reference jump needs a target')}
+   history.back();await __until(()=>curView==='smiths');await __W(200);ok(Math.abs(scrollY-at)<5,`Back should return to ${at}, got ${scrollY}`);}
   location.hash='#kata/daily';await __until(()=>curView==='practice');ok(ktab==='daily','#kata/daily should open today’s blade');
   // Enter in the feature search picks the closest match
   location.hash='#kantei';await __until(()=>curView==='kantei');
@@ -215,5 +218,24 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
   // the footer leads to the right places and is not mistaken for the main navigation
   location.hash='#home';await __until(()=>curView==='home');await __W(200);ok(scrollY<5&&!document.querySelector('.sitefoot [aria-current]'),'Home should open at its top');
   document.querySelector('[data-fgo="gloss"]').click();await __until(()=>curView==='reference');await __W(1200);ok(Math.abs($('#gloss').closest('.card').getBoundingClientRect().top)<200,'the footer should lead to the glossary');
+  // first-time visitors: plain English by each term, tips that come back, four names to choose from, results explained
+  location.hash='#kantei';await __until(()=>curView==='kantei');setPart('hamon');plain=true;renderPicker();
+  ok(/straight/.test($('#picker [data-c="h_suguha"]').textContent)&&$('#kphint').textContent.length>30,'chips should carry plain English and the part a hint');
+  $('#kplain').click();ok(!$('#picker .gls'),'Hide English should hide it');$('#kplain').click();ok($('#picker .gls'),'and Show English bring it back');
+  $('#fq').value='clove';$('#fq').dispatchEvent(new Event('input',{bubbles:true}));ok($('#picker [data-c="h_choji"]'),'the search should understand plain English');$('#fq').value='';$('#fq').dispatchEvent(new Event('input',{bubbles:true}));
+  $('#khow').hidden||$('#howx').click();ok($('#khow').hidden,'the tips should close');$('#khelp').click();ok(!$('#khow').hidden,'How it works should bring the tips back');setPart('shape');
+  location.hash='#kata';await __until(()=>curView==='practice');kataTab('vote');kchoice='on';
+  for(let i=0;i<25;i++){newQ();const o=pq.opts;if(!(o.length===4&&o.includes(pq.s)&&new Set(o.map(x=>x.sid)).size===4)){ok(false,'four choices from four schools, with the maker among them: '+o.map(x=>x.id));break}}
+  ok($('#pform').hidden&&document.querySelectorAll('#pchoices button').length===4,'choices should replace the name box');{const w=pq.opts.find(x=>x!==pq.s);$(`#pchoices [data-pc="${w.id}"]`).click()}
+  ok(pq.done&&$('#pchoices .ok')&&$('#pchoices .bad')&&$('.kmean').textContent.length>10,'a choice should be judged, marked and explained');$('#pnext').click();$('#pchoice').click();ok(!$('#pform').hidden&&$('#pchoices').hidden,'typing should still be there');
+  // guided kantei: questions answered one by one, the example gives way, answers replace each other, both modes share the picks
+  location.hash='#kantei';await __until(()=>curView==='kantei');loaded=null;sel=new Set(DEFSEL);Object.assign(meas,{nagasa:71.2,sori:1.6,moto:3.25,saki:2.7,kasane:.62});syncMeas();setMode('guide');gstep=0;update();
+  ok($('#kguide').offsetParent&&!$('#picker').offsetParent&&!$('.ktools').offsetParent,'guided mode should show the question alone');
+  ok(GQ.every(q=>q.o.every(([c])=>FEAT[c]&&GI[c])),'every answer needs a feature and a drawing: '+GQ.flatMap(q=>q.o.map(o=>o[0])).filter(c=>!FEAT[c]||!GI[c]));
+  $('#kguide [data-gp="t_katana"]').click();ok(sel.size===1&&sel.has('t_katana')&&blank(meas.nagasa)&&gstep===1,'the first answer should replace the example and move on, got '+[...sel]+' step '+gstep);
+  $('#kguide .gfoot [data-gs="0"]').click();$('#kguide [data-gp="t_tachi"]').click();ok(sel.has('t_tachi')&&!sel.has('t_katana'),'a new answer should replace the old one');
+  for(let i=1;i<GQ.length;i++){const b=$('#kguide .gopts button');if(i%2)b.click();else $('#kguide .gfoot .btn:last-child').click()}
+  ok(gstep===GQ.length&&/Closest match/.test($('#gqt').textContent)&&last[0]&&$('#gqt').textContent.includes(last[0].s.name),'the end should name the closest match');
+  {const n=sel.size;$('#kguide [data-km="full"]').click();ok(kmode==='full'&&sel.size===n&&$('#picker').offsetParent&&document.querySelectorAll('#picks [data-unpick]').length===n,'Add more detail should keep the answers')}
   __report({ok:!P.length,detail:P.length?`${P.length} failed`:'all interactions behave',problems:P});
 },5000);

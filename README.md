@@ -5,12 +5,13 @@ A dark, single-page study app for Japanese swords (nihontō), at **[shinogi.art]
 - **Home** (`#home`, or no hash): what kantei is, the five things to look at, the five traditions with a blade that redraws for each (and loads into Kantei), the eight sections, where to start, and where the information comes from. The **Shinogi** wordmark and `H` go back to it.
 
 - **Kantei**:
+  - **Guided** asks nine plain questions, one at a time, each answered with a small drawing. **Full list** has every feature and measurement. Both share the same picks.
   - Enter measurements (nagasa, sori, motohaba, sakihaba, kasane) and pick what you see in the sugata, jigane, hamon, bōshi, nakago and mei.
-  - The features come one part of the blade at a time (shape, steel, hamon, bōshi, tang, mei), or all at once.
+  - The features come one part of the blade at a time (shape, steel, hamon, bōshi, tang, mei), or all at once, with a few words of plain English beside each Japanese term (Hide English turns it off).
   - An animated blade redraws to match.
   - A kantei sheet reasons through period, tradition and school, and ranks 819 smiths across 79 schools.
 - **Kata** (practice): one exercise at a time, in four tabs.
-  - Name the smith: nyūsatsu-style guessing, graded atari / dōzen. Narrow it to one tradition or period; blades you miss come back for review.
+  - Name the smith: nyūsatsu-style voting, graded atari / dōzen. Type the name, or choose from four. Narrow it to one tradition or period; blades you miss come back for review.
   - Today’s blade, five quizzes (photos, look-alikes, schools, features, signatures), and spaced-repetition review.
 - **Smiths & schools**: full school write-ups, smith notes, and dealer and auction search links.
 - **Lineage**:
@@ -20,7 +21,7 @@ A dark, single-page study app for Japanese swords (nihontō), at **[shinogi.art]
 - **Printing**: Print on the Kantei toolbar adds the leading smith's full story, their school's write-up and story, every source with its address, and further reading. Every card (smith, school, comparison, feature, named sword, province, fittings) has a Print button, and the browser's own Print prints the open card. Every print opens with a paper oshigata of the blade in question; the blank worksheet gets an outline to sketch on.
 - **Links**: `#smith/<id>` and `#school/<id>` open a smith or school directly. **Share** on the Kantei toolbar copies a link that reopens your picks and measurements.
 - **Keys**: `/` search, `1`–`8` sections, `H` home, `N` next Kata blade or question, `?` the full list.
-- **Reference**: periods, the Gokaden, a nengō converter, a mei reader, provinces, papers, care, a glossary, and study resources, including [Grey Doffin](https://japaneseswordbooksandtsuba.com).
+- **Reference**, in seven topics (`#reference/blade`, `glossary`, `periods`, `mei`, `places`, `papers`, `more`): periods, the Gokaden, a nengō converter, a mei reader, provinces, papers, care, a glossary, and study resources, including [Grey Doffin](https://japaneseswordbooksandtsuba.com).
 
 Plain HTML. No build step. `index.html` loads `data/*.json`.
 

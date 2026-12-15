@@ -4,8 +4,10 @@ __run(async()=>{const out=[];const scan=async w=>{/* measure the settled page: h
   for(const v of ['home','kantei','smiths','lineage','fittings','kata','reference','library','market']){location.hash=v;await __W(1500);await scan(v)}
   location.hash='kata';await __W(800);for(const k of ['daily','quiz','review','vote']){kataTab(k);await __W(300);await scan('kata '+k)}
   for(const q of Object.keys(KQ)){kataTab('quiz',q);await __W(150);await scan('kata quiz '+q);document.querySelector('#'+q+' .mq .btn')?.click();await __W(150);await scan('kata quiz answered '+q)}
-  kataTab('vote');judge('',pq.s.id);document.querySelector('.kset').open=true;await __W(900);await scan('kata voted');
-  location.hash='kantei';await __W(1500);for(const p of PARTS){setPart(p[0]);await __W(100);await scan('kantei '+p[0])}
+  kataTab('vote');kchoice='on';newQ();await __W(200);await scan('kata choices');
+  for(const v of ['reference','fittings']){location.hash=v;await __W(700);for(const b of document.querySelectorAll('#v-'+v+' [data-sect]')){b.click();await __W(350);await scan(b.dataset.sect)}}
+  location.hash='kata';await __W(700);judge('',pq.s.id);document.querySelector('.kset').open=true;await __W(900);await scan('kata voted');
+  location.hash='kantei';await __W(1500);setMode('guide');for(let i=0;i<=GQ.length;i++){gstep=i;update();await __W(60);await scan('guide '+(i+1))}setMode('full');for(const p of PARTS){setPart(p[0]);await __W(100);await scan('kantei '+p[0])}
   for(const v of ['smith/masamune','school/soshu','province/Higo','fitting/owari','compare/masamune/sadamune/go','feature/h_notare']){location.hash=v;await __W(1800);await scan(v)}
   location.hash='smith/masamune';await __W(1500);const im=$('.wgal figure img');if(im){im.click();await __W(500);await scan('photo viewer')}
   __report({ok:!out.length,detail:out.length?`${out.length} violations`:'no violations',problems:out});

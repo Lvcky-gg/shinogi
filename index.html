@@ -810,6 +810,8 @@ a.brand{text-decoration:none;color:inherit;border-radius:6px;transition:opacity 
 @media print{.kmode,.kguide{display:none!important}}
 /* with English shown, the features line up as a grid: the Japanese name above, its meaning below */
 #picker .chips:has(.gls){display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}#picker .chip:has(.gls){border-radius:10px;padding:7px 12px;min-height:50px}#picker .chip .gls{display:block;margin:2px 0 0}
+.dmob{display:none}
+@media print{.dmob{display:none!important}}
 /* A–Z pages */
 #smlist>.azl,#smlist>.azp{grid-column:1/-1}.azl{display:flex;flex-wrap:wrap;gap:2px;margin:0 0 4px}.azl button{border:0;background:none;color:var(--mute);min-width:38px;min-height:42px;font:700 17px "Shippori Mincho B1",serif;position:relative;border-radius:8px;transition:color .2s,background .2s}.azl button:hover{color:var(--ink);background:rgba(255,255,255,.05)}.azl .on{color:var(--ink)}.azl .on::after{content:"";position:absolute;left:26%;right:26%;bottom:5px;height:2px;background:var(--shu)}
 .azp{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin:14px 0 4px}.azp .btn:disabled{opacity:.35;cursor:default}.azn{display:flex;align-items:center;gap:2px}.azn i{color:var(--dim);font-style:normal}.azn button{border:1px solid transparent;background:none;color:var(--mute);min-width:42px;min-height:42px;border-radius:10px;font-size:16px;font-variant-numeric:tabular-nums}.azn button:hover{color:var(--ink)}.azn [aria-current]{border-color:var(--line2);background:rgba(210,58,44,.14);color:var(--ink)}.azp .note{flex-basis:100%;text-align:center}
@@ -836,6 +838,18 @@ a.brand{text-decoration:none;color:inherit;border-radius:6px;transition:opacity 
  /* photos on a card: a strip to swipe through */
  #dbody .wgal{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin:8px -16px;padding:0 16px 6px;gap:10px}#dbody .wgal figure{flex:0 0 78%;scroll-snap-align:center}#dbody .wgal figure:only-child{flex-basis:100%}
  #v-home li>a,#v-home .hds,#v-reference #gloss b>*,#pinfo li>a,.gnow a{display:inline-block;padding-top:6px;padding-bottom:6px}.hlf button,.tlrow{min-height:42px}.lnk,.btn.sm,#pchoice,#pskip,#candmore{min-height:42px}
+ /* cards: a short header, and a contents row that stays in view and swipes */
+ .dh{flex-wrap:nowrap;align-items:center;padding:18px 14px 10px;touch-action:none}.dh::after{content:"";position:absolute;top:7px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:#5a504a}
+ .dhl{flex:1 1 auto;gap:10px}.dha{order:0;width:auto;align-self:flex-start}.dha #dlink,.dha #dprint{display:none}#djp{font-size:13px;padding:6px 5px}.dh h2{font-size:21px;line-height:1.2}
+ .dmob{display:flex;gap:10px;padding:4px 16px 20px}.dmob .btn{flex:1}#dlg:has(#dlink[hidden]) [data-dproxy=dlink],#dlg:has(#dprint[hidden]) [data-dproxy=dprint]{display:none}
+ #djump{position:sticky;top:var(--dh,84px);z-index:2;flex-wrap:nowrap;overflow-x:auto;margin:10px -16px 6px;padding:8px 16px;background:var(--panel);border-bottom:1px solid var(--line);scrollbar-width:none}#djump>*{flex:none}
+ #mmore .mmh{touch-action:none}
+ /* home: the same content, set closer */
+ .hsec{padding:44px 0}.hfive{margin-top:26px;gap:0}.hfive li{display:grid;grid-template-columns:62px minmax(0,1fr);padding:14px 0}.hfive b{grid-row:1/3;font-size:27px;margin:0;line-height:1.15;writing-mode:horizontal-tb;letter-spacing:0}.hfive h3{font-size:18px;margin:0 0 2px}
+ .hsteps{margin-top:26px;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}.hsteps li{display:grid;grid-template-columns:34px minmax(0,1fr);padding:14px 16px;border:0;border-radius:0}.hsteps li+li{border-top:1px solid var(--line)}.hsteps i{grid-row:1/3;margin:4px 0 0}.hsteps h3{font-size:18px;margin:0 0 2px}
+ .hstats{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px;padding-bottom:30px}.hstats div{padding:10px 6px 4px 0}.hstats dd{font-size:25px}.hstats dt{letter-spacing:0;text-transform:none;font-size:13px;font-weight:400;margin-top:4px}
+ .hden{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px}.hden button{justify-content:center;padding:8px 4px;gap:6px;font-size:14px}.hden button b{font-size:16px}
+ .hrooms{grid-template-columns:minmax(0,1fr);gap:0;margin-top:20px;border:1px solid var(--line);border-radius:14px;overflow:hidden}.hroom{min-height:0;display:grid;grid-template-columns:44px minmax(0,1fr) 14px;column-gap:12px;align-items:center;padding:13px 16px;border:0;border-radius:0}.hroom+.hroom{border-top:1px solid var(--line)}.hroom::before{display:none}.hroom small{grid-row:1/3;font-size:20px;letter-spacing:0;color:var(--parch)}.hroom h3{font-size:18px;margin:0;grid-column:2}.hroom p{font-size:14px;line-height:1.4;grid-column:2}.hroom span.go{grid-column:3;grid-row:1/3;margin:0;padding:0;font-size:0}.hroom span.go::after{font-size:17px;margin:0;content:"›"}
  /* shorter lists */
  #smlist .smc .smd{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
  .sstart{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 16px;padding:2px 16px;scrollbar-width:none}.sstart>*{flex:none}
@@ -1165,7 +1179,7 @@ a.brand{text-decoration:none;color:inherit;border-radius:6px;transition:opacity 
  <a href="#library"><i lang="ja" aria-hidden="true">書</i><span><b>Library</b>Books on Japanese swords</span></a>
  <a href="#market"><i lang="ja" aria-hidden="true">市</i><span><b>Market</b>Your own price ledger</span></a></div></dialog>
 
-<dialog id="dlg" aria-labelledby="dtitle"><div class="dh"><div class="dhl"><div id="djp" aria-hidden="true"></div><div><nav id="dtrail" aria-label="Path through the atlas" hidden></nav><h2 id="dtitle" tabindex="-1"></h2><div class="note" id="dsub"></div></div></div><span class="dha"><button class="btn sm" id="dback" hidden>← Back</button><button class="btn sm" id="dprint" hidden title="Print this card with its full story and sources">Print</button><button class="btn sm" id="dlink" hidden title="Copy a link to this page">Copy link</button><button class="btn sm" id="dclose">Close</button></span></div><div id="dbody"></div></dialog>
+<dialog id="dlg" aria-labelledby="dtitle"><div class="dh"><div class="dhl"><div id="djp" aria-hidden="true"></div><div><nav id="dtrail" aria-label="Path through the atlas" hidden></nav><h2 id="dtitle" tabindex="-1"></h2><div class="note" id="dsub"></div></div></div><span class="dha"><button class="btn sm" id="dback" hidden>← Back</button><button class="btn sm" id="dprint" hidden title="Print this card with its full story and sources">Print</button><button class="btn sm" id="dlink" hidden title="Copy a link to this page">Copy link</button><button class="btn sm" id="dclose">Close</button></span></div><div id="dbody"></div><div class="dmob"><button class="btn" type="button" data-dproxy="dlink">Copy link</button><button class="btn" type="button" data-dproxy="dprint">Print</button></div></dialog>
 <div id="pblank" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastt"></span><button class="btn sm" id="toastu">Undo</button></div>
 
@@ -1436,7 +1450,8 @@ function smithDetail(x,card){
 
 /* ---------- results ---------- */
 const DEFSEL=['s_nanboku','z_shinogi','j_itame','j_chikei','h_notare','a_nie','a_kinsuji','b_midarekomi'];
-function howtoSync(){const b=$('#khow');if(!b)return;b.hidden=store.get('shinogi.howto','on')==='off';$('#khelp').setAttribute('aria-expanded',!b.hidden);$('#howex').hidden=!(sel.size===DEFSEL.length&&DEFSEL.every(c=>sel.has(c)))}
+const howOff=()=>store.get('shinogi.howto',innerWidth<=700?'off':'on')==='off';
+function howtoSync(){const b=$('#khow');if(!b)return;b.hidden=howOff();$('#khelp').setAttribute('aria-expanded',!b.hidden);$('#howex').hidden=!(sel.size===DEFSEL.length&&DEFSEL.every(c=>sel.has(c)))}
 function update(){howtoSync();
   const fk=focusKey();
   renderPicker();save();
@@ -1979,7 +1994,7 @@ const moreHTML=(html,n,what)=>n?`<div class="xtra" hidden="until-found">${html}<
 const tagsHTML=(xs,n,f,what)=>{const c=clip(xs,n);return `<div class="tags">${c.a.map(f).join('')}</div>${moreHTML(`<div class="tags">${c.b.map(f).join('')}</div>`,c.b.length,what)}`};
 function xOpen(x){if(!x||!x.hasAttribute('hidden'))return;x.removeAttribute('hidden');const b=x.nextElementSibling;if(b&&b.matches('[data-xmore]'))b.remove()}
 /* a short row of links to the parts of a long card */
-function cardJump(){const st=$('#dstory .story');if(!st)return;const ph=$('#dworks .wgal'),it=[];
+function cardJump(){$('#dlg').style.setProperty('--dh',$('.dh').offsetHeight-1+'px');const st=$('#dstory .story');if(!st)return;const ph=$('#dworks .wgal'),it=[];
   const secs=[...st.querySelectorAll('[data-sec]')].filter(e=>e.dataset.sec!=='story');
   if(st.querySelector('p'))it.push(['story','Story']);
   const nm={k:'Kantei notes',apart:'Telling apart',named:'Named swords',blades:'Signed blades',mei:'Signatures',src:'Sources'};
@@ -3016,7 +3031,7 @@ function renderGuide(){const el=$('#kguide');if(!el||kmode!=='guide')return;cons
    <div class="gfoot"><button type="button" class="btn gh" data-gs="${n-1}">Back</button><button type="button" class="btn gh" data-gclear>Start again</button></div>${now}`)}
 
 /* ---------- wiring ---------- */
-function syncMeas(){M.forEach(k=>{$('#m_'+k).value=blank(meas[k])?'':meas[k]})}
+function syncMeas(){if(M.some(k=>!blank(meas[k]))&&!onExample())$('#kmeas').open=true;M.forEach(k=>{$('#m_'+k).value=blank(meas[k])?'':meas[k]})}
 function bind(){
   $('#picker').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;infoC=b.dataset.c;pickFeat(b.dataset.c)});
   function pickFeat(c){if(onExample()&&!sel.has(c)){const was=snap();sel.clear();M.forEach(k=>meas[k]='');syncMeas();toggleFeat(c);update();toast('Example cleared.',()=>restore(was));return}toggleFeat(c);update()}
@@ -3034,7 +3049,7 @@ function bind(){
   let mt;M.forEach(k=>$('#m_'+k).addEventListener('input',e=>{if(onExample()){const was=snap(),v=e.target.value;sel.clear();M.forEach(x=>{meas[x]='';if(x!==k)$('#m_'+x).value=''});toast('Example cleared.',()=>restore(was));e.target.value=v}meas[k]=e.target.value===''?'':+e.target.value;clearTimeout(mt);mt=setTimeout(update,280)}));
   const snap=()=>({sel:new Set(sel),meas:{...meas},loaded});
   const restore=x=>{sel=x.sel;meas=x.meas;loaded=x.loaded;syncMeas();update()};
-  $('#howx').onclick=()=>{store.set('shinogi.howto','off');howtoSync();$('#khelp').focus({preventScroll:true})};$('#khelp').onclick=()=>{const off=store.get('shinogi.howto','on')==='off';store.set('shinogi.howto',off?'on':'off');howtoSync();if(off)$('#khow').scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})};$('#howclr').onclick=()=>$('#bReset').click();
+  $('#howx').onclick=()=>{store.set('shinogi.howto','off');howtoSync();$('#khelp').focus({preventScroll:true})};$('#khelp').onclick=()=>{const off=howOff();store.set('shinogi.howto',off?'on':'off');howtoSync();if(off)$('#khow').scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})};$('#howclr').onclick=()=>$('#bReset').click();
 $('#fqnext').onclick=()=>{newFQ(fqz&&fqz.only);$('#fqall').hidden=!(fqz&&fqz.only)};$('#fqall').onclick=()=>{newFQ(null);$('#fqall').hidden=true};
 $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const was=snap();sel.clear();M.forEach(k=>meas[k]='');syncMeas();update();toast(`Cleared ${was.sel.size} feature${was.sel.size===1?'':'s'} and the measurements.`,()=>restore(was))};
   $('#preset').innerHTML+=PRESETS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
@@ -3050,6 +3065,8 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
    /* pressing the menu entry of the page you are on takes you to its top */
    document.querySelector('.mnav').addEventListener('click',e=>{const a=e.target.closest('a[aria-current]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();scrollTo({top:0,behavior:RM?'auto':'smooth'})}})}
   $('#smlist').addEventListener('click',e=>{const b=e.target.closest('[data-denall]');if(!b)return;const last=b.closest('.more').previousElementSibling;denOpen.add(b.dataset.denall);const id=last.dataset.school;renderSmiths();document.querySelector(`#smlist [data-school="${id}"]`)?.nextElementSibling?.focus({preventScroll:true})});
+  /* on a phone the features come first; measurements open with a tap, or by themselves when there are some */
+  if(innerWidth<=700&&(onExample()||!M.some(k=>!blank(meas[k]))))$('#kmeas').open=false;
   modeSync();
   $('#candmore').onclick=()=>{candAll=!candAll;if(!candAll)open=null;update();if(candAll)$('#cands .cx button')?.focus({preventScroll:true})};
   $('#cands').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;open=open===b.dataset.id?null:b.dataset.id;update()});
@@ -3083,6 +3100,12 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
     const bk=e.target.closest('[data-book]');if(bk){$('#lq').value=BOOKS.find(b=>b.id===bk.dataset.book)?.t||'';if($('#dlg').open)$('#dlg').close()}
   });
   $('#dclose').onclick=closeDlg;
+  $('#dlg .dmob').addEventListener('click',e=>{const b=e.target.closest('[data-dproxy]');if(b)$('#'+b.dataset.dproxy).click()});
+  /* bottom sheets on phones close with a pull down on their header */
+  [[$('#dlg'),'.dh',closeDlg],[$('#mmore'),'.mmh',()=>$('#mmore').close()]].forEach(([d,hd,shut])=>{let y0=null,dy=0;const bar=d.querySelector(hd);
+   bar.addEventListener('touchstart',e=>{if(e.touches.length===1&&!e.target.closest('button,a')&&innerWidth<=700){y0=e.touches[0].clientY;dy=0}},{passive:true});
+   bar.addEventListener('touchmove',e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);d.style.translate='0 '+dy+'px'},{passive:true});
+   const end=()=>{if(y0==null)return;y0=null;if(dy>90){shut();setTimeout(()=>d.style.translate='',RM?0:350)}else{d.style.transition='translate .2s';d.style.translate='';setTimeout(()=>d.style.transition='',220)}};bar.addEventListener('touchend',end);bar.addEventListener('touchcancel',()=>{dy=0;end()})});
   $('#dback').onclick=()=>history.back();
   /* fill the print section first and give its photos a moment to load, since the browser prints at once */
   $('#dprint').onclick=()=>{const m=location.hash.match(PCARD);if(!m)return;if(m[1]==='school'&&SCH[decodeURIComponent(m[2])]){printSchool(SCH[decodeURIComponent(m[2])]);return}PFOR={k:m[1],id:decodeURIComponent(m[2])};if(PFOR.k==='smith'&&BY[PFOR.id])PFOR.id=BY[PFOR.id].id;

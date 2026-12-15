@@ -252,5 +252,12 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
     const t=[...document.querySelectorAll('.azl button')].find(b=>b.textContent==='T');t.click();ok(/^t/.test(fold(document.activeElement.querySelector('b').textContent)),m+': the letter T should land on a T');
     set('#sq','kane');ok(smPage===0,'a search should go back to the first page');set('#sq','');set(id,m==='smiths'?'date':'den');ok(!$('.azp')&&!$('.azl'),m+' should have pages only in A–Z')}
    set('#ssort','name');$('#smode [data-m="schools"]').click()}
+  // phones: cards close with a pull down on the header, keep link and print at the end; loaded measurements show themselves
+  $('#kmeas').open=false;meas.nagasa=70;sel=new Set(['t_katana']);syncMeas();ok($('#kmeas').open,'measurements that are filled in should be in view');meas.nagasa='';syncMeas();update();
+  if(innerWidth<=700){const pull=async n=>{const d=$('.dh'),f=(ty,y)=>{const tc=new Touch({identifier:1,target:d,clientX:100,clientY:y});d.dispatchEvent(new TouchEvent(ty,{bubbles:true,touches:ty==='touchend'?[]:[tc],changedTouches:[tc]}))};f('touchstart',100);f('touchmove',100+n);f('touchend',100+n);await __W(700)};
+   location.hash='#smith/nagamitsu';await __until(()=>$('#dlg').open&&$('#djump'));await __W(400);
+   ok($('[data-dproxy="dlink"]').offsetParent&&$('[data-dproxy="dprint"]').offsetParent&&!$('#dlink').offsetParent,'link and print should sit at the end of a card');
+   await pull(30);ok($('#dlg').open&&!$('#dlg').style.translate,'a short pull should spring back');await pull(160);ok(!$('#dlg').open&&!$('#dlg').style.translate,'a long pull should close the card');
+   $('#mmoreb').click();await __W(300);ok($('#mmore').open,'More should open');$('#mmore').close()}
   __report({ok:!P.length,detail:P.length?`${P.length} failed`:'all interactions behave',problems:P});
 },5000);

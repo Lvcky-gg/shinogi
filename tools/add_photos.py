@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+"""Add the photos listed in tools/photos.tsv to data/images.json (local copies, credited to the source). Idempotent."""
+import json, os
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+SRC = {'tnm': 'Tokyo National Museum', 'kyohaku': 'Kyoto National Museum', 'kyuhaku': 'Kyushu National Museum', 'narahaku': 'Nara National Museum'}
+KOZ = "Hon'ami Kōzan, 1634–1714; printed 1917–18"
+OSH = {'tsuchiya1': ('Tsuchiya Harunao', 'Tsuchiya', 'tracing of the tang · Tsuchiya Oshigata, first part (1926)'),
+       'tsuchiya2': ('Tsuchiya Harunao', 'Tsuchiya', 'tracing of the tang · Tsuchiya Oshigata, middle part (1926)'),
+       'tsuchiya3': ('Tsuchiya Harunao', 'Tsuchiya', 'tracing of the tang · Tsuchiya Oshigata, last part (1926)'),
+       'kozan1': ("Hon'ami Kōzan", 'Kōzan', f'tang · Kōzan Oshigata, vol. Ken ({KOZ})'),
+       'kozan2': ("Hon'ami Kōzan", 'Kōzan', f'tang · Kōzan Oshigata, vol. Kon ({KOZ})'),
+       'tsuguhira': ('Ōmi-no-kami Tsuguhira', 'Tsuguhira', 'tang · Tsuguhira Oshigata, Edo-period rubbings by Ōmi-no-kami Tsuguhira, printed 1928'),
+       'fujishiro1': ('Fujishiro Yoshio', 'Fujishiro', 'rubbing of the tang · Nihon Tōkō Jiten, shintō volume (1937)'),
+       'fujishiro2': ('Fujishiro Yoshio', 'Fujishiro', 'rubbing of the tang · Nihon Tōkō Jiten, kotō volume (1938)'),
+       'imamura1': ('Imamura Chōga', 'Imamura', 'Imamura Oshigata vol. 1 (1927)')}
+raw = open('data/images.json').read(); I = json.loads(raw); n = 0
+for ln in open('tools/photos.tsv'):
+    if ln.startswith('#') or not ln.strip(): continue
+    sid, t, m, u, f = ln.rstrip('\n').split('\t')
+    ws = I.setdefault(sid, [])
+    if any(w['u'] == u for w in ws): continue
+    if u.startswith('img/osh/'):
+        by, bk, tail = OSH[u.split('/')[2].split('-')[0]]
+        ws.append({'c': t, 'm': m + ' · ' + tail, 'u': u, 'f': f, 'lic': 'Public domain', 'by': by, 'src': 'National Diet Library (' + ('Fujishiro, Nihon Tōkō Jiten' if bk == 'Fujishiro' else bk + ' Oshigata') + ')'}); n += 1; continue
+    ws.append({'c': t, 'm': m, 'u': u, 'f': f, 'lic': 'CC BY 4.0', 'by': '', 'src': SRC[f.split('/')[4]]}); n += 1
+one = '\n' not in raw.strip()
+open('data/images.json', 'w').write((json.dumps(I, ensure_ascii=False, separators=(',', ':')) if one else json.dumps(I, ensure_ascii=False, indent=0)) + ('\n' if raw.endswith('\n') else ''))
+print(n, 'photos added;', len(I), 'smiths with photos')

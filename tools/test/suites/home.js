@@ -19,13 +19,15 @@ __run(async()=>{const P=[],ok=(c,m)=>{if(!c)P.push(m)},key=k=>document.body.disp
   $('#hden [data-den="Yamashiro"]').click();$('.hdtx .hlf a').click();await __W(700);ok($('#dlg').open&&/^#feature\//.test(location.hash),'Look-for link does not open the feature');
   $('#dclose').click();await __W(500);ok(curView==='home'&&!$('#dlg').open,'closing the card does not return home');
   location.hash='#nonsense';await __W(400);ok(curView==='home','unknown hash does not fall back to home');
+  // showView draws the page in an animation frame, which headless does not always give: drive frames with a timer from here
+  window.requestAnimationFrame=f=>setTimeout(()=>f(performance.now()),16);
   // a fresh visitor sees no welcome-back line; a kantei in progress shows one
   location.hash='#home';await __W(400);ok($('#hback').hidden,'welcome-back line shows for a fresh visitor');
   $('#hden [data-den="Bizen"]').click();await __W(300);$('.hdtry').click();await __W(500);
   ok(curView==='kantei'&&sel.has('h_juka')&&sel.has('u_midare'),'Try in Kantei did not load the Bizen blade');
   ok($('#toast').classList.contains('on')&&!$('#toastu').hidden,'no undo toast after Try in Kantei');
-  location.hash='#home';await __W(400);ok(!$('#hback').hidden&&/kantei has \d+ features/.test($('#hback').textContent),'welcome-back line missing the kantei in progress: '+$('#hback').textContent);
-  srs.x=[0,0];location.hash='#kata';await __W(300);location.hash='#home';await __W(400);ok(/1 review card is due/.test($('#hback').textContent),'due review not counted');delete srs.x;
+  location.hash='#home';await __until(()=>curView==='home'&&/kantei has/.test($('#hback').textContent));ok(!$('#hback').hidden&&/kantei has \d+ features/.test($('#hback').textContent),'welcome-back line missing the kantei in progress: '+$('#hback').textContent);
+  srs.x=[0,0];location.hash='#kata';await __until(()=>curView==='kata');location.hash='#home';await __until(()=>curView==='home'&&/review card/.test($('#hback').textContent));ok(/1 review card is due/.test($('#hback').textContent),'due review not counted');delete srs.x;
   const b=$('#hden [data-den="Bizen"]');b.focus();b.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));await __W(200);
   ok(document.activeElement===$('#hden [data-den="Soshu"]')&&hden==='Soshu','arrow key does not move to the next tradition');
   __report({ok:!P.length,detail:P.length?P.length+' problems':'home page behaves',problems:P});

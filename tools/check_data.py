@@ -111,6 +111,17 @@ for t in _txt:
     for ks in _re.findall(r'\[\[([^\]]+)\]\]', t):
         for k in ks.split(','):
             if k.strip() not in ST['src']: err.append(f'stories: citation {k.strip()} has no source')
+for i, bs in ST.get('blades', {}).items():
+    if i not in _ids['smith']: err.append(f'blades: unknown smith {i}')
+    for b in bs:
+        if len(b) != 8: err.append(f'blades {i}: {len(b)} fields'); continue
+        t, mei, y, nag, sori, des, mus, u = b
+        if not t or not mei: err.append(f'blades {i}: no type or mei')
+        if y and not 900 <= y <= 2030: err.append(f'blades {i}: odd year {y}')
+        if nag and not 5 <= nag <= 400: err.append(f'blades {i}: odd length {nag}')
+        if des not in ('', 'N', 'I', 'B', 'Q', 'J') or mus not in ('', 'T', 'K', 'N', 'F', 'S'): err.append(f'blades {i}: bad code {des}/{mus}')
+        if u.startswith('tk:') and u[3:] not in ST.get('lists', {}): err.append(f'blades {i}: unknown list {u}')
+        if not _re.match(r'(bk:\d+|cb:\w+/.+|tk:\w+)$', u): err.append(f'blades {i}: bad record {u}')
 for w in warn: print('warn:', w)
 for e in err: print('ERROR:', e)
 print(f'{len(S)} smiths, {len(C)} schools, {len(L["edges"])} edges, {len(seen)} photos: {len(err)} errors, {len(warn)} warnings')

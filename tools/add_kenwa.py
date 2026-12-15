@@ -28,10 +28,13 @@ BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tō
         'j': ('tkj', 991117, 'Tokugawa Jikki (徳川実紀), Kokushi Taikei edition, vol. 10, 1905'),
         'l': ('thk', 1263478, 'Tokyo Imperial Household Museum, reopening catalogue no. 6, 1938'),
         'n': ('itz', 2563525, 'Itsukushima Zue (厳島図会)'),
-        'o': ('chs', 784665, 'Ministry of Home Affairs, Chihō Gyōsei Shiryō Shōkan (地方行政史料小鑑), 1911')}
+        'o': ('chs', 784665, 'Ministry of Home Affairs, Chihō Gyōsei Shiryō Shōkan (地方行政史料小鑑), 1911'),
+        'p': ('tsk', 967139, 'Okamoto Nobufuru (岡本信古), Tosa no Kuni Tōkō-den (土佐国刀工伝), in Tosa Bunko 2-1, 1916'),
+        'q': ('nmt', 1235420, 'Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935'),
+        'r': ('nmk', 1053423, 'Kojima Mokukanjin (小島沐冠人), Nihontō Monogatari (日本刀物語), 1937')}
 WEB = {'k': ('knm', 'Suekane Toshihiko, “Meibutsu Shimazu Masamune ni tsuite” (名物「島津正宗」について), Kyoto National Museum Bulletin 37', 'https://www.kyohaku.go.jp/jp/learn/assets/publications/knm-bulletin/37/037_sakuhin_a.pdf'),
        'e': ('ewk', 'Wikipedia (English), “Masamune”, retrieved 15 Dec 2026', 'https://en.wikipedia.org/wiki/Masamune')}
-MINE = re.compile(r'\[\[(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|knm|ewk)-\d+\]\]$')
+MINE = re.compile(r'\[\[(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|knm|ewk)-\d+\]\]$')
 def main():
     raw = open('data/stories.json').read(); D = json.loads(raw)
     ids = {r[0] for r in json.load(open('data/smiths.json'))}; sch = {x['id'] for x in json.load(open('data/schools.json'))}
@@ -42,7 +45,7 @@ def main():
             if f in v: v[f] = [t for t in v[f] if not MINE.search(t)]
     for x in D['named']:
         if x.get('p') == []: del x['p']
-    for k in [k for k in D['src'] if re.match(r'(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|knm|ewk)-\d+$', k)]: del D['src'][k]
+    for k in [k for k in D['src'] if re.match(r'(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|knm|ewk)-\d+$', k)]: del D['src'][k]
     def src(ref):
         b, fr = ref.split(':')
         if b in WEB: pre, name, url = WEB[b]; k = f'{pre}-{fr}'; D['src'][k] = [name, url]

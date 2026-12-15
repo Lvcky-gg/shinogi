@@ -6558,6 +6558,46 @@
 "In 1626, before the shogun Iemitsu's visit, the go-between Naitō Geki told Date Masamune that the shogun was hoping to be given this dagger. Masamune had already laid out more than a hundred swords to choose from. He answered that Hideyoshi had given it to him and that he would not part with it if he had to die tomorrow. [[ssz-121]]",
 "He told Naitō that a samurai's honour was worth more than gold, and left the room. After his death in 1636 his son presented it to Iemitsu as a bequest, and it is on the list of swords burned with Edo Castle in 1657. The sword register says it was Hidetsugu who gave it to Masamune, not Hideyoshi. [[ssz-122]]"
 ]
+},
+{
+"jp": "朝日丸",
+"n": "Asahimaru",
+"s": "nmt-106",
+"t": "katana",
+"mk": "Sakamoto Takamasa of Higo",
+"h": "Ishihara Unshirō",
+"p": [
+"Sakamoto Takamasa had purified himself to forge three swords, and then could not decide how to quench them. He asked Miyamoto Tahei, a man of 69 who spoke for the gods. Miyamoto told him how to do it, and to swing the hammer facing the morning sun. [[nmt-106]]",
+"One sword went to a shrine and one to Lord Hosokawa. Ishihara Unshirō got the third, and Miyamoto cut the name Asahimaru, “morning sun”, on the tang himself. [[nmt-106]]",
+"Ishihara wore it on 24 October 1876, when the Shinpūren of Kumamoto rose against the new government and its ban on swords. He led the attack on the house of the garrison's chief of staff and killed himself six days later. The edge still had its chips when Maeda saw it. [[nmt-106]]"
+]
+},
+{
+"jp": "乞食左文字",
+"n": "Kojiki Samonji",
+"s": "nmt-72",
+"t": "tantō",
+"id": "morihiro_hirado",
+"h": "Sugiyama Shigemaru",
+"u": 1,
+"lost": 1,
+"p": [
+"A dagger by Hirado Morihiro. The name, “the Beggar Samonji”, comes from the story that he escaped in a beggar's clothes after the defeat at Tatarahama. Sugiyama Shigemaru thought so much of it that he wrote a piece about it. It burned in the earthquake of 1923. [[nmt-72]]"
+]
+},
+{
+"jp": "鎌田左文字",
+"n": "Kamata Samonji",
+"s": "nmt-70",
+"t": "katana",
+"id": "samonji",
+"h": "Kuroda Tadayuki, the Kamata",
+"a": 1,
+"p": [
+"The Kuroda of Fukuoka and the Nabeshima of Saga went to court over Mount Sefuri on their border. The Kuroda elder Kamata Hachibei, a man with 8,800 koku, was dressed up as a farmer and sent to give evidence. If the case was lost he meant to kill every official there and then himself. His lord knew this and gave him the sword. [[nmt-69]]",
+"The Saga side relied on a boundary stone at the northern foot of the mountain. Kamata glared at the inspectors and asked if they truly believed all of Sefuri was Saga's because of it. They decided that the stone must have slid downhill over the years, and split the mountain, six parts to Saga and four to Fukuoka. The sword was never drawn. [[nmt-69]]",
+"It was shortened until the groove ran right through the tang, to 64.5 cm. The Kamata family kept it and it was once shown to the emperor. [[nmt-70]]"
+]
 }
 ],
 "school": {
@@ -6633,7 +6673,8 @@
 "p": [
 "Dōtanuki is a group of Higo smiths from Dōtanuki in Kikuchi, active from about Eiroku, said to be a branch of Enju. Masakuni (Kōzuke no Suke), said to have received a character of his name from Katō Kiyomasa, is the best known, and his brother Kiyokuni worked at Ikura. After Kiyomasa came to Higo they became his retained smiths and Kumamoto Castle's standard swords. They declined with the attainder of the Katō. [[wj-同田貫]]",
 "The plain, undecorated work is famous and expensive but rated low as art. Nine generations after Masakuni, Masakatsu learned from Satsuma Masayuki, and the line revived in shinshintō under Munehiro, a Suishinshi pupil. [[wj-同田貫]]",
-"Betsuyaku: Dōtanuki smiths went to Korea with Katō Kiyomasa. Blades made jointly by Kanabō and Dōtanuki smiths exist. [[kw1-51]]"
+"Betsuyaku: Dōtanuki smiths went to Korea with Katō Kiyomasa. Blades made jointly by Kanabō and Dōtanuki smiths exist. [[kw1-51]]",
+"Where was Dōtanuki? One writer, who lived next to the forge site in Tamana, had never heard of any other. Masakuni's descendant told him that the smith came from a place of that name in Kikuchi, hardly more than a house plot, and that the name moved with him. [[nmt-97]]"
 ]
 },
 "edo": {
@@ -6663,7 +6704,8 @@
 "The Enju school was based at Kikuchi in Higo. It descends from Kunimura (Rai Kunimura), said to have been invited from the Rai school of Yamashiro by the Kikuchi, and its smiths were their retainers until the late 15th century. Because Enju means “long life”, its swords were considered auspicious gifts among daimyō. Dōtanuki is said to descend from it. [[wj-延寿,wj-同田貫]]",
 "Nipponica traces the school's name to Kunimura, who called himself Enju Tarō; his father was said to be Rai Kuniyuki's son-in-law, and Heibonsha's encyclopedia makes Kunimura a pupil of Rai Kunitoshi. Kunitomo, Kunisuke, Kunitoki and Kuninobu are other well-known names; all but Kunimura and Kunitomo ran through several generations. [[kb-延寿派,kb-山城物]]",
 "NBTHK: an old sword book finds the school closer to Awataguchi than to Rai. [[tb-809]]",
-"A family genealogy in Takase (1915): in the 16th century the line turned to farm tools, and some of them never made a sword. One descendant tried to go back to swords and failed. The next generations managed it, and one learned the forging of Masafusa of Satsuma. [[tiw-145]]"
+"A family genealogy in Takase (1915): in the 16th century the line turned to farm tools, and some of them never made a sword. One descendant tried to go back to swords and failed. The next generations managed it, and one learned the forging of Masafusa of Satsuma. [[tiw-145]]",
+"The “thousand spears of Kikuchi” were daggers with a triangular section mounted on poles. The story is that Kikuchi Takeshige used the idea in the Hakone campaign of 1335 and had Enju Kunimura make more when he got home. Most are 18–21 cm. A few are twice as long, and one of those is supposed to have marked each hundred. [[nmt-93]]"
 ]
 },
 "etchu": {
@@ -6981,7 +7023,9 @@
 ],
 "p": [
 "Sesko counts Kongōbyōe among the Yamato-related schools. [[sk:1208]]",
-"The Nihon Kokugo Daijiten defines Kongōbyōe as the blades of the successive Kongōbyōe Moritaka and their followers at Akizuki in Chikuzen, from Einin to Tenbun (1293–1555). Some lists of Masamune's ten great pupils put Kongōbyōe Moritaka in place of Rai Kunitsugu or Sekishū Naotsuna, though that version carries little weight. [[kb-金剛兵衛,wj-正宗十哲]]"
+"The Nihon Kokugo Daijiten defines Kongōbyōe as the blades of the successive Kongōbyōe Moritaka and their followers at Akizuki in Chikuzen, from Einin to Tenbun (1293–1555). Some lists of Masamune's ten great pupils put Kongōbyōe Moritaka in place of Rai Kunitsugu or Sekishū Naotsuna, though that version carries little weight. [[kb-金剛兵衛,wj-正宗十哲]]",
+"In the Shinpūren rising of 1876 Mizuno Sadao struck the first blow at the garrison's chief of staff as he ran for his garden pond. The sword was a Kongōbyōe Moritsugu that he carried in a red scabbard. He was 23 and killed himself four days later. [[nmt-109]]",
+"An old record at Kamado shrine says the first Kongōbyōe was a mountain ascetic. His mountain, Hōman, was also called Kongō, and the name came from that. A grave said to be his stands by the road up to the shrine. [[nmt-57]]"
 ]
 },
 "koyama": {
@@ -7121,7 +7165,9 @@
 "Surviving dated work runs from Enbun 3 (1358) to Eitoku 3 (1383). Sesko argues the traditions can still hold: a long-lived smith who studied with the late Ryōkai school around 1320 and later with Sadamune. [[sk-y26]]",
 "By the Ōei era the name had become a workshop trademark. Satō and Honma differ on how to count the generations, and Minamoto Saemon no Jō and Shikibu no Jō were likely brothers. Tradition says a son of the third generation was hired by the Ajimu family of Buzen in 1440. That branch led to the shintō-era Chikuzen-Nobukuni, whose Yoshisada (d. 1640) counted himself the 12th generation. Other Nobukuni smiths stayed in Kyōto and signed “Heianjō-jū Nobukuni”. [[sk-y27,sk-y28,sk-y29]]",
 "Betsuyaku (lecture of 1899, “same province, different work”): the Heianjō genealogy puts Sanjō Yoshinori in the line, as a late descendant of Sanjō Yoshiie. Yoshinori made hitatsura with carvings very like Sōshū work, boldly done. [[tkw2-49]]",
-"The Chikuzen history: Kuroda Nagamasa asked Nobukuni Yoshisada, a smith who had lost his lord in Buzen, to follow him to Chikuzen. He came in the second month of 1602 and was given rations, a house and silver. His three sons founded three houses. [[ssz-82]]"
+"The Chikuzen history: Kuroda Nagamasa asked Nobukuni Yoshisada, a smith who had lost his lord in Buzen, to follow him to Chikuzen. He came in the second month of 1602 and was given rations, a house and silver. His three sons founded three houses. [[ssz-82]]",
+"Kojima (1937): when Sakamoto Ryōma and Nakaoka Shintarō were attacked in Kyoto in 1867, Nakaoka tried to parry with a dagger. It is said to have been a Nobukuni. [[nmk-94]]",
+"In 1764 the seventeenth Nobukuni of Chikuzen (茂包) went out of his mind, killed his wife and children and then himself. The domain took away the stipend. It let a pupil carry on the name so that the old house would not end there. [[nmt-65]]"
 ]
 },
 "oei": {
@@ -7512,7 +7558,10 @@
 "The Takada school began in Bungo in the Nanbokuchō period with Tomoyuki, said to belong to the Sa line; this early work is called Ko-Takada. From Nagamori, son of Tomoyuki's pupil Shigeyuki, the smiths signed with the Taira clan name (Taira-Takada or Sue-Takada). In late Muromachi they rivalled Bizen and Mino in output. [[wj-高田行長]]",
 "The school declined with the fall of its patrons, the Ōtomo, but in the Edo period used Bungo's sea routes to supply affordable swords nationwide. From Muneyuki on they signed Fujiwara again (Fujiwara-Takada or shintō Takada). The Ōtomo also retained the Kaimoto smiths, as they did the Takada. [[wj-高田行長,sk:844]]",
 "The Token Taikai ’79 catalogue: few blades survive from Tomoyuki's time; Sengoku-period Takada work, mass-produced for the armies, is generally rated low, with shallow sori, nioi suguha or gunome with clumped, crumbling nie, and whitish, weak jigane mixing mokume and masame. [[tt79]]",
-"Yoshioka Hikoemon was fourteen when a neighbour killed his father. He crept under the man's house at night and struck with his father's big Takada sword. The man blocked with a bamboo fire-blowing tube, and the blade snapped, but the broken half still split his head. [[ssz-35]]"
+"Yoshioka Hikoemon was fourteen when a neighbour killed his father. He crept under the man's house at night and struck with his father's big Takada sword. The man blocked with a bamboo fire-blowing tube, and the blade snapped, but the broken half still split his head. [[ssz-35]]",
+"Hideyoshi gave a Takada sword to Nishikawa Yosuke, who had killed an enemy commander at Komaki in 1584. His descendant Masanori carried it in the Shinpūren rising of 1876 and hid it before he killed himself. The government found it and took it. [[nmt-107]]",
+"Masanori's sister Eiko prayed to get it back. Some years later she began to dream every night that it was close by. Her husband told a friend, the friend told the governor, and the governor had his men look. They found it, and the family got it back for nothing. [[nmt-107]]",
+"The Takada of the smiths is not the town of that name in Kunisaki, as most people think. It was a village in the Ōita district, on the west bank of the Ōno river. [[nmt-122]]"
 ]
 },
 "tegai": {
@@ -7853,7 +7902,8 @@
 "p": [
 "Hiromitsu is said to be Masamune's student, son or adopted son, active in Kamakura. The Ōkurikara Hiromitsu, once a tachi of over 90 cm, is named after the kurikara dragon carved on it. [[wj-大倶利伽羅広光]]",
 "Bunka Isan Online, Japan's national cultural-properties database, lists designated works by this smith, including: wakizashi “銘広光”. [[bk-218500,bk-224769]]",
-"Weissberg: dates run from 1350 to the 1360s, with long signatures. A few two-character blades look earlier and better, one of them in chū-suguha, which is why some see two generations. A signed tachi was unknown until one turned up in the United States. [[nt-hiromitsu]]"
+"Weissberg: dates run from 1350 to the 1360s, with long signatures. A few two-character blades look earlier and better, one of them in chū-suguha, which is why some see two generations. A signed tachi was unknown until one turned up in the United States. [[nt-hiromitsu]]",
+"Kojima (1937): Yoshimura Mataemon wore a Hiromitsu of 73 cm. When his lord Fukushima Masanori was ruined, many daimyō wanted him. He said he had been paid 10,000 koku and would not come for a handful less. He lived on piecework until Matsudaira of Kuwana said that 10,000 was not too much for him. [[nmk-83]]"
 ]
 },
 "hironaga_senjuin": {
@@ -8676,7 +8726,8 @@
 "Takase (1910): Yamauchi Kazutoyo, later lord of Tosa, wore a Kanetsune as a poor young samurai. Sent with two others to kill a man who had betrayed Hideyoshi, he got the first cut in but did not go through the bone, and was not happy with it. In 1578 he cut down an enemy hiding in a stable in front of Hideyoshi, who praised his speed. [[tdn-115]]",
 "Takase (1910): the strategist Takenaka Hanbei left his Kanetsune to a friend, Mōri Katsunaga. After Sekigahara Mōri was a prisoner of the Yamauchi in Tosa and was treated well. He gave them the sword in secret in 1614, when he left to fight at Osaka. [[tdn-94]]",
 "A Seki pamphlet of 1939 makes him the founder of the Nara group, also called Senjuin. In 1571 his descendant Kanemitsu got a red-seal letter from Nobunaga freeing the smiths from all levies. [[nsd-11]]",
-"Matsudaira (1932) examined the Yamauchi family's Kanetsune: signed with two characters, 2 shaku 3 sun 4.5 bu (about 71 cm), with a restrained medium suguha and the name of Yamauchi Tadayoshi inlaid in gold. Tadayoshi is said to have tested it himself. [[ssz-90]]"
+"Matsudaira (1932) examined the Yamauchi family's Kanetsune: signed with two characters, 2 shaku 3 sun 4.5 bu (about 71 cm), with a restrained medium suguha and the name of Yamauchi Tadayoshi inlaid in gold. Tadayoshi is said to have tested it himself. [[ssz-90]]",
+"Ōtaguro Tomoo led the Shinpūren rising at Kumamoto in 1876. About two hundred men attacked an army garrison with swords, because their leaders would not use Western guns. The sword he wore every day was a Kanetsune of 75 cm. The one he had that night was buried with him. [[nmt-110]]"
 ]
 },
 "kaneuji": {
@@ -9067,7 +9118,9 @@
 "Takase (1910) records a Mito veteran's account of the fighting in the 1860s. He had taken a Kunihiro from a shogunate soldier at Shimotsuma, and when a friend started a fight with two Iwaki men at an inn and was losing, he killed one from behind with a single diagonal cut. It was the first time, he said, that he felt a sword really cut. [[tdn-204]]",
 "Imamura: the inscription Kunihiro cut on Nagao Akinaga's Chōgi in 1590 proves that he was at the Ashikaga school. Imamura thinks Kunihiro also shortened that sword, so that Akinaga could wear it in the Odawara war. [[kw2-22]]",
 "Takase (1910) heard that Ishida Mitsunari had Kunihiro forge at Sawayama and sign the blades “Masamune” as presents for daimyō. Takase does not believe it: if so, the daimyō houses would be full of signed Masamune, and there are none. [[tdn-214]]",
-"An Akita essay has an ugly story. During the invasion of Korea people there paid well for Japanese swords, and Kunihiro made poor ones at Pusan and sold them in secret. He was found out and punished. The writer had it from a friend, who said it was in a diary. [[ssz-48]]"
+"An Akita essay has an ugly story. During the invasion of Korea people there paid well for Japanese swords, and Kunihiro made poor ones at Pusan and sold them in secret. He was found out and punished. The writer had it from a friend, who said it was in a diary. [[ssz-48]]",
+"The site of his family's house at Furuya in Hyūga was still marked by a cycad in the 1930s. Under it were clay pipes from the bellows with iron slag stuck to them. The farmers who owned the land had never moved them. [[nmt-139]]",
+"He was no ordinary craftsman. He looked after the young Itō Sukemasu, known in Europe as Mancio, until the boy left for Rome at thirteen. [[nmt-139]]"
 ]
 },
 "kunihiro_aomori_showa": {
@@ -9838,7 +9891,8 @@
 "masakuni_dotanuki": {
 "p": [
 "Dōtanuki Masakuni (Kōzuke no Suke) is said to have received a character from Katō Kiyomasa, and Dōtanuki were Kiyomasa's retained smiths. He worked at Kameko in Tamana, his brother Kiyokuni at Ikura. A Masakuni at Honmyō-ji in Kumamoto is a Kumamoto Prefecture important cultural property. [[wj-同田貫]]",
-"In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「同田貫正国」 is listed as the mixed ō-/yoki-/wazamono group. [[wj-刀剣の業物一覧]]"
+"In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「同田貫正国」 is listed as the mixed ō-/yoki-/wazamono group. [[wj-刀剣の業物一覧]]",
+"A letter from Katō Kiyomasa, dated the twentieth day of the eighth month of 1604, gives him 1,000 koku of rice from the storehouse to pay for charcoal and iron. A descendant had it mounted as a hanging scroll. [[nmt-98]]"
 ],
 "k": []
 },
@@ -10132,7 +10186,8 @@
 "Imamura (lecture, printed 1926): the first Miike Mitsuyo is rare. Most blades called his are unsigned, with an unusually wide groove (bo-hi) and an origami; almost anyone calls a blade with such a wide groove Miike, so the attribution often rests on that groove. Famous blades signed Mitsuyo, or Miike Masakuni, Masasada or Mitsuyo, prove on inspection to be mostly post-Kenmu work by the many later men of the same names. [[kdn-53]], [[kdn-54]]"
 ],
 "p": [
-"Miike Tenta Mitsuyo (Buddhist name Genshin) of Miike in Chikugo (present Ōmuta) was active in the late Heian period and founded the Miike school. His Ō-Denta (Kokuhō, Maeda Ikutokukai) is one of the Tenka-goken and the only signed work of the first Mitsuyo (Eihō, 1081–84). Tokugawa Ieyasu's “Sohaya no tsurugi utsusu nari” is attributed to him though unsigned. [[wj-光世,wj-大典太]]"
+"Miike Tenta Mitsuyo (Buddhist name Genshin) of Miike in Chikugo (present Ōmuta) was active in the late Heian period and founded the Miike school. His Ō-Denta (Kokuhō, Maeda Ikutokukai) is one of the Tenka-goken and the only signed work of the first Mitsuyo (Eihō, 1081–84). Tokugawa Ieyasu's “Sohaya no tsurugi utsusu nari” is attributed to him though unsigned. [[wj-光世,wj-大典太]]",
+"A signed Mitsuyo at Kushida shrine in Hakata, given by a merchant around 1740, is said to be the sword in the local legend of Kome Ichimaru. In the 1930s a plain clay cup was dug up where Mitsuyo's house is supposed to have stood, and the newspapers said it was his. [[nmt-126]]"
 ]
 },
 "moriie": {
@@ -10494,7 +10549,9 @@
 "Takase (1910): at a party to show off a new suit of armour, a retainer of another branch of the Date boasted that his master's sword would split the helmet like a pear. He was told to prove it. He set the helmet on a go board and cut through it and into the board. The sword was a Nagamitsu. [[tdn-90]]",
 "Takase (1912): Suganuma Sadamasa dozed off at Ieyasu's house and called out his uncle's name. The uncle served the enemy. Ieyasu kindly gave him leave to join him, and Suganuma was about to cut himself open to prove his loyalty when Ieyasu took it back. [[eih-172]]",
 "Takase (1912): two enemy soldiers carried off the head of Suganuma's friend Mizuno. He rode after them alone, killed both and brought it back. Ieyasu took off the Nagamitsu he was wearing and gave it to him. [[eih-173]]",
-"Takase (1912): as a young man Tokugawa Yorinobu tried a Bizen Nagamitsu on a condemned prisoner. The body stood there until he pushed it, and everyone praised the cut. He asked the scholar Naba Dōen if China had ever had such a blade. It had, said Dōen, and it had lords who enjoyed killing too, Jie and Zhou, who are remembered as tyrants. Yorinobu walked out in a temper. Later he sent for Dōen, thanked him and said he would not do it again. [[eih-108]]"
+"Takase (1912): as a young man Tokugawa Yorinobu tried a Bizen Nagamitsu on a condemned prisoner. The body stood there until he pushed it, and everyone praised the cut. He asked the scholar Naba Dōen if China had ever had such a blade. It had, said Dōen, and it had lords who enjoyed killing too, Jie and Zhou, who are remembered as tyrants. Yorinobu walked out in a temper. Later he sent for Dōen, thanked him and said he would not do it again. [[eih-108]]",
+"Kojima (1937): one of Tachibana Muneshige's men broke his sword in Korea after killing more than ten, then went on with his short one. Muneshige gave him his own Nagamitsu. After Sekigahara they were both without a lord or land, and Tōdō Takatora offered the man 1,000 koku if the Nagamitsu came with him. [[nmk-93]]",
+"Kojima (1937): he said he would not part with it for 10,000. Years later Muneshige got Yanagawa back. When the two met, the first thing he asked about was the Nagamitsu. [[nmk-94]]"
 ]
 },
 "nagamitsu2": {
@@ -10783,7 +10840,8 @@
 "nobuyoshi": {
 "k": [],
 "p": [
-"In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「越前守信吉」 is listed as ō-wazamono. [[wj-刀剣の業物一覧]]"
+"In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「越前守信吉」 is listed as ō-wazamono. [[wj-刀剣の業物一覧]]",
+"Tominaga Morikuni fought in the Shinpūren rising of 1876 and killed himself four days later. He had a Nobuyoshi dagger in a fine mounting with gold paulownia crests. Before he died he got it to his mother in secret, so that the government would not take it. [[nmt-112]]"
 ]
 },
 "nobuyoshi_ryumon": {
@@ -11288,7 +11346,9 @@
 "NBTHK: he was long counted among Masamune's pupils. More recent opinion sees a closeness to Rai Kunimitsu. [[tb-666]]",
 "NBTHK: he was the son of the Chikuzen smith Jitsua, and 左 is said to be short for Saemon Saburō. [[tb-689]]",
 "NBTHK: the wide tantō of his pupils are not found in his own work, which fits a career in the first half of the Nanbokuchō period. [[tb-805]]",
-"A tale in Takase (1912): when he went home after four years in Kamakura, Masamune came with him over Hakone to Mishima. They held hands and wept. [[eih-75]]"
+"A tale in Takase (1912): when he went home after four years in Kamakura, Masamune came with him over Hakone to Mishima. They held hands and wept. [[eih-75]]",
+"Kojima (1937): Chōsokabe Motochika sent a man to ask Nobunaga for a character of his name for his son. Nobunaga called Motochika a bat on an island with no birds. The envoy had no idea what that meant and answered with some nonsense about Hōrai. Nobunaga liked his nerve. The boy became Nobuchika, and Nobunaga sent him a Samonji. [[nmk-83]]",
+"Kojima (1937): Nobuchika carried that Samonji in Kyūshū in 1586, when his side was drawn over the Hetsugi river into an ambush. He fought until he was killed, at 22. His father asked the Shimazu for the body and the sword. The edge was like a saw. [[nmk-82]]"
 ]
 },
 "sanemori": {
@@ -12256,7 +12316,9 @@
 "NBTHK: the Nabeshima sent him to Umetada Myōju in Kyōto together with Munenaga, who learned carving while he learned forging. A frame cut round the Fudō points to Munenaga; his successor Yoshinaga carved straight onto the surface. [[tb-719]]",
 "NBTHK: after Munenaga came Yoshinaga, who carved for the second generation. His dragons are longer and thinner, with simpler claws. [[tb-789,tb-807]]",
 "Takase (1915) went to Saga to see the family's own genealogy. People said there had been two brothers both signing Tadayoshi, or that a priest and then a monk wrote his signatures for him. The record supported neither. [[tiw-70]]",
-"The family genealogy, as reported by Takase (1915), has him born in 1567 and dead in 1632 at 66. Four men signed with the five characters 肥前国忠吉: the first, his grandson Masahiro, a pupil from Tosa, and the son of the third. [[tiw-72]]"
+"The family genealogy, as reported by Takase (1915), has him born in 1567 and dead in 1632 at 66. Four men signed with the five characters 肥前国忠吉: the first, his grandson Masahiro, a pupil from Tosa, and the son of the third. [[tiw-72]]",
+"Nobody knew where he was buried, because the family graves are at Chōanji and his is not there. It was found in 1934 at Shinkakuji in Saga, a worn stone about 45 cm high. Maeda thought it very small for the founder of such a rich house. [[nmt-85]]",
+"More than a hundred people came to the memorial service that April, many of them descendants of the Hizen smiths. The sword show held with it had 194 blades. [[nmt-83]]"
 ]
 },
 "tadayoshi3": {
@@ -12301,7 +12363,8 @@
 "Nakahara calls the eighth Tadayoshi the last good Hizen smith, his work close to Ōmi Daijō Tadahiro's, mostly of modest shape but sometimes wide with an ō-kissaki. [[nak-hist]]",
 "Nagayama: adopted by the seventh, he bore the first's name Hashimoto Shinzaemon and died in 1859; the most skilful of the later generations with the strongest jigane; chū- or hiro-suguha in nie, the Hizen chōji now rare. [[nag-ssh]]",
 "The Token Taikai ’79 catalogue counts him among the first rank of late-Edo smiths. [[tt79]]",
-"Fujishiro: adopted son of the seventh generation. He was urged to take a court title and refused for good. He died on the 26th day of the fifth month of 1859 aged 59. [[fj-s70]]"
+"Fujishiro: adopted son of the seventh generation. He was urged to take a court title and refused for good. He died on the 26th day of the fifth month of 1859 aged 59. [[fj-s70]]",
+"He went to Hakata to ask Nobukuni Hisakuni for the Nobukuni secrets of carving. Hisakuni asked for the Hizen forging method in return. Tadayoshi refused, so neither learned anything. [[nmt-58]]"
 ]
 },
 "tadayoshi_bizen_koji": {
@@ -13236,9 +13299,13 @@
 ]
 },
 "yoshikuni_tosa": {
-"k": [],
+"k": [
+"A sword book quoted here: tight steel with deep nie. Eight or nine blades in ten have a midare hamon, and they cut well. [[tsk-7]]"
+],
 "p": [
-"In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「吉国 (土佐)=上野守吉国」 is listed as wazamono. [[wj-刀剣の業物一覧]]"
+"In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「吉国 (土佐)=上野守吉国」 is listed as wazamono. [[wj-刀剣の業物一覧]]",
+"He came from Ōta in Ōmi and lived in Settsu first. The domain took him on because Yoshiyuki recommended him. He is called Yoshiyuki's elder brother, but a note in the book doubts they were really related. [[tsk-6]]",
+"His son Yoshisaku was bad at forging and asked to stop. In 1685 the domain made him a foot soldier, then a clerk in the building office. He took the name Morishita Santayū and kept getting raises. [[tsk-7]]"
 ]
 },
 "yoshimichi_kyo2": {
@@ -13398,7 +13465,10 @@
 ],
 "p": [
 "Nihonto Club's Hawley-based index (ID YOS446) records Tosa Yoshimitsu (1st) (土佐吉光 (初代)) of Tosa, era Shōan (1299-1302), Senjuin. Ratings: Tōkō Taikan ¥8M; Hawley 20 points. [[nc-YOS446]]",
-"Betsuyaku and Imamura (1898–1903) say a Tosa Yoshimitsu genealogy runs from Tokuji (1306–08) to the Kōka and Kaei eras (1844–54). The first, Gorōzaemon, was said to be a son or student of Awataguchi Yoshimitsu and lived at Uranouchi in Takaoka district. They give later generations around Jōwa, Ōei, Bunmei and Daiei, dates that differ from the Hawley list. [[tkw1-141]]"
+"Betsuyaku and Imamura (1898–1903) say a Tosa Yoshimitsu genealogy runs from Tokuji (1306–08) to the Kōka and Kaei eras (1844–54). The first, Gorōzaemon, was said to be a son or student of Awataguchi Yoshimitsu and lived at Uranouchi in Takaoka district. They give later generations around Jōwa, Ōei, Bunmei and Daiei, dates that differ from the Hawley list. [[tkw1-141]]",
+"A lord of Tosa once had an appraiser look through the swords at his Edo mansion. There was work by Masamune among them, and he did not say much about it. Then he came to a Tosa Yoshimitsu and could not stop praising it. This was the one people called “Tosa Masamune”, he said, and only this house would have it. [[tsk-4]]",
+"The family's own account says the first Yoshimitsu lived at Awataguchi in Kyoto and was banished to Tosa for a crime. His descendants also made arrowheads, and presented four to the domain in 1761. [[tsk-17]]",
+"By the 19th century the family had long stopped making swords. One descendant regretted it, became a pupil of Sa Yukihide, and signed Yoshimitsu again. [[tsk-19]]"
 ]
 },
 "yoshimitsu_tosa2": {
@@ -13629,7 +13699,11 @@
 "p": [
 "Bungo Yukihira's Jizō Yukihira, a tachi signed “Yukihira saku”, belonged to the Ashikaga shōgun Yoshinori and then to Hōjō Ujitsuna, in whose time a Jizō was carved near the habaki. Hosokawa Tadaoki presented it to his father-in-law Akechi Mitsuhide at a tea gathering at Miyazu Castle in 1581. [[wj-地蔵行平]]",
 "Bunka Isan Online, Japan's national cultural-properties database, lists designated works by this smith, including: tachi “銘行平作” (Important Cultural Property). [[bk-183722,bk-71062]]",
-"NBTHK: two retempered tachi are dated 1205, which fixes when he worked. [[tb-721]]"
+"NBTHK: two retempered tachi are dated 1205, which fixes when he worked. [[tb-721]]",
+"A cave in the hills of Kunisaki is called the Demon's Castle, and Yukihira is said to have worked in it. Villagers heard bellows but never a hammer. They looked in and saw him pulling red-hot iron out with his bare hands. Iron slag still turned up there in the 1930s. [[nmt-134]]",
+"His bellows were kept by a family at Noda, under a big pine. When a new lord of Kitsuki toured his lands he stopped his palanquin there, walked up to the bellows, listened to their history and bowed. [[nmt-136]]",
+"An old sword register says he was banished to Kōzuke for sixteen years and came home in 1199, and that later he was sent away again, to Yui in Sagami. [[nmt-131]]",
+"In 1410 Ōtomo Chikayo entertained the shogun Yoshimochi at his Kyoto house. His present to the shogun was a Yukihira tachi. [[nmt-133]]"
 ]
 },
 "yukihiro_hizen": {
@@ -14358,7 +14432,8 @@
 "NBTHK: Rai copies: the tantō curves inwards too strongly, the fukura is flat and the tip thins suddenly. The utsuri is whitish where real Rai has nie-utsuri. [[tb-725]]"
 ],
 "p": [
-"Cole calls him Uemonshirō, around 1501, of an Akasaka Senjuin family that moved to Seki and joined the Zenjō line. He signed “Nōshū Seki-jū Kanesaki”. [[ss-zenjo]]"
+"Cole calls him Uemonshirō, around 1501, of an Akasaka Senjuin family that moved to Seki and joined the Zenjō line. He signed “Nōshū Seki-jū Kanesaki”. [[ss-zenjo]]",
+"Miyamoto Kōjūrō went into the Shinpūren rising of 1876 with one sword at his hip and one on his back. The first hit a soldier's rifle barrel and bent. He drew the other, a Kanesaki, and cut the man down. Maeda found it in a Kumamoto temple in the 1930s. [[nmt-108]]"
 ]
 },
 "kanetomo_seki": {
@@ -14761,7 +14836,12 @@
 ],
 "p": [
 "Fujishiro: son of Nobukuni Yoshikane in Chikuzen, later renamed Masakane (正包). In Kyōhō 5 (1720) he was chosen with Yasuyo and Masakiyo of Satsuma to make a sword for the shogun Yoshimune in Edo, and was allowed to cut a single aoi leaf. He died at 56 in 1727. [[fj-s218]]",
-"Takase (1910): Yoshimune had every province send a blade and tried them for cutting. He called five smiths to the Hama palace: Yasuyo and Masakiyo of Satsuma, Yasutsugu of Echizen, Shigekane of Chikuzen and Shigekuni of Kii. [[tdn-167]]"
+"Takase (1910): Yoshimune had every province send a blade and tried them for cutting. He called five smiths to the Hama palace: Yasuyo and Masakiyo of Satsuma, Yasutsugu of Echizen, Shigekane of Chikuzen and Shigekuni of Kii. [[tdn-167]]",
+"He found a purse at a crossroads in Hakata and stood with his foot on it until the owner came running. The man thanked him but asked why he had not picked it up. “I make the soul of the samurai,” said Shigekane. “I don't touch a townsman's dirty money.” [[nmt-61]]",
+"After the Edo forging the two Satsuma smiths stopped in Kyoto and came away with court titles. Shigekane would not pay the go-betweens for one and went straight home. He signed plain Nobukuni Minamoto Shigekane. [[nmt-61]]",
+"Sugiyama Shigemaru's story is that Shigekane killed a man and hid in the grounds of Hakozaki shrine, where the city officers could not follow. He pulled up the floor of a corridor and built a forge. Blades signed as made before the shrine survive, one of them from 1717. [[nmt-61]]",
+"His lord asked for a copy of the famous Fudō Kuniyuki. Shigekane made more than ten before he had one he was happy with. It is dated 1710, with Fudō under the waterfall on one side and a dragon on the other. The lord wore it in Edo and later gave it to his chief retainer. [[nmt-61]]",
+"It used to be said that the aoi leaf appears only on blades signed Masakane, the name he took after Edo. Maeda saw one signed Shigekane with the leaf, dated the second month of 1722. [[nmt-63]]"
 ]
 },
 "hiroyuki_horikawa": {
@@ -14933,7 +15013,8 @@
 "Fujishiro: the signature is 平戸住盛広作. [[fj-k207]]"
 ],
 "p": [
-"Fujishiro: known as Hirado Samonji after the island in Hizen. Old books say about 1334, but Sa himself was active until about 1350, so Fujishiro puts Morihiro later. [[fj-k207]]"
+"Fujishiro: known as Hirado Samonji after the island in Hizen. Old books say about 1334, but Sa himself was active until about 1350, so Fujishiro puts Morihiro later. [[fj-k207]]",
+"The Samonji smiths fought for the southern court with the Kikuchi and lost to Ashikaga Takauji at Tatarahama in 1336. Morihiro got away dressed as a beggar. He went to Enju Kunitoki in Higo, then crossed to Hirado and started the line there. [[nmt-56]]"
 ]
 },
 "chikanori_gassan": {
@@ -15639,6 +15720,85 @@
 "k": [],
 "p": [
 "When the Osaka sword society rebuilt Inoue Shinkai's grave, Sadamitsu forged a bright mirror for it. It was placed inside the stone tower to stand for Shinkai's spirit. [[uks-133]]"
+]
+},
+"hisakuni_tosa": {
+"k": [
+"Older sword books quoted here describe dense forging, plenty of nie and deep nioi on blades of ordinary shape, and say they cut well. [[tsk-12]]"
+],
+"p": [
+"His family name was Toda and he went by Heizō. Kunimasu adopted him, and he took over the house in 1708. In 1722 the domain gave him an allowance to train a pupil, and in 1727 he was received by the lord. [[tsk-11]]",
+"Okada Kaemon bought a superb sword by Yamato no Kami while on duty in Edo. Back in Tosa he had Hisakuni copy it to the last detail and leave it unsigned. He had the copy polished on every trip to Edo, and after some years it looked as old as the original. [[tsk-12]]",
+"Then Okada sent for Hisakuni and asked what he thought of a Yamato no Kami he had just found. Hisakuni drew it and praised it as a splendid one. “That is a lie,” said Okada. “You made it.” Hisakuni blamed the dusk, said he was sweating with shame, and asked to take the sword home for a closer look. [[tsk-13]]",
+"At home he told Okada's servant to wait and went into the workshop. There was a sound of hammering. He came out in formal dress and hurried the man back to Okada's house, where he handed over the sword and asked Okada to look at the tang. It was now signed Kōzuke Daijō Hisakuni. [[tsk-13]]",
+"Okada was ready to cut him down. Hisakuni moved closer. Yamato no Kami was a fine smith with no master, he said, while he himself, poor as he was, made swords for the lord of Tosa, and he could not have his work pass under another man's name. To be killed with a sword of his own making would be an honour for a smith, and that was why he had dressed. Okada gave way. [[tsk-14]]",
+"He died in 1741, aged 69. His son Morikuni followed him and died in 1764. [[tsk-14]]"
+]
+},
+"kunimasu_tosa": {
+"k": [
+"A sword book quoted here: fine steel, deep nioi and a small “tortoise” pattern in the hamon. [[tsk-11]]"
+],
+"p": [
+"Kimura Heiemon trained under Yoshimichi. In 1702 the lord of Tosa took him on with rations for three. Yoshikuni's son Yoshisaku had given up forging, and he asked for his house's letter of appointment to go to Kunimasu. The domain agreed, and that is how Kunimasu became Kōzuke Daijō. [[tsk-10]]",
+"He died in 1708 at 83. One sword book had called him a poor smith. Its sequel puts him among the best and asks how the first could have said that. [[tsk-11]]"
+]
+},
+"kunimichi_tosa": {
+"k": [
+"A sword book quoted here says his work resembles Masahide's. [[tsk-15]]"
+],
+"p": [
+"Hisatarō succeeded Morikuni in 1764 at a lower stipend and won a raise in 1782. He died on the first day of the eighth month of 1822. Okamoto, who wrote the history of the Tosa smiths, was his second cousin and says most of what he knew about them came from Kunimichi. [[tsk-15]]"
+]
+},
+"yoshimune_tosa": {
+"k": [],
+"p": [
+"He lived at Nōcha-yama under Chōsokabe Motochika and cut the names of the gods of Ise, Hachiman and Kasuga on his tangs, with the character for dog. People said that arrows shot at a dog with one of his swords tied to it always missed. His son had made nails before he made swords, and the family was still at Nōcha-yama when Okamoto wrote. [[tsk-5]]"
+]
+},
+"yoshisada_chikuzen": {
+"k": [],
+"p": [
+"His patrons, the Ajimu, were destroyed and he lost his living. Kuroda Josui gave him work and 60 koku, and when the Kuroda were moved to Chikuzen they offered 300 if he would come. He agreed. Then Hosokawa Tadaoki arrived as the new lord of Buzen and wanted him too. [[nmt-64]]",
+"Yoshisada said he had already promised. Hosokawa offered the same 300 koku and added that if he left for Chikuzen it would cost him his head. He worked for the Hosokawa for three years. Then he set out with his family on a pilgrimage to Mount Hiko and kept going to Chikuzen. [[nmt-64]]",
+"He is remembered for the fukuro-yari, a spearhead with a socket that fits over the shaft. His eldest son went to Bizen to learn the Bizen style against his wishes, and was disinherited. [[nmt-64]]"
+]
+},
+"hisakuni_matasa": {
+"k": [],
+"p": [
+"The shogun teased the lord of Fukuoka that Chikuzen once had the great Samonji and now had nobody. The lord said he had a smith called Hisakuni who was as good. The next year he brought a Samonji dagger and Hisakuni's copy of it. “So Chikuzen has a Samonji again,” said the shogun, and Hisakuni called himself Matasa, “Sa again”. [[nmt-62]]",
+"The eighth Hizen Tadayoshi came to Hakata to learn the Nobukuni way of carving. Hisakuni was willing, if Tadayoshi would show him how Hizen forged. Tadayoshi would not, and he went home without it. [[nmt-58]]",
+"He was adopted into a house that had lost its stipend. In 1836 the domain gave him rations and the right to the Nobukuni name, and fifty swords for its guards earned him more. One chapter has him dying in 1858 at 77 and another in 1865. The second fits better, since he was paid for the fifty swords around 1860. [[nmt-66]]"
+]
+},
+"munehiro_dotanuki": {
+"k": [],
+"p": [
+"He learned the old forging from Numata Arimune and gun-making from his father. Pupils came from other domains and swore an oath to the gods to keep the method to themselves. Four men of Tsu signed in 1816. A Yanagawa man who signed in 1834 drew a mark that looks like the letter M. [[nmt-100]]",
+"The domain did not let weapons go to other provinces without a lot of paperwork. His order book still has customers from Ise and Takanabe, and fifteen swords for the Sagara. [[nmt-101]]"
+]
+},
+"masanao_higo": {
+"k": [],
+"p": [
+"Matsumura Hideki was a samurai of Kumamoto who went to Suishinshi to learn forging. So did several others of the domain. Maeda says he knew of no other province where so many samurai took up the hammer. [[nmt-95]]"
+]
+},
+"arimune_higo": {
+"k": [
+"A sword book quoted here: a tachi shape like Enju, fine forging and a deep-nioi chōji-midare like Ko-Bizen. Some blades have masame, and some have coarse nie like Sōshū work. [[nmt-96]]"
+],
+"p": [
+"His name as a samurai was Numata Hideki. He studied under Oku Motohira in Satsuma and under Suishinshi in Edo, and his pupils came from Higo, Nakatsu and Usuki. [[nmt-96]]"
+]
+},
+"shinryo_doi": {
+"k": [],
+"p": [
+"Doi Sakuzaemon was the son of a Hirado smith. He went to Osaka, became a pupil of Inoue Shinkai and took the name Shinryō. The Matsuura, lords of Hirado, kept him as their smith. [[nmt-73]]"
 ]
 }
 },
@@ -22299,6 +22459,18 @@
 "Matsudaira Yorihira, Shūsō Zassan (秋霜雑纂), vol. 1, 1932, extracts from older books, National Diet Library, frame 121",
 "https://dl.ndl.go.jp/pid/1189019/1/121"
 ],
+"nmt-106": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 106",
+"https://dl.ndl.go.jp/pid/1235420/1/106"
+],
+"nmt-72": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 72",
+"https://dl.ndl.go.jp/pid/1235420/1/72"
+],
+"nmt-70": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 70",
+"https://dl.ndl.go.jp/pid/1235420/1/70"
+],
 "kw1-37": [
 "Betsuyaku Nariyoshi, Kenwaroku (劍話錄), vol. 1, 1912, National Diet Library, frame 37",
 "https://dl.ndl.go.jp/pid/854113/1/37"
@@ -23258,6 +23430,198 @@
 "hkj-269": [
 "Heki Ken, Kanō Kyōdo Jii (加能郷土辞彙), 1942, National Diet Library, frame 269",
 "https://dl.ndl.go.jp/pid/1123720/1/269"
+],
+"tsk-11": [
+"Okamoto Nobufuru (岡本信古), Tosa no Kuni Tōkō-den (土佐国刀工伝), in Tosa Bunko 2-1, 1916, National Diet Library, frame 11",
+"https://dl.ndl.go.jp/pid/967139/1/11"
+],
+"tsk-12": [
+"Okamoto Nobufuru (岡本信古), Tosa no Kuni Tōkō-den (土佐国刀工伝), in Tosa Bunko 2-1, 1916, National Diet Library, frame 12",
+"https://dl.ndl.go.jp/pid/967139/1/12"
+],
+"tsk-13": [
+"Okamoto Nobufuru (岡本信古), Tosa no Kuni Tōkō-den (土佐国刀工伝), in Tosa Bunko 2-1, 1916, National Diet Library, frame 13",
+"https://dl.ndl.go.jp/pid/967139/1/13"
+],
+"tsk-14": [
+"Okamoto Nobufuru (岡本信古), Tosa no Kuni Tōkō-den (土佐国刀工伝), in Tosa Bunko 2-1, 1916, National Diet Library, frame 14",
+"https://dl.ndl.go.jp/pid/967139/1/14"
+],
+"tsk-10": [
+"Okamoto Nobufuru (岡本信古), Tosa no Kuni Tōkō-den (土佐国刀工伝), in Tosa Bunko 2-1, 1916, National Diet Library, frame 10",
+"https://dl.ndl.go.jp/pid/967139/1/10"
+],
+"tsk-15": [
+"Okamoto Nobufuru (岡本信古), Tosa no Kuni Tōkō-den (土佐国刀工伝), in Tosa Bunko 2-1, 1916, National Diet Library, frame 15",
+"https://dl.ndl.go.jp/pid/967139/1/15"
+],
+"tsk-5": [
+"Okamoto Nobufuru (岡本信古), Tosa no Kuni Tōkō-den (土佐国刀工伝), in Tosa Bunko 2-1, 1916, National Diet Library, frame 5",
+"https://dl.ndl.go.jp/pid/967139/1/5"
+],
+"tsk-6": [
+"Okamoto Nobufuru (岡本信古), Tosa no Kuni Tōkō-den (土佐国刀工伝), in Tosa Bunko 2-1, 1916, National Diet Library, frame 6",
+"https://dl.ndl.go.jp/pid/967139/1/6"
+],
+"tsk-7": [
+"Okamoto Nobufuru (岡本信古), Tosa no Kuni Tōkō-den (土佐国刀工伝), in Tosa Bunko 2-1, 1916, National Diet Library, frame 7",
+"https://dl.ndl.go.jp/pid/967139/1/7"
+],
+"tsk-4": [
+"Okamoto Nobufuru (岡本信古), Tosa no Kuni Tōkō-den (土佐国刀工伝), in Tosa Bunko 2-1, 1916, National Diet Library, frame 4",
+"https://dl.ndl.go.jp/pid/967139/1/4"
+],
+"tsk-17": [
+"Okamoto Nobufuru (岡本信古), Tosa no Kuni Tōkō-den (土佐国刀工伝), in Tosa Bunko 2-1, 1916, National Diet Library, frame 17",
+"https://dl.ndl.go.jp/pid/967139/1/17"
+],
+"tsk-19": [
+"Okamoto Nobufuru (岡本信古), Tosa no Kuni Tōkō-den (土佐国刀工伝), in Tosa Bunko 2-1, 1916, National Diet Library, frame 19",
+"https://dl.ndl.go.jp/pid/967139/1/19"
+],
+"nmt-64": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 64",
+"https://dl.ndl.go.jp/pid/1235420/1/64"
+],
+"nmt-61": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 61",
+"https://dl.ndl.go.jp/pid/1235420/1/61"
+],
+"nmt-63": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 63",
+"https://dl.ndl.go.jp/pid/1235420/1/63"
+],
+"nmt-62": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 62",
+"https://dl.ndl.go.jp/pid/1235420/1/62"
+],
+"nmt-58": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 58",
+"https://dl.ndl.go.jp/pid/1235420/1/58"
+],
+"nmt-66": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 66",
+"https://dl.ndl.go.jp/pid/1235420/1/66"
+],
+"nmt-100": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 100",
+"https://dl.ndl.go.jp/pid/1235420/1/100"
+],
+"nmt-101": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 101",
+"https://dl.ndl.go.jp/pid/1235420/1/101"
+],
+"nmt-95": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 95",
+"https://dl.ndl.go.jp/pid/1235420/1/95"
+],
+"nmt-96": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 96",
+"https://dl.ndl.go.jp/pid/1235420/1/96"
+],
+"nmt-73": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 73",
+"https://dl.ndl.go.jp/pid/1235420/1/73"
+],
+"nmt-98": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 98",
+"https://dl.ndl.go.jp/pid/1235420/1/98"
+],
+"nmt-97": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 97",
+"https://dl.ndl.go.jp/pid/1235420/1/97"
+],
+"nmt-56": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 56",
+"https://dl.ndl.go.jp/pid/1235420/1/56"
+],
+"nmt-69": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 69",
+"https://dl.ndl.go.jp/pid/1235420/1/69"
+],
+"nmt-110": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 110",
+"https://dl.ndl.go.jp/pid/1235420/1/110"
+],
+"nmt-108": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 108",
+"https://dl.ndl.go.jp/pid/1235420/1/108"
+],
+"nmt-109": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 109",
+"https://dl.ndl.go.jp/pid/1235420/1/109"
+],
+"nmt-57": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 57",
+"https://dl.ndl.go.jp/pid/1235420/1/57"
+],
+"nmt-107": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 107",
+"https://dl.ndl.go.jp/pid/1235420/1/107"
+],
+"nmt-122": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 122",
+"https://dl.ndl.go.jp/pid/1235420/1/122"
+],
+"nmt-112": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 112",
+"https://dl.ndl.go.jp/pid/1235420/1/112"
+],
+"nmt-93": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 93",
+"https://dl.ndl.go.jp/pid/1235420/1/93"
+],
+"nmt-126": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 126",
+"https://dl.ndl.go.jp/pid/1235420/1/126"
+],
+"nmt-134": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 134",
+"https://dl.ndl.go.jp/pid/1235420/1/134"
+],
+"nmt-136": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 136",
+"https://dl.ndl.go.jp/pid/1235420/1/136"
+],
+"nmt-131": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 131",
+"https://dl.ndl.go.jp/pid/1235420/1/131"
+],
+"nmt-133": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 133",
+"https://dl.ndl.go.jp/pid/1235420/1/133"
+],
+"nmt-85": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 85",
+"https://dl.ndl.go.jp/pid/1235420/1/85"
+],
+"nmt-83": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 83",
+"https://dl.ndl.go.jp/pid/1235420/1/83"
+],
+"nmt-139": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 139",
+"https://dl.ndl.go.jp/pid/1235420/1/139"
+],
+"nmk-83": [
+"Kojima Mokukanjin (小島沐冠人), Nihontō Monogatari (日本刀物語), 1937, National Diet Library, frame 83",
+"https://dl.ndl.go.jp/pid/1053423/1/83"
+],
+"nmk-82": [
+"Kojima Mokukanjin (小島沐冠人), Nihontō Monogatari (日本刀物語), 1937, National Diet Library, frame 82",
+"https://dl.ndl.go.jp/pid/1053423/1/82"
+],
+"nmk-93": [
+"Kojima Mokukanjin (小島沐冠人), Nihontō Monogatari (日本刀物語), 1937, National Diet Library, frame 93",
+"https://dl.ndl.go.jp/pid/1053423/1/93"
+],
+"nmk-94": [
+"Kojima Mokukanjin (小島沐冠人), Nihontō Monogatari (日本刀物語), 1937, National Diet Library, frame 94",
+"https://dl.ndl.go.jp/pid/1053423/1/94"
+],
+"nmt-65": [
+"Maeda Toshiyasu (前田稔靖), Nihontō Monogatari (日本刀物語), 1935, National Diet Library, frame 65",
+"https://dl.ndl.go.jp/pid/1235420/1/65"
 ]
 },
 "apart": [

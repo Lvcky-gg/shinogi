@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Headless browser checks for Shinogi.
 
-    python3 tools/test/run.py            # sweep, links, behaviour, rank, axe
+    python3 tools/test/run.py            # sweep, links, behaviour, home, load, rank, axe
     python3 tools/test/run.py sweep axe  # just these
     python3 tools/test/run.py offline    # service worker (starts a local server)
 
@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT, CACHE = os.path.join(HERE, '.out'), os.path.join(HERE, '.cache')
 AXE_URL = 'https://unpkg.com/axe-core@4.10.2/axe.min.js'
 BLOCK = '<script>\n{\nconst $=s=>document.querySelector(s);'
-DEFAULT = ['sweep', 'links', 'behaviour', 'home', 'rank', 'axe']
+DEFAULT = ['sweep', 'links', 'behaviour', 'home', 'load', 'rank', 'axe']
 
 
 def browser():
@@ -127,6 +127,7 @@ RUNNERS = {
     'links': lambda: run_page('links', page(suite('links'))),
     'behaviour': lambda: run_page('behaviour', page(suite('behaviour')), budget=120000, timeout=300),
     'home': lambda: run_page('home', page(suite('home'))),
+    'load': lambda: run_page('load', page(suite('load'))),
     'rank': lambda: run_page('rank', page(suite('rank'))),
     'axe': run_axe,
     'offline': run_offline,

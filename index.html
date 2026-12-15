@@ -1041,7 +1041,7 @@ async function load(){
   REF=out.ref;REF.periods.forEach(p=>{PER[p[0]]={k:p[0],n:p[1],r:p[2],a:p[3],b:p[4],t:p[5],m:p[6],len:p[7],sori:p[8]};PERK.push(p[0])});
   const pf=s=>Object.fromEntries((s||'').split(' ').filter(Boolean).map(x=>{const[k,w]=x.split(':');return[k,+w]}));
   out.schools.forEach(s=>{s.fm=pf(s.f);s.xs=(s.x||'').split(' ').filter(Boolean);s.pers=s.per.split(' ');SCH[s.id]=s});SCHOOLS=out.schools;
-  S=out.smiths.map(a=>{const sc=SCH[a[3]];const own=pf(a[6]);const f={...sc.fm,...own};for(const k in f)if(f[k]===0)delete f[k];return{id:a[0],name:a[1],jp:a[2],sid:a[3],school:sc.n,den:sc.den,prov:sc.prov,per:a[4].split(' '),yrs:a[5],f,own,x:sc.xs,note:a[7]}});
+  S=out.smiths.map(a=>{const sc=SCH[a[3]];const own=pf(a[6]);const f={...sc.fm,...own};const pr=a[4].split(' ');for(const k in f)if(f[k]===0||(!(k in own)&&FEAT[k]?.g==='Sugata & period'&&FEAT[k].era&&!FEAT[k].era.some(p=>pr.includes(p))))delete f[k];return{id:a[0],name:a[1],jp:a[2],sid:a[3],school:sc.n,den:sc.den,prov:sc.prov,per:a[4].split(' '),yrs:a[5],f,own,x:sc.xs,note:a[7]}});
   S.forEach(s=>BY[s.id]=s);
   /* merged duplicates: old ids still resolve, and saved ledger entries move to the surviving id */
   ALIAS=out.aliases||{};for(const[o,n]of Object.entries(ALIAS))if(BY[n]&&!BY[o])BY[o]=BY[n];
@@ -1057,7 +1057,9 @@ const M=['nagasa','sori','moto','saki','kasane'];
 function bladeType(force){
   const s=force||sel;
   if(!force&&!blank(meas.nagasa)){const n=+meas.nagasa;if(n<30.3)return 't_tanto';if(n<60.6)return 't_wakizashi';return 'long'}
-  if(s.has('t_tanto'))return 't_tanto';if(s.has('t_wakizashi'))return 't_wakizashi';return 'long';
+  if(s.has('t_tanto'))return 't_tanto';if(s.has('t_wakizashi'))return 't_wakizashi';
+  /* no length and no type given: an inward curve is a tantō */
+  if(s.has('s_uchizori')&&!['t_tachi','t_odachi','t_kodachi','t_katana'].some(c=>s.has(c)))return 't_tanto';return 'long';
 }
 function derived(){
   const d=new Map(),n=+meas.nagasa,so=+meas.sori,mo=+meas.moto,sa=+meas.saki,ka=+meas.kasane;
@@ -1090,16 +1092,23 @@ function weight(s,c){
   return 0;
 }
 function picks(){const d=derived();return {all:[...sel,...d.keys()].filter(c=>FEAT[c]),der:d}}
+/* whose profile was loaded. While the picks are still exactly that profile its owner leads the sheet,
+   even where a better recorded schoolmate fits the same points as well (the sheet says so); change a pick and the ranking is open again */
+let loaded=store.get('shinogi.loaded',null);
+const pickKey=()=>[...sel].sort().join('.')+'|'+M.map(k=>blank(meas[k])?'':meas[k]).join(',');
+const isLoaded=s=>!!loaded&&loaded.key===pickKey()&&(loaded.id?s.id===loaded.id:s.sid===loaded.sid);
 function score(){
   const {all}=picks();
   if(!all.length&&blank(meas.nagasa))return [];
-  return S.map(s=>{
+  const r=S.map(s=>{
     let got=0;const hit=[],miss=[],anti=[];
     for(const c of all){const w=weight(s,c);got+=w;if(w>0)hit.push(c);else if(w<0)anti.push(c);else miss.push(c)}
     const m=measFit(s);m.forEach(([,v])=>got+=3*v);
     const n=all.length+m.length||1;
     return {s,sc:Math.max(0,Math.min(1,got/(3*n))),hit,miss,anti,m};
   }).sort((a,b)=>b.sc-a.sc);
+  if(loaded&&loaded.key===pickKey()){const i=r.findIndex(x=>isLoaded(x.s));if(i>0)r.unshift(...r.splice(i,1))}
+  return r;
 }
 function denScores(r){const o={};for(const d of DENS){const xs=r.filter(x=>x.s.den===d).map(x=>x.sc);o[d]=xs.length?(xs[0]+(xs[1]||0)*.5)/1.5:0}return o}
 function eraDist(r){
@@ -1153,10 +1162,12 @@ function summary(r){
   if(bladeType()==='long'&&all.includes('s_uchizori'))warn.push('Uchizori belongs to tantō; check the measurements.');
   if(typeConflict())warn.push(typeConflict());
   if(a.anti.length)warn.push(`${a.s.name} normally contradicts: ${a.anti.map(c=>FEAT[c].n).join(', ')}.`);
-  const pc0=Math.round(a.sc*100),tied=r.filter(x=>Math.round(x.sc*100)===pc0);
-  if(tied.length>1)warn.unshift(`${tied.length} smiths tie at ${pc0}%: ${tied.slice(0,4).map(x=>x.s.name).join(', ')}${tied.length>4?' and others':''}. `+(tied.filter(x=>!Object.keys(x.s.own).length).length>1?`${tied.filter(x=>!Object.keys(x.s.own).length).length} of them have no individual points on record and are scored on their school profile alone, so only mei, date or provenance will separate those. `:'')+`Use Check next below to tell them apart.`);
-  return {h:a.s.name,jp:a.s.jp,tie:tied.length>1,
-    p:`Reads as ${PER[eTop[0][0]].n}${eTop[1][1]>eTop[0][1]*.7?' (or '+PER[eTop[1][0]].n+')':''}, ${dTop[0][0]}-den${nie&&!nioi?' with nie-based hataraki':nioi&&!nie?' in nioi':''}. ${tied.length>1?'Leading':'Atari'}: ${a.s.name} of ${a.s.school}, ${a.s.prov} (${conf}). ${same.length?'Dōzen for '+same.map(x=>x.s.name).join(', ')+'. ':'Dōzen for any '+a.s.school+' smith. '}Next: ${r.slice(1,4).map(x=>x.s.name).join(', ')}.`,warn};
+  const pc0=Math.round(a.sc*100),tied=r.filter(x=>Math.round(x.sc*100)===pc0),ld=isLoaded(a.s);
+  if(ld){const as=r.slice(1).filter(x=>Math.round(x.sc*100)>=pc0).sort((x,y)=>y.sc-x.sc);
+    warn.unshift(`These are the recorded points of ${loaded.id?a.s.name:'the '+a.s.school+' school'}, loaded from the card. `+(as.length?`They fit ${as.slice(0,3).map(x=>x.s.name).join(', ')}${as.length>3?` and ${as.length-3} more`:''} at least as well, so on a real blade they would not be enough to choose between them. `:'')+'Change any point and the ranking is open again.')}
+  else if(tied.length>1)warn.unshift(`${tied.length} smiths tie at ${pc0}%: ${tied.slice(0,4).map(x=>x.s.name).join(', ')}${tied.length>4?' and others':''}. `+(tied.filter(x=>!Object.keys(x.s.own).length).length>1?`${tied.filter(x=>!Object.keys(x.s.own).length).length} of them have no individual points on record and are scored on their school profile alone, so only mei, date or provenance will separate those. `:'')+`Use Check next below to tell them apart.`);
+  return {h:a.s.name,jp:a.s.jp,tie:!ld&&tied.length>1,ld,
+    p:`Reads as ${PER[eTop[0][0]].n}${eTop[1][1]>eTop[0][1]*.7?' (or '+PER[eTop[1][0]].n+')':''}, ${dTop[0][0]}-den${nie&&!nioi?' with nie-based hataraki':nioi&&!nie?' in nioi':''}. ${ld?'Loaded':tied.length>1?'Leading':'Atari'}: ${a.s.name} of ${a.s.school}, ${a.s.prov} (${conf}). ${same.length?'Dōzen for '+same.map(x=>x.s.name).join(', ')+'. ':'Dōzen for any '+a.s.school+' smith. '}Next: ${r.slice(1,4).map(x=>x.s.name).join(', ')}.`,warn};
 }
 
 /* ---------- picker ---------- */
@@ -1194,7 +1205,7 @@ function toggleFeat(c){
   EXCLSETS.forEach(set=>{if(set.includes(c))set.forEach(x=>sel.delete(x))});
   sel.add(c);
 }
-function save(){store.set('shinogi.sel',[...sel]);store.set('shinogi.meas',meas)}
+function save(){store.set('shinogi.sel',[...sel]);store.set('shinogi.meas',meas);store.set('shinogi.loaded',loaded)}
 
 /* ---------- links & references ---------- */
 const G=q=>'https://www.google.com/search?q='+encodeURIComponent(q);
@@ -1240,7 +1251,7 @@ function update(){howtoSync();
   const r=score();last=r;const sm=summary(r);
   $('#status').textContent=r.length?`Top call ${r[0].s.name}, ${Math.round(r[0].sc*100)}% fit. ${r[1]?'Next '+r[1].s.name+'.':''}`:'';
   const sk=(sm.jp||'').replace(/\(.*?\)|（.*?）|\s/g,'').slice(0,6),newLead=r[0]?.s.id!==verdictLead;verdictLead=r[0]?.s.id;if(newLead&&r.length&&!RM){const kb=$('#kbox');kb.classList.remove('glint');void kb.offsetWidth;kb.classList.add('glint')}$('#verdict').classList.toggle('sealed',!!sk);
-  $('#verdict').innerHTML=`${sk?`<div class="seal${sk.length>4?' c5':sk.length>2?' c3':''}${newLead?' stamp':''}" aria-hidden="true"><span>${esc(sk)}</span></div>`:''}<div class="lab">${r.length?(sm.tie?'Kantei · tied lead':'Kantei · atari'):'Kantei'}</div><h2>${esc(sm.h)}</h2>${sm.jp&&!sk?`<div class="jp">${esc(sm.jp)}</div>`:''}<p>${esc(sm.p)}</p>${sm.warn.map(w=>`<p class="note">${esc(w)}</p>`).join('')}`;
+  $('#verdict').innerHTML=`${sk?`<div class="seal${sk.length>4?' c5':sk.length>2?' c3':''}${newLead?' stamp':''}" aria-hidden="true"><span>${esc(sk)}</span></div>`:''}<div class="lab">${r.length?(sm.ld?'Kantei · loaded profile':sm.tie?'Kantei · tied lead':'Kantei · atari'):'Kantei'}</div><h2>${esc(sm.h)}</h2>${sm.jp&&!sk?`<div class="jp">${esc(sm.jp)}</div>`:''}<p>${esc(sm.p)}</p>${sm.warn.map(w=>`<p class="note">${esc(w)}</p>`).join('')}`;
   $('#chain').innerHTML=chain().map(([g,t])=>`<li><span>${g}</span><span>${t}</span></li>`).join('')||'<li><span></span><span class="note">Nothing chosen yet.</span></li>';
   const ed=r.length?eraDist(r):{},mx=Math.max(.001,...Object.values(ed));const eTop=r.length?Object.entries(ed).sort((a,b)=>b[1]-a[1])[0][0]:'';
   $('#era').innerHTML=PERK.map(k=>`<i class="${k===eTop?'hi':''}" style="height:${r.length?Math.max(3,ed[k]/mx*64):3}px" title="${PER[k].n}: ${Math.round((ed[k]||0)*100)}%"></i>`).join('');
@@ -1257,7 +1268,7 @@ function update(){howtoSync();
     else{li.style.opacity=0;requestAnimationFrame(()=>{li.style.transition='opacity .4s';li.style.opacity=1})}
     const pe=b.querySelector('.pct'),to=parseInt(pe?.textContent),fr=oldPct[id];if(pe&&fr!=null&&fr!==to&&pe.firstChild?.nodeType===3){const t0=performance.now(),tn=pe.firstChild;const st=now=>{const k=Math.min(1,(now-t0)/450);tn.textContent=Math.round(fr+(to-fr)*(1-(1-k)**3))+'%';if(k<1)requestAnimationFrame(st)};tn.textContent=fr+'%';requestAnimationFrame(st)}});
   {const a=r[0],hk=a?(a.s.jp||'').replace(/\(.*?\)|（.*?）|\s/g,'').slice(0,4):'';
-   const nl=a&&$('#hghost').dataset.k!==hk&&!RM;$('#hcall').innerHTML=a?`<div class="hs${hk.length>2?' c3':''}${nl?' stamp':''}"><span>${esc(hk)}</span></div><div><small>${sm.tie?'Tied lead':'Kantei · atari'}</small><b${nl?' class="wipe"':''}>${esc(a.s.name)}</b><em><i>${Math.round(a.sc*100)}%</i> fit · ${esc(a.s.school)} · ${esc(a.s.yrs)}</em></div>`:'';
+   const nl=a&&$('#hghost').dataset.k!==hk&&!RM;$('#hcall').innerHTML=a?`<div class="hs${hk.length>2?' c3':''}${nl?' stamp':''}"><span>${esc(hk)}</span></div><div><small>${sm.ld?'Loaded profile':sm.tie?'Tied lead':'Kantei · atari'}</small><b${nl?' class="wipe"':''}>${esc(a.s.name)}</b><em><i>${Math.round(a.sc*100)}%</i> fit · ${esc(a.s.school)} · ${esc(a.s.yrs)}</em></div>`:'';
    const g=$('#hghost');if(g.dataset.k!==hk){g.dataset.k=hk;g.dataset.n=[...hk].length;if(RM||!g.textContent){g.textContent=hk}else{g.classList.add('swap');setTimeout(()=>{g.textContent=hk;g.classList.remove('swap')},260)}}}
   $('#ksheet').classList.toggle('blank',!r.length);
   $('#kbar').innerHTML=r.length?`<span class="mseal" aria-hidden="true">${esc((r[0].s.jp||'').replace(/\(.*?\)|\s/g,'').slice(0,2))}</span><span class="note">Leading</span> <b>${esc(r[0].s.name)}</b><span class="pc">${Math.round(r[0].sc*100)}% ↓</span>`:'<span class="note">Pick features to see a ranking</span>';
@@ -2050,8 +2061,29 @@ async function shareImg(s,btn){const W=1200,H=630,c=document.createElement('canv
 function periodChip(per,y){const p=(per||[])[0];if(!p)return null;
   if(p==='SH')return y<1640?'s_keicho':y<1685?'s_kanbun':'s_genroku';
   return {H:'s_heian',KE:'s_heian',NB:'s_nanboku',MO:'s_oei',ML:'s_uchigatana',SS:'s_shinshinto',GD:'s_gendai'}[p]||null}
-function loadProfile(f,per,y){const pc=periodChip(per,y),own=Object.entries(f).filter(([c])=>FEAT[c]&&!c.startsWith('t_')).sort((a,b)=>b[1]-a[1]),hasP=own.slice(0,9).some(([c])=>FEAT[c].g==='Sugata & period');
-  sel=new Set(own.slice(0,pc&&!hasP&&FEAT[pc]?8:9).map(x=>x[0]));if(pc&&!hasP&&FEAT[pc])sel.add(pc);M.forEach(k=>meas[k]='');syncMeas();if($('#dlg').open)$('#dlg').close();if(location.hash!=='#kantei')location.hash='kantei';update()}
+/* Loading a profile has to give back the smith (or school) it came from. The strongest points alone won't do that, because most
+   of them belong to the whole school, so pick the recorded points that set it furthest apart from everyone else. Only points on
+   record are used. whose is {id} for a smith, {sid} for a school. */
+const CLASH=[['s_uchizori','t_tachi','t_katana'],['a_ara','u_midare'],['h_suguha','h_hitatsura','h_juka','h_toranba','h_sanbonsugi'],['z_shinogi','t_tanto']];
+function profilePicks(f,per,y,whose){
+  const pc=periodChip(per,y),me={f,x:(whose.id?BY[whose.id].x:SCH[whose.sid].xs),per},out=[],G=c=>FEAT[c].g;
+  const rivals=S.filter(s=>whose.id?s.id!==whose.id:s.sid!==whose.sid),lead=new Float64Array(rivals.length);
+  const ok=c=>!out.includes(c)&&!(EXCL.has(G(c))||G(c)==='Sugata & period')|| !out.some(o=>o===c||G(o)===G(c));
+  const clash=c=>EXCLSETS.some(x=>x.includes(c)&&out.some(o=>x.includes(o)))||CLASH.some(([a,...b])=>(c===a&&out.some(o=>b.includes(o)))||(b.includes(c)&&out.includes(a)));
+  const cand=Object.keys(f).filter(c=>FEAT[c]&&!c.startsWith('t_')&&f[c]>0).map(c=>({c,w:weight(me,c),r:null}));
+  const take=x=>{out.push(x.c);rivals.forEach((s,i)=>lead[i]+=x.w-weight(s,x.c))};
+  if(pc&&FEAT[pc]&&!cand.some(x=>G(x.c)==='Sugata & period'&&x.w>=2))take({c:pc,w:weight(me,pc)});
+  while(out.length<12){
+    let best=null;
+    for(const x of cand){if(!ok(x.c)||clash(x.c))continue;x.r=x.r||rivals.map(s=>x.w-weight(s,x.c));
+      let m=0;for(let i=0;i<lead.length;i++)m+=Math.exp(-1.5*(lead[i]+x.r[i]));
+      const v=-Math.log(m+1e-9)+.35*x.w+(out.some(o=>G(o)===G(x.c))?0:.4);if(!best||v>best.v)best={...x,v}}
+    if(!best)break;
+    /* nine points are enough once nobody is ahead; go on only while someone still is */
+    if(out.length>=9&&!lead.some(d=>d<=1e-9))break;
+    take(best)}
+  return out}
+function loadProfile(f,per,y,whose){sel=new Set(profilePicks(f,per,y,whose));M.forEach(k=>meas[k]='');loaded={...whose,key:pickKey()};syncMeas();if($('#dlg').open)$('#dlg').close();if(location.hash!=='#kantei')location.hash='kantei';update()}
 
 /* ---------- lineage ---------- */
 const KL={f:'Family line',s:'Teacher → student',t:'Traditional, debated',i:'Stylistic influence'};
@@ -2676,13 +2708,13 @@ const PRESETS=[
  ['Hōshō masame',['z_shinogi','p_highshinogi','j_masame','h_suguha','a_nie','a_hotsure','b_yakitsume','n_higaki'],{nagasa:70.1,sori:2.1,moto:2.95,saki:2.0,kasane:.7}],
  ['Kanemoto uchigatana',['s_uchigatana','o_saki','j_itamasa','u_shirake','h_sanbonsugi','a_nioi','b_jizo','n_takanoha','g_short','mei_katana'],{nagasa:64.2,sori:1.9,moto:3.0,saki:2.1,kasane:.68}],
  ['Awataguchi tantō',['s_hira','s_uchizori','m_mitsu','j_nashiji','j_jinie','h_suguha','a_nie','b_komaru','g_furisode'],{nagasa:25.4,sori:-.1,moto:2.3,saki:'',kasane:.55}],
- ['Hiromitsu hitatsura kodachi',['s_hira','s_nanboku','p_wide','j_itame','h_hitatsura','a_nie','a_tobiyaki','b_ichimai','r_kurikara'],{nagasa:42.4,sori:.8,moto:3.3,saki:'',kasane:.5}],
- ['Osaka tōranba katana',['s_kanbun','j_koitame','j_muji','y_osaka','h_toranba','a_nie','e_wide','b_komaru','n_kesho','mei_long'],{nagasa:70.3,sori:1.2,moto:3.15,saki:2.1,kasane:.72}],
+ ['Hiromitsu hitatsura kodachi',['s_hira','s_nanboku','p_wide','j_itame','j_oitame','h_hitatsura','a_nie','a_tobiyaki','a_sunagashi','r_futasuji'],{nagasa:42.4,sori:.8,moto:3.3,saki:'',kasane:.5}],
+ ['Osaka tōranba katana',['s_kanbun','j_koitame','j_nashiji','j_chikei','y_osaka','h_toranba','a_nie','e_wide','e_bright','b_komaru','n_iriyama'],{nagasa:70.3,sori:1.2,moto:3.15,saki:2.1,kasane:.72}],
  ['Hizen suguha',['s_kanbun','j_konuka','y_kyo','h_suguha','a_nie','a_nioi','b_komaru','n_iriyama','n_kesho'],{nagasa:70.6,sori:1.4,moto:3.05,saki:2.05,kasane:.7}],
  ['Aoe suguha with saka-ashi',['s_nanboku','j_chirimen','j_sumigane','u_dan','h_suguha','a_nioi','a_sakaashi','b_komaru','n_osujikai'],{nagasa:70.9,sori:1.7,moto:3.1,saki:2.4,kasane:.65}],
- ['Shinshintō Kiyomaro',['s_shinshinto','p_wide','k_o','j_itame','h_gunome','a_nie','a_kinsuji','a_sunagashi','mei_long'],{nagasa:74.2,sori:1.7,moto:3.35,saki:2.6,kasane:.8}],
+ ['Shinshintō Kiyomaro',['s_shinshinto','p_wide','k_o','j_itame','j_chikei','h_gunome','a_nie','a_kinsuji','a_inazuma','b_togari'],{nagasa:74.2,sori:1.7,moto:3.35,saki:2.6,kasane:.75}],
  ['Kotetsu juzuba',['s_kanbun','j_koitame','h_juzuba','a_nie','b_komaru','n_kattesagari','mei_tameshi'],{nagasa:70.0,sori:1.2,moto:3.1,saki:2.05,kasane:.75}],
- ['Muramasa wakizashi',['s_uchigatana','j_itame','h_hako','a_nie','b_komaru','n_tanago','mei_katana'],{nagasa:48.5,sori:1.1,moto:3.0,saki:2.3,kasane:.6}]
+ ['Muramasa wakizashi',['s_uchigatana','j_itame','h_hako','h_onotare','a_nie','b_jizo','n_tanago','mei_katana'],{nagasa:48.5,sori:1.1,moto:3.0,saki:2.3,kasane:.6}]
 ];
 
 /* ---------- wiring ---------- */
@@ -2700,8 +2732,8 @@ function bind(){
   $('#fall').onclick=()=>{const all=GROUPS.every(g=>openG.has(g.g));openG=new Set(all?[]:GROUPS.map(g=>g.g));store.set('shinogi.openg',[...openG]);renderPicker()};
   $('#picker').addEventListener('toggle',e=>{if($('#fq').value.trim())return;const d=e.target.closest&&e.target.closest('details[data-g]');if(!d)return;d.open?openG.add(d.dataset.g):openG.delete(d.dataset.g);store.set('shinogi.openg',[...openG])},true);
   let mt;M.forEach(k=>$('#m_'+k).addEventListener('input',e=>{meas[k]=e.target.value===''?'':+e.target.value;clearTimeout(mt);mt=setTimeout(update,280)}));
-  const snap=()=>({sel:new Set(sel),meas:{...meas}});
-  const restore=x=>{sel=x.sel;meas=x.meas;syncMeas();update()};
+  const snap=()=>({sel:new Set(sel),meas:{...meas},loaded});
+  const restore=x=>{sel=x.sel;meas=x.meas;loaded=x.loaded;syncMeas();update()};
   $('#howx').onclick=()=>{store.set('shinogi.howto','off');howtoSync()};$('#howclr').onclick=()=>$('#bReset').click();
 $('#fqnext').onclick=()=>{newFQ(fqz&&fqz.only);$('#fqall').hidden=!(fqz&&fqz.only)};$('#fqall').onclick=()=>{newFQ(null);$('#fqall').hidden=true};
 $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const was=snap();sel.clear();M.forEach(k=>meas[k]='');syncMeas();update();toast(`Cleared ${was.sel.size} feature${was.sel.size===1?'':'s'} and the measurements.`,()=>restore(was))};
@@ -2735,8 +2767,8 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
     const shi=e.target.closest('[data-shimg]');if(shi){e.preventDefault();shareImg(BY[shi.dataset.shimg],shi);return}
     const cab=e.target.closest('[data-cmpab]');if(cab){const[x,y,...z]=cab.dataset.cmpab.split('/');showCompare(BY[x],BY[y],undefined,z.map(i=>BY[i]));return}
     const cp=e.target.closest('[data-cmp]');if(cp){const t=$('#cmpq')?.value||'',h=findSmiths(t).filter(x=>x.id!==cp.dataset.cmp);if(h.length===1)showCompare(BY[cp.dataset.cmp],h[0]);else toast(h.length?`${h.length} smiths match; type more of the name.`:'Type a smith to compare with.');return}
-    const ld=e.target.closest('[data-load]');if(ld){const s=BY[ld.dataset.load];loadProfile(s.f,s.per,yr(s));return}
-    const ls=e.target.closest('[data-loadschool]');if(ls){const sc=SCH[ls.dataset.loadschool];loadProfile(sc.fm,sc.pers,yr(sc));return}
+    const ld=e.target.closest('[data-load]');if(ld){const s=BY[ld.dataset.load];loadProfile(s.f,s.per,yr(s),{id:s.id});return}
+    const ls=e.target.closest('[data-loadschool]');if(ls){const sc=SCH[ls.dataset.loadschool];loadProfile(sc.fm,sc.pers,yr(sc),{sid:sc.id});return}
     const bk=e.target.closest('[data-book]');if(bk){$('#lq').value=BOOKS.find(b=>b.id===bk.dataset.book)?.t||'';if($('#dlg').open)$('#dlg').close()}
   });
   $('#dclose').onclick=closeDlg;
@@ -2954,12 +2986,12 @@ async function printSchool(sc){const [D,G]=await Promise.all([storyData(),geoDat
   $('#pblank header').after(oshiFig(target(null,strongF(sc.fm)),`Oshigata · a typical ${sc.n} blade, drawn from the school’s profile`));
   document.body.classList.add('blankprint');const done=()=>{document.body.classList.remove('blankprint');removeEventListener('afterprint',done)};addEventListener('afterprint',done);
   try{window.print()}catch{done();toast('Printing is not available here; use your browser\'s Print.')}}
-/* a shared kantei travels in the address: #kantei?f=code.code…&m=nagasa,sori,moto,saki,kasane */
-function kLink(){const m=M.map(k=>blank(meas[k])?'':meas[k]).join(',');return SITE+'#kantei?f='+[...sel].join('.')+(m.replace(/,/g,'')?'&m='+m:'')}
+/* a shared kantei travels in the address: #kantei?f=code.code…&m=nagasa,sori,moto,saki,kasane, plus &s= or &sc= for a loaded smith or school */
+function kLink(){const m=M.map(k=>blank(meas[k])?'':meas[k]).join(',');return SITE+'#kantei?f='+[...sel].join('.')+(m.replace(/,/g,'')?'&m='+m:'')+(loaded&&loaded.key===pickKey()?(loaded.id?'&s='+loaded.id:'&sc='+loaded.sid):'')}
 function kOpen(qs){
   const p=new URLSearchParams(qs),f=(p.get('f')||'').split('.').filter(c=>FEAT[c]),m=(p.get('m')||'').split(',');
-  const was={sel:new Set(sel),meas:{...meas}};sel=new Set(f);M.forEach((k,i)=>{const v=parseFloat(m[i]);meas[k]=isFinite(v)?v:''});syncMeas();update();
-  history.replaceState(null,'','#kantei');toast(`Opened a shared kantei: ${f.length} feature${f.length===1?'':'s'}.`,()=>{sel=was.sel;meas=was.meas;syncMeas();update()});
+  const was={sel:new Set(sel),meas:{...meas},loaded};sel=new Set(f);M.forEach((k,i)=>{const v=parseFloat(m[i]);meas[k]=isFinite(v)?v:''});{const s=p.get('s'),sc=p.get('sc');loaded=BY[s]?{id:s,key:pickKey()}:SCH[sc]?{sid:sc,key:pickKey()}:null}syncMeas();update();
+  history.replaceState(null,'','#kantei');toast(`Opened a shared kantei: ${f.length} feature${f.length===1?'':'s'}.`,()=>{sel=was.sel;meas=was.meas;loaded=was.loaded;syncMeas();update()});
 }
 /* ---------- home ---------- */
 const HERO_F='o_koshi k_ko p_taper j_koitame u_midare h_choji a_nioi a_ashi b_komaru';
@@ -3046,10 +3078,10 @@ function showView(v){
   });
 }
 
-window.claude?.hot?.snapshot?.(()=>({sel:[...sel],meas}));
+window.claude?.hot?.snapshot?.(()=>({sel:[...sel],meas,loaded}));
 const start=async d=>{
   try{await load()}catch(err){$('#ldtxt').textContent='Could not load the data files. Reload to try again.';return}
-  if(d?.sel)sel=new Set(d.sel);if(d?.meas)meas=d.meas;
+  if(d?.sel)sel=new Set(d.sel);if(d?.meas)meas=d.meas;if(d?.loaded)loaded=d.loaded;
   sel=new Set([...sel].filter(c=>FEAT[c]));
   bind();syncMeas();renderRef();renderPmap();renderSmiths();renderMarket();renderLib();
   update();route();

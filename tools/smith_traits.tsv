@@ -1,0 +1,179 @@
+# smith id | trait:weight ... | where the traits come from (keys of the cited kantei notes on the card)
+# Weights: 3 typical, 2 common, 1 sometimes, 0 the source says the smith lacks it. add_traits.py skips a trait that is not stronger than the school's.
+nagamoto|p_narrow:2 k_ko:3 h_kochoji:3 h_kogunome:2|bk-154488
+hidemitsu_kozori|k_o:3 u_bo:2 h_kogunome:3 b_midarekomi:3 b_togari:2 j_chikei:2 r_kurikara:1|bk-156021 bk-604439 tb-708
+kanesaki|t_tanto:2 o_uchi:3 h_suguha:3 u_shirake:3 h_gunomemidare:2|ss-zenjo tb-669 tb-725
+kanetomo_seki|j_koitame:2 j_itamasa:2 h_suguha:3 a_nioi:3 b_jizo:3 h_kogunome:2|ss-tokuei
+kaneyasu_hokke|p_wide:2 t_tanto:2 j_mokume:2 h_suguha:2 h_komidare:2 e_tight:2|ss-sanyo15
+tomoyuki_takada|t_tanto:2 p_wide:2 j_hadatatsu:2 j_shirakeji:2 h_chojigunome:3|ss-sai12
+kunimune_uda|t_tanto:2 p_narrow:2 o_uchi:3 j_dark:3 h_notare:3 a_nie:3|tb-668
+kunifusa_uda|t_tanto:2 h_notare:3 h_kogunome:2 a_hotsure:2 a_kinsuji:2 a_sunagashi:2 b_omaru:3 b_kaerifukai:2|ss-hoku16 tb-681 tb-785
+sadahide_suishin|h_kochoji:3|fj-s179
+akitsugu|j_itame:3|kapp-amata
+ikkanshi_tadayuki|p_highshinogi:2 j_muji:3 j_nashiji:1 h_suguha:3 h_ashinaga:2 h_chojigunome:2 b_komaru:3 n_iriyama:3 n_hakurijiri:2|nt-tadatsuna sog-33
+sukesada_norisada|t_tanto:2 p_thick:3 u_bo:3 h_koshinohiraita:3 e_tight:2|nt-gorozaemon
+sanenaga2|h_suguha:3 h_kochoji:2 a_ashi:2 a_nie:2|fj-k24 tb-748
+yoshisada_bungo|k_ko:2 o_koshi:3 u_shirake:2 h_hososugu:3 h_komidare:2 a_nie:2 j_itamasa:2|cb-175635 tb-714
+yasuie_hoki|h_kochoji:3 a_kinsuji:2 j_chikei:3 b_hakikake:2 b_komaru:2 n_kattesagari:2|bk-150011 tb-768
+moritoshi_aoe|a_sunagashi:2 h_nijuba:2 h_kochoji:2 b_togari:2 b_hakikake:3 a_yo:2 n_osujikai:3|bk-131804
+nobuyoshi_ryumon|o_torii:2 j_mokume:3 j_yubashiri:2 j_chikei:2 h_onotare:3 h_kochoji:2 b_yakitsume:2 u_midare:1|nag-yms bk-159305 nt-senjuin
+yukihiro_sa|t_tanto:3 o_uchi:3 h_notare:3 e_bright:3 a_kinsuji:2 a_sakaashi:1|bk-148588
+sadayoshi_sa|h_gunome:3 h_gunomemidare:3 h_togari:2|ss-sai2
+kunitsugu_uda|t_tanto:2 j_mokume:2 j_itamasa:2 h_kogunome:3 h_notare:2|ss-hoku16
+tsunaie_soshu|h_hitatsura:3 a_tobiyaki:3 a_sunagashi:2 a_kinsuji:2 b_togari:2 b_hakikake:2 h_chojigunome:2 h_togari:2|bk-184292
+kanekuni_seki|h_notare:3 h_gunomemidare:2 a_sunagashi:3|ss-sanami
+kanemaki|j_itamasa:2 h_suguha:3 a_ashi:2 h_notare:2 h_kuichigai:3 h_nijuba:3|ss-shinto-kaga
+kanenaka_musashi|j_mokume:2 h_gunomemidare:3 h_togari:3 b_togari:2 b_kaerifukai:3|ss-edo-echizen nt-tsuguhiro
+kaboku|p_thick:3 o_shallow:3 j_mokume:2 j_muji:3 h_omidare:3 h_hitatsura:2 h_hirosugu:2 a_nioi:2 n_iriyama:2 n_hakurijiri:2|nag-shs sog-49
+shigetaka_harima|j_mokume:2 h_togari:2 b_togari:2 b_kaerifukai:3 r_elaborate:3 n_kiri:1|nt-tsuguhiro sog-55
+masachika_mihara|h_komidare:3 h_gunomemidare:1|ss-sanyo16
+shigeyoshi_nami|t_wakizashi:2 t_tanto:2 m_mitsu:3 h_kogunome:3 a_sunagashi:3 b_kaerifukai:3|ss-sai23
+yukinaga_takada|j_mokume:3 n_hakurijiri:3 n_kattesagari:3 h_suguha:2 g_long:1|nt-takada
+shigeyuki_takada|j_mokume:3 n_hakurijiri:3 n_kattesagari:3 h_suguha:2 g_long:1|nt-takada
+teruyuki_takada|j_mokume:3 n_hakurijiri:3 n_kattesagari:3 h_suguha:2 g_long:1|nt-takada
+sadayoshi_enomoto|j_ayasugi:3|nc-SAD840
+yoshimitsu_ichimonji|a_nie:2 h_choji:3|ss-fuk2
+yoshimitsu_heianjo|j_mokume:3 h_gunomemidare:3 h_komidare:2|ss-heianjo2
+yoshimitsu_buzen|j_shirakeji:3 h_suguha:3 h_nijuba:3 a_nioi:3|ss-sai7
+kunihiro_chikuzen_kenmu|t_tanto:2 p_wide:2 j_shirakeji:2 h_notare:3 h_togari:2|ss-sai2
+kunihiro_etchu_oei|j_mokume:3 j_itamasa:2 h_kogunome:3 h_notare:2 a_ashi:2|ss-hoku15
+sukesada_bizen_choroku|h_suguha:3 h_komidare:3|ss-sue5
+sukesada_bizen_kozuke_daijo|h_gunome:3|nt-sukesada
+tsunekiyo_kobizen|h_suguha:3 a_ashi:3|ss-biz3
+yukihide_kobizen|o_koshi:3 h_choji:3 h_gunome:2 h_togari:2 a_sakaashi:3 a_kinsuji:2 b_togari:2 j_hadatatsu:2|bk-131724 tb-733
+kanetsugu_koaoe|g_kijimomo:3 mei_niji:3 h_suguha:2 j_mokume:2 n_osujikai:3|tb30-kanzan bk-156121 bk-195196
+sadatsuna_koaoe|h_choji:3 j_mokume:2|ss-sanyo7
+tsuneto_koaoe|j_hadatatsu:3 j_oitame:2 a_sunagashi:3 a_kinsuji:2 h_komidare:3|ss-biz3
+tsunetsugu_chuaoe|j_oitame:2 a_sakaashi:3 h_notare:2 a_yo:2 b_komaru:2|ss-sanyo8
+nobukane_fukuoka|h_komidare:3 h_kochoji:3 a_nie:2|ss-fuk6
+sanetoshi_fukuoka|j_mokume:3 h_kochoji:3 h_komidare:2 a_nie:2|ss-fuk3 fj-k165
+tamekiyo_fukuoka|e_wide:3 b_kaeriasai:3|bk-155691
+mitsumori_hatakeda|h_kawazuko:3 b_midarekomi:3 b_komaru:2|ss-hatakeda
+tomonaga_taima|j_masame:3 h_notare:2 h_kogunome:2 a_sunagashi:3|ss-yam5
+tomotsuna_taima|a_ara:3 h_kuichigai:3 h_gunome:2 a_ashi:2 a_sunagashi:2 a_kinsuji:3|ss-yam5
+sadanari_ayanokoji2|h_komidare:3 h_kochoji:2|ss-ayakoji
+kunisuke_enju|a_ashi:3 h_komidare:2 b_notarekomi:2 j_shirakeji:2 e_wide:2|bk-198253 ss-sai16
+kuniyasu_hk|mei_niji:3 n_katteagari:3 j_oitame:3 h_onotare:3 h_gunome:3 a_tobiyaki:2 b_niekuzure:2 b_kaen:2|sog-19 kdn-65 tb-794 tzw-52
+shigeyoshi_kozori|p_thick:2 o_uchi:2 j_mokume:2 j_hadatatsu:2 u_bo:2 h_chojigunome:3 e_tight:2|ss-kozori1
+yoshitsugu_hojoji|h_juzuba:3 a_ashi:2 a_ara:2 a_kinsuji:2 a_imozuru:1 h_suguha:2|fj-s47 tb-683
+kanehiro_hizen2|p_thick:2 j_dark:2 h_notare:3 h_chojigunome:2|tb-686
+nagasada|m_mitsu:3 h_togari:3 j_masame:2 j_muji:2|tb-695 sog-51
+tsunemitsu_ishido|j_itamasa:2 j_koitame:3 a_sakaashi:2 h_togari:1 b_togari:2 n_iriyama:1 n_sujikai:2|tb-701 sog-40
+toshizane|h_kobushi:3 h_juka:3|tb-807
+harukuni_kitamado|p_wide:2 j_muji:3 h_omidare:3 h_gunomemidare:2 a_ara:3 b_togari:2 n_hakurijiri:3 r_elaborate:2 r_ken:2|fj-s10 sog-26
+bokuden|p_wide:2 h_omidare:3 a_muranie:2|fj-s12
+yasukuni_musashi|h_omidare:3 a_ara:3 h_sanbonsugi:2 h_hirosugu:2|fj-s148 sog-44
+kaneyasu_hidari|p_thick:2 p_highshinogi:2 j_itamasa:2 h_omidare:3 h_gunomemidare:3 a_sunagashi:3 a_kinsuji:2 b_yakitsume:3 b_hakikake:3 n_katteagari:3|fj-s28 sog-31
+kaneyasu_migi|h_suguha:3 h_omidare:2|fj-s29 sog-31
+yoshitake|j_muji:3 h_suguha:3 a_ashi:2 h_komidare:1|fj-s47 sog-41
+yoshihira_higashiyama|j_zanguri:3 h_suguha:3 h_togari:2 a_sakaashi:3 r_ken:2 r_bonji:2 r_kurikara:1|fj-s61 sog-17
+tadashige_satsuma|h_toranba:3 h_omidare:3|fj-s76
+nagatsuna|p_wide:2 j_muji:3 h_ashinaga:3 h_choji:3 a_ashi:2 n_iriyama:3 n_hakurijiri:2 r_kurikara:1|fj-s89 sog-33
+naganobu|h_choji:3 h_chojigunome:2 a_ashi:3 e_wide:2 n_katteagari:3|fj-s91 sog-60
+nagakuni_aizu|p_wide:2 p_thick:2 o_shallow:2 k_nobi:2 h_onotare:2 h_komidare:1 h_suguha:1 n_kiri:3 r_ken:1|sog-51
+kunitora|mei_kiku:3|fj-s118 sog-26
+kuniteru|p_wide:2 o_shallow:3 k_nobi:3 h_gunomemidare:2 h_toranba:3 a_ashi:2 a_sunagashi:2 b_kaerifukai:2|fj-s128 sog-27
+nobukuni_shigekane|h_omidare:3 mei_aoi:3|fj-s218
+hiroyuki_horikawa|s_hira:3 z_katakiriha:3 m_mitsu:2 j_itamasa:2 h_komidare:2 h_suguha:2 b_togari:2 n_kiri:3 r_bonji:2|fj-s230 sog-20
+ariyoshi_horikawa|e_dull:3|fj-s191
+masaaki_jokeishi|h_juka:3 u_midare:2 n_sujikai:2 mei_tameshi:3|fj-s169 sog-46
+kageyasu|h_kogunome:3 j_yubashiri:3 o_koshi:3 p_narrow:2|tb-700
+kageyori|h_suguha:3 a_ashi:3 e_tight:3 h_kogunome:2|fj-k57 tb-742
+naganori_yoshii|t_tanto:2 t_wakizashi:2 s_hira:2 h_suguha:2|fj-k92
+tadasada_unshu|h_komidare:3 h_suguha:2 e_wide:3|fj-k73
+tsuguie|j_chirimen:3 o_koshi:3 p_narrow:2 a_sakaashi:2|tb-810
+hidetsugu_aoe|p_wide:2 p_notaper:3 j_sumigane:3 u_dan:3|tb-798
+rikio|h_suguha:3 a_ashi:3 h_komidare:3|fj-k26
+mitsusada_rai|a_sakaashi:3|fj-k182
+kanetoshi_naoe|t_odachi:3|fj-k36
+sanekage_kaga|t_tanto:2 o_saki:3 j_hadatatsu:3 h_komidare:3 h_kogunome:2|fj-k166
+kunihisa_uda|t_wakizashi:2 j_itamasa:3 j_dark:3 h_hososugu:3 h_komidare:2 a_hotsure:3 a_uchinoke:2 h_nijuba:2 b_togari:2|fj-k132 tb-750
+chikanori_gassan|j_koitame:2 h_hososugu:3 e_bright:3 h_nijuba:3 h_koshinohiraita:2|fj-k25 tb-705
+harumitsu_jirobei|h_chojigunome:3 h_suguha:2 r_kurikara:3|fj-k16
+kanenobu_shiga|h_yahazu:3 h_suguha:2|fj-k44
+hirosuke_shimada|p_wide:3 o_saki:3 r_futasuji:3 h_notare:3 h_chojigunome:2 b_ichimai:3|fj-k195 tb-693
+fuyuhiro|j_dark:3 h_chojigunome:3 j_yubashiri:2 b_ichimai:3|fj-k154 tb-705
+hiroyoshi_hoki|h_gunome:3 h_hako:2 a_tobiyaki:2 u_shirake:3 m_iori:2 b_kaerifukai:3|tb-812
+toshitaka_kawamura|h_kochoji:3 j_muji:3 e_tight:3 h_suguha:2 h_notare:2|fj-s15 sog-51
+toshinaga_yamashiro|h_suguha:3|fj-s17
+toshinaga_mutsu|j_muji:2 j_koitame:2 h_omidare:3 a_sunagashi:3|sog-36
+yorisada|p_wide:3 p_thick:3 o_shallow:3 h_choji:3 h_suguha:2 u_midare:2|sog-48
+tameie_mizuta|h_togari:3 h_gunome:3 h_hitatsura:1 b_kaerifukai:3 b_hakikake:2 n_kenjiri:3 n_sujikai:2|fj-s78 sog-62
+masanori_yamato|s_hira:2 t_wakizashi:2 h_notare:3 h_suguha:2 h_yahazu:2 a_sunagashi:2 b_togari:2 n_kenjiri:3 n_sujikai:2 r_elaborate:3 r_kurikara:3|fj-s167 sog-55
+hisayuki|p_wide:3 j_masame:2 h_suguha:3 a_sunagashi:3|fj-s233
+kuniyuki_horikawa|j_nashiji:3 h_suguha:2 a_muranie:2 b_omaru:3 n_iriyama:3 n_sujikai:2 r_gomabashi:2|sog-35
+akikuni|t_wakizashi:2 t_tanto:2|fj-k157
+kanemoto_moto|h_togari:3 h_gunome:3 h_komidare:2|fj-k53
+moritada_osafune|h_suguha:3 a_ashi:3|fj-k210
+morinaga_osafune|t_tanto:2 o_saki:3 h_chojigunome:3|fj-k211
+suketsugu_yakuoji|h_chojigunome:3|fj-k220
+suketsugu_aoe|p_wide:2 p_thick:2 r_bohi:2 e_tight:3 j_sumigane:3 h_komidare:3|fj-k220 fj-k221
+shigeyasu_heianjo|t_tanto:3 h_gunome:3|fj-k187
+tsuguari_taima|t_tanto:3|fj-k83
+kaneuji_yamato|p_wide:3 o_saki:3 t_tanto:2|fj-k35
+taneyoshi_horii|h_sakachoji:3|fj-s79
+shigemitsu_osafune|h_suguha:3|fj-k188
+sanemasa_osafune|s_hira:3 h_chojigunome:3 j_mokume:3|fj-k169
+yoshisuke_shimada2|t_tanto:3 p_wide:2 o_saki:3 h_hitatsura:3 h_gunomemidare:3|fj-k71
+motochika_odawara|e_tight:3|fj-k213
+yorihisa_sanjo|h_suguha:3 h_hososugu:3|fj-k73
+moritoshi_kurihara|h_hitatsura:3|fj-s238
+enshin_hayama|j_nashiji:3 h_hososugu:3|fj-s186
+mitsumasa_nobukuni|r_kurikara:3 r_elaborate:3 h_suguha:2|fj-s216
+hirosada_hizen|h_chojigunome:3|fj-s229
+yoshinobu_hizen|o_shallow:3|fj-s48
+sukekuni_ishido|h_toranba:3|fj-s249
+kagehira_kaga|j_dark:3 j_itamasa:2 h_komidare:2 a_sunagashi:2 b_togari:2 b_hakikake:2 b_niekuzure:2 n_sujikai:2 n_kenjiri:2 r_ken:2 r_bonji:2|sog-58
+masashige_sengo_kanei|h_omidare:2 a_tobiyaki:2 h_suguha:2 e_tight:2|sog-36
+mitsuyo_hata|j_muji:3 h_suguha:3 h_komidare:2 a_nioi:3 a_sakaashi:3 e_tight:3|fj-s216 sog-37
+kunimasa_hyuga|e_tight:3 h_komidare:3|fj-k123
+tomotsugu_uda|h_komidare:3 j_hadatatsu:3|fj-k18
+takenaga_oishi|t_wakizashi:2 t_tanto:2 h_komidare:3 h_suguha:2 a_hotsure:3|fj-k75
+morokage_omiya|t_wakizashi:2 t_tanto:2 h_chojigunome:3 h_suguha:2 j_mokume:3|fj-k216
+morinori_yoshii|t_wakizashi:2 t_tanto:2|fj-k202
+hisakuni_tosa|j_mokume:3 h_gunomemidare:3 h_chojigunome:2 a_sakaashi:2 a_nie:3 e_wide:1|tsk-12 sog-65
+kunimasu_tosa|p_wide:2 p_thin:2 h_choji:3 h_suguha:2 a_nezumi:3 e_wide:2|tsk-11 sog-64
+yoshiyuki_mutsu|h_choji:3 a_ashi:3 a_nioi:2|sog-64
+arimune_higo|h_choji:3 e_wide:3 j_masame:1|nmt-96
+nobunao_daido|h_suguha:3 m_maru:1 n_higaki:3|sog-50
+masao_suzuki|p_wide:2 p_thick:2 h_suguha:2 h_komidare:2 a_ara:2 b_hakikake:3 b_niekuzure:3 n_sujikai:2|sog-47
+kiyotaka|j_muji:3 j_nashiji:2 m_mitsu:2 h_suguha:2 h_choji:1 b_komaru:2 n_hakurijiri:3 n_sujikai:2 g_long:1|sog-51
+masaaki|p_narrow:3 j_mokume:3 j_oitame:2 h_suguha:2 n_kiri:3 n_hakurijiri:2 mei_kiku:3|sog-49
+sadanori_suzuki|h_suguha:2 h_choji:2 h_gunomemidare:2 b_togari:3 n_hakurijiri:3|sog-26
+shinryo_doi|p_wide:2 p_thick:2 h_suguha:3 h_hirosugu:3 a_ara:3|sog-26
+suketaka_sesshu|h_omidare:2 a_sakaashi:3 n_hakurijiri:2 n_iriyama:2|sog-30
+sukenobu_dewa|h_choji:3 a_ashi:3|sog-27
+kanesada_settsu_echigo_no_kami|o_shallow:3 j_nashiji:2 h_choji:3 h_gunomemidare:3 a_ashi:2 n_kenjiri:3|sog-31
+yasunaga_kawachi|h_choji:3 h_omidare:3 h_chojigunome:2 e_tight:3 b_komaru:3 n_kenjiri:3|sog-34
+katsuie_kashu|h_sanbonsugi:3|sog-57
+kiyomitsu_harima|h_suguha:3 h_onotare:1 a_ashi:2 b_togari:2 b_hakikake:2 n_kiri:3|sog-56
+ujishige_tegarayama|j_masame:2 h_komidare:3 h_suguha:2 h_gunomemidare:2 b_hakikake:2 n_iriyama:3 r_ken:2 r_gomabashi:2|sog-61
+sukehira_yokoyama|h_suguha:3 a_hotsure:3 h_onotare:2 h_juka:2|sog-61
+teruyoshi_fujieda|p_highshinogi:2 k_o:3 u_midare:3 a_ashi:3|sog-48 fj-s190
+hirotaka_echizen|j_mokume:2 j_jinie:2 h_suguha:3|sog-56
+# Smiths who had traits, but only ones their school shares
+moriie|h_choji:3 h_ashinaga:2 a_tobiyaki:2 a_nie:1 o_torii:2 j_mokume:2 j_itame:2|nag-bs kdn-36
+sanemori_hatakeda|h_choji:3 j_hadatatsu:3 j_mokume:2 j_itame:2 j_chikei:2 a_ara:2 e_dull:2|ksn-88 nag-bs
+sadatoshi|h_kogunome:3 h_juzuba:2 h_komidare:3 h_nijuba:3 j_yubashiri:3 a_tobiyaki:2 a_kinsuji:2 a_sunagashi:2 b_hakikake:3 b_niekuzure:3 g_kijimomo:3 mei_niji:3 p_funbari:3|sk-y5 tkw2-48
+sukekane|h_choji:3 h_suguha:2|ksn-85 ksn-86
+nobufusa_kobizen|h_choji:3 h_suguha:2|ksn-85 ksn-86
+sukehira|e_bright:2 j_bright:2 a_inazuma:2|ksn-85 ksn-86
+kunizane|p_thin:2 j_itamasa:2 h_komidare:3 h_hitatsura:3 a_tobiyaki:3|sk-y20
+mitsukane|t_tanto:3 p_thick:3 j_raihada:0 h_hososugu:2 b_kaerifukai:3|sk-y22 nag-ys
+sanemori|y_yakiotoshi:3 j_hadatatsu:3 n_sujikai:2|tb-697 tb-772
+yoshiuji_shochu|h_suguha:3 h_kochoji:3 h_komidare:2 a_sakaashi:2 a_ashi:3 k_nobi:2|fj-k64 ksn-87 nt-ichimonji
+norizane|k_ko:2 p_funbari:2 j_chirimen:3 h_suguha:2 h_komidare:2 a_kinsuji:2 a_sunagashi:2|ss-sanyo2
+morimitsu|e_tight:3 b_midarekomi:3 b_togari:2 o_saki:2 p_thick:2 h_kobushi:1|nag-bs tb-689 kdk-77
+yasumitsu|j_itamasa:2 j_oitame:2 b_midarekomi:3 b_togari:3 b_kaeriasai:2 s_hira:2 t_wakizashi:2|nag-bs nt-yasumitsu tb-735
+moromitsu|h_kochoji:2 h_kogunome:3 h_togari:3 p_thick:2 p_narrow:1|nag-bs tb-748
+moritsugu_aoe|mei_tachi:3 h_suguha:3 h_kuichigai:2 b_omaru:2 b_notarekomi:2 r_bohi:2 j_chikei:2|tb30-kanzan bk-203110
+tametsugu|o_koshi:3 u_midare:2 h_komidare:3 a_ashi:3 a_yo:2 j_jinie:2 e_dull:2|wj-青江派 bk-177952
+tsunetsugu|h_suguha:3|sk:1630
+tsuguyoshi|h_sakachoji:3 t_tanto:2 k_chu:2|sk:1630 sk:1368 tb-698
+naotsugu|u_jifu:2 h_komidare:3 a_ashi:2 a_yo:2 b_togari:3|bk-131897
+yoshitsugu_aoe|a_nie:3 h_notare:2 e_tight:2 j_hadatatsu:2 b_sansaku:3|sk:1630 cb-175639 tb-694
+masashige_sengo|o_saki:3 a_nie:3 j_hadatatsu:2|nt-muramasa tb-742
+kaneshige|h_gunome:3 h_notare:3 a_ashi:3 mei_kinzogan:1|nag-shinto nag-shs fj-s42 tb-711
+kanetomo_shinto|p_wide:2 p_thick:2 h_kochoji:3 h_kogunome:3 b_kaerifukai:3|tb-697
+naomichi_tango|h_choji:3 y_osaka:3 h_sudare:2|fj-s40
+kiyonori_kaga|h_sakachoji:2|tb-712

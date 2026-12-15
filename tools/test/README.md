@@ -1,7 +1,7 @@
 # Browser checks
 
 ```
-python3 tools/test/run.py              # sweep, links, behaviour, rank, axe  (about 3 minutes)
+python3 tools/test/run.py              # sweep, links, behaviour, home, load, rank, axe  (about 3 minutes)
 python3 tools/test/run.py links axe    # just these
 python3 tools/test/run.py offline      # the service worker and photo cache (starts a local server)
 ```
@@ -16,6 +16,7 @@ views, and reports back through the page title. The data files are served from m
 | links | every link inside every card (smith, school, feature, province, sword, fitting, citation, in-text) points at something that exists |
 | home | the front page opens with no hash, from the brand and with H; counts fill in; the tradition picker redraws the blade, takes arrow keys and loads into Kantei with undo; the welcome-back line; its links and the section cards point at real things |
 | behaviour | the Kantei print (leading smith, school, sources), links inside cards, Back, the trail, school stepping, the photo viewer, Esc, search, stars and notes, weak spots, Anki export, the year lookup, the blank worksheet, lineage zoom and path finder, the province map, today's blade, the school quiz, the fittings filter, opened marks |
+| load | loading any smith or school into Kantei leads with that smith or school, using only its recorded points and no contradictory picks; the lead survives undo, a shared link and a saved session and lapses when a pick changes; every study preset leads with the smith or school it is named after |
 | rank | the kantei engine ranks each smith with their own points in its top five at least 85% of the time |
 | axe | axe-core accessibility on every view and several cards, at 1300px and 390px |
 | offline | photos are cached by the service worker and load with every outside host blocked |

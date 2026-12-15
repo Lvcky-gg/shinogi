@@ -1638,6 +1638,8 @@ function leaveDlg(fn){
   let done=false;const go=()=>{if(done)return;done=true;removeEventListener('popstate',go);setTimeout(fn,0)};addEventListener('popstate',go);setTimeout(go,500);
 }
 let NAMED=null;
+/* a named sword whose smith is unknown has no id: mk says what is known of the maker, sc is the school it is given to */
+const swMaker=x=>BY[x.id]?BY[x.id].name:x.mk||'Maker unknown';
 /* ---------- full-text search over the cited stories, notes and write-ups ---------- */
 let PIDX=null,QHL=null,STORYD=null;
 const qnorm=t=>t.replace(/ou|oo/g,'o').replace(/uu/g,'u');
@@ -1670,12 +1672,12 @@ function quickJump(){fitData();if(!STORYD)storyData().then(D=>{STORYD=D;$('#qji'
     const sc=SCHOOLS.filter(x=>hit(x.n+' '+(x.jp||''))).slice(0,4);
     const ft=Object.entries(FEAT).filter(([c,f])=>!c.startsWith('mei_')&&hit(f.n+' '+(f.d||''))).sort((a,b)=>fold(a[1].n).includes(q)?-1:1).slice(0,5);
     const fw=FIT?FIT.schools.filter(x=>hit(x.n+' '+x.jp+' tsuba fittings kodogu')).slice(0,3):[];
-    const nw=(NAMED||[]).filter(x=>BY[x.id]&&hit(x.n+' '+x.jp)).slice(0,5);
+    const nw=(NAMED||[]).filter(x=>hit(x.n+' '+x.jp)).slice(0,5);
     const PI=STORYD&&q.length>=3?passIndex(STORYD):[],qn=qw.map(qnorm),qre=qn.map(w=>new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'))),ps=[];if(PI.length){const seenP=new Set();for(const p of PI){const t=qnorm(p.f);if(qre.every(r=>r.test(t))){const k=p.k+p.id;if(seenP.has(k))continue;seenP.add(k);ps.push(p);if(ps.length>=8)break}}}
     const it=(k,a,t,sub)=>`<li><button ${a}><span class="k">${k}</span><span>${t}<small>${sub}</small></span></button></li>`;
     $('#qjr').innerHTML=sm.map(x=>it('Smith',`data-qs="${x.id}"`,`${esc(x.name)} <span class="jp">${esc(x.jp)}</span>`,`${esc(x.school)} · ${esc(x.yrs)}${nPh(x.id)?' · '+nPh(x.id)+' photo'+(nPh(x.id)>1?'s':''):''}`)).join('')
       +sc.map(x=>it('School',`data-qc="${x.id}"`,`${esc(x.n)} <span class="jp">${esc(x.jp||'')}</span>`,`${x.den} · ${esc(x.yrs)}`)).join('')
-      +nw.map(x=>it('Sword',`data-sword="${esc(x.jp)}"`,`${esc(x.n)} <span class="jp">${esc(x.jp)}</span>`,`named sword · ${esc(BY[x.id].name)}${x.d?' · '+esc(x.d):''}${namedPhoto(x)?' · photo':''}`)).join('')
+      +nw.map(x=>it('Sword',`data-sword="${esc(x.jp)}"`,`${esc(x.n)} <span class="jp">${esc(x.jp)}</span>`,`named sword · ${esc(swMaker(x))}${x.d?' · '+esc(x.d):''}${namedPhoto(x)?' · photo':''}`)).join('')
       +fw.map(x=>it('Fittings',`data-fit="${x.id}"`,`${esc(x.n)} <span class="jp">${esc(x.jp)}</span>`,`${esc(x.era)} · ${esc(x.mat)}`)).join('')
       +ft.map(([c,f])=>it('Feature',`data-qf="${esc(f.n)}" data-qfc="${c}"`,esc(f.n),`${esc(f.g)} · open its card`)).join('')
       +(ps.length?`<li class="qjh" role="presentation">In the stories</li>`+ps.map(p=>`<li><button data-qp="${p.k}:${esc(p.id)}" class="qjp"><span class="k">${p.k==='fit'?'Fittings':p.k==='school'?'School':'Smith'}</span><span><b>${esc(p.title)}</b><small class="qsn">${snip(p,qw)}</small></span></button></li>`).join(''):'')||'<li class="note" style="padding:8px 10px">Nothing matches.</li>';
@@ -1711,7 +1713,7 @@ function dlgHide(){const d=$('#dlg');xHide();if(!d.open||d._hide)return;if(RM||!
 let LX=null;
 function linkIndex(){if(LX&&LX.nm===!!NAMED&&LX.ft===!!FIT)return LX;const by=new Map(),base=n=>n.replace(/\s*\(.*?\)/g,'').trim();
   const add=(n,t)=>{if(!n||n.length<3)return;const k=esc(n);if(!by.has(k))by.set(k,[]);by.get(k).push(t)};
-  for(const x of NAMED||[])if(BY[x.id])add(x.n,{k:'sword',id:x.jp});
+  for(const x of NAMED||[])add(x.n,{k:'sword',id:x.jp});
   const wc=new Map();for(const s of S)for(const w of new Set(base(s.name).split(' ')))wc.set(w,(wc.get(w)||0)+1);
   /* full names; a one-word name only when no other smith uses that word (Masamune yes, Sadamune no: Hōshō Sadamune) */
   for(const s of S){const n=base(s.name);if(n.includes(' ')||wc.get(n)===1)add(n,{k:'smith',id:s.id})}
@@ -1748,7 +1750,7 @@ const apartFor=(D,kind,id)=>((D&&D.apart)||[]).filter(x=>x.k===kind&&(x.a===id||
 const dozenFor=(D,kind,id)=>((D&&D.dozen)||[]).filter(x=>x.k===kind&&x.ids.includes(id)).map(x=>({...x,o:x.ids.filter(o=>o!==id&&(kind==='smith'?BY[o]:SCH[o]))})).filter(x=>x.o.length);
 const apartLink=(kind,o)=>kind==='smith'?`<a href="#smith/${o}" data-sid="${o}">${esc(BY[o].name)}</a>`:`<a href="#school/${o}" data-school="${o}">${esc(SCH[o].n)}</a>`;
 function storyHTML(D,kind,id){
-  const e0=D&&D[kind]&&D[kind][id],mm=kind==='smith'&&D&&D.mei&&D.mei[id],nm=kind==='smith'&&D&&D.named?D.named.filter(x=>x.id===id):[],ap=apartFor(D,kind,id),dz=dozenFor(D,kind,id),bl=kind==='smith'&&D&&D.blades&&D.blades[id]||[];if(!e0&&!mm&&!nm.length&&!ap.length&&!dz.length&&!bl.length)return '';const e=e0||{p:[],k:[]};
+  const e0=D&&D[kind]&&D[kind][id],mm=kind==='smith'&&D&&D.mei&&D.mei[id],nm=D&&D.named?D.named.filter(x=>kind==='smith'?x.id===id:kind==='school'&&x.sc===id):[],ap=apartFor(D,kind,id),dz=dozenFor(D,kind,id),bl=kind==='smith'&&D&&D.blades&&D.blades[id]||[];if(!e0&&!mm&&!nm.length&&!ap.length&&!dz.length&&!bl.length)return '';const e=e0||{p:[],k:[]};
   const order=[],num=k=>{let i=order.indexOf(k);if(i<0){order.push(k);i=order.length-1}return i+1},lc=lctx(kind+':'+id,kind==='smith'?BY[id]:null);
   const cite=t=>linkify(esc(t),lc).replace(/\s*\[\[([^\]]+)\]\]/g,(m,ks)=>'<sup class="cite">'+ks.split(',').map(k=>{const n=num(k.trim());return `<button type="button" data-cite="${n}" title="${esc(D.src[k.trim()][0])}">${n}</button>`}).join('')+'</sup>');
   const mei=mm?`<h4>Mei on record</h4><ul class="meil">${mm.m.map(([k,r])=>`<li><span lang="ja">${esc(k)}</span> <span class="note">${esc(r)}</span></li>`).join('')}</ul>${cite(' [[nc-'+mm.h+']]')}`:'';
@@ -1856,21 +1858,21 @@ function showProvince(p,nav){
 }
 /* named swords: #sword/<kanji name>, from stories.json named[] with photos from images.json */
 function showSword(jp,nav){
-  const x=(NAMED||[]).find(n=>n.jp===jp);if(!x||!BY[x.id])return false;dlgNav('sword',jp,nav);const s=BY[x.id];
+  const x=(NAMED||[]).find(n=>n.jp===jp);if(!x)return false;dlgNav('sword',jp,nav);const s=BY[x.id]||null,sc=SCH[x.sc]||null;
   Promise.all([storyData(),worksData()]).then(([D,W])=>{const el=$('#dsword');if(!el||el.dataset.k!==jp)return;
     const order=[],num=k=>{let i=order.indexOf(k);if(i<0){order.push(k);i=order.length-1}return i+1};
-    const lc=lctx('sword:'+jp,s);lc.seen.add('smith:'+s.id);const cite=t=>linkify(esc(t),lc).replace(/\s*\[\[([^\]]+)\]\]/g,(m,ks)=>'<sup class="cite">'+ks.split(',').map(k=>`<span>${num(k.trim())}</span>`).join('')+'</sup>');
+    const lc=lctx('sword:'+jp,s);if(s)lc.seen.add('smith:'+s.id);const cite=t=>linkify(esc(t),lc).replace(/\s*\[\[([^\]]+)\]\]/g,(m,ks)=>'<sup class="cite">'+ks.split(',').map(k=>`<span>${num(k.trim())}</span>`).join('')+'</sup>');
     const ph=(W&&W[x.id]||[]).filter(w=>w.c.includes(x.n));
     const st=D&&D.smith&&D.smith[x.id]?(D.smith[x.id].p||[]).filter(p=>p.includes(x.n)||p.includes(x.jp)):[];
     x.s.split(',').forEach(k=>num(k.trim()));
-    const others=(NAMED||[]).filter(n=>n.id===x.id&&n.jp!==jp);
+    const others=(NAMED||[]).filter(n=>n.jp!==jp&&(s?n.id===x.id:sc&&n.sc===x.sc));
     el.innerHTML=(ph.length?`<div class="wgal">${ph.map(w=>`<figure><a href="${esc(w.f)}" target="_blank" rel="noopener"><img src="${esc(w.u)}" alt="${esc(w.c)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption><b>${esc(w.c)}</b>${w.m?`<span>${esc(w.m)}</span>`:''}<span class="note">${esc(w.by?w.by+' · ':'')}${esc(w.lic)} · <a href="${esc(w.f)}" target="_blank" rel="noopener">${esc(w.src)} ↗</a></span></figcaption></figure>`).join('')}</div>`:'<p class="note">No openly licensed photograph of this sword has been found yet.</p>')
-     +`<table class="cmp" style="margin-top:10px"><tbody><tr><th>Type</th><td>${esc(x.t||'—')}</td></tr><tr><th>Smith</th><td><a href="#" data-sid="${s.id}">${esc(s.name)}</a> <span class="note">${esc(s.school)} · ${esc(s.yrs)}</span></td></tr>${x.d?`<tr><th>Designation</th><td>${esc(x.d)}</td></tr>`:''}${x.h?`<tr><th>Held by</th><td>${esc(x.h)}</td></tr>`:''}<tr><th>Signature</th><td>${x.a?'Unsigned or attributed':'Signed'}</td></tr>${x.lost?'<tr><th>Status</th><td>Lost, or whereabouts unknown</td></tr>':''}</tbody></table><p class="note">${cite(' [['+x.s+']]')} Listed in the sources below.</p>`
+     +`<table class="cmp" style="margin-top:10px"><tbody><tr><th>Type</th><td>${esc(x.t||'—')}</td></tr>${s?`<tr><th>Smith</th><td><a href="#" data-sid="${s.id}">${esc(s.name)}</a> <span class="note">${esc(s.school)} · ${esc(s.yrs)}</span></td></tr>`:`<tr><th>Maker</th><td>${esc(swMaker(x))}</td></tr>`}${x.d?`<tr><th>Designation</th><td>${esc(x.d)}</td></tr>`:''}${x.h?`<tr><th>Held by</th><td>${esc(x.h)}</td></tr>`:''}<tr><th>Signature</th><td>${x.a?'Unsigned or attributed':'Signed'}</td></tr>${x.lost?'<tr><th>Status</th><td>Lost, or whereabouts unknown</td></tr>':''}</tbody></table><p class="note">${cite(' [['+x.s+']]')} Listed in the sources below.</p>`
      +(x.p&&x.p.length?`<h3 class="fsh">History</h3>${x.p.map(p=>`<p>${cite(p)}</p>`).join('')}`:'')
      +(st.length?`<h3 class="fsh">From ${esc(s.name)}’s story</h3>${st.map(p=>`<p>${cite(p)}</p>`).join('')}`:'')
-     +(others.length?`<h3 class="fsh">Other named swords by ${esc(s.name)}</h3><div class="tags">${others.map(n=>`<button class="chip" data-sword="${esc(n.jp)}">${esc(n.n)} <span class="note">${esc(n.t||'')}</span></button>`).join('')}</div>`:'')
+     +(others.length?`<h3 class="fsh">Other named swords ${s?'by '+esc(s.name):'of the same school'}</h3><div class="tags">${others.map(n=>`<button class="chip" data-sword="${esc(n.jp)}">${esc(n.n)} <span class="note">${esc(n.t||'')}</span></button>`).join('')}</div>`:'')
      +`<h3 class="fsh">Sources</h3><ol class="srcs">${order.map((k,i)=>{const r=D.src[k]||[k,''];return `<li>${esc(r[0])}${r[1]?` · <a href="${esc(r[1])}" target="_blank" rel="noopener">link ↗</a>`:''}</li>`}).join('')}</ol>`});
-  openDlg(jp,x.n,{h:`${x.t?esc(x.t)+' · ':''}<a href="#smith/${s.id}" data-sid="${s.id}">${esc(s.name)}</a>`},`<div id="dsword" data-k="${esc(jp)}">${SKEL}</div><div class="tools" style="margin-top:14px"><button class="btn" data-sid="${s.id}">Open ${esc(s.name)}</button></div>`);
+  openDlg(jp,x.n,{h:`${x.t?esc(x.t)+' · ':''}${s?`<a href="#smith/${s.id}" data-sid="${s.id}">${esc(s.name)}</a>`:esc(swMaker(x))}`},`<div id="dsword" data-k="${esc(jp)}">${SKEL}</div>${s?`<div class="tools" style="margin-top:14px"><button class="btn" data-sid="${s.id}">Open ${esc(s.name)}</button></div>`:sc?`<div class="tools" style="margin-top:14px"><button class="btn" data-school="${sc.id}">Open ${esc(sc.n)} school</button></div>`:''}`);
   return true;
 }
 /* fittings: data/fittings.json, every sentence carries [[source]] refs like the stories */
@@ -2631,7 +2633,7 @@ function xShow(a){let el=$('#xprev');if(!el){el=document.createElement('div');el
   if(a.dataset.sid){const s=BY[a.dataset.sid];if(!s)return;const w=WK&&(WK[s.id]||[])[0],np=noteParts(s.note).main;html=`<span class="xpj" lang="ja">${esc(meiOf(s)).slice(0,4)}</span><b>${esc(s.name)}</b>${esc(s.school)} · ${esc(s.prov)} · ${esc(s.yrs)}${np?`<p>${esc(np.length>150?np.slice(0,148)+'…':np)}</p>`:''}${w?`<img src="${esc(w.u)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}`}
   else if(a.dataset.school){const c=SCH[a.dataset.school];if(!c)return;html=`<span class="xpj" lang="ja">${esc(c.jp||'').slice(0,4)}</span><b>${esc(c.n)}</b>${esc(c.den)} · ${esc(c.prov)} · ${esc(c.yrs)}<p>${esc(c.hist.length>150?c.hist.slice(0,148)+'…':c.hist)}</p>`}
   else if(a.dataset.prov){const p=a.dataset.prov,r=(REF.provinces||[]).find(x=>x[0]===p),n=S.filter(s=>provOf(s).includes(p)).length;html=`${r?`<span class="xpj" lang="ja">${esc(r[1])}</span>`:''}<b>${esc(p)}</b>${r?esc(r[2])+' · ':''}${n} smith${n===1?'':'s'} in the atlas${r&&r[3]?`<p>${esc(r[3])}</p>`:''}`}
-  else if(a.dataset.sword){const x=(NAMED||[]).find(n=>n.jp===a.dataset.sword);if(!x||!BY[x.id])return;html=`<span class="xpj" lang="ja">${esc(x.jp).slice(0,4)}</span><b>${esc(x.n)}</b>${[x.t,BY[x.id].name,x.d].filter(Boolean).map(esc).join(' · ')}`}
+  else if(a.dataset.sword){const x=(NAMED||[]).find(n=>n.jp===a.dataset.sword);if(!x)return;html=`<span class="xpj" lang="ja">${esc(x.jp).slice(0,4)}</span><b>${esc(x.n)}</b>${[x.t,swMaker(x),x.d].filter(Boolean).map(esc).join(' · ')}`}
   else if(a.dataset.fit&&FIT){const f=FIT.schools.find(x=>x.id===a.dataset.fit);if(!f)return;html=`<span class="xpj" lang="ja">${esc(f.jp).slice(0,4)}</span><b>${esc(f.n)}</b>${esc(f.era)} · ${esc(f.mat)}`}
   if(!html)return;el.innerHTML=html;el.classList.remove('on');
   const r=a.getBoundingClientRect(),w=Math.min(290,innerWidth-16);el.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';el.style.top='0px';

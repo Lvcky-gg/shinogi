@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shinogi Nihonto Atlas</title>
 <link rel="artifact-thumbnail" href="thumb.png">
-<meta name="description" content="Shinogi: a free study atlas of Japanese swords. Kantei by features, over 650 smiths in nearly 80 schools with cited stories, lineage, fittings, museum photos and spaced review.">
+<meta name="description" content="Shinogi: a free study atlas of Japanese swords. Kantei by features, over 800 smiths in 79 schools with cited histories, lineage, fittings, museum photos and spaced review.">
 <meta property="og:title" content="Shinogi Nihonto Atlas">
-<meta property="og:description" content="Learn kantei, the Japanese way of attributing a sword from the blade itself. Over 650 smiths with sources, practice, lineage, fittings and museum photos. Free.">
+<meta property="og:description" content="Learn kantei, the Japanese way of attributing a sword from the blade itself. Over 800 smiths with sources, practice, lineage, fittings and museum photos. Free.">
 <meta property="og:image" content="https://shinogi.art/thumb.png">
 <meta property="og:url" content="https://shinogi.art/">
 <link rel="canonical" href="https://shinogi.art/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="A dark, lacquer-black nihonto study app: the blade sits on a lit stage with the leading smith named and sealed in vermilion, their kanji ghosted large behind it. Pick sugata, blade type, measurements, jigane, hamon, bōshi, nakago and mei features and it draws them on an animated blade, writes a step-by-step kantei, ranks over 600 smiths and 78 schools, and suggests which features to check next. It also has kantei practice, school write-ups, a nengō date converter and mei kanji reader, a market ledger with dealer search links, and a library tracker of major and rare Japanese sword books.">
+<meta name="claude:search" content="A study reference for Japanese swords (nihonto). Kantei from sugata, measurements, jigane, hamon, bōshi, nakago and mei, with an animated drawing, a ranking of over 800 smiths in 79 schools, the reasoning, and what to check next. Also kantei practice, cited smith and school histories, lineage, fittings, a nengō converter, a mei reader, a market ledger and a library tracker.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a0908">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -23,13 +23,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"></noscript>
 <style>
-/* VOICE everyday study tool for a serious collector; hushed, precise, nocturnal
-   IDEA a blade laid on black roiro-nuri lacquer under one lamp, kantei paper beside it
-   PICTURE the live blade: shape, hamon, bōshi, hada, utsuri, habaki and nakago morph as features change
-   COLOUR urushi black ground, polished steel and nioi white, shu-urushi vermilion accent, habaki gold only on the drawing
-   TYPE Shippori Mincho B1 display + Zen Kaku Gothic New text
-   LAYOUT blade full width under a slim bar; measurements and features left, kantei sheet right; phone stacks blade, verdict, inputs
-   DETAIL a shu seal stamps the leading smith like an origami certificate; section kanji in shu; fine steel grain on the lacquer */
+/* Shinogi. Display type: Shippori Mincho B1. Text: Zen Kaku Gothic New. Ground: urushi black; accent: shu vermilion; habaki gold only on the drawing. */
 :root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");color-scheme:dark;--bg:#0a0908;--bg2:#121010;--panel:#171413;--line:#2b2624;--line2:#3a3330;--ink:#eee8e1;--mute:#a39990;--dim:#908680;--shu:#d23a2c;--shu2:#8f2219;--steel:#c9d0d6}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -606,7 +600,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
 .phmark{color:var(--shu);font-size:.85em}
 .srh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .fsh{font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--mute);margin:14px 0 6px;font-weight:600;font-family:inherit}
-.sitefoot{text-align:center;padding:28px 16px 40px;color:var(--mute);font-size:13px}.sitefoot a{color:var(--ink);text-decoration-color:var(--shu);text-underline-offset:3px}
+.sitefoot{border-top:1px solid var(--line);padding:30px max(4vw,16px) 44px;color:var(--mute);font-size:14px}.sfin{max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px 48px}.sfin b{font:700 18px "Shippori Mincho B1",serif;color:var(--ink)}.sfin b span{color:var(--dim);margin-left:4px}.sfin p{margin:6px 0 0;max-width:52ch;line-height:1.6}.sfl{display:grid;grid-template-columns:repeat(2,auto);gap:2px 28px;align-content:start}.sitefoot .sfl a{padding:7px 0;min-height:36px;text-decoration-line:none}.sitefoot .sfl a:hover{text-decoration-line:underline}.sitefoot a{color:var(--ink);text-decoration-color:var(--shu);text-underline-offset:3px}
 @media print{.sitefoot{display:none}}
 :root{--ez:cubic-bezier(.2,.85,.2,1)}
 #dtrail{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;font-size:12px;color:var(--mute);margin:0 0 3px;line-height:1.3}#dtrail button{all:unset;cursor:pointer;max-width:22ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:4px;transition:color .2s}#dtrail button:hover{color:var(--ink)}#dtrail button:focus-visible{outline:2px solid var(--shu);outline-offset:2px}#dtrail span{opacity:.5}
@@ -830,7 +824,7 @@ a.brand{text-decoration:none;color:inherit;border-radius:6px;transition:opacity 
    <p class="heb"><span lang="ja">日本刀</span> · A study tool for Japanese swords</p>
    <h1 id="hh1">Who made<br><span>this sword?</span></h1>
    <p class="hlede">Shinogi helps you work that out from the blade itself: its shape, its grain, the temper line, the point and the tang. In Japan this is called <em>kantei</em>, and it’s how sword appraisal has been taught for centuries. The site is free and works offline.</p>
-   <div class="hcta"><a class="btn pri" href="#kantei">Start a kantei</a><a class="btn" href="#kata">Practice in Kata</a><button type="button" class="lnk hmore" data-hgo="hs-idea">New to Japanese swords? Read this first ↓</button></div>
+   <div class="hcta"><a class="btn pri" href="#kantei">Start a kantei</a><a class="btn" href="#kata">Practise in Kata</a><button type="button" class="lnk hmore" data-hgo="hs-idea">New to Japanese swords? Start here ↓</button></div>
    <p class="hback" id="hback" hidden></p>
   </div>
   <div class="bladebox hbox" id="hbox"><svg id="hblade" role="img" aria-label="A drawing of a Kamakura-period tachi: deep koshi-zori, small kissaki, a chōji-midare temper line in nioi, with midare-utsuri"></svg></div>
@@ -839,26 +833,26 @@ a.brand{text-decoration:none;color:inherit;border-radius:6px;transition:opacity 
  </div>
 
  <section class="hsec" id="hs-idea" aria-labelledby="hs1"><div class="hwrap">
-  <p class="heb">I · How kantei works</p>
-  <h2 id="hs1">Most old swords aren’t signed.</h2>
-  <p class="hp">Many were shortened over the centuries, and the signature on the tang was cut off with the extra length. Others were never signed at all. Appraisers still attribute them by looking at the work. The shape tells you roughly when it was made, the steel and temper line tell you where, and the small details narrow it to a school or a smith. You look at five things, usually in this order.</p>
+  <p class="heb">I · Method</p>
+  <h2 id="hs1">How kantei works</h2>
+  <p class="hp">Most old swords are not signed. Many were shortened over the centuries, and the signature on the tang was cut off with the extra length. Others were never signed at all. Appraisers still attribute them by looking at the work. The shape tells you roughly when it was made, the steel and temper line tell you where, and the small details narrow it to a school or a smith. Five things are examined, usually in this order.</p>
   <ol class="hfive">
    <li><b lang="ja">姿</b><h3>Sugata</h3><p>The overall shape: length, curve, width, taper and the size of the point. This is the best clue to the period.</p></li>
    <li><b lang="ja">地鉄</b><h3>Jigane</h3><p>The surface of the steel. Its grain pattern (itame, masame, mokume) and the activity in it, such as nie, chikei and utsuri.</p></li>
    <li><b lang="ja">刃文</b><h3>Hamon</h3><p>The temper line along the edge. Its shape, and whether it’s made of visible nie crystals or fine, misty nioi.</p></li>
-   <li><b lang="ja">帽子</b><h3>Bōshi</h3><p>The temper line in the point. Smiths had habits here, and a reworked point is hard to hide, so it counts for a lot.</p></li>
+   <li><b lang="ja">帽子</b><h3>Bōshi</h3><p>The temper line in the point. Smiths had habits here, and a reworked point is hard to hide, so it carries a lot of weight.</p></li>
    <li><b lang="ja">茎</b><h3>Nakago</h3><p>The tang: its shape, the end, the file marks and the signature if there is one. Tangs aren’t polished, so the rust helps judge age.</p></li>
   </ol>
   <ol class="hsteps">
-   <li><i>01</i><h3>Look</h3><p>Tick the features you see, or type in the measurements. The drawing updates as you go.</p></li>
-   <li><i>02</i><h3>Narrow it down</h3><p>The site works out the likely period first, then the tradition, and shows you why.</p></li>
+   <li><i>01</i><h3>Look</h3><p>Select the features you see, or enter the measurements. The drawing updates with each choice.</p></li>
+   <li><i>02</i><h3>Narrow it down</h3><p>The likely period comes first, then the tradition, with the reasoning shown for each.</p></li>
    <li><i>03</i><h3>Name a smith</h3><p>It ranks <span data-hn="smiths">all the</span> smiths and suggests which feature to check next to separate the top few.</p></li>
   </ol>
  </div></section>
 
  <section class="hsec" id="hs-den" aria-labelledby="hs2"><div class="hwrap">
-  <p class="heb">II · The five traditions</p>
-  <h2 id="hs2">The Gokaden</h2>
+  <p class="heb">II · Gokaden</p>
+  <h2 id="hs2">The five traditions</h2>
   <p class="hp">Most kotō blades (made before about 1596) can be traced to one of five regional traditions, the <em>Gokaden</em> <span lang="ja" class="jp">五箇伝</span>. Pick one to see a typical blade from it.</p>
   <div class="hden" role="group" aria-label="Choose a tradition" id="hden"></div>
   <div class="bladebox gbox" id="gbox"><svg id="gblade" role="img" aria-label="Drawing of a typical blade from the chosen tradition"></svg></div>
@@ -866,38 +860,38 @@ a.brand{text-decoration:none;color:inherit;border-radius:6px;transition:opacity 
  </div></section>
 
  <section class="hsec" aria-labelledby="hs3"><div class="hwrap">
-  <p class="heb">III · Sections</p>
-  <h2 id="hs3">What’s on the site</h2>
-  <p class="hp">There are eight sections. Smiths, schools, features and provinces all link to each other, so you can follow one thing to the next. <kbd>Ctrl</kbd> <kbd>K</kbd> searches everything.</p>
+  <p class="heb">III · Contents</p>
+  <h2 id="hs3">Sections</h2>
+  <p class="hp">Eight sections, with smiths, schools, features and provinces linked throughout. <kbd>Ctrl</kbd> <kbd>K</kbd> searches everything.</p>
   <div class="hrooms" id="hrooms"></div>
   <div id="hsotd" class="hsotd"></div>
  </div></section>
 
  <section class="hsec" aria-labelledby="hs4"><div class="hwrap">
-  <p class="heb">IV · Getting started</p>
-  <h2 id="hs4">Where to start</h2>
+  <p class="heb">IV · Guide</p>
+  <h2 id="hs4">Getting started</h2>
   <div class="hpaths">
    <div><h3>If you’re new</h3><ol>
-    <li><a href="#reference">Read the anatomy and glossary</a> in Reference so the terms make sense.</li>
+    <li><a href="#reference">Read the anatomy and glossary</a> in Reference to learn the terms.</li>
     <li><button type="button" class="lnk" data-hgo="hs-den">Look at the five traditions</button> above, then open a school or two.</li>
-    <li><a href="#kata">Try Kata</a> with hints on. Blades you miss come back later.</li></ol></div>
+    <li><a href="#kata">Try Kata</a> with hints on. Missed blades return for review.</li></ol></div>
    <div><h3>If you’re studying kantei</h3><ol>
-    <li><a href="#kantei">Work through a blade in Kantei</a> and check why it ranked the smiths it did.</li>
+    <li><a href="#kantei">Work through a blade in Kantei</a> and read the reasoning behind the ranking.</li>
     <li>Play <a href="#kata" data-hto="dailyq">today’s blade</a> in Kata, then tell <a href="#kata" data-hto="pairq">look-alikes</a> apart.</li>
     <li>Print a blank worksheet from Kantei for a study group or a sword show.</li></ol></div>
    <div><h3>If you collect</h3><ol>
     <li><a href="#smiths">Look up a smith</a> for their history, signatures on record, museum photos and dealer links.</li>
-    <li>Keep track of prices you see in the <a href="#market">Market</a> ledger.</li>
-    <li>Use the <a href="#library">Library</a> to keep track of the books you have and want.</li></ol></div>
+    <li>Record the prices you see in the <a href="#market">Market</a> ledger.</li>
+    <li>Use the <a href="#library">Library</a> to record the books you own and want.</li></ol></div>
   </div>
  </div></section>
 
  <section class="hsec hsrc" aria-labelledby="hs5"><div class="hwrap">
-  <p class="heb">V · Sources</p>
-  <h2 id="hs5">Where the information comes from</h2>
+  <p class="heb">V · References</p>
+  <h2 id="hs5">Sources and limits</h2>
   <div class="hcols">
-   <p>Smith and school histories have numbered notes pointing to their sources: mostly Markus Sesko’s writing on kantei, the Nihonto Club index, the Kaihō Kenshaku, Japan’s cultural property database, and the museums whose photos are shown. If no source turned up, the page has no history.</p>
-   <p>Plenty of attributions are traditional and still argued over. The rankings are for study, not an appraisal, so check anything that matters against Fujishiro, the Jūyō Zufu or NBTHK papers. Your selections, notes, ledger and library are saved in your browser and aren’t sent anywhere.</p>
+   <p>Smith and school histories have numbered notes pointing to their sources: mostly Markus Sesko’s writing on kantei, the Nihonto Club index, the Kaihō Kenshaku, Japan’s cultural property database, and the museums whose photos are shown. Where no source was found, the page carries no history.</p>
+   <p>Many attributions are traditional and remain debated. The rankings are for study, not an appraisal, so check anything that matters against Fujishiro, the Jūyō Zufu or NBTHK papers. Your selections, notes, ledger and library are saved in your browser and aren’t sent anywhere.</p>
   </div>
  </div></section>
 
@@ -961,12 +955,12 @@ a.brand{text-decoration:none;color:inherit;border-radius:6px;transition:opacity 
       <button class="btn gh kskip" type="button" id="pskip">Skip this blade</button>
       <details class="kset"><summary>Settings <span class="note" id="psum"></span></summary>
         <div class="ksrow"><span>Hints</span><div class="seg2 kseg" id="pdiff" role="group" aria-label="Difficulty"><button type="button" data-d="7" aria-pressed="true">Generous</button><button type="button" data-d="5" aria-pressed="false">Standard</button><button type="button" data-d="3" aria-pressed="false">Hard</button></div></div>
-        <div class="ksrow"><span>Only</span><select class="inp" id="pfden" aria-label="Practice only this tradition"></select><select class="inp" id="pfper" aria-label="Practice only this period"></select></div>
+        <div class="ksrow"><span>Only</span><select class="inp" id="pfden" aria-label="Practise only this tradition"></select><select class="inp" id="pfper" aria-label="Practise only this period"></select></div>
         <label class="kscheck"><input type="checkbox" id="prev" checked> Bring back blades I missed</label>
       </details>
     </div>
-    <div class="card kres" data-kt="vote"><div id="presult"><p class="kwait"><span lang="ja" aria-hidden="true">鑑</span>Your result will appear here.</p></div><div class="stats" id="pstats"></div></div>
-    <div class="card" id="dailyq" data-kt="daily" style="grid-column:1/-1"><div class="hd" style="margin-bottom:0"><div><h2>Today’s blade <span class="jp" style="font-size:.7em;color:var(--mute)">本日の一振</span></h2><p class="note" style="margin:4px 0 0">The same blade for everyone today. Five calls; each miss reveals more of it. A new blade at midnight.</p></div><span class="note" id="dystreak"></span></div>
+    <div class="card kres" data-kt="vote"><div id="presult"><p class="kwait"><span lang="ja" aria-hidden="true">鑑</span>Your result appears here after you vote.</p></div><div class="stats" id="pstats"></div></div>
+    <div class="card" id="dailyq" data-kt="daily" style="grid-column:1/-1"><div class="hd" style="margin-bottom:0"><div><h2>Today’s blade <span class="jp" style="font-size:.7em;color:var(--mute)">本日の一振</span></h2><p class="note" style="margin:4px 0 0">The same blade for everyone today. You have five votes, and each miss reveals more. A new blade appears at midnight.</p></div><span class="note" id="dystreak"></span></div>
       <div class="dgrid"><div class="dbx"><svg id="dyblade" role="img" aria-label="Today's blade"></svg></div><div><div class="tags" id="dyfeat"></div><p class="note" id="dyhint" style="margin:8px 0 0"></p>
       <div class="dypips" id="dypips" aria-hidden="true"></div>
       <form id="dyform" class="ask"><input class="inp" id="dyguess" list="smithlist" placeholder="Smith’s name" aria-label="Your vote for today’s blade: the smith’s name" autocomplete="off"><button class="btn pri" type="submit">Vote</button></form>
@@ -1067,7 +1061,7 @@ a.brand{text-decoration:none;color:inherit;border-radius:6px;transition:opacity 
   <div class="card"><h2>Sources</h2><ol class="srcs" id="fsrc"></ol></div>
 </div></div></section>
 <section id="v-reference" class="view"><div class="band" data-gk="資料"><div class="wrap">
-  <div class="hd"><div><h1>Reference<span class="hk" aria-hidden="true">資料</span></h1><p>Periods at true scale, the five traditions, how to read a mei and its date, provinces, papers, anatomy, care, and every term the engine uses.</p></div></div>
+  <div class="hd"><div><h1>Reference<span class="hk" aria-hidden="true">資料</span></h1><p>Periods at true scale, the five traditions, how to read a mei and its date, provinces, papers, anatomy, care, and a glossary of every term used here.</p></div></div>
   <nav class="rjump" id="rjump" aria-label="On this page"><button type="button" class="chip" data-rgo="gloss">Glossary</button><button type="button" class="chip" data-rgo="tl">Periods</button><button type="button" class="chip" data-rgo="gk">Five traditions</button><button type="button" class="chip" data-rgo="nq">Date converter</button><button type="button" class="chip" data-rgo="mei">Mei reader</button><button type="button" class="chip" data-rgo="anat">Blade anatomy</button><button type="button" class="chip" data-rgo="papers">Papers</button><button type="button" class="chip" data-rgo="titles" data-self>Titles</button><button type="button" class="chip" data-rgo="pmap">Map</button><button type="button" class="chip" data-rgo="howto">How to kantei</button><button type="button" class="chip" data-rgo="care" data-self>Care</button><button type="button" class="chip" data-rgo="prov">Provinces</button><button type="button" class="chip" data-rgo="res">Study resources</button><button type="button" class="chip" data-rgo="contact">Contact</button><button type="button" class="chip" data-rgo="bkexp">Your data</button></nav>
   <div class="card" style="margin-bottom:16px"><div class="hd" style="margin-bottom:8px"><h2>Glossary</h2><input class="inp" id="gq" type="search" placeholder="Search terms" aria-label="Search glossary"></div><div id="gloss"></div></div>
   <div class="card" style="margin-bottom:16px"><h2>Periods</h2><div id="tl"></div><div id="perdet" style="margin-top:14px"></div></div>
@@ -1092,7 +1086,8 @@ a.brand{text-decoration:none;color:inherit;border-radius:6px;transition:opacity 
   <div class="card" style="margin-bottom:16px" id="backup"><h2>Your data</h2><p class="note" style="margin:6px 0 12px">Your market ledger, library, practice score and current kantei are kept in this browser. Clearing site data or changing device loses them, so save a backup now and then.</p><div class="row"><button class="btn pri" id="bkexp">Download backup</button><button class="btn" id="bkimp">Restore from a backup…</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div><p class="note" id="bkmsg" role="status" style="margin-top:8px"></p></div>
 </div></div></section>
 </main>
-<footer class="sitefoot"><p>Recommendations, bugs or questions: <a href="mailto:mail@johnodonnell.xyz?subject=Shinogi">mail@johnodonnell.xyz</a></p></footer>
+<footer class="sitefoot"><div class="sfin"><div><b>Shinogi <span lang="ja">鎬</span></b><p>A study reference for Japanese swords. Rankings are an aid to study, not an appraisal, attribution or certificate.</p></div>
+ <div class="sfl"><a href="#home" data-fgo="hs5">Sources and limits</a><a href="#reference" data-fgo="gloss">Glossary</a><a href="#reference" data-fgo="backup">Your data</a><a href="mailto:mail@johnodonnell.xyz?subject=Shinogi">Corrections and contact</a></div></div></footer>
 
 <dialog id="dlg" aria-labelledby="dtitle"><div class="dh"><div class="dhl"><div id="djp" aria-hidden="true"></div><div><nav id="dtrail" aria-label="Path through the atlas" hidden></nav><h2 id="dtitle" tabindex="-1"></h2><div class="note" id="dsub"></div></div></div><span class="dha"><button class="btn sm" id="dback" hidden>← Back</button><button class="btn sm" id="dprint" hidden title="Print this card with its full story and sources">Print</button><button class="btn sm" id="dlink" hidden title="Copy a link to this page">Copy link</button><button class="btn sm" id="dclose">Close</button></span></div><div id="dbody"></div></dialog>
 <div id="pblank" aria-hidden="true"></div>
@@ -1118,6 +1113,7 @@ function focusKey(){const a=document.activeElement;if(!a||!a.dataset)return null
 function refocus(f){if(!f)return;let el=document.querySelector(`[data-${f.k}="${CSS.escape(f.v)}"]`);if(!el&&f.k==='add')el=document.querySelector(`#picker [data-c="${CSS.escape(f.v)}"]`);if(f.k==='add'&&!el?.offsetParent)el=$('#next button');el?.focus({preventScroll:true})}
 const DEN={Yamashiro:'山城伝',Yamato:'大和伝',Bizen:'備前伝',Soshu:'相州伝',Mino:'美濃伝',Wakimono:'脇物'};
 const DENS=Object.keys(DEN);
+const denN=d=>d==='Soshu'?'Sōshū':d;
 const denLabel=d=>d==='Wakimono'?'Wakimono (脇物)':`${d==='Soshu'?'Sōshū':d}-den (${DEN[d]})`;
 let FEAT={},GROUPS=[],SCH={},SCHOOLS=[],S=[],BY={},BOOKS=[],REF={},PER={},PERK=[];
 let sel=new Set(store.get('shinogi.sel',['s_nanboku','z_shinogi','j_itame','j_chikei','h_notare','a_nie','a_kinsuji','b_midarekomi']));
@@ -1244,7 +1240,7 @@ function discriminators(r){
   return out.sort((a,b)=>b.d-a.d).slice(0,5);
 }
 function summary(r){
-  if(!r.length)return {h:'Describe the blade',p:'Enter measurements and pick what you see. The blade above morphs to match, and the sheet reasons through period, tradition and school to a call.',warn:[]};
+  if(!r.length)return {h:'Describe the blade',p:'Enter measurements and pick what you see. The drawing follows your choices, and this sheet works through period, tradition and school to an attribution.',warn:[]};
   const ds=denScores(r),dTop=Object.entries(ds).sort((a,b)=>b[1]-a[1]);const ed=eraDist(r),eTop=Object.entries(ed).sort((a,b)=>b[1]-a[1]);
   const a=r[0],same=r.slice(1,6).filter(x=>x.s.sid===a.s.sid);
   const {all}=picks();const nie=all.includes('a_nie')||all.includes('a_ara'),nioi=all.includes('a_nioi');
@@ -1252,7 +1248,7 @@ function summary(r){
   const warn=[];
   if(all.includes('h_suguha')&&all.some(c=>['h_hitatsura','h_juka','h_toranba','h_sanbonsugi'].includes(c)))warn.push('Suguha alongside a flamboyant midare is unusual: check whether the suguha is only the yakidashi.');
   if(all.includes('u_midare')&&all.includes('a_ara'))warn.push('Chōji-utsuri with ara-nie is rare; re-check the utsuri.');
-  if(all.filter(c=>FEAT[c].g==='Sugata & period').length>1)warn.push('More than one sugata chosen; the engine accepts either period.');
+  if(all.filter(c=>FEAT[c].g==='Sugata & period').length>1)warn.push('More than one sugata is chosen, so either period is accepted.');
   if(bladeType()==='t_tanto'&&all.includes('z_shinogi'))warn.push('Shinogi-zukuri tantō are uncommon: often late Muromachi, shinshintō, or a cut-down blade.');
   if(+meas.nagasa>=60.6&&all.includes('s_hira')&&!all.includes('s_nanboku'))warn.push('A long hira-zukuri blade points to a Nanbokuchō ōdachi-style piece or a shinshintō copy.');
   if(bladeType()==='long'&&all.includes('s_uchizori'))warn.push('Uchizori belongs to tantō; check the measurements.');
@@ -1263,7 +1259,7 @@ function summary(r){
     warn.unshift(`These are the recorded points of ${loaded.id?a.s.name:'the '+a.s.school+' school'}, loaded from the card. `+(as.length?`They fit ${as.slice(0,3).map(x=>x.s.name).join(', ')}${as.length>3?` and ${as.length-3} more`:''} at least as well, so on a real blade they would not be enough to choose between them. `:'')+'Change any point and the ranking is open again.')}
   else if(tied.length>1)warn.unshift(`${tied.length} smiths tie at ${pc0}%: ${tied.slice(0,4).map(x=>x.s.name).join(', ')}${tied.length>4?' and others':''}. `+(tied.filter(x=>!Object.keys(x.s.own).length).length>1?`${tied.filter(x=>!Object.keys(x.s.own).length).length} of them have no individual points on record and are scored on their school profile alone, so only mei, date or provenance will separate those. `:'')+`Use Check next below to tell them apart.`);
   return {h:a.s.name,jp:a.s.jp,tie:!ld&&tied.length>1,ld,
-    p:`Reads as ${PER[eTop[0][0]].n}${eTop[1][1]>eTop[0][1]*.7?' (or '+PER[eTop[1][0]].n+')':''}, ${dTop[0][0]}-den${nie&&!nioi?' with nie-based hataraki':nioi&&!nie?' in nioi':''}. ${ld?'Loaded':tied.length>1?'Leading':'Atari'}: ${a.s.name} of ${a.s.school}, ${a.s.prov} (${conf}). ${same.length?'Dōzen for '+same.map(x=>x.s.name).join(', ')+'. ':'Dōzen for any '+a.s.school+' smith. '}Next: ${r.slice(1,4).map(x=>x.s.name).join(', ')}.`,warn};
+    p:`Reads as ${PER[eTop[0][0]].n}${eTop[1][1]>eTop[0][1]*.7?' (or '+PER[eTop[1][0]].n+')':''}, ${denLabel(dTop[0][0])}${nie&&!nioi?' with nie-based hataraki':nioi&&!nie?' in nioi':''}. ${ld?'Loaded':tied.length>1?'Leading':'Atari'}: ${a.s.name} of ${a.s.school}, ${a.s.prov} (${conf}). ${same.length?'Dōzen for '+same.map(x=>x.s.name).join(', ')+'. ':'Dōzen for any '+a.s.school+' smith. '}Next: ${r.slice(1,4).map(x=>x.s.name).join(', ')}.`,warn};
 }
 
 /* ---------- picker ---------- */
@@ -1371,7 +1367,7 @@ function update(){howtoSync();
   $('#era').innerHTML=PERK.map(k=>`<i class="${k===eTop?'hi':''}" style="height:${r.length?Math.max(3,ed[k]/mx*64):3}px" title="${PER[k].n}: ${Math.round((ed[k]||0)*100)}%"></i>`).join('');
   $('#eralab').innerHTML=PERK.map(k=>`<span>${{H:'Heian',KE:'E.Kam',KM:'M.Kam',KL:'L.Kam',NB:'Nanb',MO:'Ōei',ML:'Seng',SH:'Shintō',SS:'Shinsh',GD:'Gendai'}[k]}</span>`).join('');
   const ds=denScores(r),dmx=Math.max(.01,...Object.values(ds)),top=Object.entries(ds).sort((a,b)=>b[1]-a[1])[0][0];
-  $('#dens').innerHTML=DENS.map(d=>`<div class="den${r.length&&d===top?' lead':''}"><i style="--h:${Math.round(ds[d]/dmx*100)}%"></i>${d}</div>`).join('');
+  $('#dens').innerHTML=DENS.map(d=>`<div class="den${r.length&&d===top?' lead':''}"><i style="--h:${Math.round(ds[d]/dmx*100)}%"></i>${denN(d)}</div>`).join('');
   const dis=discriminators(r);$('#nextsec').style.display=dis.length?'':'none';
   $('#next').innerHTML=dis.map(x=>`<li><button data-add="${x.c}">+ ${FEAT[x.c].n}</button><span class="note">if present: ${esc(x.fav.slice(0,3).join(', '))}${x.fav.length>3?' and others':''}; if absent: ${esc(x.neg.slice(0,3).join(', '))}${x.neg.length>3?' and others':''}</span> <a href="#feature/${x.c}" data-feat="${x.c}" class="note nwhat">what is it?</a></li>`).join('');
   const oldPos={},oldPct={};document.querySelectorAll('#cands>li>button').forEach(b=>{oldPos[b.dataset.id]=b.getBoundingClientRect().top;oldPct[b.dataset.id]=parseInt(b.querySelector('.pct')?.textContent)||0});
@@ -1801,7 +1797,7 @@ function qhlApply(){if(!QHL)return;const {qw}=QHL,box=$('#dbody');if(!box)return
   el.classList.add('qhit');setTimeout(()=>el.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'}),RM?0:380)}
 function quickJump(){fitData();if(!STORYD)storyData().then(D=>{STORYD=D;$('#qji')&&$('#qji').dispatchEvent(new Event('input'))});if(!FIT)fitData().then(()=>{PIDX=null;$('#qji')&&$('#qji').dispatchEvent(new Event('input'))});if(!WK)worksData().then(()=>{$('#qji')&&$('#qji').dispatchEvent(new Event('input'))});storyData().then(D=>{if(D&&D.named&&!NAMED){NAMED=D.named;$('#qji')&&$('#qji').dispatchEvent(new Event('input'))}});
   openDlg('','Search','Smiths, schools, named swords, features and the stories',`<input class="inp" id="qji" type="search" placeholder="Name, kanji, school, sword or feature" aria-label="Search everything" style="width:100%" autocomplete="off"><ul class="qjr" id="qjr" role="listbox"></ul>`);$('#dlink').hidden=true;
-  const run=()=>{const q=fold($('#qji').value.trim()),qw=q.split(/\s+/).filter(Boolean).map(w=>w.replace(/ou|oo/g,'o').replace(/uu/g,'u')),hit=s=>{const t=fold(s).replace(/ou|oo/g,'o').replace(/uu/g,'u');return qw.every(w=>t.includes(w))};if(!q){$('#qjr').innerHTML='<li class="note" style="padding:8px 10px">Type to search '+S.length+' smiths, '+SCHOOLS.length+' schools, named swords, every kantei feature and the stories. Enter opens the first.</li><li><button data-surprise class="qjs"><span class="k">✦</span><span>Surprise me<small>'+(S.some(x=>!seen[x.id])?'A smith you haven’t opened yet ('+S.filter(x=>!seen[x.id]).length+' left)':'A random smith: you have opened them all')+'</small></span></button></li>'+(RECENT.length?'<li class="note" style="padding:10px 10px 2px;letter-spacing:.12em;text-transform:uppercase;font-size:11px">Recently viewed</li>'+RECENT.slice(0,8).map(r=>`<li><button data-recent="${esc(r.h)}"><span class="k">${esc(({smith:'Smith',school:'School',feature:'Feature',province:'Province',fitting:'Fittings',sword:'Sword',compare:'Compare'})[r.h.slice(1).split('/')[0]]||'')}</span><span>${esc(r.t)}<small>${esc(r.s)}</small></span></button></li>`).join(''):'');return}
+  const run=()=>{const q=fold($('#qji').value.trim()),qw=q.split(/\s+/).filter(Boolean).map(w=>w.replace(/ou|oo/g,'o').replace(/uu/g,'u')),hit=s=>{const t=fold(s).replace(/ou|oo/g,'o').replace(/uu/g,'u');return qw.every(w=>t.includes(w))};if(!q){$('#qjr').innerHTML='<li class="note" style="padding:8px 10px">Type to search '+S.length+' smiths, '+SCHOOLS.length+' schools, named swords, every kantei feature and the stories. Enter opens the first.</li><li><button data-surprise class="qjs"><span class="k">✦</span><span>Random smith<small>'+(S.some(x=>!seen[x.id])?'One you have not opened yet ('+S.filter(x=>!seen[x.id]).length+' left)':'You have opened them all')+'</small></span></button></li>'+(RECENT.length?'<li class="note" style="padding:10px 10px 2px;letter-spacing:.12em;text-transform:uppercase;font-size:11px">Recently viewed</li>'+RECENT.slice(0,8).map(r=>`<li><button data-recent="${esc(r.h)}"><span class="k">${esc(({smith:'Smith',school:'School',feature:'Feature',province:'Province',fitting:'Fittings',sword:'Sword',compare:'Compare'})[r.h.slice(1).split('/')[0]]||'')}</span><span>${esc(r.t)}<small>${esc(r.s)}</small></span></button></li>`).join(''):'');return}
     const sm=S.filter(x=>hit(x.name+' '+x.jp+' '+x.school)).map(x=>{const n=fold(x.name).replace(/ou|oo/g,'o').replace(/uu/g,'u');return[x,(n.includes(qw.join(' '))?0:2)+(qw.every(w=>n.includes(w))?0:1),-Object.keys(x.own||{}).length,x.name.length]}).sort((a,b)=>a[1]-b[1]||a[2]-b[2]||a[3]-b[3]).map(r=>r[0]).slice(0,8);
     const sc=SCHOOLS.filter(x=>hit(x.n+' '+(x.jp||''))).slice(0,4);
     const ft=Object.entries(FEAT).filter(([c,f])=>!c.startsWith('mei_')&&hit(f.n+' '+(f.d||''))).sort((a,b)=>fold(a[1].n).includes(q)?-1:1).slice(0,5);
@@ -1810,7 +1806,7 @@ function quickJump(){fitData();if(!STORYD)storyData().then(D=>{STORYD=D;$('#qji'
     const PI=STORYD&&q.length>=3?passIndex(STORYD):[],qn=qw.map(qnorm),qre=qn.map(w=>new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'))),ps=[];if(PI.length){const seenP=new Set();for(const p of PI){const t=qnorm(p.f);if(qre.every(r=>r.test(t))){const k=p.k+p.id;if(seenP.has(k))continue;seenP.add(k);ps.push(p);if(ps.length>=8)break}}}
     const it=(k,a,t,sub)=>`<li><button ${a}><span class="k">${k}</span><span>${t}<small>${sub}</small></span></button></li>`;
     $('#qjr').innerHTML=sm.map(x=>it('Smith',`data-qs="${x.id}"`,`${esc(x.name)} <span class="jp">${esc(x.jp)}</span>`,`${esc(x.school)} · ${esc(x.yrs)}${nPh(x.id)?' · '+nPh(x.id)+' photo'+(nPh(x.id)>1?'s':''):''}`)).join('')
-      +sc.map(x=>it('School',`data-qc="${x.id}"`,`${esc(x.n)} <span class="jp">${esc(x.jp||'')}</span>`,`${x.den} · ${esc(x.yrs)}`)).join('')
+      +sc.map(x=>it('School',`data-qc="${x.id}"`,`${esc(x.n)} <span class="jp">${esc(x.jp||'')}</span>`,`${denN(x.den)} · ${esc(x.yrs)}`)).join('')
       +nw.map(x=>it('Sword',`data-sword="${esc(x.jp)}"`,`${esc(x.n)} <span class="jp">${esc(x.jp)}</span>`,`named sword · ${esc(swMaker(x))}${x.d?' · '+esc(x.d):''}${namedPhoto(x)?' · photo':''}`)).join('')
       +fw.map(x=>it('Fittings',`data-fit="${x.id}"`,`${esc(x.n)} <span class="jp">${esc(x.jp)}</span>`,`${esc(x.era)} · ${esc(x.mat)}`)).join('')
       +ft.map(([c,f])=>it('Feature',`data-qf="${esc(f.n)}" data-qfc="${c}"`,esc(f.n),`${esc(f.g)} · open its card`)).join('')
@@ -1972,7 +1968,7 @@ function showCompare(a,b,nav,more){
   const add=L.length<4?`<div class="tools" style="margin-top:12px"><input class="inp" id="cmpadd" list="smithlist" placeholder="Add a smith (up to four)…" aria-label="Add another smith to the comparison" style="flex:1 1 180px"><button class="btn" data-cmpadd="${key}">Add</button></div>`:'';
   const names=L.map(s=>s.name),title=names.length===2?names.join(' and '):names.slice(0,-1).join(', ')+' and '+names.at(-1);
   openDlg('','Compare',title,`${lin}<div class="cmpx"><table class="cmp"${mw}>${cg}<thead><tr><th><span class="srh">Detail</span></th>${L.map(s=>`<th>${nm(s)}</th>`).join('')}</tr></thead><tbody>
-    ${info('Dates',s=>esc(s.yrs))}${info('School',s=>esc(s.school))}${info('Tradition',s=>s.den)}${info('Province',s=>esc(s.prov))}</tbody></table></div>${add}<div id="cmpw" data-k="${key}"></div><div id="cmpb" data-k="${key}"></div>
+    ${info('Dates',s=>esc(s.yrs))}${info('School',s=>esc(s.school))}${info('Tradition',s=>denN(s.den))}${info('Province',s=>esc(s.prov))}</tbody></table></div>${add}<div id="cmpw" data-k="${key}"></div><div id="cmpb" data-k="${key}"></div>
     <p class="note" style="margin:14px 0 0">● to ●●● is how typical a feature is for each smith, from their own points and their school's; “rare” means it counts against them.</p>${sum}
     <h3 style="font-size:19px;margin:12px 0 4px">${diff.length?(L.length===2?'What tells them apart':'Where they differ'):'They look alike'}</h3>
     ${diff.length?`<div class="cmpx"><table class="cmp"${mw}>${cg}${hd}<tbody>${diff.map(tr).join('')}</tbody></table></div>`:''}
@@ -2047,7 +2043,7 @@ function showSchool(sc,nav){
   const mem=S.filter(s=>s.sid===sc.id);
   const prof=Object.entries(sc.fm).sort((a,b)=>b[1]-a[1]).map(([c])=>c).filter(c=>FEAT[c]);
   const lc=lctx('school:'+sc.id,null);
-  openDlg(sc.jp,sc.n,{h:`${DEN[sc.den]} ${sc.den} · ${provLinks(sc.prov)} · ${esc(sc.yrs)}`},`<div class="tools cact"><button class="btn pri" data-loadschool="${sc.id}">Load into Kantei</button><button class="btn" data-printschool="${sc.id}">Print a study sheet</button></div><p>${linkify(esc(sc.hist),lc)}</p><div id="dstory" data-k="school/${sc.id}">${SKEL}</div>
+  openDlg(sc.jp,sc.n,{h:`${DEN[sc.den]} ${denN(sc.den)} · ${provLinks(sc.prov)} · ${esc(sc.yrs)}`},`<div class="tools cact"><button class="btn pri" data-loadschool="${sc.id}">Load into Kantei</button><button class="btn" data-printschool="${sc.id}">Print a study sheet</button></div><p>${linkify(esc(sc.hist),lc)}</p><div id="dstory" data-k="school/${sc.id}">${SKEL}</div>
    <dl class="dl"><dt>Sugata</dt><dd>${esc(sc.sugata)}</dd><dt>Jigane</dt><dd>${esc(sc.jigane)}</dd><dt>Hamon</dt><dd>${esc(sc.hamon)}</dd><dt>Bōshi</dt><dd>${esc(sc.boshi)}</dd><dt>Nakago</dt><dd>${esc(sc.nakago)}</dd><dt>Mei</dt><dd>${esc(sc.mei)}</dd></dl>
    <h3 style="font-size:19px;margin-top:10px">Kantei points</h3><ul class="pts">${sc.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
    <h3 style="font-size:19px">Telling it apart</h3><p>${linkify(esc(sc.vs),lc)}</p>
@@ -2119,7 +2115,7 @@ function dailyShow(){if(!dq)return;const {s,order,me}=dq,miss=me.g.filter(g=>g!=
   $('#dyform').hidden=done;R.set(target(null,new Set(feats)),$('#dyblade'));
   const past=me.g.map(g=>BY[g]?`<button class="chip" data-sid="${g}">${esc(BY[g].name)}</button>`:'').join(' ');
   if(done){const won=me.g.includes(s.id),k=me.g.length;
-    $('#dyres').innerHTML=`<div class="dyres-card"><p class="note" style="margin:0">${won?(k===1?'Atari on the first call.':`Atari in ${k} calls.`):'Not this time. Today’s smith:'}</p><b class="big"><a href="#smith/${s.id}" data-sid="${s.id}">${esc(s.name)}</a></b> <span class="jp">${esc(s.jp)}</span><p class="note" style="margin:4px 0 0">${esc(s.school)} · ${esc(s.yrs)}</p>
+    $('#dyres').innerHTML=`<div class="dyres-card"><p class="note" style="margin:0">${won?(k===1?'Atari on the first vote.':`Atari in ${k} calls.`):'Not this time. Today’s smith:'}</p><b class="big"><a href="#smith/${s.id}" data-sid="${s.id}">${esc(s.name)}</a></b> <span class="jp">${esc(s.jp)}</span><p class="note" style="margin:4px 0 0">${esc(s.school)} · ${esc(s.yrs)}</p>
       <div class="row" style="margin-top:10px"><button class="btn sm" id="dyshare">Copy result</button><span class="note">A new blade tomorrow.</span></div></div>`;
   }else $('#dyres').innerHTML=me.g.length?`<p class="note" style="margin:0">Your calls: ${past} · ${DMAX-me.g.length} left. Amber means right school, wrong smith.</p>`:'';
   dailyHist();
@@ -2410,7 +2406,7 @@ function newQ(){
   const s=review?BY[miss[Math.floor(Math.random()*miss.length)]]:pool[Math.floor(Math.random()*pool.length)];
   const order=Object.entries(s.f).filter(([c,w])=>FEAT[c]&&w>=2&&!c.startsWith('mei_')).map(([c,w])=>[c,w+Math.random()*1.4]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
   pq={s,order,review};showQ();storyData();
-  $('#pguess').value='';$('#presult').innerHTML='<p class="kwait"><span lang="ja" aria-hidden="true">鑑</span>Your result will appear here.</p>';$('#pskip').hidden=false;
+  $('#pguess').value='';$('#presult').innerHTML='<p class="kwait"><span lang="ja" aria-hidden="true">鑑</span>Your result appears here after you vote.</p>';$('#pskip').hidden=false;
 }
 /* draw the current blade at the current difficulty; a difficulty change re-cuts the same blade */
 /* what the folded settings are set to */
@@ -2429,7 +2425,7 @@ function judge(g,id){
   if(!guess){const hits=findSmiths(g);
     if(hits.length>1){const shown=hits.slice(0,12);$('#presult').innerHTML=`<p><b>${hits.length} smiths match "${esc(g.trim())}".</b> Which do you mean?</p><div class="tags">${shown.map(h=>`<button class="chip" data-guess="${h.id}">${esc(h.name)} <span class="note">${esc(h.yrs)}</span></button>`).join('')}</div>${hits.length>12?'<p class="note">More match; type more of the name.</p>':''}`;$('#presult').querySelector('button')?.focus();return}
     guess=hits[0]||null}
-  if(!guess){$('#presult').innerHTML=`<p><b>No smith matches "${esc(g.trim())}".</b></p><p class="note">Check the spelling; macrons are optional (Soshu finds Sōshū). The blade is still waiting for your vote.</p>`;return}
+  if(!guess){$('#presult').innerHTML=`<p><b>No smith matches "${esc(g.trim())}".</b></p><p class="note">Check the spelling; macrons are optional (Soshu finds Sōshū). No vote has been counted.</p>`;return}
   if(pq.done)return;pq.done=true;
   let v,cls;
   pst.miss=pst.miss||[];pst.by=pst.by||{};
@@ -2812,7 +2808,7 @@ function xHide(){clearTimeout(xT);xA=null;$('#xprev')?.classList.remove('on')}
 function xShow(a){let el=$('#xprev');if(!el){el=document.createElement('div');el.id='xprev';el.setAttribute('aria-hidden','true')}
   const d=$('#dlg');(d.open?d:document.body).append(el);let html='';
   if(a.dataset.sid){const s=BY[a.dataset.sid];if(!s)return;const w=WK&&(WK[s.id]||[])[0],np=noteParts(s.note).main;html=`<span class="xpj" lang="ja">${esc(meiOf(s)).slice(0,4)}</span><b>${esc(s.name)}</b>${esc(s.school)} · ${esc(s.prov)} · ${esc(s.yrs)}${np?`<p>${esc(np.length>150?np.slice(0,148)+'…':np)}</p>`:''}${w?`<img src="${esc(w.u)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}`}
-  else if(a.dataset.school){const c=SCH[a.dataset.school];if(!c)return;html=`<span class="xpj" lang="ja">${esc(c.jp||'').slice(0,4)}</span><b>${esc(c.n)}</b>${esc(c.den)} · ${esc(c.prov)} · ${esc(c.yrs)}<p>${esc(c.hist.length>150?c.hist.slice(0,148)+'…':c.hist)}</p>`}
+  else if(a.dataset.school){const c=SCH[a.dataset.school];if(!c)return;html=`<span class="xpj" lang="ja">${esc(c.jp||'').slice(0,4)}</span><b>${esc(c.n)}</b>${esc(denN(c.den))} · ${esc(c.prov)} · ${esc(c.yrs)}<p>${esc(c.hist.length>150?c.hist.slice(0,148)+'…':c.hist)}</p>`}
   else if(a.dataset.prov){const p=a.dataset.prov,r=(REF.provinces||[]).find(x=>x[0]===p),n=S.filter(s=>provOf(s).includes(p)).length;html=`${r?`<span class="xpj" lang="ja">${esc(r[1])}</span>`:''}<b>${esc(p)}</b>${r?esc(r[2])+' · ':''}${n} smith${n===1?'':'s'} in the atlas${r&&r[3]?`<p>${esc(r[3])}</p>`:''}`}
   else if(a.dataset.sword){const x=(NAMED||[]).find(n=>n.jp===a.dataset.sword);if(!x)return;html=`<span class="xpj" lang="ja">${esc(x.jp).slice(0,4)}</span><b>${esc(x.n)}</b>${[x.t,swMaker(x),x.d].filter(Boolean).map(esc).join(' · ')}`}
   else if(a.dataset.fit&&FIT){const f=FIT.schools.find(x=>x.id===a.dataset.fit);if(!f)return;html=`<span class="xpj" lang="ja">${esc(f.jp).slice(0,4)}</span><b>${esc(f.n)}</b>${esc(f.era)} · ${esc(f.mat)}`}
@@ -2870,7 +2866,7 @@ const PRESETS=[
 function syncMeas(){M.forEach(k=>{$('#m_'+k).value=blank(meas[k])?'':meas[k]})}
 function bind(){
   $('#picker').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;infoC=b.dataset.c;pickFeat(b.dataset.c)});
-  function pickFeat(c){if(onExample()&&!sel.has(c)){const was=snap();sel.clear();M.forEach(k=>meas[k]='');syncMeas();toggleFeat(c);update();toast('Example cleared. This is your blade now.',()=>restore(was));return}toggleFeat(c);update()}
+  function pickFeat(c){if(onExample()&&!sel.has(c)){const was=snap();sel.clear();M.forEach(k=>meas[k]='');syncMeas();toggleFeat(c);update();toast('Example cleared.',()=>restore(was));return}toggleFeat(c);update()}
   if(!RM&&matchMedia('(hover:hover) and (pointer:fine)').matches){document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.smc');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--ry',((x-.5)*7).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-y)*6).toFixed(2)+'deg');c.style.setProperty('--gx',(x*100).toFixed(1)+'%');c.style.setProperty('--gy',(y*100).toFixed(1)+'%')});document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.smc');if(c&&!c.contains(e.relatedTarget)){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}})}
   $('#picker').addEventListener('focusin',e=>{const b=e.target.closest&&e.target.closest('.chip');if(b)showInfo(b)});
   $('#kparts').addEventListener('click',e=>{const b=e.target.closest('[data-part]');if(!b)return;$('#fq').value='';setPart(b.dataset.part);$('#kparts [aria-pressed=true]').focus({preventScroll:true})});$('#kpnext').onclick=e=>setPart(e.currentTarget.dataset.part,true);
@@ -2882,7 +2878,7 @@ function bind(){
   $('#kprint').onclick=()=>storyData().finally(()=>{try{window.print()}catch{toast('Printing is not available here; use your browser\'s Print.')}});
   $('#fall').onclick=()=>{const all=GROUPS.every(g=>openG.has(g.g));openG=new Set(all?[]:GROUPS.map(g=>g.g));store.set('shinogi.openg',[...openG]);renderPicker()};
   $('#picker').addEventListener('toggle',e=>{if($('#fq').value.trim()||kpart!=='all')return;const d=e.target.closest&&e.target.closest('details[data-g]');if(!d)return;d.open?openG.add(d.dataset.g):openG.delete(d.dataset.g);store.set('shinogi.openg',[...openG])},true);
-  let mt;M.forEach(k=>$('#m_'+k).addEventListener('input',e=>{if(onExample()){const was=snap(),v=e.target.value;sel.clear();M.forEach(x=>{meas[x]='';if(x!==k)$('#m_'+x).value=''});toast('Example cleared. This is your blade now.',()=>restore(was));e.target.value=v}meas[k]=e.target.value===''?'':+e.target.value;clearTimeout(mt);mt=setTimeout(update,280)}));
+  let mt;M.forEach(k=>$('#m_'+k).addEventListener('input',e=>{if(onExample()){const was=snap(),v=e.target.value;sel.clear();M.forEach(x=>{meas[x]='';if(x!==k)$('#m_'+x).value=''});toast('Example cleared.',()=>restore(was));e.target.value=v}meas[k]=e.target.value===''?'':+e.target.value;clearTimeout(mt);mt=setTimeout(update,280)}));
   const snap=()=>({sel:new Set(sel),meas:{...meas},loaded});
   const restore=x=>{sel=x.sel;meas=x.meas;loaded=x.loaded;syncMeas();update()};
   $('#howx').onclick=()=>{store.set('shinogi.howto','off');howtoSync()};$('#howclr').onclick=()=>$('#bReset').click();
@@ -2993,8 +2989,8 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
   $('#smode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;smode=b.dataset.m;[...$('#smode').children].forEach(x=>x.setAttribute('aria-pressed',x===b));renderSmiths()});
   ['#sq','#sden','#sper','#ssort'].forEach(id=>$(id).addEventListener('input',()=>{smShow=60;renderSmiths()}));
   $('#smlist').addEventListener('click',e=>{if(e.target.id!=='smmore')return;const n=$('#smlist').querySelectorAll('.smc').length;smShow+=60;renderSmiths();$('#smlist').querySelectorAll('.smc')[n]?.focus()});
-  $('#sden').innerHTML='<option value="">All traditions</option>'+DENS.map(d=>`<option>${d}</option>`).join('');
-  $('#mden').innerHTML='<option value="">All traditions</option>'+DENS.map(d=>`<option>${d}</option>`).join('');
+  $('#sden').innerHTML='<option value="">All traditions</option>'+DENS.map(d=>`<option value="${d}">${denN(d)}</option>`).join('');
+  $('#mden').innerHTML='<option value="">All traditions</option>'+DENS.map(d=>`<option value="${d}">${denN(d)}</option>`).join('');
   $('#sper').innerHTML='<option value="">All periods</option>'+PERK.map(k=>`<option value="${k}">${PER[k].n}</option>`).join('');
   $('#smithlist').innerHTML=S.map(s=>`<option value="${esc(s.name)}" label="${esc(s.jp+' · '+s.school+' · '+s.yrs)}">`).join('');
   $('#dealers').innerHTML=DEALERS.map(([n,u,d])=>`<a class="dlr" href="${u}" target="_blank" rel="noopener"><b>${n}</b><span>${d}</span><i aria-hidden="true">↗</i></a>`).join('');
@@ -3051,7 +3047,7 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
   $('#srsgrade').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)srsGrade(+b.dataset.g)});
   $('#srsdeck').addEventListener('click',e=>{const b=e.target.closest('[data-deck]');if(!b)return;srsDeck=b.dataset.deck;$('#srsdeck').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));srsNext()});
   $('#phopts').addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(b)answerPhoto(b.dataset.ph)});$('#phnext').onclick=newPhoto;
-  $('#pfden').innerHTML='<option value="">Any tradition</option>'+DENS.map(d=>`<option>${d}</option>`).join('');
+  $('#pfden').innerHTML='<option value="">Any tradition</option>'+DENS.map(d=>`<option value="${d}">${denN(d)}</option>`).join('');
   $('#pfper').innerHTML='<option value="">Any period</option>'+PERK.map(k=>`<option value="${k}">${PER[k].n}</option>`).join('');
   ['#pfden','#pfper'].forEach(id=>$(id).addEventListener('change',()=>{const n=pPool().length;newQ();if(n)toast(`${n} practice blade${n===1?'':'s'} in this focus.`)}));
   $('#pdiff').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pd=+b.dataset.d;[...$('#pdiff').children].forEach(x=>x.setAttribute('aria-pressed',x===b));pq&&!pq.done?showQ():newQ()});
@@ -3069,6 +3065,7 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
   $('#qjb').onclick=quickJump;
   $('#ktabs').addEventListener('click',e=>{const b=e.target.closest('[data-ktab]');if(b)kataTab(b.dataset.ktab)});
   $('#kquiz').addEventListener('click',e=>{const b=e.target.closest('[data-kq]');if(b)kataTab('quiz',b.dataset.kq)});
+  document.querySelector('.sitefoot').addEventListener('click',e=>{const a=e.target.closest('[data-fgo]');if(a)setTimeout(()=>{const t=document.getElementById(a.dataset.fgo);(t?.closest('.card')||t)?.scrollIntoView({block:'start',behavior:'instant'})},160)});
   $('#mzadd').onclick=()=>{const d=$('#mform').closest('details');d.open=true;$('#f_smith').focus()};$('#mzimp').onclick=()=>$('#mimp').click();
   document.querySelectorAll('.rjump').forEach(nv=>nv.addEventListener('click',e=>{const b=e.target.closest('[data-rgo]');if(!b)return;const t=document.getElementById(b.dataset.rgo),c=t&&(b.dataset.self!=null?t:t.closest('.card'));if(!c)return;c.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});const hd=c.querySelector('h2');if(hd&&b.dataset.self==null){hd.tabIndex=-1;hd.focus({preventScroll:true})}}));
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle('still',!x.isIntersecting)),{rootMargin:'80px'});document.querySelectorAll('.bladebox').forEach(b=>io.observe(b))}
@@ -3136,7 +3133,7 @@ async function printSchool(sc){const [D,G]=await Promise.all([storyData(),geoDat
   const lane=SCHOOLS.filter(x=>x.den===sc.den).map(x=>{const sp=S.filter(s=>s.sid===x.id).map(span).filter(Boolean);return sp.length?{x,a:Math.min(...sp.map(v=>v[0])),b:Math.max(...sp.map(v=>v[1]))}:null}).filter(Boolean).sort((p,q)=>p.a-q.a);
   let laneB='';if(lane.length){const lo=Math.floor(Math.min(...lane.map(l=>l.a))/100)*100,hi=Math.ceil(Math.max(...lane.map(l=>l.b))/100)*100,W=420,L=110,rh=15,H=lane.length*rh+22,X=v=>L+(v-lo)/(hi-lo)*(W-L-6);
     const ticks=[];for(let y=lo;y<=hi;y+=hi-lo>600?200:100)ticks.push(y);
-    laneB=`<figure class="pfig"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Schools of the ${esc(sc.den)} tradition over time">${ticks.map(y=>`<line x1="${X(y)}" x2="${X(y)}" y1="0" y2="${H-16}" stroke="#d8ccbd" stroke-width=".8"/><text x="${X(y)}" y="${H-4}" font-size="9" text-anchor="middle" fill="#7a6a5e">${y}</text>`).join('')}${lane.map((l,i)=>{const me=l.x.id===sc.id,y=i*rh+3;return `<text x="${L-6}" y="${y+9}" font-size="9.5" text-anchor="end" fill="${me?'#8f2219':'#4a3d34'}" font-weight="${me?700:400}">${esc(l.x.n.length>22?l.x.n.slice(0,21)+'…':l.x.n)}</text><rect x="${X(l.a)}" y="${y+2}" width="${Math.max(3,X(l.b)-X(l.a))}" height="${rh-6}" rx="2" fill="${me?'#8f2219':'#c9b8a6'}"/>`}).join('')}</svg><figcaption>Its place in the ${esc(DEN[sc.den]?DEN[sc.den]+' ':'')}${esc(sc.den)} tradition: each bar runs from the earliest to the latest working years of a school's smiths in the atlas.</figcaption></figure>`}
+    laneB=`<figure class="pfig"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Schools of the ${esc(denN(sc.den))} tradition over time">${ticks.map(y=>`<line x1="${X(y)}" x2="${X(y)}" y1="0" y2="${H-16}" stroke="#d8ccbd" stroke-width=".8"/><text x="${X(y)}" y="${H-4}" font-size="9" text-anchor="middle" fill="#7a6a5e">${y}</text>`).join('')}${lane.map((l,i)=>{const me=l.x.id===sc.id,y=i*rh+3;return `<text x="${L-6}" y="${y+9}" font-size="9.5" text-anchor="end" fill="${me?'#8f2219':'#4a3d34'}" font-weight="${me?700:400}">${esc(l.x.n.length>22?l.x.n.slice(0,21)+'…':l.x.n)}</text><rect x="${X(l.a)}" y="${y+2}" width="${Math.max(3,X(l.b)-X(l.a))}" height="${rh-6}" rx="2" fill="${me?'#8f2219':'#c9b8a6'}"/>`}).join('')}</svg><figcaption>Its place in the ${esc(DEN[sc.den]?DEN[sc.den]+' ':'')}${esc(denN(sc.den))} tradition: each bar runs from the earliest to the latest working years of a school's smiths in the atlas.</figcaption></figure>`}
   /* lineage: teacher, family and attributed lines touching the school's smiths */
   const KL={s:'taught',f:'family line to',t:'traditionally taught',i:'influenced'};
   const es=[...new Map((LIN.edges||[]).filter(e=>(ids.has(e.a)||ids.has(e.b))&&BY[e.a]&&BY[e.b]).map(e=>[e.a+'|'+e.b,e])).values()],nmS=id=>esc(BY[id].name)+(ids.has(id)?'':` <span class="pj">(${esc(BY[id].school)})</span>`);
@@ -3166,27 +3163,27 @@ const HERO_F='o_koshi k_ko p_taper j_koitame u_midare h_choji a_nioi a_ashi b_ko
 const HDEN=[
  {k:'Yamashiro',jp:'山城',w:'Kyōto · late Heian to Nanbokuchō',sch:'rai',sn:'Rai',
   f:'o_torii k_ko h_suguha j_koitame j_raihada j_jinie u_nie a_nie b_komaru n_kurijiri',
-  d:'Kyōto smiths, working near the imperial court. Slim tachi with a gentle curve and a small point, a fine, tight ko-itame grain with plenty of nie, a straight or gently irregular temper line, and a neat round bōshi. The main schools are Sanjō, Awataguchi and Rai.'},
+  d:'Kyōto smiths, working near the imperial court. Slim tachi with a gentle curve and a small point, a fine, tight ko-itame grain with plenty of nie, a straight or gently irregular temper line, and a small, round bōshi. The main schools are Sanjō, Awataguchi and Rai.'},
  {k:'Yamato',jp:'大和',w:'Nara · Heian to Muromachi',sch:'tegai',sn:'Tegai',
   f:'p_highshinogi p_wideshinogiji o_torii h_suguha h_nijuba j_masame a_nie a_hotsure b_yakitsume n_higaki',
-  d:'Nara, where smiths worked for the big Buddhist temples and their warrior monks. A high shinogi with a wide area above it, straight masame grain, and a suguha in nie that often breaks into double lines (nijūba) and frayed hotsure. The main schools are Senjuin, Taima, Tegai, Shikkake and Hōshō.'},
+  d:'Nara, where smiths worked for the great Buddhist temples and their warrior monks. A high shinogi with a wide area above it, straight masame grain, and a suguha in nie that often breaks into double lines (nijūba) and frayed hotsure. The main schools are Senjuin, Taima, Tegai, Shikkake and Hōshō.'},
  {k:'Bizen',jp:'備前',w:'Okayama · Heian to Muromachi',sch:'fukuoka',sn:'Fukuoka Ichimonji',
   f:'o_koshi k_ikubi p_wide h_juka j_mokume u_midare a_nioi a_ashi b_komaru',
   d:'Present-day Okayama, which made more swords than anywhere else in Japan. The temper is mostly nioi rather than nie: clove-shaped chōji, ashi running toward the edge, and a pale reflection in the steel called utsuri. The main schools are Ko-Bizen, the Ichimonji groups and Osafune.'},
  {k:'Soshu',jp:'相州',w:'Kamakura · late Kamakura to Nanbokuchō',sch:'soshu',sn:'Sōshū',
   f:'o_torii k_chu p_wide h_notare j_itame j_chikei j_yubashiri a_nie a_kinsuji a_inazuma b_midarekomi b_hakikake',
-  d:'Kamakura, in Sagami province, from the late 13th century. Masamune is its best-known smith. Wide blades, a strong itame grain with dark chikei lines, and big wavy temper lines full of nie, with bright kinsuji and inazuma inside them. Edo-period smiths copied the style a great deal.'},
+  d:'Kamakura, in Sagami province, from the late 13th century. Masamune is its best-known smith. Wide blades, a strong itame grain with dark chikei lines, and large, wavy temper lines rich in nie, with bright kinsuji and inazuma inside them. Edo-period smiths copied the style a great deal.'},
  {k:'Mino',jp:'美濃',w:'Seki · Nanbokuchō to Muromachi',sch:'sueseki',sn:'Sue-Seki',
   f:'s_uchigatana o_saki k_chu h_sanbonsugi j_itamasa u_shirake a_nioi b_jizo n_takanoha',
   d:'Seki and the country around it, which grew in the 15th and 16th centuries making swords for the armies of the Warring States period. Uchigatana with the curve toward the point, itame mixed with masame, a whitish shirake utsuri, and pointed temper lines such as Kanemoto’s sanbonsugi (groups of three cedars). The bōshi is often jizō-shaped.'}
 ];
 const HROOMS=[
  ['kantei','鑑定','Kantei','Choose features or enter measurements. The drawing updates, and you get a ranked list of smiths with the reasoning behind it.'],
- ['kata','型','Kata','Practice. You’re shown a blade and guess the smith, scored the way kantei contests are (atari, dōzen). There’s also a daily blade, photo quizzes and a review queue.'],
+ ['kata','型','Kata','Kantei practice. Name the smith from a blade’s features, graded as at a kantei meeting (atari, dōzen), with a daily blade, quizzes and spaced review.'],
  ['smiths','刀工','Smiths & schools','A page for every school and smith, with sources, recorded signatures, museum photos, and links to dealers and past auctions.'],
- ['lineage','系譜','Lineage','Who taught whom. A family tree around any smith, and a timeline of the main lines.'],
- ['market','市場','Market','Log prices you come across, asking or sold, and see them on a chart. Saved in your browser only.'],
- ['library','書庫','Library','Books on Japanese swords, from Fujishiro to the Jūyō Zufu, and where to buy them. Mark the ones you have or want.'],
+ ['lineage','系譜','Lineage','Teachers, pupils and family lines, as a tree around any smith or a timeline of the main lines.'],
+ ['market','市場','Market','A private ledger of asking and sold prices, with charts. Saved in your browser only.'],
+ ['library','書庫','Library','Books on Japanese swords, from Fujishiro to the Jūyō Zufu, and where to find them. Mark the ones you own or want.'],
  ['fittings','刀装','Fittings','Tsuba and other fittings schools by period, and the parts of a koshirae.'],
  ['reference','資料','Reference','Periods, sword anatomy, a nengō date converter, a mei reader, provinces, papers, care and a glossary.']];
 const fset=s=>new Set(s.split(' ').filter(c=>FEAT[c]));
@@ -3199,11 +3196,11 @@ function homeDen(k,anim){const d=HDEN.find(x=>x.k===k)||HDEN[0];hden=d.k;
 /* for returning visitors: what is waiting for them, from what is already stored on this device */
 function homeBack(){const el=$('#hback');if(!el)return;const t=srsDay(),out=[];
   const dd=store.get('shinogi.daily',{}).days||{},s=dailyPick(t),me=dd[t]||{g:[]};
-  if(s&&Object.keys(dd).length&&!(me.g.includes(s.id)||me.g.length>=DMAX))out.push(`<a href="#kata" data-hto="dailyq">Today’s blade</a> is waiting.`);
+  if(s&&Object.keys(dd).length&&!(me.g.includes(s.id)||me.g.length>=DMAX))out.push(`<a href="#kata" data-hto="dailyq">Today’s blade</a> is ready.`);
   const due=Object.values(srs).filter(v=>Array.isArray(v)&&v[1]<=t).length;
   if(due)out.push(`<a href="#kata" data-hto="srsq">${due} review card${due===1?' is':'s are'} due</a>.`);
   if(sel.size&&!(sel.size===DEFSEL.length&&DEFSEL.every(c=>sel.has(c))))out.push(`Your <a href="#kantei">kantei</a> has ${sel.size} feature${sel.size===1?'':'s'} picked.`);
-  el.hidden=!out.length;el.innerHTML=out.length?'<b>Welcome back.</b> '+out.join(' '):''}
+  el.hidden=!out.length;el.innerHTML=out.length?'<b>Since your last visit:</b> '+out.join(' '):''}
 function renderHome(){
   homeBack();
   const hb=$('#hblade');if(R.cur.has(hb))R.redraw(hb);else R.set(target(null,fset(HERO_F)),hb);

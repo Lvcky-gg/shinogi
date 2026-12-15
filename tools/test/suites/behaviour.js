@@ -209,5 +209,11 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
    location.hash='#compare/masamune/sadamune';await __until(()=>$('#dbody .cmp')&&$('#dbody .fsec'));await __W(200);ok(!$('#dbody .fsec').open,'what is much the same should start folded');
    const pc=print();ok(/Much the same/.test(pc.textContent)&&!pc.querySelector('details')&&pc.querySelectorAll('.cmp tr').length>=document.querySelectorAll('#dbody .cmp tr').length,'a printed comparison should keep every row')}
   $('#dlg').close();{const was=market;market=[];location.hash='#market';await __until(()=>curView==='market');await __W(200);renderMarket();ok($('.mzero').offsetParent&&!$('#mtable').offsetParent,'an empty ledger should say so instead of showing an empty table');$('#mzadd').click();ok($('#mform').closest('details').open&&document.activeElement===$('#f_smith'),'Add the first one should open the form');market=was;renderMarket()}
+  // traditions are written with their macron everywhere, while the filters keep their stored keys
+  location.hash='#kantei';await __until(()=>curView==='kantei');ok(/Sōshū/.test($('#dens').textContent)&&!/Soshu/.test($('#dens').textContent+$('#verdict').textContent),'the sheet should write Sōshū');
+  ok([...$('#sden').options].some(o=>o.value==='Soshu'&&o.textContent==='Sōshū'),'the tradition filter should show Sōshū and keep its key');
+  // the footer leads to the right places and is not mistaken for the main navigation
+  location.hash='#home';await __until(()=>curView==='home');await __W(200);ok(scrollY<5&&!document.querySelector('.sitefoot [aria-current]'),'Home should open at its top');
+  document.querySelector('[data-fgo="gloss"]').click();await __until(()=>curView==='reference');await __W(1200);ok(Math.abs($('#gloss').closest('.card').getBoundingClientRect().top)<200,'the footer should lead to the glossary');
   __report({ok:!P.length,detail:P.length?`${P.length} failed`:'all interactions behave',problems:P});
 },5000);

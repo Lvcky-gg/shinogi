@@ -5,6 +5,7 @@ Kenwaroku, 1912, talks given from 1898 by Betsuyaku Nariyoshi (vol. 1) and Imamu
 Takase (pen name Ukō Inshi), Shōchū Tōken Meibutsu-chō, 1919, the annotated Kyōhō register of famous swords: https://dl.ndl.go.jp/pid/951684
 Takase (Ukō Inshi), Eiyū to Haitō, 1912: https://dl.ndl.go.jp/pid/946231 and Tōken Isseki-wa, 1915: https://dl.ndl.go.jp/pid/955044
 Nōshū Seki-den, 1939, pamphlet of the Nōshū Nihontō forge at Seki: https://dl.ndl.go.jp/pid/1097527
+Further books (1905–1942) are listed in BOOK below.
 Suekane Toshihiko on the Shimazu Masamune, Kyoto National Museum Bulletin 37 (ref k); Wikipedia (English), Masamune (ref e). Facts only, reworded.
 New named swords live in tools/kenwa_new.tsv (kanji | romaji | smith id or @school:maker text | type | designation | holder | ref | a (1 unsigned or attributed, u not recorded) | lost), notes in tools/kenwa_notes.tsv. Run tools/add_named.py first if both are run. Every run removes what this script added before and adds the file again. Run from repo root: python3 tools/add_kenwa.py
 """
@@ -16,10 +17,21 @@ BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tō
         'm': ('mbk', 951684, 'Ukō Inshi (羽皐隠史), Shōchū Tōken Meibutsu-chō (詳註刀剣名物帳), 1919'),
         'h': ('eih', 946231, 'Ukō Inshi (羽皐隠史, Takase Shinkyō), Eiyū to Haitō (英雄と佩刀), 1912'),
         'w': ('tiw', 955044, 'Ukō Inshi (羽皐隠史, Takase Shinkyō), Tōken Isseki-wa (刀剣一夕話), 1915'),
-        's': ('nsd', 1097527, 'Nōshū Seki-den (濃州関伝: 日本刀に就て), 1939')}
+        's': ('nsd', 1097527, 'Nōshū Seki-den (濃州関伝: 日本刀に就て), 1939'),
+        'a': ('ssz', 1189019, 'Matsudaira Yorihira, Shūsō Zassan (秋霜雑纂), vol. 1, 1932, extracts from older books'),
+        'b': ('uks', 1069185, 'Uchida Soten, Kinnō Nihontō no Kenkyū (勤皇日本刀の研究), 1942'),
+        'c': ('hkj', 1123720, 'Heki Ken, Kanō Kyōdo Jii (加能郷土辞彙), 1942'),
+        'd': ('hnt', 1125212, 'Hon’ami Kōson, Nihontō Taikan (日本刀大観), vol. 2, 1942'),
+        'f': ('sjs', 909611, 'Satō Toratarō, Shinano Jinbutsu-shi (信濃人物志), 1922'),
+        'g': ('szh', 959048, 'Ishikawa Jisan, Shōzen Hyakuwa (彰善百話), 1917'),
+        'i': ('iwk', 1024213, 'Iwate-ken Meishi Shōzōroku (岩手県名士肖像録), 1930'),
+        'j': ('tkj', 991117, 'Tokugawa Jikki (徳川実紀), Kokushi Taikei edition, vol. 10, 1905'),
+        'l': ('thk', 1263478, 'Tokyo Imperial Household Museum, reopening catalogue no. 6, 1938'),
+        'n': ('itz', 2563525, 'Itsukushima Zue (厳島図会)'),
+        'o': ('chs', 784665, 'Ministry of Home Affairs, Chihō Gyōsei Shiryō Shōkan (地方行政史料小鑑), 1911')}
 WEB = {'k': ('knm', 'Suekane Toshihiko, “Meibutsu Shimazu Masamune ni tsuite” (名物「島津正宗」について), Kyoto National Museum Bulletin 37', 'https://www.kyohaku.go.jp/jp/learn/assets/publications/knm-bulletin/37/037_sakuhin_a.pdf'),
        'e': ('ewk', 'Wikipedia (English), “Masamune”, retrieved 15 Dec 2026', 'https://en.wikipedia.org/wiki/Masamune')}
-MINE = re.compile(r'\[\[(tdn|kw1|kw2|mbk|eih|tiw|nsd|knm|ewk)-\d+\]\]$')
+MINE = re.compile(r'\[\[(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|knm|ewk)-\d+\]\]$')
 def main():
     raw = open('data/stories.json').read(); D = json.loads(raw)
     ids = {r[0] for r in json.load(open('data/smiths.json'))}; sch = {x['id'] for x in json.load(open('data/schools.json'))}
@@ -30,7 +42,7 @@ def main():
             if f in v: v[f] = [t for t in v[f] if not MINE.search(t)]
     for x in D['named']:
         if x.get('p') == []: del x['p']
-    for k in [k for k in D['src'] if re.match(r'(tdn|kw1|kw2|mbk|eih|tiw|nsd|knm|ewk)-\d+$', k)]: del D['src'][k]
+    for k in [k for k in D['src'] if re.match(r'(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|knm|ewk)-\d+$', k)]: del D['src'][k]
     def src(ref):
         b, fr = ref.split(':')
         if b in WEB: pre, name, url = WEB[b]; k = f'{pre}-{fr}'; D['src'][k] = [name, url]

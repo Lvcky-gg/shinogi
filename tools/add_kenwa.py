@@ -6,7 +6,7 @@ Takase (pen name Ukō Inshi), Shōchū Tōken Meibutsu-chō, 1919, the annotated
 Takase (Ukō Inshi), Eiyū to Haitō, 1912: https://dl.ndl.go.jp/pid/946231 and Tōken Isseki-wa, 1915: https://dl.ndl.go.jp/pid/955044
 Nōshū Seki-den, 1939, pamphlet of the Nōshū Nihontō forge at Seki: https://dl.ndl.go.jp/pid/1097527
 Suekane Toshihiko on the Shimazu Masamune, Kyoto National Museum Bulletin 37 (ref k); Wikipedia (English), Masamune (ref e). Facts only, reworded.
-New named swords live in tools/kenwa_new.tsv (kanji | romaji | smith id or @school:maker text | type | designation | holder | ref | a | lost), notes in tools/kenwa_notes.tsv. Run tools/add_named.py first if both are run. Every run removes what this script added before and adds the file again. Run from repo root: python3 tools/add_kenwa.py
+New named swords live in tools/kenwa_new.tsv (kanji | romaji | smith id or @school:maker text | type | designation | holder | ref | a (1 unsigned or attributed, u not recorded) | lost), notes in tools/kenwa_notes.tsv. Run tools/add_named.py first if both are run. Every run removes what this script added before and adds the file again. Run from repo root: python3 tools/add_kenwa.py
 """
 import json, re, os
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
@@ -46,7 +46,7 @@ def main():
         else: assert sid in ids, sid; x['id'] = sid
         if d: x['d'] = d
         if h: x['h'] = h
-        if a: x['a'] = 1
+        if a: x['u' if a == 'u' else 'a'] = 1
         if lost: x['lost'] = 1
         D['named'].append(x)
     named = {x['jp']: x for x in D['named']}; assert len(named) == len(D['named'])

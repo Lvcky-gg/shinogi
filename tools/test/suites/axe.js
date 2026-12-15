@@ -9,6 +9,8 @@ __run(async()=>{const out=[];const scan=async w=>{/* measure the settled page: h
   location.hash='kata';await __W(700);judge('',pq.s.id);document.querySelector('.kset').open=true;await __W(900);await scan('kata voted');
   location.hash='kantei';await __W(1500);setMode('guide');for(let i=0;i<=GQ.length;i++){gstep=i;update();await __W(60);await scan('guide '+(i+1))}setMode('full');for(const p of PARTS){setPart(p[0]);await __W(100);await scan('kantei '+p[0])}
   for(const v of ['smith/masamune','school/soshu','province/Higo','fitting/owari','compare/masamune/sadamune/go','feature/h_notare']){location.hash=v;await __W(1800);await scan(v)}
+  location.hash='smiths';await __W(700);$('#smode [data-m="smiths"]').click();await __W(300);await scan('smiths A–Z');$('#smode [data-m="schools"]').click();
+  if(innerWidth<=700){$('#mmoreb').click();await __W(500);await scan('more menu');$('#mmore').close()}
   location.hash='smith/masamune';await __W(1500);const im=$('.wgal figure img');if(im){im.click();await __W(500);await scan('photo viewer')}
   __report({ok:!out.length,detail:out.length?`${out.length} violations`:'no violations',problems:out});
 });

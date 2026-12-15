@@ -198,7 +198,7 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
    f.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));ok(sel.size===1&&sel.has('h_suguha')&&!f.value&&$('#fqtop').hidden,'Enter should pick Suguha, got '+[...sel]);
    const n=()=>[...document.querySelectorAll('#cands .cand')].filter(e=>e.offsetParent).length;ok(n()===5,'the ranking should start with 5 names, got '+n());$('#candmore').click();ok(n()>5,'Show more should lengthen the ranking');$('#candmore').click();ok(n()===5,'and fold again')}
   // schools stand under their tradition; the library starts short and a spine still finds its book
-  location.hash='#smiths';await __until(()=>curView==='smiths');$('#smode [data-m="schools"]').click();await __W(150);ok(document.querySelectorAll('#smlist .smh').length===6&&document.querySelectorAll('#smlist [data-school]').length===SCHOOLS.length,'schools should stand under six headings');
+  location.hash='#smiths';await __until(()=>curView==='smiths');$('#smode [data-m="schools"]').click();await __W(150);document.querySelectorAll('#smlist [data-denall]').forEach(b=>$(`#smlist [data-denall="${b.dataset.denall}"]`).click());ok(document.querySelectorAll('#smlist .smh').length===6&&document.querySelectorAll('#smlist [data-school]').length===SCHOOLS.length,'schools should stand under six headings');
   location.hash='#library';await __until(()=>curView==='library');await __W(200);{const n=()=>document.querySelectorAll('#books .book').length,b=allBooks();ok(n()===12,'the library should start with 12 books, got '+n());document.querySelectorAll('#shelf .spine')[b.length-1].click();ok(n()===b.length&&document.getElementById('bk-'+b[b.length-1].id),'a spine should bring up its book')}
   // the drawing stays light: the nie points twinkle as at most three groups, with none lost
   location.hash='#kantei';await __until(()=>curView==='kantei');sel=new Set(DEFSEL);update();R.redraw(blade);/* redrawn mid-morph on purpose: it must land on the new shape */
@@ -237,5 +237,20 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
   for(let i=1;i<GQ.length;i++){const b=$('#kguide .gopts button');if(i%2)b.click();else $('#kguide .gfoot .btn:last-child').click()}
   ok(gstep===GQ.length&&/Closest match/.test($('#gqt').textContent)&&last[0]&&$('#gqt').textContent.includes(last[0].s.name),'the end should name the closest match');
   {const n=sel.size;$('#kguide [data-km="full"]').click();ok(kmode==='full'&&sel.size===n&&$('#picker').offsetParent&&document.querySelectorAll('#picks [data-unpick]').length===n,'Add more detail should keep the answers')}
+  // long card lists fold but keep every entry; the menu on phones reaches every section
+  {const D=await storyData();$('#dlg').open&&$('#dlg').close();const d=document.createElement('div');d.innerHTML=storyHTML(D,'smith','masamune');const n=D.named.filter(x=>x.id==='masamune').length;
+   ok(d.querySelectorAll('.nml li').length===n&&(n<=7||d.querySelector('.nml').children.length===6),`Masamune should list ${n} named swords, the first six unfolded`)}
+  {const to=[...document.querySelectorAll('.mnav a,#mmore a')].map(a=>a.getAttribute('href')),all=[...document.querySelectorAll('.top nav a')].map(a=>a.getAttribute('href'));ok(all.every(x=>to.includes(x)),'the phone menu misses '+all.filter(x=>!to.includes(x)));
+   $('#mmoreb').click();ok($('#mmore').open,'More should open');$('#mmore a[href="#library"]').click();await __until(()=>curView==='library');ok(!$('#mmore').open&&$('#mmoreb').classList.contains('on'),'choosing a section should close the sheet and mark More')}
+  location.hash='#smiths';await __until(()=>curView==='smiths');await __W(200);ok(document.querySelectorAll('#sstart a').length===8,'eight well-known smiths to start with');
+  denOpen.clear();renderSmiths();
+  if(innerWidth<=700){const b=$('[data-denall="Bizen"]'),n=SCHOOLS.filter(s=>s.den==='Bizen').length,c=()=>[...document.querySelectorAll('#smlist [data-school]')].filter(x=>SCH[x.dataset.school].den==='Bizen').length;ok(b&&c()===4,'phones should show four Bizen schools first');b?.click();ok(c()===n&&document.activeElement.closest('#smlist'),'and then all of them, keeping focus')}
+  // A–Z comes in pages that together hold every name once; other orders have none
+  {const set=(id,v)=>{$(id).value=v;$(id).dispatchEvent(new Event('input',{bubbles:true}))},ids=k=>[...document.querySelectorAll('#smlist .smc')].map(b=>b.dataset[k]);set('#sq','');
+   for(const [m,id,k,all] of [['schools','#scsort','school',SCHOOLS],['smiths','#ssort','sid',S]]){$(`#smode [data-m="${m}"]`).click();set(id,'name');const got=[];for(let i=0;i<60;i++){got.push(...ids(k));const nx=$('.azp .btn:last-of-type');if(!nx||nx.disabled)break;nx.click()}
+    ok(got.length===all.length&&new Set(got).size===all.length,`${m} A–Z pages should hold each of ${all.length} once, got ${got.length}`);ok(document.querySelectorAll('#smlist .smh').length===0,m+' A–Z should have no group headings');
+    const t=[...document.querySelectorAll('.azl button')].find(b=>b.textContent==='T');t.click();ok(/^t/.test(fold(document.activeElement.querySelector('b').textContent)),m+': the letter T should land on a T');
+    set('#sq','kane');ok(smPage===0,'a search should go back to the first page');set('#sq','');set(id,m==='smiths'?'date':'den');ok(!$('.azp')&&!$('.azl'),m+' should have pages only in A–Z')}
+   set('#ssort','name');$('#smode [data-m="schools"]').click()}
   __report({ok:!P.length,detail:P.length?`${P.length} failed`:'all interactions behave',problems:P});
 },5000);

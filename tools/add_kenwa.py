@@ -3,6 +3,8 @@
 Takase Shinkyō (pen name Ukō), Tōken-dan, 1910: https://dl.ndl.go.jp/pid/854220
 Kenwaroku, 1912, talks given from 1898 by Betsuyaku Nariyoshi (vol. 1) and Imamura Chōga (vol. 2): https://dl.ndl.go.jp/pid/854113 and 854114
 Takase (pen name Ukō Inshi), Shōchū Tōken Meibutsu-chō, 1919, the annotated Kyōhō register of famous swords: https://dl.ndl.go.jp/pid/951684
+Takase (Ukō Inshi), Eiyū to Haitō, 1912: https://dl.ndl.go.jp/pid/946231 and Tōken Isseki-wa, 1915: https://dl.ndl.go.jp/pid/955044
+Nōshū Seki-den, 1939, pamphlet of the Nōshū Nihontō forge at Seki: https://dl.ndl.go.jp/pid/1097527
 Suekane Toshihiko on the Shimazu Masamune, Kyoto National Museum Bulletin 37 (ref k); Wikipedia (English), Masamune (ref e). Facts only, reworded.
 New named swords live in tools/kenwa_new.tsv (kanji | romaji | smith id or @school:maker text | type | designation | holder | ref | a | lost), notes in tools/kenwa_notes.tsv. Run tools/add_named.py first if both are run. Every run removes what this script added before and adds the file again. Run from repo root: python3 tools/add_kenwa.py
 """
@@ -11,10 +13,13 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tōken-dan (刀劍談), 1910'),
         '1': ('kw1', 854113, 'Betsuyaku Nariyoshi, Kenwaroku (劍話錄), vol. 1, 1912'),
         '2': ('kw2', 854114, 'Imamura Chōga, Kenwaroku (劍話錄), vol. 2, 1912'),
-        'm': ('mbk', 951684, 'Ukō Inshi (羽皐隠史), Shōchū Tōken Meibutsu-chō (詳註刀剣名物帳), 1919')}
+        'm': ('mbk', 951684, 'Ukō Inshi (羽皐隠史), Shōchū Tōken Meibutsu-chō (詳註刀剣名物帳), 1919'),
+        'h': ('eih', 946231, 'Ukō Inshi (羽皐隠史, Takase Shinkyō), Eiyū to Haitō (英雄と佩刀), 1912'),
+        'w': ('tiw', 955044, 'Ukō Inshi (羽皐隠史, Takase Shinkyō), Tōken Isseki-wa (刀剣一夕話), 1915'),
+        's': ('nsd', 1097527, 'Nōshū Seki-den (濃州関伝: 日本刀に就て), 1939')}
 WEB = {'k': ('knm', 'Suekane Toshihiko, “Meibutsu Shimazu Masamune ni tsuite” (名物「島津正宗」について), Kyoto National Museum Bulletin 37', 'https://www.kyohaku.go.jp/jp/learn/assets/publications/knm-bulletin/37/037_sakuhin_a.pdf'),
        'e': ('ewk', 'Wikipedia (English), “Masamune”, retrieved 15 Dec 2026', 'https://en.wikipedia.org/wiki/Masamune')}
-MINE = re.compile(r'\[\[(tdn|kw1|kw2|mbk|knm|ewk)-\d+\]\]$')
+MINE = re.compile(r'\[\[(tdn|kw1|kw2|mbk|eih|tiw|nsd|knm|ewk)-\d+\]\]$')
 def main():
     raw = open('data/stories.json').read(); D = json.loads(raw)
     ids = {r[0] for r in json.load(open('data/smiths.json'))}; sch = {x['id'] for x in json.load(open('data/schools.json'))}
@@ -25,7 +30,7 @@ def main():
             if f in v: v[f] = [t for t in v[f] if not MINE.search(t)]
     for x in D['named']:
         if x.get('p') == []: del x['p']
-    for k in [k for k in D['src'] if re.match(r'(tdn|kw1|kw2|mbk|knm|ewk)-\d+$', k)]: del D['src'][k]
+    for k in [k for k in D['src'] if re.match(r'(tdn|kw1|kw2|mbk|eih|tiw|nsd|knm|ewk)-\d+$', k)]: del D['src'][k]
     def src(ref):
         b, fr = ref.split(':')
         if b in WEB: pre, name, url = WEB[b]; k = f'{pre}-{fr}'; D['src'][k] = [name, url]

@@ -242,7 +242,7 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
    ok(d.querySelectorAll('.nml li').length===n&&(n<=7||d.querySelector('.nml').children.length===6),`Masamune should list ${n} named swords, the first six unfolded`)}
   {const to=[...document.querySelectorAll('.mnav a,#mmore a')].map(a=>a.getAttribute('href')),all=[...document.querySelectorAll('.top nav a')].map(a=>a.getAttribute('href'));ok(all.every(x=>to.includes(x)),'the phone menu misses '+all.filter(x=>!to.includes(x)));
    $('#mmoreb').click();ok($('#mmore').open,'More should open');$('#mmore a[href="#library"]').click();await __until(()=>curView==='library');ok(!$('#mmore').open&&$('#mmoreb').classList.contains('on'),'choosing a section should close the sheet and mark More')}
-  location.hash='#smiths';await __until(()=>curView==='smiths');await __W(200);ok(document.querySelectorAll('#sstart a').length===8,'eight well-known smiths to start with');
+  location.hash='#smiths';await __until(()=>curView==='smiths');await __W(200);ok(document.querySelectorAll('#sstart a').length===6,'six well-known smiths to start with');
   denOpen.clear();renderSmiths();
   if(innerWidth<=700){const b=$('[data-denall="Bizen"]'),n=SCHOOLS.filter(s=>s.den==='Bizen').length,c=()=>[...document.querySelectorAll('#smlist [data-school]')].filter(x=>SCH[x.dataset.school].den==='Bizen').length;ok(b&&c()===4,'phones should show four Bizen schools first');b?.click();ok(c()===n&&document.activeElement.closest('#smlist'),'and then all of them, keeping focus')}
   // A–Z comes in pages that together hold every name once; other orders have none

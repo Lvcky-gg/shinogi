@@ -30,6 +30,7 @@ function shView(p){const r=document.documentElement,t=[1,1.15,1.3,1.5].includes(
  r.dataset.motion=p.motion==='less'||mq('(prefers-reduced-motion: reduce)')?'less':'full';
  r.dataset.scheme=/^(light|dark)$/.test(p.scheme)?p.scheme:mq('(prefers-color-scheme: light)')?'light':'dark';
  document.querySelector('meta[name=theme-color]').content=r.dataset.scheme==='light'?'#f3ede2':'#0a0908';
+ r.dataset.quiet=p.quiet==='on'?'on':'off';r.dataset.read=p.read==='easy'?'easy':'std';
  r.dataset.bars=p.bars==='on'?'on':'off'}
 {let p=null;try{p=JSON.parse(localStorage.getItem('shinogi.view'))}catch{}shView(p&&typeof p==='object'?p:{})}
 </script>
@@ -948,6 +949,16 @@ div.empty{grid-column:1/-1}.empty .btn{margin-left:8px}.smask{flex-basis:100%;ma
 [data-scheme=light] :is(dialog,#dset,#mmore)::backdrop{background:rgba(60,45,30,.5)}
 [data-scheme=light] :is(.inp,.field input,.field select,.mpaste textarea,.mine textarea,.ask){background:#fffdf8}[data-scheme=light] .ask .inp{background:none}
 :root[data-scheme=light][data-contrast=high]{--bg:#fff;--bg2:#fff;--panel:#fff;--line:#85796c;--line2:#5b5046;--ink:#000;--mute:#2b241e;--dim:#352d26;--edge:#3d342c;--shu:#a31e12;--shut:#8c180d;--kin:#553a08;--parch:#553514;--grain:none}}
+@media screen{
+/* Quiet page: less to look at and nothing to keep up with. Movement is left alone; Reduce motion is the switch for that. */
+html:not([data-quiet=on]) #toastx{display:none}
+[data-quiet=on] :is(.hgk,.hghost,#hsotd,#dystreak,#dyhist,#sstart,#pstats .stat:nth-child(4)),[data-quiet=on] :is(.band,.dh)[data-gk]::before,[data-quiet=on] .hroom::before{display:none!important}
+/* Easier reading */
+[data-read=easy] :is(p,li,dd,td,figcaption,.note,.smd){letter-spacing:.018em;word-spacing:.07em;line-height:1.8}
+[data-read=easy] :is(.story,#dbody,.hp,.hlede,.card) p{max-width:66ch;margin-bottom:1.1em}[data-read=easy] .story li{margin-bottom:.6em}
+[data-read=easy] :is(h1,h2,h3,h4,.smc b,.hcall b,.hlede em,.hp em){font-family:"Zen Kaku Gothic New",Urbanist,system-ui,sans-serif!important;letter-spacing:0}
+[data-read=easy] :is(.story,#dbody,.sdet) :is(p,li) a{text-decoration-color:var(--line2);text-decoration-thickness:1px}
+.dsmore>summary{cursor:pointer;padding:14px 0;min-height:44px;color:var(--mute);font-weight:500}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -958,7 +969,7 @@ div.empty{grid-column:1/-1}.empty .btn{margin-left:8px}.smask{flex-basis:100%;ma
 <header class="top">
   <a class="brand" href="#home" aria-label="Shinogi, home"><b>Shinogi</b><span aria-hidden="true"><em>鎬</em><i> 日本刀</i></span></a>
   <button class="qjb" id="qjb" type="button" aria-label="Search everything (Ctrl K)">⌕ Search <kbd>Ctrl K</kbd></button>
-  <button class="aab" id="aab" type="button" aria-haspopup="dialog" title="Display settings: light or dark, text size, contrast"><span aria-hidden="true"><b>A</b>a</span><span class="srh">Display settings</span></button>
+  <button class="aab" id="aab" type="button" aria-haspopup="dialog" title="Display settings: light or dark, text size, quiet page, easier reading"><span aria-hidden="true"><b>A</b>a</span><span class="srh">Display settings</span></button>
   <nav aria-label="Sections"><i class="navbar" aria-hidden="true"></i>
     <a href="#kantei" title="Identify a blade from its features">Kantei<small>identify</small></a><a href="#kata" title="Practise naming the smith">Kata<small>practise</small></a><a href="#smiths" title="Every school and smith, with sources">Smiths &amp; schools</a><a href="#lineage" title="Who taught whom">Lineage</a><a href="#market" title="Your own price ledger">Market</a><a href="#library" title="Books on Japanese swords">Library</a><a href="#fittings" title="Sword guards and mountings">Fittings</a><a href="#reference" title="Periods, anatomy, dates and glossary">Reference</a>
   </nav>
@@ -1221,15 +1232,19 @@ div.empty{grid-column:1/-1}.empty .btn{margin-left:8px}.smask{flex-basis:100%;ma
 <dialog id="dset" aria-labelledby="dseth"><div class="dsh"><h2 id="dseth">Display settings</h2><button type="button" class="btn sm" id="dsetx">Close</button></div><div class="dsb">
  <fieldset><legend>Theme</legend><div class="tsz thm"><label><i class="swa" aria-hidden="true">鎬</i>Device<input type="radio" name="dscheme" value="auto"></label><label><i class="swd" aria-hidden="true">鎬</i>Dark<input type="radio" name="dscheme" value="dark"></label><label><i class="swl" aria-hidden="true">鎬</i>Light<input type="radio" name="dscheme" value="light"></label></div></fieldset>
  <fieldset><legend>Text size</legend><div class="tsz"><label><b style="font-size:16px" aria-hidden="true">Aa</b>Standard<input type="radio" name="dtxt" value="1"></label><label><b style="font-size:19px" aria-hidden="true">Aa</b>Large<input type="radio" name="dtxt" value="1.15"></label><label><b style="font-size:23px" aria-hidden="true">Aa</b>Larger<input type="radio" name="dtxt" value="1.3"></label><label><b style="font-size:28px" aria-hidden="true">Aa</b>Largest<input type="radio" name="dtxt" value="1.5"></label></div></fieldset>
+ <label class="dsw"><input type="checkbox" data-dv="quiet"><b>Quiet page</b><span>Hides the large background characters, streaks and extras. Messages stay until you close them. Animations are not affected.</span></label>
+ <label class="dsw"><input type="checkbox" data-dv="read"><b>Easier reading</b><span>Plainer letters, more space between lines and words, shorter lines, and quieter links.</span></label>
  <label class="dsw"><input type="checkbox" data-dv="contrast"><b>High contrast</b><span>Stronger text, clearer outlines and a plain background.</span></label>
  <label class="dsw"><input type="checkbox" data-dv="motion"><b>Reduce motion</b><span id="dsmo">Stops the drifting dust, glints and sliding pages. The blade still redraws.</span></label>
+ <details class="dsmore"><summary>More settings</summary>
  <label class="dsw"><input type="checkbox" data-dv="bars"><b>Show scroll bars</b><span>They are hidden unless you turn them on.</span></label>
  <label class="dsw"><input type="checkbox" data-dv="keys"><b>Single-key shortcuts</b><span>Keys such as H for home and 1–8 for the sections. Turn this off if you use speech input or press keys by accident.</span></label>
- <div class="dsf"><button type="button" class="btn" id="dskeys">List of keyboard shortcuts</button><button type="button" class="btn" id="dsreset">Back to standard</button></div><p class="srh" role="status" id="dsmsg"></p></div></dialog>
+ <p style="margin:14px 0"><button type="button" class="btn" id="dskeys">List of keyboard shortcuts</button></p></details>
+ <div class="dsf"><button type="button" class="btn" id="dsreset">Back to standard</button></div><p class="srh" role="status" id="dsmsg"></p></div></dialog>
 
 <dialog id="dlg" aria-labelledby="dtitle"><div class="dh"><div class="dhl"><div id="djp" aria-hidden="true"></div><div><nav id="dtrail" aria-label="Path through the atlas" hidden></nav><h2 id="dtitle" tabindex="-1"></h2><div class="note" id="dsub"></div></div></div><span class="dha"><button class="btn sm" id="dback" hidden>← Back</button><button class="btn sm" id="dprint" hidden title="Print this card with its full story and sources">Print</button><button class="btn sm" id="dlink" hidden title="Copy a link to this page">Copy link</button><button class="btn sm" id="dclose">Close</button></span></div><div id="dbody"></div><div class="dmob"><button class="btn" type="button" data-dproxy="dlink">Copy link</button><button class="btn" type="button" data-dproxy="dprint">Print</button></div></dialog>
 <div id="pblank" aria-hidden="true"></div>
-<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastt"></span><button class="btn sm" id="toastu">Undo</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastt"></span><button class="btn sm" id="toastu">Undo</button><button class="btn sm" id="toastx">Close</button></div>
 
 <script>
 {
@@ -1243,7 +1258,7 @@ let VW=store.get('shinogi.view',{});if(!VW||typeof VW!=='object')VW={};
 let RM=document.documentElement.dataset.motion==='less';
 function viewApply(p){VW=p&&typeof p==='object'?p:{};shView(VW);RM=document.documentElement.dataset.motion==='less';const d=document.documentElement.dataset,sys=matchMedia('(prefers-reduced-motion: reduce)').matches,box=k=>$(`#dset [data-dv="${k}"]`);
   document.querySelectorAll('[name=dscheme]').forEach(r=>r.checked=r.value===(/^(light|dark)$/.test(VW.scheme)?VW.scheme:'auto'));
-  document.querySelectorAll('[name=dtxt]').forEach(r=>r.checked=+r.value===(+VW.text||1));box('contrast').checked=d.contrast==='high';box('motion').checked=RM;box('motion').disabled=sys;$('#dsmo').textContent=sys?'Your device already asks for less motion, so this is on.':'Stops the drifting dust, glints and sliding pages. The blade still redraws.';box('bars').checked=d.bars==='on';box('keys').checked=VW.keys!=='off';
+  document.querySelectorAll('[name=dtxt]').forEach(r=>r.checked=+r.value===(+VW.text||1));box('contrast').checked=d.contrast==='high';box('motion').checked=RM;box('motion').disabled=sys;$('#dsmo').textContent=sys?'Your device already asks for less motion, so this is on.':'Stops the drifting dust, glints and sliding pages. The blade still redraws.';box('bars').checked=d.bars==='on';box('quiet').checked=d.quiet==='on';box('read').checked=d.read==='easy';box('keys').checked=VW.keys!=='off';
   dispatchEvent(new Event('resize'))}
 function viewSet(k,v){const p={...VW};if(v==null)delete p[k];else p[k]=v;store.set('shinogi.view',p);viewApply(p)}
 /* Japanese inside an English sentence, marked so screen readers and fonts treat it as Japanese. Takes escaped HTML; leaves tags and [[source keys]] alone. */
@@ -1265,7 +1280,8 @@ const certN=c=>(c||'').replace('Juyo','Jūyō').replace('Kicho / Koshu','Kichō 
 function copyText(t,ok,fail){(navigator.clipboard?.writeText(t)??Promise.reject()).then(()=>toast(ok),()=>fail?fail():toast('Copy this address: '+t))}
 let toastT=null,toastUndo=null;
 /* a message with an Undo stays longer, and never leaves while the pointer or focus is on it */
-function toastArm(ms){clearTimeout(toastT);toastT=setTimeout(()=>{const t=$('#toast');if(t.matches(':hover')||t.contains(document.activeElement))return toastArm(2000);t.classList.remove('on');toastUndo=null},ms)}
+const quiet=()=>document.documentElement.dataset.quiet==='on',buzz=x=>{if(!RM&&!quiet())try{navigator.vibrate?.(x)}catch{}};
+function toastArm(ms){clearTimeout(toastT);if(quiet())return;toastT=setTimeout(()=>{const t=$('#toast');if(t.matches(':hover')||t.contains(document.activeElement))return toastArm(2000);t.classList.remove('on');toastUndo=null},ms)}
 function toast(msg,undo){
   $('#toastt').textContent=msg;toastUndo=undo||null;$('#toastu').hidden=!undo;$('#toast').classList.add('on');
   toastArm(undo?12000:7000);
@@ -1719,7 +1735,7 @@ function tips(){const tip=document.createElement('div');tip.className='tip';tip.
     let lp=0,shown=null,hide=0;const off=()=>{tip.classList.remove('on');shown=null};
     document.addEventListener('pointerdown',e=>{off();const el=e.target.closest&&e.target.closest('[title],[data-tip]');if(!el||el.closest('svg'))return;
       if(el.hasAttribute('title')){el.dataset.tip=el.title;el.removeAttribute('title')}
-      clearTimeout(lp);lp=setTimeout(()=>{tip.textContent=el.dataset.tip;tip.classList.add('on');shown=el;const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(innerWidth-w-8,Math.max(8,r.left+r.width/2-w/2))+'px';tip.style.top=(r.top-h-10<4?r.bottom+10:r.top-h-10)+'px';navigator.vibrate?.(8);clearTimeout(hide);hide=setTimeout(off,4000)},450)},{passive:true});
+      clearTimeout(lp);lp=setTimeout(()=>{tip.textContent=el.dataset.tip;tip.classList.add('on');shown=el;const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(innerWidth-w-8,Math.max(8,r.left+r.width/2-w/2))+'px';tip.style.top=(r.top-h-10<4?r.bottom+10:r.top-h-10)+'px';buzz(8);clearTimeout(hide);hide=setTimeout(off,4000)},450)},{passive:true});
     ['pointerup','pointercancel','pointermove'].forEach(t=>document.addEventListener(t,e=>{if(t!=='pointermove'||Math.abs(e.movementX)+Math.abs(e.movementY)>6)clearTimeout(lp)},{passive:true}));
     document.addEventListener('click',e=>{if(shown&&shown.contains(e.target)){e.preventDefault();e.stopPropagation()}},true);
     document.addEventListener('contextmenu',e=>{if(e.target.closest?.('[data-tip],[title]'))e.preventDefault()});
@@ -2650,7 +2666,7 @@ function judge(g,id){
   {const hk=(s.jp||'').replace(/\(.*?\)|（.*?）|\s/g,'').slice(0,4),g=$('#pghost');
    $('#pcall').innerHTML=`<div class="hs ${cls} stamp${hk.length>2?' c3':''}" aria-hidden="true" lang="ja"><span>${esc(hk)}</span>${cls==='ok'&&!RM?'<i class="burst"></i><i class="burst b2"></i>':''}</div><div><small>${esc(v)}</small><b>${esc(s.name)}</b><em>${esc(s.school)} · ${esc(s.yrs)}</em></div>`;
    g.classList.add('swap');setTimeout(()=>{g.textContent=hk;g.dataset.n=[...hk].length;g.classList.remove('swap');if(cls==='ok'&&!RM){g.classList.remove('hot');void g.offsetWidth;g.classList.add('hot')}},RM?0:260)}
-  if(cls==='ok'){setTimeout(()=>sparks($('#pcall .hs')),140);try{navigator.vibrate?.([16,50,28])}catch(e){}}
+  if(cls==='ok'){setTimeout(()=>sparks($('#pcall .hs')),140);buzz([16,50,28])}
   $('#presult').innerHTML=`<div class="pres"><div class="gseal ${cls} n${sk.length} stamp" aria-hidden="true"><span>${sk}</span></div><div class="big" style="color:${cls==='ok'?'#ffb3aa':cls==='mid'?'var(--steel)':'var(--mute)'}">${v}</div></div><p class="kmean">${{当:'You named the maker.',当同然:'Counted as naming the maker.',同然:'Right school, another smith.',伝時代:'Right tradition and period, but another school.',時代違:'Right tradition, wrong period.',国違:'Right period, wrong tradition.',外:'Neither the tradition nor the period matches.'}[sk]||''}</p><p>The blade: <b>${esc(s.name)}</b> <span class="jp" lang="ja">${esc(s.jp)}</span>, ${esc(s.school)}, ${esc(s.prov)}, ${esc(s.yrs)}.</p><p class="note">${esc(s.note)}</p><div class="kacts"><button class="btn pri" type="button" id="pnext">Next blade</button><button class="btn" data-sid="${s.id}">Open smith</button><button class="btn" data-school="${s.sid}">Open school</button></div>`;
   $('#pskip').hidden=true;$('#pnext').focus({preventScroll:true});$('.kres').scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});
   renderPst();renderWeak();
@@ -3146,6 +3162,7 @@ $('#fqnext').onclick=()=>{newFQ(fqz&&fqz.only);$('#fqall').hidden=!(fqz&&fqz.onl
 $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const was=snap();sel.clear();M.forEach(k=>meas[k]='');syncMeas();update();toast(`Cleared ${was.sel.size} feature${was.sel.size===1?'':'s'} and the measurements.`,()=>restore(was))};
   $('#preset').innerHTML+=PRESETS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
   $('#preset').onchange=e=>{if(e.target.value==='')return;const p=PRESETS[+e.target.value],was=snap();sel=new Set(p[1]);meas={...p[2]};syncMeas();e.target.value='';update();toast(`Loaded preset: ${p[0]}.`,()=>restore(was))};
+  $('#toastx').onclick=()=>{toastUndo=null;$('#toast').classList.remove('on')};
   $('#toastu').onclick=()=>{const u=toastUndo;toastUndo=null;$('#toast').classList.remove('on');u?.()};
   $('#next').addEventListener('click',e=>{const xm=e.target.closest('[data-xmore]');if(xm){const x=xm.previousElementSibling;xOpen(x);x.querySelector('button')?.focus({preventScroll:true});return}const b=e.target.closest('[data-add]');if(b){sel.add(b.dataset.add);update()}});
   document.addEventListener('click',e=>{const t=e.target,km=t.closest('#kleft [data-km]'),gs=t.closest('[data-gs]'),gp=t.closest('[data-gp]');
@@ -3386,7 +3403,7 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
   });
   {const d=$('#dset'),show=()=>{viewApply(VW);d.showModal()};$('#aab').onclick=show;document.addEventListener('click',e=>{if(e.target.closest('[data-dset]'))show()});$('#dsetx').onclick=()=>d.close();
    d.addEventListener('click',e=>{if(e.target===d)d.close()});
-   d.addEventListener('change',e=>{const t=e.target;if(t.name==='dscheme')viewSet('scheme',t.value==='auto'?null:t.value);else if(t.name==='dtxt')viewSet('text',+t.value===1?null:+t.value);else if(t.dataset.dv==='contrast')viewSet('contrast',t.checked?'high':'std');else if(t.dataset.dv==='motion')viewSet('motion',t.checked?'less':null);else if(t.dataset.dv==='bars')viewSet('bars',t.checked?'on':null);else if(t.dataset.dv==='keys')viewSet('keys',t.checked?null:'off')});
+   d.addEventListener('change',e=>{const t=e.target;if(t.name==='dscheme')viewSet('scheme',t.value==='auto'?null:t.value);else if(t.name==='dtxt')viewSet('text',+t.value===1?null:+t.value);else if(t.dataset.dv==='contrast')viewSet('contrast',t.checked?'high':'std');else if(t.dataset.dv==='motion')viewSet('motion',t.checked?'less':null);else if(t.dataset.dv==='quiet')viewSet('quiet',t.checked?'on':null);else if(t.dataset.dv==='read')viewSet('read',t.checked?'easy':null);else if(t.dataset.dv==='bars')viewSet('bars',t.checked?'on':null);else if(t.dataset.dv==='keys')viewSet('keys',t.checked?null:'off')});
    $('#dsreset').onclick=()=>{store.set('shinogi.view',{});viewApply({});$('#dsmsg').textContent='Display settings are back to standard.'};$('#dskeys').onclick=()=>{d.close();showKeys()};
    ['(prefers-contrast: more)','(prefers-reduced-motion: reduce)','(prefers-color-scheme: light)'].forEach(q=>matchMedia(q).addEventListener('change',()=>viewApply(VW)))}
   $('#skip').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:'instant'});land($('#v-'+curView+' h1'))};

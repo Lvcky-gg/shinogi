@@ -963,6 +963,11 @@ html:not([data-quiet=on]) #toastx{display:none}
 .mq .btn{overflow-wrap:break-word}.mq .btn>span{min-width:0}.mq .btn small.note{display:block}.phq{margin-top:14px}.phq .mq{margin-top:0}.phimg{background:#0b0a09}
 @media(min-width:701px){.phq .mq{grid-template-columns:1fr}#sq,#lq{flex:1 1 270px;min-width:270px}#ffq,#gq{min-width:270px}}
 @media(max-width:700px){#lq,#gq,#ffq,#pq{flex:1 1 100%;width:100%}#lt,#ls{flex:1 1 0}}
+/* the blade fills a narrow band, so the lead's name is left to the sheet below it */
+@media(max-width:1280px){#v-kantei:has(.guided) .hcall{display:none}}
+@media(max-width:700px){.scale{font-size:.75rem;top:8px;white-space:nowrap}[data-text=big] .verdict h2{font-size:min(2.125rem,10vw)}[data-text=big] .eralab span:nth-child(even){visibility:hidden}[data-text=big] .eralab span{overflow:visible}}
+@media(max-width:700px) and (max-height:740px){.gask .gfoot{position:static}}
+@media(max-width:374px){.rtabs{display:flex;flex-wrap:wrap}.rtabs button{flex:1 0 24%}.eralab span{overflow:visible}.eralab span:nth-child(even){visibility:hidden}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -2591,11 +2596,11 @@ function mapHighlight(id){
   svg.querySelectorAll('.med').forEach(n=>n.classList.toggle('hl',set.has(n.dataset.a)&&set.has(n.dataset.b)));
 }
 /* the open tab belongs in the address: a reload, a bookmark or a shared link comes back to it */
-function addr(x){if(!$('#dlg').open)history.replaceState(history.state,'','#'+x)}
+function addr(x){if($('#dlg').open)return;history.replaceState(history.state,'','#'+x);setTitle()}
 function setSmode(m){smode=m;store.set('shinogi.smode',m);[...$('#smode').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===m))}
 function setLmode(m){lmode=m;store.set('shinogi.lmode',m);[...$('#lmode').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===m))}
 function renderLineage(){if(lmode!=='map'){LMAP=null;$('#lwrap').closest('figure').classList.remove('lmapm');lOverlay()}$('#v-lineage').classList.toggle('istree',lmode==='tree');legend();$('#lonlyl').style.display=lmode==='map'?'flex':'none';$('#lsvg').classList.remove('dimall');if(lmode==='tree'){$('#lsvg').innerHTML='';lprev={};renderTree()}else renderMap()}
-function focusLineage(id,back){if(!BY[id])return;if(!back&&curView==='lineage'&&!$('#dlg').open&&location.hash!=='#lineage/'+id){if(location.hash!=='#lineage/'+lfocus&&lmode==='tree')addr('lineage/'+lfocus);history.pushState({pv:1},'','#lineage/'+id)}LMAP=null;$('#lwrap').closest('figure').classList.remove('lmapm');lOverlay();lfocus=id;$('#v-lineage').classList.add('istree');if(lmode!=='tree'){setLmode('tree');$('#lsvg').innerHTML='';lprev={}}renderTree();$('#lonlyl').style.display='none'}
+function focusLineage(id,back){if(!BY[id])return;if(!back&&curView==='lineage'&&!$('#dlg').open&&location.hash!=='#lineage/'+id){if(location.hash!=='#lineage/'+lfocus&&lmode==='tree')addr('lineage/'+lfocus);history.pushState({pv:1},'','#lineage/'+id)}LMAP=null;$('#lwrap').closest('figure').classList.remove('lmapm');lOverlay();lfocus=id;$('#v-lineage').classList.add('istree');if(lmode!=='tree'){setLmode('tree');$('#lsvg').innerHTML='';lprev={}}renderTree();$('#lonlyl').style.display='none';if(curView==='lineage'&&!$('#dlg').open)setTitle()}
 
 /* ---------- name lookup ---------- */
 /* exact (accent-free) name match, else the smiths whose name or kanji contains the text */
@@ -3122,15 +3127,15 @@ const GQ=[
  {t:'Is there a pale reflection above the temper line?',p:'Called utsuri. Many blades have none; choose “Not sure or none” then.',o:[['u_midare','Yes, irregular'],['u_bo','Yes, a straight band'],['u_shirake','Yes, a whitish haze']]},
  {t:'How does the temper line end in the point?',p:'Follow the line into the tip and see how it turns back.',o:[['b_komaru','Small round turn'],['b_omaru','Large round turn'],['b_yakitsume','Runs off, no turn'],['b_midarekomi','Irregular all the way'],['b_togari','Comes to a point'],['b_kaen','Like flames']]},
  {t:'What does the tang show?',p:'The tang is the part inside the handle. Never clean it: the rust is evidence of age.',o:[['n_osuriage','Cut down, signature lost'],['mei_mumei','Full length, never signed'],['mei_niji','Two characters'],['mei_long','A long signature']]}];
-let kmode=store.get('shinogi.kmode',null),gstep=0;const gSkip=new Set();
+let kmode=store.get('shinogi.kmode',null),gstep=+store.get('shinogi.gstep',0)||0;const gSkip=new Set();
 const gMore=()=>{const x=last.length?discriminators(last).find(x=>!gSkip.has(x.c)&&!sel.has(x.c)):null;return x?`<div class="gmore"><h3>Narrow it down</h3><p>Do you see <b>${esc(FEAT[x.c].n)}</b>${GLOSS[x.c]?` (${GLOSS[x.c]})`:''}?</p><p class="note">${esc(FEAT[x.c].d)}</p><div class="row"><button type="button" class="btn" data-gyes="${x.c}">Yes</button><button type="button" class="btn" data-gno="${x.c}">No or not sure</button></div></div>`:''};
-if(kmode!=='guide'&&kmode!=='full')kmode=sel.size&&!onExample()?'full':'guide';
-function setMode(m,keep){kmode=m;if(!keep)store.set('shinogi.kmode',m);modeSync()}
+if(kmode!=='guide'&&kmode!=='full')kmode=!gstep&&sel.size&&!onExample()?'full':'guide';gstep=Math.max(0,Math.min(GQ.length,gstep));
+function setMode(m,keep){kmode=m;store.set('shinogi.gstep',m==='guide'?gstep:0);if(!keep)store.set('shinogi.kmode',m);modeSync()}
 function modeSync(){$('#v-kantei').classList.remove('gask');$('#kleft').classList.toggle('guided',kmode==='guide');document.querySelectorAll('#kmode [data-km]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.km===kmode));renderGuide()}
 /* answering replaces the earlier answer to the same question; the example gives way to the first answer */
 function gPick(c){const q=GQ[gstep];if(onExample()){sel.clear();M.forEach(k=>meas[k]='');syncMeas()}
   const was=sel.has(c);q.o.forEach(([x])=>sel.delete(x));if(!was)toggleFeat(c);update();if(!was)gGo(gstep+1)}
-function gGo(i){gstep=Math.max(0,Math.min(GQ.length,i));renderGuide();easeIn($('#kguide .gbody'));const g=$('#kguide'),y=g.getBoundingClientRect().top;if(y<60||y>innerHeight*.5)g.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});$('#gqt')?.focus({preventScroll:true})}
+function gGo(i){gstep=Math.max(0,Math.min(GQ.length,i));store.set('shinogi.gstep',gstep);renderGuide();easeIn($('#kguide .gbody'));const g=$('#kguide'),y=g.getBoundingClientRect().top;if(y<60||y>innerHeight*.5)g.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});$('#gqt')?.focus({preventScroll:true})}
 function renderGuide(){const el=$('#kguide');if(!el||kmode!=='guide')return;const ex=onExample(),n=GQ.length,q=GQ[gstep],lead=!ex&&last&&last.length?last:[];
   const now=lead.length?`<p class="gnow"><span>Closest so far</span> ${groupCands(lead).slice(0,3).map(x=>`<a href="#smith/${x.s.id}" data-sid="${x.s.id}">${esc(x.s.name)}</a>`).join(', ')}</p>`:ex?'<p class="gnow"><span>The sheet shows an example until you answer.</span></p>':'';
   const bar=`<div class="gbar" role="group" aria-label="Questions">${GQ.map((x,i)=>`<button type="button" data-gs="${i}" aria-label="Question ${i+1}: ${x.t}${!ex&&x.o.some(([c])=>sel.has(c))?', answered':''}"${i===gstep?' aria-current="step"':''} class="${!ex&&x.o.some(([c])=>sel.has(c))?'done':''}"></button>`).join('')}</div>`;
@@ -3237,7 +3242,7 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
     /* Esc empties a search box before it does anything else */
     if(e.key==='Escape'&&e.target.type==='search'&&e.target.value){e.preventDefault();e.stopPropagation();e.target.value='';e.target.dispatchEvent(new Event('input',{bubbles:true}))}});
   let from=null;document.addEventListener('click',e=>{if($('#dlg').open)return;const b=e.target.closest('[data-sid],[data-school],[data-fit],[data-prov],[data-feat],[data-sword]');if(!b){from=null;return}const k=['sid','school','fit','prov','feat','sword'].find(k=>b.dataset[k]!=null);from={k,v:b.dataset[k],w:curView}},true);
-  $('#dlg').addEventListener('close',()=>{setTitle(VNAME[curView]);const f=from;from=null;setTimeout(()=>{if(!f||f.w!==curView||document.querySelector('dialog[open]')||(document.activeElement&&document.activeElement!==document.body))return;[...document.querySelectorAll(`#v-${curView} [data-${f.k}]`)].find(x=>x.dataset[f.k]===f.v&&x.checkVisibility())?.focus({preventScroll:true})},30)});
+  $('#dlg').addEventListener('close',()=>{setTitle(pageName());const f=from;from=null;setTimeout(()=>{if(!f||f.w!==curView||document.querySelector('dialog[open]')||(document.activeElement&&document.activeElement!==document.body&&!$('#dlg').contains(document.activeElement)))return;[...document.querySelectorAll(`#v-${curView} [data-${f.k}]`)].find(x=>x.dataset[f.k]===f.v&&x.checkVisibility())?.focus({preventScroll:true})},30)});
   $('#dlg').addEventListener('cancel',e=>{e.preventDefault();if(LB){lbClose();return}closeDlg()});
   $('#dlg').addEventListener('beforematch',e=>xOpen(e.target.closest('.xtra')));$('#next').addEventListener('beforematch',e=>xOpen(e.target.closest('.xtra')));
   $('#dlg').addEventListener('click',e=>{
@@ -3559,12 +3564,15 @@ function route(){
   if(fm){if(!$('#v-'+curView).classList.contains('on'))showView(curView);if(FEAT[fm[1]]){showFeature(fm[1],true);return}history.replaceState(null,'','#'+curView);toast('That feature is not in the atlas.');return}
   if(dm){const it=dm[1]==='smith'?BY[dm[2]]:SCH[dm[2]];if(!$('#v-'+curView).classList.contains('on'))showView(curView);if(it){dm[1]==='smith'?showSmith(it,true):showSchool(it,true);return}if($('#dlg').open)$('#dlg').close();history.replaceState(null,'','#'+curView);toast('That smith or school is not in the atlas.');return}
   else if($('#dlg').open)dlgHide();
+  if(h&&h!=='kata'&&!ALLV.includes(h)&&!document.getElementById(h)){history.replaceState(null,'','#home');toast('There is no page at that address, so here is the home page.')}
   showView(h==='kata'?'practice':ALLV.includes(h)?h:'home');
 }
 /* the tab title follows the view and any open card, for tabs, history, bookmarks and screen readers */
 const PAGES=[['kantei','Kantei: identify a blade','features ranking measurements worksheet'],['kata/vote','Kata: name the smith','practice nyusatsu vote'],['kata/daily','Today’s blade','daily puzzle kata'],['kata/quiz','Quizzes','kata photo signature school feature'],['kata/review','Review cards','kata flashcards anki'],['smiths/schools','Schools','traditions gokaden den'],['smiths/smiths','Smiths A–Z','list makers'],['lineage/tree','Lineage tree','teachers students'],['lineage/timeline','Lineage timeline','map chart'],['market','Market ledger','prices dealers for sale'],['library','Library','books reading'],['fittings/parts','Parts and mountings','fittings koshirae tsuba'],['fittings/history','History of fittings','tosogu'],['fittings/schools','Fittings schools and masters','tsuba kodogu'],['reference/blade','Parts of a sword','reference diagram blade'],['reference/glossary','Glossary','terms words reference'],['reference/periods','Periods','dates eras timeline koto shinto reference'],['reference/mei','Signatures','mei reader kanji reference'],['reference/places','Map of provinces','places gokaden reference'],['reference/papers','Papers and certificates','nbthk juyo hozon reference']];
 const VNAME={home:'',kantei:'Kantei',practice:'Kata',smiths:'Smiths & schools',lineage:'Lineage',market:'Market',library:'Library',fittings:'Fittings',reference:'Reference'};
-function setTitle(t){if(t==null)t=$('#dlg').open?$('#dtitle').textContent:VNAME[curView];document.title=t?`${t} · Shinogi`:'Shinogi · Japanese sword study and kantei'}
+function pageName(){const k=curView==='practice'?'kata/'+ktab:curView==='smiths'?'smiths/'+smode:/^(reference|fittings)$/.test(curView)?curView+'/'+store.get('shinogi.tab.'+curView,''):'';
+  if(curView==='lineage')return lmode==='map'?'Lineage timeline':(BY[lfocus]?.name||'')+': lineage';return PAGES.find(p=>p[0]===k)?.[1]||VNAME[curView]}
+function setTitle(t){if(t==null)t=$('#dlg').open?$('#dtitle').textContent:pageName();document.title=t?`${t} · Shinogi`:'Shinogi · Japanese sword study and kantei'}
 /* a section opened by a link starts at its top; Back and Forward return to the place you left. A history entry that has been shown before carries pv. */
 const vpos={};history.scrollRestoration='manual';addEventListener('pagehide',()=>{history.scrollRestoration='auto'});
 function showView(v){
@@ -3575,11 +3583,10 @@ function showView(v){
   if(prev!==v&&vReady){if(document.querySelector('dialog[open]'))vPend=true;else land($('#v-'+v+' h1'))}
   {const m=$('#mmore');if(m.open)m.close();const o=!['home','kantei','practice','smiths'].includes(v);$('#mmoreb').classList.toggle('on',o)}
   document.querySelectorAll('nav a,#mmore a').forEach(a=>{a.getAttribute('href')==='#'+(v==='practice'?'kata':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
-  document.querySelector('.top nav a[aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});placeNav();
+  document.querySelector('.top nav a[aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});placeNav();setTitle();/* now, not in the next frame: a tab opened in the background draws none */
   requestAnimationFrame(()=>{
     if(v==='kantei'){R.redraw(blade);storyData()}
     if(v==='home')renderHome();
-    setTitle();
     if(v==='practice'){kataTab();if(!pq)newQ();else R.redraw(pblade);if(!dq)dailyInit();else R.redraw($('#dyblade'));if(!sq)newSQ();if(!taq)newTA();renderPst();renderWeak();if(!mq)newMei();if(!phq)newPhoto();if(!srsCur)worksData().then(srsNext);if(!fqz)newFQ(null);if(!$('#pairs').innerHTML)$('#pairs').innerHTML=PAIRS.filter(([a,b])=>BY[a]&&BY[b]).map(([a,b,t])=>`<button class="pairb" data-cmpab="${a}/${b}"><b>${esc(BY[a].name)} · ${esc(BY[b].name)}</b><span class="note">${esc(t)}</span></button>`).join('');const st=pst.mei;if(st)$('#mstat').textContent=`${st.ok} of ${st.n} read`}
     if(v==='fittings'&&!$('#fera').innerHTML)renderFittings();if(v==='lineage')renderLineage();if(v==='library')renderLib();if(v==='market')renderMarket();if(v==='smiths')renderSmiths();
   });

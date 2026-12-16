@@ -598,7 +598,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--shu)}
 .fh{font-size:1.125rem;margin:16px 0 6px}.fh4{margin:14px 0 4px}
 .fsl{list-style:none;padding:0;margin:0;display:grid;gap:12px}.fsl>li>b{font-weight:600}
 .fdot{color:var(--shut);font-size:.75rem;letter-spacing:1px;margin-left:2px}
-#fqopts .btn{text-align:left;justify-content:flex-start;flex-direction:column;align-items:flex-start;padding:8px 14px}
+
 .sponly{border-bottom:1px dotted currentColor;cursor:help}
 .meil{list-style:none;padding:0;margin:4px 0;display:inline-flex;flex-wrap:wrap;gap:6px 16px}.meil [lang=ja]{font-family:"Shippori Mincho B1","Noto Serif Display",serif;font-size:1.0625rem;color:var(--parch,var(--kcdb9a4))}
 .pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}.pairb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bffffff-020);color:var(--ink);cursor:pointer;font:inherit}.pairb:hover{border-color:var(--k5a4c46);background:var(--bffffff-040)}
@@ -959,6 +959,10 @@ html:not([data-quiet=on]) #toastx{display:none}
 [data-read=easy] :is(h1,h2,h3,h4,.smc b,.hcall b,.hlede em,.hp em){font-family:"Zen Kaku Gothic New",Urbanist,system-ui,sans-serif!important;letter-spacing:0}
 [data-read=easy] :is(.story,#dbody,.sdet) :is(p,li) a{text-decoration-color:var(--line2);text-decoration-thickness:1px}
 .dsmore>summary{cursor:pointer;padding:14px 0;min-height:44px;color:var(--mute);font-weight:500}}
+/* quiz answers never split a name or a date; with a photo beside them they run one to a line */
+.mq .btn{overflow-wrap:break-word}.mq .btn>span{min-width:0}.mq .btn small.note{display:block}.phq{margin-top:14px}.phq .mq{margin-top:0}.phimg{background:#0b0a09}
+@media(min-width:701px){.phq .mq{grid-template-columns:1fr}#sq,#lq{flex:1 1 270px;min-width:270px}#ffq,#gq{min-width:270px}}
+@media(max-width:700px){#lq,#gq,#ffq,#pq{flex:1 1 100%;width:100%}#lt,#ls{flex:1 1 0}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -2289,7 +2293,7 @@ async function newFQ(only){
   const opts=[s];for(const x of S.filter(x=>!named.has(x.id)&&!nsch.has(x.sid)&&!(x.f[e.c]>0)&&!x.x.includes(e.c)&&x.name!==s.name).sort((a,b)=>near(b)-near(a))){if(opts.length>=4)break;if(!opts.some(o=>o.sid===x.sid))opts.push(x)}
   opts.sort(()=>Math.random()-.5);fqz={e,s,opts,done:false,only};
   $('#fqq').innerHTML=`Which of these smiths is on Sesko’s list for <b>${fl(e.c)}</b>?`;$('#fqres').innerHTML='';
-  $('#fqopts').innerHTML=opts.map(o=>`<button class="btn" data-fqa="${o.id}">${esc(o.name)}<small class="note" style="display:block">${esc(o.school)} · ${esc(o.yrs)}</small></button>`).join('');
+  $('#fqopts').innerHTML=opts.map(o=>`<button class="btn" data-fqa="${o.id}"><span>${esc(o.name)}<small class="note">${esc(o.school)} · ${esc(o.yrs)}</small></span></button>`).join('');
 }
 function answerFQ(id){
   if(!fqz||fqz.done)return;fqz.done=true;const ok=id===fqz.s.id,st=pst.feat=pst.feat||{n:0,ok:0};st.n++;if(ok)st.ok++;logDay(ok);store.set('shinogi.prac',pst);
@@ -2345,7 +2349,7 @@ function newSQ(){const strong=sc=>Object.entries(sc.fm||{}).filter(([c,w])=>FEAT
   const opts=[sc,...SCHOOLS.filter(o=>o!==sc&&o.id!=='various'&&differs(o)&&strong(o).length>=3).sort((a,b)=>near(b)-near(a)).slice(0,3)].sort(()=>Math.random()-.5);
   sq={sc,fs,opts,done:false};
   $('#schf').innerHTML=fs.map(c=>`<span class="tag" title="${esc(FEAT[c].d)}">${FEAT[c].n}${gl(c)}</span>`).join('');$('#schres').innerHTML='';
-  $('#schopts').innerHTML=opts.map(o=>`<button class="btn" data-sqa="${o.id}">${esc(o.n)} <span class="jp" lang="ja">${esc(o.jp||'')}</span><small class="note" style="display:block">${esc(o.prov)} · ${esc(o.yrs)}</small></button>`).join('')}
+  $('#schopts').innerHTML=opts.map(o=>`<button class="btn" data-sqa="${o.id}"><span>${esc(o.n)} <span class="jp" lang="ja">${esc(o.jp||'')}</span><small class="note">${esc(o.prov)} · ${esc(o.yrs)}</small></span></button>`).join('')}
 function answerSQ(id){if(!sq||sq.done)return;sq.done=true;const ok=id===sq.sc.id,st=pst.sch=pst.sch||{n:0,ok:0};st.n++;if(ok)st.ok++;logDay(ok);store.set('shinogi.prac',pst);
   $('#schopts').querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.dataset.sqa===sq.sc.id)b.classList.add('ok');else if(b.dataset.sqa===id)b.classList.add('bad')});
   const g=SCH[id],miss=ok?'':` ${esc(g.n)}’s profile lacks ${sq.fs.filter(c=>!((g.fm||{})[c]>=1)).slice(0,3).map(c=>FEAT[c].n).join(', ')}.`;
@@ -2358,7 +2362,7 @@ function newTA(){const cands=[];for(const [a,b] of PAIRS){const A=BY[a],B=BY[b];
   let e;do e=cands[Math.floor(Math.random()*cands.length)];while(taq&&cands.length>1&&e.X===taq.X&&e.c===taq.c);
   const pair=[e.X,e.Y].sort(()=>Math.random()-.5);taq={...e,pair,done:false};
   $('#taq').innerHTML=`${esc(pair[0].name)} or ${esc(pair[1].name)}: whose record shows <b>${fl(e.c)}</b>?`;$('#tares').innerHTML='';
-  $('#taopts').innerHTML=pair.map(o=>`<button class="btn" data-taa="${o.id}">${esc(o.name)}<small class="note" style="display:block">${esc(o.school)} · ${esc(o.yrs)}</small></button>`).join('')}
+  $('#taopts').innerHTML=pair.map(o=>`<button class="btn" data-taa="${o.id}"><span>${esc(o.name)}<small class="note">${esc(o.school)} · ${esc(o.yrs)}</small></span></button>`).join('')}
 function answerTA(id){if(!taq||taq.done)return;taq.done=true;const ok=id===taq.X.id,st=pst.ta=pst.ta||{n:0,ok:0};st.n++;if(ok)st.ok++;logDay(ok);store.set('shinogi.prac',pst);
   $('#taopts').querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.dataset.taa===taq.X.id)b.classList.add('ok');else if(b.dataset.taa===id)b.classList.add('bad')});
   $('#tares').innerHTML=`${ok?'Right.':'Not quite.'} ${FEAT[taq.c].n} is among <a href="#" data-sid="${taq.X.id}">${esc(taq.X.name)}</a>’s own recorded points; ${taq.neg?`it is recorded as absent for ${esc(taq.Y.name)}`:`it isn’t in ${esc(taq.Y.name)}’s profile`}. <a href="#compare/${taq.X.id}/${taq.Y.id}" data-cmpab="${taq.X.id}/${taq.Y.id}">Compare them</a>.`;
@@ -2745,7 +2749,7 @@ function newPhoto(){worksData().then(W=>{if(!W)return;
   const base=n=>n.replace(/\s*\(.*?\)\s*/g,'').trim();const opts=[s];for(const x of S.filter(x=>x.id!==s.id&&base(x.name)!==base(s.name)&&meiOf(x).slice(-2)!==meiOf(s).slice(-2)).sort((a,b)=>near(b)-near(a))){if(opts.length>=4)break;if(!opts.some(o=>base(o.name)===base(x.name)))opts.push(x)}
   opts.sort(()=>Math.random()-.5);phq={s,w,done:false};
   const im=$('#phimg');im.onerror=()=>{if(phq&&phq.w===w)newPhoto()};im.src=w.u;$('#phres').textContent='';
-  $('#phopts').innerHTML=opts.map(o=>`<button class="btn" data-ph="${o.id}">${esc(o.name)} <span class="note">${esc(o.yrs)}</span></button>`).join('');})}
+  $('#phopts').innerHTML=opts.map(o=>`<button class="btn" data-ph="${o.id}"><span>${esc(o.name)}<small class="note">${esc(o.yrs)}</small></span></button>`).join('');})}
 function answerPhoto(id){
   if(!phq||phq.done)return;phq.done=true;const ok=id===phq.s.id,st=pst.photo=pst.photo||{n:0,ok:0};st.n++;if(ok)st.ok++;logDay(ok);store.set('shinogi.prac',pst);
   $('#phopts').querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.dataset.ph===phq.s.id)b.classList.add('ok');else if(b.dataset.ph===id)b.classList.add('bad')});

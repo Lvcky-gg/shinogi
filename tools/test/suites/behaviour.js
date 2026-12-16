@@ -286,6 +286,8 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
    location.hash='#lineage';await __W(700);focusLineage('sadamune');ok(location.hash==='#lineage/sadamune','centring a smith should update the address');
    focusLineage('masamune');await __W(200);const gl=$('#lsvg .lnode[data-sid=masamune]');history.back();await __until(()=>lfocus==='sadamune');ok(lfocus==='sadamune'&&location.hash==='#lineage/sadamune'&&$('#lsvg .lnode[data-sid=masamune]')===gl,'Back should glide to the smith before, in the same drawing');
    lhot('masamune');await __W(250);ok($('#lsvg').classList.contains('lhot')&&$('#led .led.on')&&$('#lsvg .lnode[data-sid=masamune]').classList.contains('near'),'pointing at a smith should bring their links forward');lhot(null);ok(!$('#lsvg').classList.contains('lhot'),'and leaving should restore the chart');
+   // every quiz lays its answers out the same way and nothing spills out of a button
+   for(const id of ['fqopts','schopts','taopts','phopts'])for(const x of document.querySelectorAll('#'+id+' .btn'))ok(x.children[0]?.tagName==='SPAN'&&x.querySelector('small.note')&&x.scrollWidth<=x.clientWidth+1,id+': name with its details beneath, inside the button');
    // closing a card puts keyboard focus back on what opened it
    location.hash='#smiths';await __W(600);const c=document.querySelectorAll('#smlist .smc')[3],id=c.dataset.school;c.focus();c.click();await __W(700);closeDlg();await __W(900);ok(document.activeElement?.dataset?.school===id,'focus should return to the card that was opened, got '+document.activeElement?.tagName);
    // pages and books are in the site search

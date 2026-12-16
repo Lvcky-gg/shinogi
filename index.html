@@ -482,12 +482,15 @@ figure.lfull{position:fixed;inset:0;z-index:80;background:var(--bg,var(--b0a0908
 .lnode{cursor:pointer;transition:transform .6s cubic-bezier(.6,0,.2,1),opacity .4s}
 .lnode rect{fill:url(#lng);stroke:var(--line2)}
 .lnode:hover rect{stroke:var(--dim)}
+#led .led{opacity:.5;transition:opacity .3s}#led .led.own{opacity:1}.lhot #led .led{opacity:.12}.lhot #led .led.on{opacity:1}.lhot .lnode:not(.near){opacity:.4!important}
+[data-contrast=high] #led .led{opacity:.8}[data-contrast=high] #led .led.own{opacity:1}
+.lhb{margin-left:auto}@media(max-width:700px){.lhb{margin-left:0;width:100%}}.lmini{opacity:.7}.lmini:hover{opacity:1}.mdot text{paint-order:stroke;stroke:var(--b0c0a09);stroke-width:3px;stroke-linejoin:round}
 .lnode.foc rect{fill:url(#lnf);stroke:#e0503f;stroke-width:1.5}.lnode.foc .nm{fill:#fff}.lnode.foc .jj{fill:#ffd2c8}.lnode.foc :is(.sb,.more){fill:#f6d9d2}
 .lnode .nm{fill:var(--ink);font-size:13px;font-weight:500}
 .lnode .sb{fill:var(--mute);font-size:12px}
 .lnode .jj{fill:var(--shut);font-size:12px;font-family:"Shippori Mincho B1","Noto Serif Display",serif}
-.led{fill:none;stroke-width:1.6;animation:edin .5s .25s both}
-@keyframes edin{from{opacity:0}to{opacity:1}}
+.led{fill:none;stroke-width:1.6;animation:edin .5s .35s backwards}
+@keyframes edin{from{opacity:0}}
 .e-f{stroke:var(--kc9d0d6)}.e-s{stroke:var(--shu)}.e-t{stroke:var(--kc9d0d6);stroke-dasharray:6 5;opacity:.75}.e-i{stroke:var(--kd9b26a);stroke-dasharray:1 5;stroke-linecap:round;stroke-width:2}
 .lgd{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.8438rem;color:var(--mute);margin:10px 0 14px}
 .lgd svg{vertical-align:middle;margin-right:6px}
@@ -2411,7 +2414,7 @@ function linBlock(s){
 }
 function legend(){
   const sw=k=>`<svg width="34" height="10" aria-hidden="true"><line x1="2" y1="5" x2="32" y2="5" class="led e-${k}" style="animation:none"/></svg>`;
-  $('#lgd').innerHTML=Object.keys(KL).map(k=>`<span>${sw(k)}${KL[k]}</span>`).join('')+'<span>? debated · ~ influence</span>';
+  $('#lgd').innerHTML=Object.keys(KL).map(k=>`<span>${sw(k)}${KL[k]}</span>`).join('');
 }
 const lexp=new Set();
 function treeData(id){
@@ -2463,8 +2466,8 @@ function renderTree(){
     if(a.x<b.x){const x1=a.x+BW,y1=a.y+BH/2,x2=b.x-2,y2=b.y+BH/2,m=(x1+x2)/2;d=`M${x1},${y1} C${m},${y1} ${m},${y2} ${x2},${y2}`}
     else if(a.x>b.x){const x1=a.x,y1=a.y+BH/2,x2=b.x+BW+2,y2=b.y+BH/2,m=(x1+x2)/2;d=`M${x1},${y1} C${m},${y1} ${m},${y2} ${x2},${y2}`}
     else{const x1=a.x+BW,y1=a.y+BH/2,y2=b.y+BH/2,x2=b.x+BW+2;d=`M${x1},${y1} C${x1+60},${y1} ${x2+60},${y2} ${x2},${y2}`}
-    return `<path class="led e-${e.k}" d="${d}" marker-end="url(#arr)"><title>${esc(BY[e.a].name)} → ${esc(BY[e.b].name)}: ${KL[e.k]}</title></path>`}).join('');
-  const g=svg.querySelector('#lnd'),have=new Map([...g.children].map(n=>[n.dataset.sid,n]));
+    return `<path class="led e-${e.k}${e.a===lfocus||e.b===lfocus?' own':''}" data-a="${e.a}" data-b="${e.b}" d="${d}" marker-end="url(#arr)"><title>${esc(BY[e.a].name)} → ${esc(BY[e.b].name)}: ${KL[e.k]}</title></path>`}).join('');
+  lhot(null);const g=svg.querySelector('#lnd'),have=new Map([...g.children].map(n=>[n.dataset.sid,n]));
   const from=lprev[lfocus]||P[lfocus];
   have.forEach((n,id)=>{if(!P[id]){n.style.opacity=0;setTimeout(()=>n.remove(),RM?0:400)}});
   col.forEach((c,id)=>{let n=have.get(id);const s=BY[id];
@@ -2476,10 +2479,14 @@ function renderTree(){
     n.classList.toggle('foc',id===lfocus);n.style.opacity=1;n.style.transform=`translate(${P[id].x}px,${P[id].y}px)`});
   lprev=P;renderLList();lmini(W,H,Object.entries(P).map(([id,p])=>[p.x,p.y,BW,BH,id===lfocus?2:0]),es.map(e=>[P[e.a].x+BW/2,P[e.a].y+BH/2,P[e.b].x+BW/2,P[e.b].y+BH/2]));
   const s=BY[lfocus];const up=LIN.up[lfocus]||[],dn=LIN.down[lfocus]||[];
-  $('#lhead').innerHTML=`<div class="card" style="display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline"><span class="jp" style="font-size:1.375rem" lang="ja">${esc(s.jp)}</span><b style="font-family:'Shippori Mincho B1','Noto Serif Display',serif;font-size:1.5rem">${esc(s.name)}</b><span class="note">${esc(s.school)} · ${esc(s.prov)} · ${esc(s.yrs)} · ${up.length} forebear${up.length===1?'':'s'}, ${dn.length} successor${dn.length===1?'':'s'}</span><span class="row" style="width:100%;gap:8px"><button class="btn sm" data-sid="${s.id}">Open smith</button><button class="btn sm" data-school="${s.sid}">Open school</button></span></div>`;
-  $('#lcap').textContent=`${s.name}'s line: forebears to the left, students and successors to the right, fellow pupils of the same teacher in the centre column. Dashed links are traditional attributions that scholars debate. Pinch or use the mouse wheel to zoom; drag, or scroll with two fingers, to move around.`;
+  $('#lhead').innerHTML=`<div class="card" style="display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline"><span class="jp" style="font-size:1.375rem" lang="ja">${esc(s.jp)}</span><b style="font-family:'Shippori Mincho B1','Noto Serif Display',serif;font-size:1.5rem">${esc(s.name)}</b><span class="note">${esc(s.school)} · ${esc(s.prov)} · ${esc(s.yrs)} · ${up.length} forebear${up.length===1?'':'s'}, ${dn.length} successor${dn.length===1?'':'s'}</span><span class="row lhb" style="gap:8px"><button class="btn sm" data-sid="${s.id}">Open smith</button><button class="btn sm" data-school="${s.sid}">Open school</button></span></div>`;
+  $('#lcap').textContent=`Teachers on the left, students on the right, fellow pupils in the middle. Choose a smith to move there; Back returns. Pinch or use the wheel to zoom, drag to move.`;
   requestAnimationFrame(()=>{const w=$('#lwrap'),p=P[lfocus];/* another smith was chosen before this frame */if(!p)return;w.scrollTo({left:(p.x+BW/2)*lz-w.clientWidth/2,top:(p.y+BH/2)*lz-w.clientHeight/2,behavior:RM?'auto':'smooth'})});
 }
+/* pointing at a smith, or reaching one with the keyboard, brings their links forward; the rest steps back */
+let lhT=null;
+function lhot(id){clearTimeout(lhT);const svg=$('#lsvg');if(!id||lmode!=='tree'){svg.classList.remove('lhot');return}
+  lhT=setTimeout(()=>{const near=new Set([id]);svg.querySelectorAll('.led').forEach(p=>{const on=p.dataset.a===id||p.dataset.b===id;p.classList.toggle('on',on);if(on){near.add(p.dataset.a);near.add(p.dataset.b)}});svg.querySelectorAll('.lnode').forEach(n=>n.classList.toggle('near',near.has(n.dataset.sid)));svg.classList.add('lhot')},140)}
 let lz=1;const LZMAX=3;
 function lzMin(){const w=$('#lwrap'),sv=$('#lsvg');const W=+sv.dataset.w,H=+sv.dataset.h;if(!W||!H||!w.clientWidth)return .3;return Math.min(1,Math.max(w.clientWidth/W,w.clientHeight/H))}
 function lsize(W,H){const svg=$('#lsvg');svg.dataset.w=W;svg.dataset.h=H;lz=Math.max(lz,lzMin());svg.setAttribute('width',Math.round(W*lz));svg.setAttribute('height',Math.round(H*lz));lzLab()}
@@ -2553,7 +2560,7 @@ function renderMap(){
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);lsize(W,H);
   svg.innerHTML=`${bands}${ticks}<g>${es}</g><g>${ns}</g>`;lprev={};LMAP={lanes,X,BR,L0};lmini(W,H,Object.entries(P).map(([id,p])=>[p.x-9,p.y-7,18,14,0,id]),LIN.edges.filter(e=>P[e.a]&&P[e.b]).map(e=>[P[e.a].x,P[e.a].y,P[e.b].x,P[e.b].y]),lanes);
   $('#lhead').innerHTML='';
-  $('#lcap').textContent=`Every ${only?'linked ':''}smith placed by working date and tradition. Click a smith to light up their whole line; click again to open their tree. Pinch or use the mouse wheel to zoom; drag, or scroll with two fingers, to move around.`;
+  $('#lcap').textContent=`Every ${only?'linked ':''}smith placed by working date and tradition. Choose a smith to light up their whole line; choose them again to open their tree. Pinch or use the wheel to zoom, drag to move.`;
   if(LPATH)mapPath(LPATH);else if(mapHL)mapHighlight(mapHL);
   $('#lwrap').closest('figure').classList.add('lmapm');requestAnimationFrame(lOverlay);
 }
@@ -2568,7 +2575,7 @@ function addr(x){if(!$('#dlg').open)history.replaceState(history.state,'','#'+x)
 function setSmode(m){smode=m;store.set('shinogi.smode',m);[...$('#smode').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===m))}
 function setLmode(m){lmode=m;store.set('shinogi.lmode',m);[...$('#lmode').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===m))}
 function renderLineage(){if(lmode!=='map'){LMAP=null;$('#lwrap').closest('figure').classList.remove('lmapm');lOverlay()}$('#v-lineage').classList.toggle('istree',lmode==='tree');legend();$('#lonlyl').style.display=lmode==='map'?'flex':'none';$('#lsvg').classList.remove('dimall');if(lmode==='tree'){$('#lsvg').innerHTML='';lprev={};renderTree()}else renderMap()}
-function focusLineage(id){if(!BY[id])return;LMAP=null;$('#lwrap').closest('figure').classList.remove('lmapm');lOverlay();lfocus=id;$('#v-lineage').classList.add('istree');if(curView==='lineage')addr('lineage/'+id);if(lmode!=='tree'){setLmode('tree');$('#lsvg').innerHTML='';lprev={}}renderTree();$('#lonlyl').style.display='none'}
+function focusLineage(id,back){if(!BY[id])return;if(!back&&curView==='lineage'&&!$('#dlg').open&&location.hash!=='#lineage/'+id){if(location.hash!=='#lineage/'+lfocus&&lmode==='tree')addr('lineage/'+lfocus);history.pushState({pv:1},'','#lineage/'+id)}LMAP=null;$('#lwrap').closest('figure').classList.remove('lmapm');lOverlay();lfocus=id;$('#v-lineage').classList.add('istree');if(lmode!=='tree'){setLmode('tree');$('#lsvg').innerHTML='';lprev={}}renderTree();$('#lonlyl').style.display='none'}
 
 /* ---------- name lookup ---------- */
 /* exact (accent-free) name match, else the smiths whose name or kanji contains the text */
@@ -3255,6 +3262,8 @@ $('#bReset').onclick=()=>{if(!sel.size&&M.every(k=>blank(meas[k])))return;const 
   if('IntersectionObserver' in window){let sv=false,pv=false;const up=()=>{kbarSync(sv);$('#kbar').classList.toggle('off',!sv&&!pv)};
     new IntersectionObserver(es=>{es.forEach(x=>{if(x.target.id==='ksheet')sv=x.isIntersecting;else pv=x.isIntersecting});up()},{rootMargin:'0px 0px -30% 0px'}).observe($('#ksheet'));
     new IntersectionObserver(es=>{pv=es[0].isIntersecting;up()}).observe($('#kleft'))}
+  $('#lsvg').addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||e.buttons)return;lhot(e.target.closest('.lnode')?.dataset.sid)});$('#lsvg').addEventListener('pointerleave',()=>lhot(null));
+  $('#lsvg').addEventListener('focusin',e=>{const n=e.target.closest('.lnode');if(n?.matches(':focus-visible'))lhot(n.dataset.sid)});$('#lsvg').addEventListener('focusout',()=>lhot(null));
   $('#lsvg').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const n=e.target.closest('.lnode,.mdot');if(n){e.preventDefault();n.dispatchEvent(new MouseEvent('click',{bubbles:true}))}}});
   document.addEventListener('click',e=>{const b=e.target.closest('[data-preset]');if(b){$('#preset').value=b.dataset.preset;$('#preset').dispatchEvent(new Event('change'))}});
   $('#llist').addEventListener('click',e=>{if(e.target.closest('#lchart')){$('#v-lineage').classList.add('lchart');renderTree();return}const b=e.target.closest('[data-lfocus]');if(b){focusLineage(b.dataset.lfocus);$('#lhead').scrollIntoView({block:'start',behavior:RM?'auto':'smooth'})}});
@@ -3518,7 +3527,7 @@ function route(){
   {const m=location.hash.match(/^#(reference|fittings)\/(\w+)$/);if(m){secTab(m[1],m[2]);if($('#dlg').open)dlgHide();showView(m[1]);return}}
   {const m=location.hash.match(/^#(kata|smiths|lineage)\/([\w-]+)$/);if(m){const [,v,k]=m;
     if(v==='kata'&&KTABS.includes(k))kataTab(k);else if(v==='smiths'&&/^(schools|smiths)$/.test(k))setSmode(k);
-    else if(v==='lineage'){if(k==='timeline'||k==='tree')setLmode(k==='timeline'?'map':'tree');else if(BY[k]){lfocus=k;setLmode('tree')}else toast('That smith is not in the atlas.')}
+    else if(v==='lineage'){if(k==='timeline'||k==='tree')setLmode(k==='timeline'?'map':'tree');else if(BY[k]){if(curView==='lineage'&&lmode==='tree'&&$('#lsvg #led')){if($('#dlg').open)dlgHide();if(k!==lfocus)focusLineage(k,true);return}lfocus=k;setLmode('tree')}else toast('That smith is not in the atlas.')}
     if($('#dlg').open)dlgHide();showView(v==='kata'?'practice':v);return}}
   if(location.hash.startsWith('#kantei?')){kOpen(location.hash.slice(8));showView('kantei');return}
   const h=decodeURIComponent(location.hash.slice(1)),dm=h.match(/^(smith|school)\/(.+)$/),pm=h.match(/^province\/(.+)$/),ftm=h.match(/^fitting\/(.+)$/),swm=h.match(/^sword\/(.+)$/),fm=h.match(/^feature\/(.+)$/),cm=h.match(/^compare\/(.+)$/),cL=cm?cm[1].split('/').map(i=>BY[i]).filter(Boolean):[];

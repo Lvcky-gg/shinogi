@@ -14,5 +14,6 @@ __run(async()=>{const out=[];const scan=async w=>{/* measure the settled page: h
   location.hash='smith/masamune';await __W(1500);const im=$('.wgal figure img');if(im){im.click();await __W(500);await scan('photo viewer')}
   $('#lbox')?.remove();$('#dlg').close();$('#aab').click();await __W(300);await scan('display settings');$('#dset').close();
   viewSet('contrast','high');viewSet('text',1.5);for(const v of ['home','kantei','kata','smiths','lineage','library','reference']){location.hash=v;await __W(1200);await scan('high contrast, large text: '+v)}viewApply({});
+  for(const c of [null,'high']){viewSet('scheme','light');viewSet('contrast',c);const w='light'+(c?', high contrast: ':': ');for(const v of ['home','kantei','kata','smiths','lineage','market','library','reference/places','reference/glossary','fittings/schools','smith/masamune','compare/masamune/sadamune/go']){location.hash=v;await __W(1300);await scan(w+v)}$('#dlg').close();location.hash='kantei';await __W(700);setMode('full');await __W(200);await scan(w+'full list');$('#aab').click();await __W(300);await scan(w+'display settings');$('#dset').close()}viewApply({});
   __report({ok:!out.length,detail:out.length?`${out.length} violations`:'no violations',problems:out});
 });

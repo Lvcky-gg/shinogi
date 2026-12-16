@@ -39,10 +39,11 @@ BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tō
         'y': ('ksz', 1126926, 'Takase Shinkyō (ed.), Zoku Kantō Shūsei (續鑑刀集成), Tokyo, 1929; here Ōmura Kaboku, Tōken Hihō (刀劍秘寶), 1684, Ijichi Masayoshi, Tōshō Masayoshi Mondō (刀匠正良問答), 1775, and Wakabayashi Tōsui, Keichō irai Shintō Mondō (慶長以來新刀問答), 1799'),
         'kd': ('kdt', 1182300, 'Chūō Tōken-kai (ed.), Kudan Tōken Dansō (九段刀劍談叢), vol. 1, 1926; here the lectures of Imamura Chōga'),
         'kj': ('kjo', 1144559, 'Osaka Tōken-kai (ed.), Kajihei Shingi Oshigata (かぢ平真偽押形), 1936'),
+        'op': ('opl', 1207670, 'Osaka Tōken-kai, Tōken Kakakuchō (刀剣価格帳), a price list of some 3,600 smiths, 1936'),
         'x': ('tkh', 1125197, 'Hon’ami Kōson, Tōken Kantei Hiwa (刀剣鑑定秘話), 1942')}
 WEB = {'k': ('knm', 'Suekane Toshihiko, “Meibutsu Shimazu Masamune ni tsuite” (名物「島津正宗」について), Kyoto National Museum Bulletin 37', 'https://www.kyohaku.go.jp/jp/learn/assets/publications/knm-bulletin/37/037_sakuhin_a.pdf'),
        'e': ('ewk', 'Wikipedia (English), “Masamune”, retrieved 15 Dec 2026', 'https://en.wikipedia.org/wiki/Masamune')}
-MINE = re.compile(r'\[\[(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|tzw|sog|ksz|kdt|kjo|sot|fsn|tkh|knm|ewk)-\d+\]\]$')
+MINE = re.compile(r'\[\[(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|tzw|sog|ksz|kdt|kjo|sot|fsn|opl|tkh|knm|ewk)-\d+\]\]$')
 def main():
     raw = open('data/stories.json').read(); D = json.loads(raw)
     ids = {r[0] for r in json.load(open('data/smiths.json'))}; sch = {x['id'] for x in json.load(open('data/schools.json'))}
@@ -53,7 +54,7 @@ def main():
             if f in v: v[f] = [t for t in v[f] if not MINE.search(t)]
     for x in D['named']:
         if x.get('p') == []: del x['p']
-    for k in [k for k in D['src'] if re.match(r'(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|tzw|sog|ksz|kdt|kjo|sot|fsn|tkh|knm|ewk)-\d+$', k)]: del D['src'][k]
+    for k in [k for k in D['src'] if re.match(r'(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|tzw|sog|ksz|kdt|kjo|sot|fsn|opl|tkh|knm|ewk)-\d+$', k)]: del D['src'][k]
     def src(ref):
         b, fr = ref.split(':')
         if b in WEB: pre, name, url = WEB[b]; k = f'{pre}-{fr}'; D['src'][k] = [name, url]

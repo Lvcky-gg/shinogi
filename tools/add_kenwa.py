@@ -47,10 +47,20 @@ BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tō
         'ts': ('tks', 977701, 'Hon’ami Kōson and Murotsu Geitarō (eds), Tōkō Sōran (刀工総覧), a directory of smiths, pocket edition, 1925'),
         'tg': ('tkg', 1110622, 'Tōken Kōgei-sha (ed.), Tōkō Gairan (刀工概覧), 1943: the 1825 index to Yamada Asaemon Yoshimutsu’s Kokon Kaji Bikō, and Uchida Soten’s list of shinshintō smiths'),
         'tz': ('tkz', 854219, 'Shimizu Kitsuson (清水橘村), Zoku Tōken Zensho (続刀剣全書), 1912'),
+        'hy': ('hyg', 1145914, 'Wakayama Kōzō (若山甲蔵), Hyūga Bunken Shiryō (日向文献史料), 1934; here Kamata Natae, Shintō Bengi (新刀弁疑), 1779, and local lives of Kunihiro and Shinkai'),
+        'sz': ('szo', 1206966, 'Numadate Aizō (沼舘愛三), Swordsmiths of Tōtōmi, Suruga and Izu (遠駿豆三州に於ける刀鍛冶), in Shizuoka-ken Kyōdo Kenkyū 6, 1936'),
+        'nr': ('nrj', 978732, 'City of Kagoshima, Kyū Nanrinji Yuisho Boshi (旧南林寺由緒墓誌), 1924'),
+        'sd': ('mkd', 1112711, 'Miyagi-ken Kyōikukai, Kyōdo Jinbutsu-den (郷土人物伝), 1929'),
+        'ym': ('ymz', 1143210, 'Imperial Gift Kyoto Museum, Yamashiro-mono Tōken Zufu (山城物刀剣図譜), 1946, from the exhibition of October 1943'),
+        'ih': ('inh', 1143876, 'Inpaku Hibun-shū (因伯碑文集), 1937; text by Saeki Motokichi, 1919'),
+        'ir': ('inr', 911014, 'Inpaku Risshi Jinbutsu (因伯立志人物), 1915'),
+        'tu': ('thg', 992110, 'Saeki Motokichi (佐伯元吉), Tōhaku-gun Shi (東伯郡誌), vol. 2, 1907'),
+        'kb': ('kbk', 964458, 'Kamata Haruo (鎌田春雄), Kinki Boseki-kō: Ōsaka (近畿墓跡考 大阪の部), 1922'),
+        'bj': ('bcs', 766285, 'Bitchū-shi (備中誌), Aga-gun, printed 1904'),
         'x': ('tkh', 1125197, 'Hon’ami Kōson, Tōken Kantei Hiwa (刀剣鑑定秘話), 1942')}
 WEB = {'k': ('knm', 'Suekane Toshihiko, “Meibutsu Shimazu Masamune ni tsuite” (名物「島津正宗」について), Kyoto National Museum Bulletin 37', 'https://www.kyohaku.go.jp/jp/learn/assets/publications/knm-bulletin/37/037_sakuhin_a.pdf'),
        'e': ('ewk', 'Wikipedia (English), “Masamune”, retrieved 15 Dec 2026', 'https://en.wikipedia.org/wiki/Masamune')}
-MINE = re.compile(r'\[\[(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|tzw|sog|ksz|kdt|kjo|sot|fsn|opl|tjt|djj|htk|hno|tks|tkg|tkz|tkh|knm|ewk)-\d+\]\]$')
+MINE = re.compile(r'\[\[(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|tzw|sog|ksz|kdt|kjo|sot|fsn|opl|tjt|djj|htk|hno|tks|tkg|tkz|hyg|szo|nrj|mkd|ymz|inh|inr|thg|kbk|bcs|tkh|knm|ewk)-\d+\]\]$')
 def main():
     raw = open('data/stories.json').read(); D = json.loads(raw)
     ids = {r[0] for r in json.load(open('data/smiths.json'))}; sch = {x['id'] for x in json.load(open('data/schools.json'))}
@@ -61,7 +71,7 @@ def main():
             if f in v: v[f] = [t for t in v[f] if not MINE.search(t)]
     for x in D['named']:
         if x.get('p') == []: del x['p']
-    for k in [k for k in D['src'] if re.match(r'(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|tzw|sog|ksz|kdt|kjo|sot|fsn|opl|tjt|djj|htk|hno|tks|tkg|tkz|tkh|knm|ewk)-\d+$', k)]: del D['src'][k]
+    for k in [k for k in D['src'] if re.match(r'(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|tzw|sog|ksz|kdt|kjo|sot|fsn|opl|tjt|djj|htk|hno|tks|tkg|tkz|hyg|szo|nrj|mkd|ymz|inh|inr|thg|kbk|bcs|tkh|knm|ewk)-\d+$', k)]: del D['src'][k]
     def src(ref):
         b, fr = ref.split(':')
         if b in WEB: pre, name, url = WEB[b]; k = f'{pre}-{fr}'; D['src'][k] = [name, url]

@@ -1,6 +1,7 @@
 /* axe-core on every view and a few open cards, including the photo viewer. "skip-link" is ignored: the view
    links (#kantei, #kata…) are router links, not skip links. */
 __run(async()=>{const out=[];const scan=async w=>{/* measure the settled page: headless frames can leave a fade half done */document.getAnimations().forEach(x=>{try{x.finish()}catch{}});await __W(30);const r=await axe.run(document,{resultTypes:['violations']});r.violations.filter(x=>x.id!=='skip-link').forEach(x=>out.push(`${w}: ${x.id} (${x.impact}) ×${x.nodes.length} ${x.nodes.slice(0,2).map(n=>n.target.join(' ')).join(' ; ')}`))};
+  viewSet('scheme','dark');
   for(const v of ['home','kantei','smiths','lineage','fittings','kata','reference','library','market']){location.hash=v;await __W(1500);await scan(v)}
   location.hash='kata';await __W(800);for(const k of ['daily','quiz','review','vote']){kataTab(k);await __W(300);await scan('kata '+k)}
   for(const q of Object.keys(KQ)){kataTab('quiz',q);await __W(150);await scan('kata quiz '+q);document.querySelector('#'+q+' .mq .btn')?.click();await __W(150);await scan('kata quiz answered '+q)}

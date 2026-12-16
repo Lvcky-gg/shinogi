@@ -2,7 +2,7 @@
 
 A dark, single-page study app for Japanese swords (nihontō), at **[shinogi.art](https://shinogi.art)**.
 
-- **Home** (`#home`, or no hash): what kantei is, the five things to look at, the five traditions with a blade that redraws for each (and loads into Kantei), the eight sections, where to start, and where the information comes from. The **Shinogi** wordmark and `H` go back to it.
+- **Home** (`#home`, or no hash): what kantei is, the eight sections, the five things to look at, the five traditions with a blade that redraws for each (and loads into Kantei), and the limits of the sources. The **Shinogi** wordmark and `H` go back to it.
 
 - **Kantei**:
   - **Guided** asks nine plain questions, one at a time, each answered with a small drawing. At the end it keeps narrowing with one yes/no question at a time. **Full list** has every feature and measurement. Both share the same picks.
@@ -21,6 +21,7 @@ A dark, single-page study app for Japanese swords (nihontō), at **[shinogi.art]
 - **Printing**: Print on the Kantei toolbar adds the leading smith's full story, their school's write-up and story, every source with its address, and further reading. Every card (smith, school, comparison, feature, named sword, province, fittings) has a Print button, and the browser's own Print prints the open card. Every print opens with a paper oshigata of the blade in question; the blank worksheet gets an outline to sketch on.
 - **Links**: `#smith/<id>` and `#school/<id>` open a smith or school directly. **Share** on the Kantei toolbar copies a link that reopens your picks and measurements.
 - **Keys**: `/` search, `1`–`8` sections, `H` home, `N` next Kata blade or question, `?` the full list.
+- **Display settings** (the Aa button): text size, high contrast, reduced motion, scroll bars, and single-key shortcuts on or off. Text also follows the browser's own size setting, and the device's contrast and motion settings are respected.
 - **A–Z lists** of schools and smiths come in pages, with a row of letters to jump by.
 - **On phones** the sections sit in a menu at the bottom of the screen, long lists fold, photos on a card swipe, and a card closes with a pull down on its header.
 - **Reference**, in seven topics (`#reference/blade`, `glossary`, `periods`, `mei`, `places`, `papers`, `more`): periods, the Gokaden, a nengō converter, a mei reader, provinces, papers, care, a glossary, and study resources, including [Grey Doffin](https://japaneseswordbooksandtsuba.com).

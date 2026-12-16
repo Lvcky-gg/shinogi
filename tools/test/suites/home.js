@@ -2,9 +2,8 @@
    the counts fill in, the room cards and in-page links work */
 __run(async()=>{const P=[],ok=(c,m)=>{if(!c)P.push(m)},key=k=>document.body.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true}));
   ok(curView==='home'&&$('#v-home').classList.contains('on'),'no hash does not open home (got '+curView+')');
-  ok($('#hblade [data-k="body"]'),'hero blade not drawn');
-  await __until(()=>!/…/.test($('#hstats').textContent));
-  ok(/\d/.test($('#hstats').textContent)&&!/…|NaN|undefined/.test($('#hstats').textContent),'counts did not fill: '+$('#hstats').textContent);
+  ok($('#gblade [data-k="body"]'),'the tradition blade is not drawn');
+  {const t=$('#hrooms').textContent;ok(t.includes(S.length+' smiths in '+SCHOOLS.length+' schools')&&!/%[SC]/.test(t),'counts did not fill: '+t)}
   ok($('#hden').children.length===5,'expected 5 tradition buttons');
   $('#hden [data-den="Mino"]').click();await __W(300);
   ok($('#hden [data-den="Mino"]').getAttribute('aria-pressed')==='true','Mino not pressed');

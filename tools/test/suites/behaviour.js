@@ -266,5 +266,17 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
   location.hash='#home';await __until(()=>curView==='home');$('#hfind').click();await __W(300);ok($('#qji'),'the home search should open');$('#dlg').close();
   location.hash='#lineage';await __until(()=>curView==='lineage');await __W(300);$('#lsearch').value='Rai Kunitoshi';$('#lsearch').dispatchEvent(new InputEvent('input',{bubbles:true,inputType:'insertReplacementText'}));await __W(100);ok(/Rai Kunitoshi/.test($('#lhead').textContent),'choosing a suggested name should centre on it at once');focusLineage('masamune');focusLineage('kotetsu');focusLineage('nagamitsu');await __W(200);ok(/Nagamitsu/.test($('#lhead').textContent),'quick changes of smith should end on the last one');
   {const D=await storyData(),d=document.createElement('div');d.innerHTML=storyHTML(D,'smith','nagamitsu');const n=apartFor(D,'smith','nagamitsu').length;ok(n>3&&d.querySelectorAll('.apart>li').length===n&&d.querySelector('.apart').children.length===2,'comparisons should fold after two and keep all '+n)}
+  // display settings: text size, contrast, motion, shortcuts; kept, applied at once, and undone by Back to standard
+  {const D=document.documentElement,px=()=>parseFloat(getComputedStyle(document.body).fontSize),base=px(),pick=v=>$(`[name=dtxt][value="${v}"]`).click(),flip=k=>$(`[data-dv="${k}"]`).click();
+   $('#aab').click();ok($('#dset').open,'Aa should open the display settings');pick('1.5');ok(Math.abs(px()-base*1.5)<.6,'Largest should make body text half as big again');ok(D.scrollWidth<=innerWidth+1,'large text should not scroll sideways');
+   flip('contrast');ok(D.dataset.contrast==='high'&&store.get('shinogi.view').contrast==='high','high contrast should apply and be kept');flip('motion');ok(RM&&D.dataset.motion==='less','reduce motion should apply');
+   flip('keys');$('#dset').close();location.hash='#library';await __until(()=>curView==='library');key('h');await __W(150);ok(curView==='library','with shortcuts off, H should do nothing');
+   $('#aab').click();$('#dsreset').click();ok(px()===base&&D.dataset.contrast!=='high'&&VW.keys!=='off','Back to standard should undo everything');$('#dset').close();key('h');await __until(()=>curView==='home');ok(curView==='home','shortcuts should work again')}
+  // focus follows the page, the skip link goes past the menu, Japanese is marked as Japanese
+  location.hash='#smiths';await __until(()=>curView==='smiths');ok(document.activeElement===$('#v-smiths h1'),'changing section should move focus to its heading');
+  $('#aab').focus();$('#skip').click();ok(document.activeElement===$('#v-smiths h1')&&location.hash==='#smiths','the skip link should land on the heading');
+  for(const v of ['smiths','reference','lineage','library','kantei']){location.hash='#'+v;await __until(()=>curView===v);await __W(300);const w=document.createTreeWalker($('#v-'+v),4),bad=[];let n;while(n=w.nextNode())if(/[\u3040-\u30ff\u4e00-\u9fff]/.test(n.data)&&n.parentElement.checkVisibility()&&!n.parentElement.closest('[lang=ja],[aria-hidden=true],svg,select'))bad.push(n.data.trim().slice(0,20));ok(!bad.length,v+': Japanese without a language mark: '+bad.slice(0,4).join(' | '))}
+  // marking Japanese must not touch source keys or tags
+  ok(ja('a 正宗 [[nc-正宗]] <a title="正宗">b</a>')==='a <bdi lang="ja">正宗</bdi> [[nc-正宗]] <a title="正宗">b</a>','ja() should leave source keys and tags alone');
   __report({ok:!P.length,detail:P.length?`${P.length} failed`:'all interactions behave',problems:P});
 },5000);

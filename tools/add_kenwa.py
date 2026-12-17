@@ -112,11 +112,25 @@ BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tō
         'pt': ('pth', 1876691, 'Takehito Shinnō Gyōjitsu (威仁親王行実), life of Prince Arisugawa Takehito, vol. 2, 1926'),
         'mt': ('mtx', 1234504, 'Shigakkai, catalogue of the exhibition held by the Mitsui family (三井家主催展覧会図録), 1935'),
         'hc': ('hkc', 1116602, 'Tominaga Tatetsu, Hōken Kōshō (宝剣攷証), vol. 1, 1936'),
+        'bs': ('hbn', 766737, 'Matsumura Masanao, Tōken Wakumon (刀剣或問), 1797, with additions of 1813, in Higo Bunken Sōsho vol. 6, 1910'),
+        'jl': ('jbl', 1080992, 'Ministry of Education, list of Jūyō Bijutsuhin (重要美術品等認定物件目録), as of March 1942, printed 1943'),
+        'sn': ('snk', 1239918, 'Abe Masanobu, Sunkoku Zasshi (駿国雑志), 1843, printed edition'),
+        'tw': ('tkw', 1901371, 'Takasaki-shi Shi (高崎市史) vol. 2, 1927'),
+        'am': ('amr', 1020312, 'Aomori-ken Shi (青森県史) vol. 3, 1926'),
+        'ty': ('tky', 766512, 'Tosa Kiyō (土佐紀要), Kōchi, 1908'),
+        'ip': ('inp', 1185598, 'Narashiba Takezō, Inpaku Dainenpyō (因伯大年表), Tottori, 1917'),
+        'ex': ('txp', 801790, 'Tokyo Industrial Exposition of 1907, jury reports (東京勧業博覧会審査報告) vol. 3, 1908'),
+        'sy': ('sty', 987533, 'Sanseidō, Shōtoku Yobun (聖徳余聞), 1912'),
+        'hg': ('hgi', 778595, 'Higo Sentetsu Iseki, continued (続肥後先哲偉蹟), 1911'),
+        'mn': ('mng', 1111285, 'Minatogawa Shrine, Minatogawa Jinja Ryakushi (湊川神社略誌), 1934'),
+        'ht': ('hts', 1150370, 'Hata-son Shi (八多村誌), Hyōgo, 1933'),
+        'kh': ('khy', 1047543, 'Ministry of Railways, Seichi Ko-Hyūga (聖地古日向), 1940'),
+        'ng': ('ngi', 1222560, 'Iwata Bonpei, report of 1912 on the deaths of General Nogi and his wife, printed 1936'),
         'bj': ('bcs', 766285, 'Bitchū-shi (備中誌), Aga-gun, printed 1904'),
         'x': ('tkh', 1125197, 'Hon’ami Kōson, Tōken Kantei Hiwa (刀剣鑑定秘話), 1942')}
 WEB = {'k': ('knm', 'Suekane Toshihiko, “Meibutsu Shimazu Masamune ni tsuite” (名物「島津正宗」について), Kyoto National Museum Bulletin 37', 'https://www.kyohaku.go.jp/jp/learn/assets/publications/knm-bulletin/37/037_sakuhin_a.pdf'),
        'e': ('ewk', 'Wikipedia (English), “Masamune”, retrieved 15 Dec 2026', 'https://en.wikipedia.org/wiki/Masamune')}
-MINE = re.compile(r'\[\[(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|tzw|sog|ksz|kdt|kjo|sot|fsn|opl|tjt|djj|htk|hno|tks|tkg|tkz|hyg|szo|nrj|mkd|ymz|inh|inr|thg|kbk|bcs|jsk|chg|wkm|skj|trz|oit|mfd|kwn|rsn|nhi|tsi|thn|kzk|isk|hkk|sjg|gbk|gmo|tts|tmn|krs|okr|srs|kry|nbt|tmt|kmg|mrn|krt|ogn|rsb|mss|gfi|iwm|tkb|okj|myz|mjc|hnz|odm|tjk|tms|kno|izn|hkn|mkg|kkc|awb|stt|tth|ang|kqs|ksg|pth|mtx|hkc|tkh|knm|ewk)-\d+\]\]$')
+MINE = re.compile(r'\[\[(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|tzw|sog|ksz|kdt|kjo|sot|fsn|opl|tjt|djj|htk|hno|tks|tkg|tkz|hyg|szo|nrj|mkd|ymz|inh|inr|thg|kbk|bcs|jsk|chg|wkm|skj|trz|oit|mfd|kwn|rsn|nhi|tsi|thn|kzk|isk|hkk|sjg|gbk|gmo|tts|tmn|krs|okr|srs|kry|nbt|tmt|kmg|mrn|krt|ogn|rsb|mss|hbn|jbl|snk|tkw|amr|tky|inp|txp|sty|hgi|mng|hts|khy|ngi|gfi|iwm|tkb|okj|myz|mjc|hnz|odm|tjk|tms|kno|izn|hkn|mkg|kkc|awb|stt|tth|ang|kqs|ksg|pth|mtx|hkc|tkh|knm|ewk)-\d+\]\]$')
 def main():
     raw = open('data/stories.json').read(); D = json.loads(raw)
     ids = {r[0] for r in json.load(open('data/smiths.json'))}; sch = {x['id'] for x in json.load(open('data/schools.json'))}
@@ -127,7 +141,7 @@ def main():
             if f in v: v[f] = [t for t in v[f] if not MINE.search(t)]
     for x in D['named']:
         if x.get('p') == []: del x['p']
-    for k in [k for k in D['src'] if re.match(r'(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|tzw|sog|ksz|kdt|kjo|sot|fsn|opl|tjt|djj|htk|hno|tks|tkg|tkz|hyg|szo|nrj|mkd|ymz|inh|inr|thg|kbk|bcs|jsk|chg|wkm|skj|trz|oit|mfd|kwn|rsn|nhi|tsi|thn|kzk|isk|hkk|sjg|gbk|gmo|tts|tmn|krs|okr|srs|kry|nbt|tmt|kmg|mrn|krt|ogn|rsb|mss|gfi|iwm|tkb|okj|myz|mjc|hnz|odm|tjk|tms|kno|izn|hkn|mkg|kkc|awb|stt|tth|ang|kqs|ksg|pth|mtx|hkc|tkh|knm|ewk)-\d+$', k)]: del D['src'][k]
+    for k in [k for k in D['src'] if re.match(r'(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|tzw|sog|ksz|kdt|kjo|sot|fsn|opl|tjt|djj|htk|hno|tks|tkg|tkz|hyg|szo|nrj|mkd|ymz|inh|inr|thg|kbk|bcs|jsk|chg|wkm|skj|trz|oit|mfd|kwn|rsn|nhi|tsi|thn|kzk|isk|hkk|sjg|gbk|gmo|tts|tmn|krs|okr|srs|kry|nbt|tmt|kmg|mrn|krt|ogn|rsb|mss|hbn|jbl|snk|tkw|amr|tky|inp|txp|sty|hgi|mng|hts|khy|ngi|gfi|iwm|tkb|okj|myz|mjc|hnz|odm|tjk|tms|kno|izn|hkn|mkg|kkc|awb|stt|tth|ang|kqs|ksg|pth|mtx|hkc|tkh|knm|ewk)-\d+$', k)]: del D['src'][k]
     def src(ref):
         b, fr = ref.split(':')
         if b in WEB: pre, name, url = WEB[b]; k = f'{pre}-{fr}'; D['src'][k] = [name, url]

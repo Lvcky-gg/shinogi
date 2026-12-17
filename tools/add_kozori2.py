@@ -43,12 +43,24 @@ E_ = [("shigeyoshi_kozori", "shigeie_kozori"), ("shigeyoshi_kozori", "mitsushige
       ("mitsuhiro_kozori", "sukemitsu_kozori"), ("yoshitsugu_kozori", "yoshikiyo_kozori"), ("hidemitsu_kozori", "hidetsugu_kozori"), ("toshimitsu_kozori", "toshimitsu_osa"),
       ("morisuke_kozori", "morisuke_kozori2"), ("morisuke_kozori2", "norimitsu_oei"), ("tomomitsu", "moromitsu")]
 
-SCHOOL = {"k": [
+SRC = {'nwk-kozori': ['NihontoWatch, overview of the Kozori school, drawing on NBTHK entries', 'https://nihontowatch.com/schools/NS-Kozori']}
+LEAD = "In short: if it is late Nanbokuchō Osafune but everything is small, think Kozori. Look for a low, crowded midare that keeps changing its small shapes, a standing itame with thick pale chikei like stripes of another steel, utsuri, a sharp-tipped midare-komi bōshi, and a small, finely cut mei. [[tb-664,tb-699,tb-753,nbj-45-74,nbj-9-48]]"
+SCHOOL = {"k": [LEAD,
+  "How to tell the members apart, from NihontoWatch's reading of the NBTHK entries. Moromitsu has the lowest and quietest midare. Nariie's gunome crowds together where Kanemitsu's opens. Hidemitsu leans toward slanting ashi, near Aoe, and sometimes turns to chū-suguha. Tsunehiro likes a gunome close to kataochi. Iesuke and Iemori open the valleys, as Ōei-Bizen does. [[nwk-kozori]]",
+  "NihontoWatch: older blades have a deep koshi-zori with clear funbari and a small kissaki. Toward Ōei the kasane grows heavy. [[nwk-kozori]]",
+  "NihontoWatch: the ji is itame with mokume and nagare, standing a little, with fine ji-nie. The utsuri is usually midare, sometimes bō or straight. The small hamon is in nioi with ko-nie. It sits on a shallow ko-notare, with pointed and squared elements. The bōshi is pointed or ko-maru, with hakikake. [[nwk-kozori]]",
   "Fujishiro's entries sort the group into two kinds of work. Yoshikiyo, Shigeie and Tsunehiro are known for curved tantō or flat wakizashi with a saw-tooth hamon (nokogiri-ba). Nariie, Iemori, Tsunemitsu and Toshimitsu are known for small gunome-chōji. Mitsushige and Yukimitsu (行光) made both kinds, with the slanting gunome on the tantō. [[fj-k69,fj-k184,fj-k77,fj-k84,fj-k13,fj-k22,fj-k182,fj-k178]]",
   "Read both characters of the mei, because many Kozori names sound like a better-known smith's: 守光 and 盛光 (Morimitsu), 守景 and 盛景 (Morikage), 守助 and 盛助 (Morisuke), 安光 and 康光 (Yasumitsu), 幸光 and 行光 (Yukimitsu), 基正 and 基政 (Motomasa). [[opl-217,opl-215,opl-219,opl-136,opl-187,opl-222]]"],
- "p": ["The Osaka price list of 1936 values most Kozori smiths at 800 to 1,500 yen, and the first Hidemitsu at 4,000. The great Kanemitsu pupils it describes nearby, such as Motomitsu, stand at 5,000. [[opl-208,opl-191,opl-222]]"]}
+ "p": ["The Osaka price list of 1936 values most Kozori smiths at 800 to 1,500 yen, and the first Hidemitsu at 4,000. The great Kanemitsu pupils it describes nearby, such as Motomitsu, stand at 5,000. [[opl-208,opl-191,opl-222]]",
+  "NihontoWatch sums up the NBTHK's use as a definition by exclusion: late Osafune smiths who belong to none of the Kanemitsu, Chōgi, Motoshige or Ōmiya lines. [[nwk-kozori]]",
+  "NihontoWatch: collectors value the group for its many ubu, signed and dated tachi, which give late Osafune history almost year by year from Jōji (1362) into Ōei. Blades came down in the Kuroda, Kaga Maeda, Shōnai Sakai and Hōjō families. [[nwk-kozori]]"]}
 C = lambda n: f' [[ss-kozori{n}]]'
 SMITH = {
+ "yoshimitsu_kozori1": {"k": [
+   "The mei 備州長船吉光 stayed the same for about 160 years, so the mei alone does not name the generation. Look for a date, then judge the shape: late Nanbokuchō for the first, Eikyō for the second, Bunmei for the third, Sue-Bizen for the fourth and fifth. [[nc-YOS413,nc-YOS414,nc-YOS415,nc-YOS416,nc-YOS417]]"]},
+ "yoshimitsu_kozori2": {"k": [
+   "No source here describes his hamon. The period is Eikyō-Bizen: the gunome is smaller and narrower than in Ōei work, and the valleys run further down toward the edge. [[sk-laterbizen]]",
+   "Compare Norimitsu of the same years: a gentle shape with shallow sori, fine mokume with bō-utsuri, a large koshi-no-hiraita with little activity, and a short kaeri. [[nag-bs]]"]},
  "morihisa_kozori": {"k": ["Cole: mokume, with ko-gunome midare and ashi, or gunome-chōji." + C(1)], "p": ["Cole keeps him apart from Shigeyoshi's line and starts a small line with him: Morimoto, then Iehide and Moriyuki. A second Morihisa, in Ōei, was a son of the first Morimitsu (守光)." + C(1)]},
  "morimitsu_kozori": {"k": ["Cole on the first: Kanemitsu's manner, gunome-chōji with wide valleys. The second, in Ōei: tachi of normal width with a thick back, a strong bō-utsuri, and small gunome-chōji mixed with ko-chōji." + C(1)],
   "p": ["Cole makes him a son of the second Shigeyoshi and the father of Iemori." + C(1) + " Later smiths of the name, in Eikyō (1429), Kanshō (1460) and Meiō (1492), come down from Sukemitsu. The Eikyō one has gunome-chōji with slanting ashi." + C(2)]},
@@ -89,12 +101,13 @@ def main():
         assert a in ids and b in ids, (a, b)
         if frozenset((a, b)) not in have: L['edges'].append([a, b, 't'])
     open('data/lineage.json', 'w').write(json.dumps(L, **J))
-    raw = open('data/stories.json').read(); D = json.loads(raw)
+    raw = open('data/stories.json').read(); D = json.loads(raw); D['src'].update(SRC)
     for kind, items in (('school', {'kozori': SCHOOL}), ('smith', SMITH)):
         for i, v in items.items():
             assert kind == 'school' or i in ids, i
             d = D[kind].setdefault(i, {'k': [], 'p': []})
             for k in ('k', 'p'): add(d.setdefault(k, []), v.get(k, []))
+    k = D['school']['kozori']['k']; k.insert(0, k.pop(k.index(LEAD)))
     open('data/stories.json', 'w').write(json.dumps(D, ensure_ascii=False, indent=0) + ('\n' if raw.endswith('\n') else ''))
     print(f'{len(S)} smiths, {len(L["edges"])} edges')
 

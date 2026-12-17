@@ -7261,6 +7261,7 @@
 },
 "kozori": {
 "k": [
+"In short: if it is late Nanbokuchō Osafune but everything is small, think Kozori. Look for a low, crowded midare that keeps changing its small shapes, a standing itame with thick pale chikei like stripes of another steel, utsuri, a sharp-tipped midare-komi bōshi, and a small, finely cut mei. [[tb-664,tb-699,tb-753,nbj-45-74,nbj-9-48]]",
 "Koshi-no-hiraita gunome-midare: gunome whose bases (koshi) are noticeably wider than their heads, as on a 1376 tachi by Kozori Moromitsu. [[sk-laterbizen]]",
 "Nagayama: “Kozori-mono” were smiths outside the main line at the end of Nanbokuchō and start of Muromachi; their work shows the shift from tachi to katana, and the best is as good as the Ōei masters'. [[nag-bizen]]",
 "The Agency for Cultural Affairs defines Kozori-mono as the group of Nanbokuchō Bizen smiths whose blades are slender overall and tempered in a small-patterned gunome-midare. It ranks Hidemitsu as highly skilled and names him with Tsunehiro and Moromitsu as the group's representatives. [[bk-604439]]",
@@ -7274,6 +7275,9 @@
 "NBTHK: thick, light-coloured chikei that look like stripes of another steel, where a main-line smith has fine dark-blue lines. [[tb-753]]",
 "Fujishiro's entries sort the group into two kinds of work. Yoshikiyo, Shigeie and Tsunehiro are known for curved tantō or flat wakizashi with a saw-tooth hamon (nokogiri-ba). Nariie, Iemori, Tsunemitsu and Toshimitsu are known for small gunome-chōji. Mitsushige and Yukimitsu (行光) made both kinds, with the slanting gunome on the tantō. [[fj-k69,fj-k184,fj-k77,fj-k84,fj-k13,fj-k22,fj-k182,fj-k178]]",
 "Read both characters of the mei, because many Kozori names sound like a better-known smith's: 守光 and 盛光 (Morimitsu), 守景 and 盛景 (Morikage), 守助 and 盛助 (Morisuke), 安光 and 康光 (Yasumitsu), 幸光 and 行光 (Yukimitsu), 基正 and 基政 (Motomasa). [[opl-217,opl-215,opl-219,opl-136,opl-187,opl-222]]",
+"How to tell the members apart, from NihontoWatch's reading of the NBTHK entries. Moromitsu has the lowest and quietest midare. Nariie's gunome crowds together where Kanemitsu's opens. Hidemitsu leans toward slanting ashi, near Aoe, and sometimes turns to chū-suguha. Tsunehiro likes a gunome close to kataochi. Iesuke and Iemori open the valleys, as Ōei-Bizen does. [[nwk-kozori]]",
+"NihontoWatch: older blades have a deep koshi-zori with clear funbari and a small kissaki. Toward Ōei the kasane grows heavy. [[nwk-kozori]]",
+"NihontoWatch: the ji is itame with mokume and nagare, standing a little, with fine ji-nie. The utsuri is usually midare, sometimes bō or straight. The small hamon is in nioi with ko-nie. It sits on a shallow ko-notare, with pointed and squared elements. The bōshi is pointed or ko-maru, with hakikake. [[nwk-kozori]]",
 "Fujishiro: small gunome-chōji in tight nioi, often a lonely-looking hamon. He calls this the mark of Kozori-Bizen as a whole, but Kanemitsu's pupils can work the same way. [[fj-k13]]",
 "Fujishiro: thin blades with a sharp, slanting hamon that look as if they would cut well. The smiths of Kanemitsu's family share the manner. His example is a tantō by Mitsushige in slanting gunome. [[fj-k182]]",
 "Fujishiro: the hamon of small gunome-chōji is smaller in pattern than Ōei-Bizen. He says it of Mitsumori. [[fj-k183]]",
@@ -7291,6 +7295,8 @@
 "Cole's charts split Kozori into several lines: Shigeyoshi and his descendants; four brothers, Mitsuhiro, Mitsuhisa, Moriyasu and Toshiyuki, around 1361–62; Tsunehiro, out of the Chōgi school; Iemori, a pupil of Yoshikage; a Yoshimitsu line; a Hidemitsu line; and a Masamitsu line from Kanemitsu's workshop. [[ss-kozori1,ss-kozori2,ss-kozori3,ss-kozori5,ss-kozori6,ss-kozori7,ss-kozori8]]",
 "The group leads on to later Bizen. Cole makes the Ōei-Bizen smith Yasumitsu a son of the third Shigeyoshi, and traces the Sue-Bizen Tadamitsu line back to Iemori. These family links come from the charts of sword books and are not settled. [[ss-kozori1,ss-kozori5]]",
 "The Osaka price list of 1936 values most Kozori smiths at 800 to 1,500 yen, and the first Hidemitsu at 4,000. The great Kanemitsu pupils it describes nearby, such as Motomitsu, stand at 5,000. [[opl-208,opl-191,opl-222]]",
+"NihontoWatch sums up the NBTHK's use as a definition by exclusion: late Osafune smiths who belong to none of the Kanemitsu, Chōgi, Motoshige or Ōmiya lines. [[nwk-kozori]]",
+"NihontoWatch: collectors value the group for its many ubu, signed and dated tachi, which give late Osafune history almost year by year from Jōji (1362) into Ōei. Blades came down in the Kuroda, Kaga Maeda, Shōnai Sakai and Hōjō families. [[nwk-kozori]]",
 "Fujishiro: he suspects that the name means shallow curve, set against the time of Nagamitsu and Kagemitsu, but says this is not certain. [[fj-k77]]",
 "Fujishiro: he uses the name for Osafune work of about 1356–1368 and says that neither the limits nor the list of smiths can be fixed. [[fj-k69]]",
 "The NBTHK has used the name in two ways. One Jūyō entry calls Kozori a collective name for smiths who were not pupils of Kanemitsu. An earlier one, session 9, says the meaning is unclear but the name is used mainly for Kanemitsu's followers. [[nbj-24-255]]",
@@ -14980,42 +14986,71 @@
 },
 "yoshimitsu_kozori1": {
 "k": [
+"The mei 備州長船吉光 stayed the same for about 160 years, so the mei alone does not name the generation. Look for a date, then judge the shape: late Nanbokuchō for the first, Eikyō for the second, Bunmei for the third, Sue-Bizen for the fourth and fifth. [[nc-YOS413,nc-YOS414,nc-YOS415,nc-YOS416,nc-YOS417]]",
 "Osaka price list, 1936: works much like Yoshikiyo (吉清) of the same group. [[opl-62]]",
-"That Yoshikiyo, dated 1363, has finely packed ko-mokume with ji-nie, and ko-midare, gunome with a chōji feeling, or suguha mixed with ko-midare. [[opl-61]]"
+"That Yoshikiyo, dated 1363, has finely packed ko-mokume with ji-nie, and ko-midare, gunome with a chōji feeling, or suguha mixed with ko-midare. [[opl-61]]",
+"Read the first character of the mei. 義光 is the older Osafune Yoshimitsu, Kanemitsu's brother. 吉光 is this smith and the four after him. 賀光 is a Sue-Bizen smith. [[ksn-89]]",
+"Not every early mei is long. The Tsuchiya Oshigata draws a tang signed with the two characters 吉光 only, placed on the mune side by the peg hole, with a broad rounded end. [[tsb-148]]"
 ],
 "p": [
 "Nihonto Club's Hawley-based index (ID YOS413) records Kozori Yoshimitsu (1st) (小反吉光 (初代)) of Bizen, era Eiwa (1375-1379), Kozori. Ratings: Tōkō Taikan ¥4M; Hawley 70 points. Its note: “Same as Yoshikiyo 吉清.” [[nc-YOS413]]",
 "Cole dates the first Kozori Yoshimitsu from Enbun (1356) to Eiwa (1375), earlier than the index. He calls him Totarō, son of the Osafune Yoshimitsu who was Kanemitsu's brother, and so Kanemitsu's nephew, and gives him a pupil, Yoshihiro. [[ss-kozori6]]",
 "Cole's page is romanised and does not show which characters each Yoshimitsu used. [[ss-kozori6]] If the family link is right, the line passed from 義光 to 吉光, so check the first character of the mei.",
-"Osaka price list, 1936: it knew blades dated 1376 and 1389. [[opl-62]]"
+"Osaka price list, 1936: it knew blades dated 1376 and 1389, and priced him at ¥2,500. Most Kozori smiths stand at ¥800 to ¥1,500. [[opl-62]]",
+"That two-character tang is dated □應元年二月日. The first character is lost. 康應 (1389) would match the dated blade in the 1936 price list, but other era names also end in 應, so the year is probable, not certain. The index of the book files the tang under Osafune. [[tsb-148]]",
+"Shimizu Kitsuson (1915) dates him to Eiwa and Kōō (1375–90). He also reports another view: a son of Yoshimitsu (義光) working about 1356–68, with three generations of the name. [[tjt-311]]",
+"Why the index calls him “the same as Yoshikiyo”: Shimizu lists an Osafune smith written 吉滿, also read Yoshimitsu. He was said to be a brother of Shigeyoshi, also called Yoshikiyo (吉清), and by some the same man as 吉光. Dates given for him run from about 1317 to the 1430s, so several smiths may be mixed together. [[tjt-311]]",
+"The Tōkō Sōran (1925) has four entries for an Osafune 吉光. The first signs 備州長船吉光 and 備前國住人吉光 and is dated 1389. The second, “according to one book”, is of Ōei. The other two are dated 1482 and 1534. It counts 24 smiths called 吉光 in all Japan. [[tks-63]]",
+"An Osafune Yoshimitsu appears in a famous vendetta. In 1671 Matsushita Sukesaburō, aged fourteen, met his father's killer, Hayakawa Hachinojō, on the road at Akutagawa in Settsu. He drew “the Yoshimitsu sword” and killed him. The Okinagusa calls it a katana by 長船吉光 and does not say which generation. [[okn-84]]",
+"The Okinagusa then corrects itself. The records of the Daitsūji temple in Kyōto, where his younger brother Nankoku became a priest, tell several details of the fight differently. [[okn-85]]"
 ]
 },
 "yoshimitsu_kozori2": {
-"k": [],
+"k": [
+"No source here describes his hamon. The period is Eikyō-Bizen: the gunome is smaller and narrower than in Ōei work, and the valleys run further down toward the edge. [[sk-laterbizen]]",
+"Compare Norimitsu of the same years: a gentle shape with shallow sori, fine mokume with bō-utsuri, a large koshi-no-hiraita with little activity, and a short kaeri. [[nag-bs]]",
+"A dated mei to compare: 備州長船吉光 in one centred line, with the peg hole through 州. The back has 永享二年二月日 (1430), where the hole has taken the top of 享 and left its lower part, 子. Both sides show slanting file marks. [[koy-101]]"
+],
 "p": [
 "Nihonto Club's Hawley-based index (ID YOS414) records Kozori Yoshimitsu (2nd) (小反吉光 (二代)) of Bizen, era Eikyō (1429-1441), Kozori. Ratings: Hawley 25 points. [[nc-YOS414]]",
-"Cole's chart has the same succession of dates for the name: Enbun (1356) to Eiwa (1375), then Eikyō (1429), Bunmei (1469), Eishō (1504) and Tenbun (1532), the last two counted as Sue-Bizen. [[ss-kozori6]]"
+"Cole's chart has the same succession of dates for the name: Enbun (1356) to Eiwa (1375), then Eikyō (1429), Bunmei (1469), Eishō (1504) and Tenbun (1532), the last two counted as Sue-Bizen. [[ss-kozori6]]",
+"The Kōzan Oshigata tang of 1430 is firm evidence for a Yoshimitsu in the Eikyō era, just where the index puts the second generation. [[koy-101]]",
+"Shimizu Kitsuson (1915) has an Osafune Yoshimitsu of the Ōei era between the Nanbokuchō smith and those of Bunmei and Tenbun. He may be this smith at an earlier date. [[tjt-311]]"
 ]
 },
 "yoshimitsu_kozori3": {
-"k": [],
+"k": [
+"The Tsuchiya Oshigata draws two tangs signed 備州長船吉光. On both, the long mei runs down the mune side of the ridge, below the first peg hole. One tang ends in a shallow curve, the other almost straight. [[tsb-151]]",
+"No source here describes his hamon. For Osafune work of his time, Kōson (1925) names Norimitsu and Sukemitsu: like Eikyō work but weaker, sometimes chū-suguha with breaks (yaki-kuzure), in soft mokume mixed with masame. [[ksn-93]]"
+],
 "p": [
 "Nihonto Club's Hawley-based index (ID YOS415) records Kozori Yoshimitsu (3rd) (小反吉光 (三代)) of Bizen, era Bunmei (1469-1487), Kozori. Ratings: Hawley 25 points. [[nc-YOS415]]",
-"Cole's chart has the same succession of dates for the name: Enbun (1356) to Eiwa (1375), then Eikyō (1429), Bunmei (1469), Eishō (1504) and Tenbun (1532), the last two counted as Sue-Bizen. [[ss-kozori6]]"
+"Cole's chart has the same succession of dates for the name: Enbun (1356) to Eiwa (1375), then Eikyō (1429), Bunmei (1469), Eishō (1504) and Tenbun (1532), the last two counted as Sue-Bizen. [[ss-kozori6]]",
+"The date 文明十四年八月 (1482) is written between the two tangs. The drawing does not make clear which of them carries it. [[tsb-151]]",
+"The Tōkō Sōran (1925) also records an Osafune Yoshimitsu dated Bunmei 14 (1482). [[tks-63]]"
 ]
 },
 "yoshimitsu_osafune4": {
-"k": [],
+"k": [
+"The blade drawn beside his tang of 1520 is flat (hira-zukuri) and narrow, with a low suguha. The bōshi is rounded, with a clear turnback. [[tsc-99]]",
+"His mei is 備州長船吉光 in one line, with the peg hole at 州. The date 永正十七年二月日 is on the back. The tang is short, with a rounded end. [[tsc-99]]",
+"That fits what Kōson (1925) says of lesser Osafune smiths of the time: short tantō narrowing at the tip, and some work in chū-suguha, quieter than Sukesada's. [[ksn-93]]"
+],
 "p": [
 "Nihonto Club's Hawley-based index (ID YOS416) records Osafune Yoshimitsu (4th) (長船吉光 (四代)) of Bizen, era Eishō (1504-1521), active 1520-1521. Ratings: Hawley 15 points. [[nc-YOS416]]",
-"Cole's chart has the same succession of dates for the name: Enbun (1356) to Eiwa (1375), then Eikyō (1429), Bunmei (1469), Eishō (1504) and Tenbun (1532), the last two counted as Sue-Bizen. [[ss-kozori6]]"
+"Cole's chart has the same succession of dates for the name: Enbun (1356) to Eiwa (1375), then Eikyō (1429), Bunmei (1469), Eishō (1504) and Tenbun (1532), the last two counted as Sue-Bizen. [[ss-kozori6]]",
+"The Tsuchiya Oshigata tang is dated Eishō 17 (1520), the very year the index gives for the fourth generation. [[tsc-99]]"
 ]
 },
 "yoshimitsu_osafune5": {
-"k": [],
+"k": [
+"No source here describes his work. The nearest guide is Kōson (1925) on Yoshimitsu (賀光) and Harumitsu of the same period: shallow sori, chū-suguha mixed with midare, and tight ko-mokume. [[ksn-94]]"
+],
 "p": [
 "Nihonto Club's Hawley-based index (ID YOS417) records Osafune Yoshimitsu (5th) (長船吉光 (五代)) of Bizen, era Tenmon (1532-1555). Ratings: Hawley 15 points. [[nc-YOS417]]",
-"Cole's chart has the same succession of dates for the name: Enbun (1356) to Eiwa (1375), then Eikyō (1429), Bunmei (1469), Eishō (1504) and Tenbun (1532), the last two counted as Sue-Bizen. [[ss-kozori6]]"
+"Cole's chart has the same succession of dates for the name: Enbun (1356) to Eiwa (1375), then Eikyō (1429), Bunmei (1469), Eishō (1504) and Tenbun (1532), the last two counted as Sue-Bizen. [[ss-kozori6]]",
+"The Tōkō Sōran (1925) records an Osafune Yoshimitsu dated Tenbun 3 (1534). This is the only dated work found for him so far, and it is listed without a drawing. [[tks-63]]",
+"Shimizu Kitsuson (1915) also knew of a smith signing 長船吉光 in the Tenbun era. [[tjt-311]]"
 ]
 },
 "yoshimitsu_sagami": {
@@ -23611,6 +23646,10 @@
 "Homma Junji, “Kantō Hibi-shō (Memorandums on the Appraised Swords)”, Tōken Bijutsu, English edition No. 31 (Winter 1986/87), NBTHK, pp. 7–9",
 ""
 ],
+"nwk-kozori": [
+"NihontoWatch, overview of the Kozori school, drawing on NBTHK entries",
+"https://nihontowatch.com/schools/NS-Kozori"
+],
 "fj-s133": [
 "Fujishiro Yoshio, Nihon Tōkō Jiten (shintō volume, 1937), image 133, National Diet Library",
 "https://dl.ndl.go.jp/pid/1116191/1/133"
@@ -30090,6 +30129,38 @@
 "opl-61": [
 "Osaka Tōken-kai, Tōken Kakakuchō (刀剣価格帳), a price list of some 3,600 smiths, 1936, National Diet Library, frame 61",
 "https://dl.ndl.go.jp/pid/1207670/1/61"
+],
+"tsb-148": [
+"Tsuchiya Harunao, Tsuchiya Oshigata (土屋押形), middle part, 1926, National Diet Library, frame 148",
+"https://dl.ndl.go.jp/pid/1266644/1/148"
+],
+"tjt-311": [
+"Shimizu Kitsuson (清水橘村), Tōken Jiten (刀剣辞典), 1915, National Diet Library, frame 311",
+"https://dl.ndl.go.jp/pid/936739/1/311"
+],
+"tks-63": [
+"Hon’ami Kōson and Murotsu Geitarō (eds), Tōkō Sōran (刀工総覧), a directory of smiths, pocket edition, 1925, National Diet Library, frame 63",
+"https://dl.ndl.go.jp/pid/977701/1/63"
+],
+"okn-84": [
+"Kanzawa Tokō (神沢杜口), Okinagusa (翁草), late Edo miscellany, vol. 15 of the 1906 edition, National Diet Library, frame 84",
+"https://dl.ndl.go.jp/pid/772582/1/84"
+],
+"okn-85": [
+"Kanzawa Tokō (神沢杜口), Okinagusa (翁草), late Edo miscellany, vol. 15 of the 1906 edition, National Diet Library, frame 85",
+"https://dl.ndl.go.jp/pid/772582/1/85"
+],
+"koy-101": [
+"Hon'ami Kōzan, Kōzan Oshigata (光山押形), vol. Ken (printed 1917–18), National Diet Library, frame 101",
+"https://dl.ndl.go.jp/pid/1183668/1/101"
+],
+"tsb-151": [
+"Tsuchiya Harunao, Tsuchiya Oshigata (土屋押形), middle part, 1926, National Diet Library, frame 151",
+"https://dl.ndl.go.jp/pid/1266644/1/151"
+],
+"tsc-99": [
+"Tsuchiya Harunao, Tsuchiya Oshigata (土屋押形), last part, 1926, National Diet Library, frame 99",
+"https://dl.ndl.go.jp/pid/1266646/1/99"
 ],
 "ksn-85": [
 "Hon'ami Kōson, Tōken Kantei Kōwa (刀剣鑑定講話), 1925, National Diet Library, frame 85",

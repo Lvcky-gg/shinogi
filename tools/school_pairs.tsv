@@ -2,7 +2,7 @@
 # Every statement comes from a note already cited on one of the two cards or on one of their smiths' cards.
 # -- Yamashiro and the oldest schools
 sanjo|gojo|sk-y1,sk-y4|The shape does not help: both are slender, with a deep koshizori and a small kissaki. Look at the hamon. Sanjō's is layered, with activity that runs mostly along the blade. Gojō has real, protruding chōji (Kanenaga) or thick nioi full of kinsuji (Kuninaga), and looks a little later.
-sanjo|kobizen|sk-y1|Compare the steel first. Munechika's grain is finer and his ji-nie is spread more evenly; Tomonari shows some utsuri and jifu instead. Tomonari's ko-chōji are more fully formed, his nie is weaker, and his blade is wider with a stronger koshizori.
+sanjo|kobizen|sk-y1,kft-51,kfu-19|Compare the steel first. Munechika's grain is finer and his ji-nie is spread more evenly; Tomonari shows some utsuri and jifu instead. Tomonari's ko-chōji are more fully formed, his nie is weaker, and his blade is wider with a stronger koshizori. The Kaifunki of 1620 says Tomonari shows nothing of the usual Bizen manner: look for whitish “Bizen grain” in two or three places on blue steel.
 sanjo|kohoki|sk-y1,wj-安綱|Yasutsuna is the rougher of the two: a large, flowing, slightly dark grain, the strongest nie, more sunagashi and hotsure, and a hamon that clearly starts above the machi (yaki-otoshi). Munechika is more slender, with a fine grain and a layered hamon.
 gojo|kobizen|sk-y4,nag-early|Kanenaga's protruding chōji make one think of Bizen. Nijūba in the bōshi and a ji with fine chikei and only faint nie-utsuri point back to Gojō. In Ko-Bizen, jifu utsuri is an important sign.
 gojo|ayanokoji|tkw2-40,sk-y5|The Hon'ami treated Gojō Kanenaga and Ayanokōji as practically the same. For Ayanokōji look for soft, sticky-looking steel, a subdued nioiguchi, and strong hakikake with nie-kuzure in the bōshi.
@@ -120,3 +120,7 @@ fujishima|sueseki|kfu-29|The points in a Seki hamon look sleepy and thin. Fujish
 mihara|chuaoe|kft-47,kdk-115|Suguha by the two can be taken for each other. Aoe steel is tighter, and its shinogi is not high. Mihara has the high shinogi of Yamato.
 mihara|fujishima|kft-47|A midare by old Mihara can look like Fujishima. The nie and nioi of Mihara are better.
 mihara|sueseki|kfu-26|The nie of old Mihara is sunken in the edge; that of Seki floats up.
+awataguchi|rai|kft-10,kfu-6|Awataguchi steel is finer and bluer; Rai has more of the “Kyoto grain”, like white clouds on blue steel. The central face of a mitsu-mune is wide on Awataguchi and narrow on Rai. The Awataguchi bōshi is a little more pointed.
+fukuoka|yoshioka|kfu-23|Old Fukuoka makes a small midare with tiny chōji here and there. Yoshioka has no nie, a big midare with doubled heads and a steeper mune, and the work is a little shallow.
+rai|nobukuni|kfu-8|Nobukuni has a lower mune and softer steel, and on a mitsu-mune the central face is wide. Rai is the opposite: a steep mune with a narrow central face.
+kobizen|osafune|kfu-18,kfu-19|Ko-Bizen has a very deep curve, some nie in places and no real chōji. The whitish “Bizen grain” is faint there, stronger in Mitsutada and Nagamitsu, and stronger again in Kagemitsu and Kanemitsu.

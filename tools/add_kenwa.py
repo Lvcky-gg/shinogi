@@ -68,11 +68,23 @@ BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tō
         'no': ('nhi', 978677, 'Gifu-ken Kyōikukai, Nōhi Ryōgoku Tsūshi (濃飛両国通史), vol. 1, 1924'),
         'te': ('tsi', 766509, 'Teraishi Masamichi (寺石正路), Tosa Ibunroku (土佐遺聞録), vol. 1, 1897'),
         'dt': ('thn', 1239888, 'Sakunami (作並清亮), Tōhan Shikō (東藩史稿), vol. 8, 1915'),
+        'kz': ('kzk', 951549, 'Kanazawa City, Kōhon Kanazawa-shi Shi (稿本金沢市史), crafts volume, 1925'),
+        'ik': ('isk', 1186805, 'Ishikawa-ken Shi (石川県史), vol. 3, 1929'),
+        'hs': ('hkk', 1192402, 'Chūō Tōken-kai, Horikawa Kunihiro-kō (堀川国広考), studies by Ogura Sōemon and Kōzu Haku, 1927'),
+        'sm': ('sjg', 948059, 'Yano Kenzō (矢野顕蔵), Sendai Hanso Jidai Jitsugyō Ippan (仙台藩祖時代実業一斑), vol. 1, 1914'),
+        'gb': ('gbk', 1115022, 'Miya Miyamatsu (三矢宮松), lecture on Go-Toba’s swords and his monthly smiths, Tokyo Imperial Household Museum Lectures 12, 1939'),
+        'gm': ('gmo', 965734, 'Ōmi Gamō-gun Shi (近江蒲生郡志), vol. 5, 1922'),
+        'tr': ('tts', 1042221, 'Tottori-shi Shi (鳥取市史), 1943'),
+        'ta': ('tmn', 978645, 'Kumamoto-ken Tamana-gun Shi (熊本県玉名郡誌), 1923'),
+        'kr': ('krs', 1209612, 'Kurume-shi Shi (久留米市誌), vol. 2, 1933'),
+        'ou': ('okr', 1027898, 'Oku-gun Kyōdo Yomimono (邑久郡郷土読物), a local reader for schools, 1940'),
+        'su': ('srs', 1192951, 'Nakamura Takahira (中村高平), Suruga Shiryō (駿河志料), vol. 1, 1861, printed 1930'),
+        'kt': ('kry', 1043827, 'Kurayoshi-chō Shi (倉吉町誌), 1941'),
         'bj': ('bcs', 766285, 'Bitchū-shi (備中誌), Aga-gun, printed 1904'),
         'x': ('tkh', 1125197, 'Hon’ami Kōson, Tōken Kantei Hiwa (刀剣鑑定秘話), 1942')}
 WEB = {'k': ('knm', 'Suekane Toshihiko, “Meibutsu Shimazu Masamune ni tsuite” (名物「島津正宗」について), Kyoto National Museum Bulletin 37', 'https://www.kyohaku.go.jp/jp/learn/assets/publications/knm-bulletin/37/037_sakuhin_a.pdf'),
        'e': ('ewk', 'Wikipedia (English), “Masamune”, retrieved 15 Dec 2026', 'https://en.wikipedia.org/wiki/Masamune')}
-MINE = re.compile(r'\[\[(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|tzw|sog|ksz|kdt|kjo|sot|fsn|opl|tjt|djj|htk|hno|tks|tkg|tkz|hyg|szo|nrj|mkd|ymz|inh|inr|thg|kbk|bcs|jsk|chg|wkm|skj|trz|oit|mfd|kwn|rsn|nhi|tsi|thn|tkh|knm|ewk)-\d+\]\]$')
+MINE = re.compile(r'\[\[(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|tzw|sog|ksz|kdt|kjo|sot|fsn|opl|tjt|djj|htk|hno|tks|tkg|tkz|hyg|szo|nrj|mkd|ymz|inh|inr|thg|kbk|bcs|jsk|chg|wkm|skj|trz|oit|mfd|kwn|rsn|nhi|tsi|thn|kzk|isk|hkk|sjg|gbk|gmo|tts|tmn|krs|okr|srs|kry|tkh|knm|ewk)-\d+\]\]$')
 def main():
     raw = open('data/stories.json').read(); D = json.loads(raw)
     ids = {r[0] for r in json.load(open('data/smiths.json'))}; sch = {x['id'] for x in json.load(open('data/schools.json'))}
@@ -83,7 +95,7 @@ def main():
             if f in v: v[f] = [t for t in v[f] if not MINE.search(t)]
     for x in D['named']:
         if x.get('p') == []: del x['p']
-    for k in [k for k in D['src'] if re.match(r'(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|tzw|sog|ksz|kdt|kjo|sot|fsn|opl|tjt|djj|htk|hno|tks|tkg|tkz|hyg|szo|nrj|mkd|ymz|inh|inr|thg|kbk|bcs|jsk|chg|wkm|skj|trz|oit|mfd|kwn|rsn|nhi|tsi|thn|tkh|knm|ewk)-\d+$', k)]: del D['src'][k]
+    for k in [k for k in D['src'] if re.match(r'(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|tzw|sog|ksz|kdt|kjo|sot|fsn|opl|tjt|djj|htk|hno|tks|tkg|tkz|hyg|szo|nrj|mkd|ymz|inh|inr|thg|kbk|bcs|jsk|chg|wkm|skj|trz|oit|mfd|kwn|rsn|nhi|tsi|thn|kzk|isk|hkk|sjg|gbk|gmo|tts|tmn|krs|okr|srs|kry|tkh|knm|ewk)-\d+$', k)]: del D['src'][k]
     def src(ref):
         b, fr = ref.split(':')
         if b in WEB: pre, name, url = WEB[b]; k = f'{pre}-{fr}'; D['src'][k] = [name, url]

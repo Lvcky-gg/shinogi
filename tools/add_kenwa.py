@@ -182,7 +182,10 @@ BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tō
         'x': ('tkh', 1125197, 'Hon’ami Kōson, Tōken Kantei Hiwa (刀剣鑑定秘話), 1942')}
 WEB = {'k': ('knm', 'Suekane Toshihiko, “Meibutsu Shimazu Masamune ni tsuite” (名物「島津正宗」について), Kyoto National Museum Bulletin 37', 'https://www.kyohaku.go.jp/jp/learn/assets/publications/knm-bulletin/37/037_sakuhin_a.pdf'),
        'e': ('ewk', 'Wikipedia (English), “Masamune”, retrieved 15 Dec 2026', 'https://en.wikipedia.org/wiki/Masamune')}
-MINE = re.compile(r'\[\[(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|tzw|sog|ksz|kdt|kjo|sot|fsn|opl|tjt|djj|htk|hno|tks|tkg|tkz|hyg|szo|nrj|mkd|ymz|inh|inr|thg|kbk|bcs|jsk|chg|wkm|skj|trz|oit|mfd|kwn|rsn|nhi|tsi|thn|kzk|isk|hkk|sjg|gbk|gmo|tts|tmn|krs|okr|srs|kry|nbt|tmt|kmg|mrn|krt|ogn|rsb|mss|hbz|mas|iwt|szt|okg|sjy|dmn|rcs|dsj|awg|kfi|kfj|kfr|kfs|kft|kfu|kks|kfk|nrt|tbk|jrk|kpg|fkk|osz|tib|jdm|gkr|tkp|ykd|oug|khb|fkg|fkh|sgk|sgm|nrs|nwj|mkn|mkm|kjk|kpa|kpb|kpc|kfa|kfb|kfc|kcz|mtw|cym|cks|hbn|jbl|snk|tkw|amr|tky|inp|txp|sty|hgi|mng|hts|khy|ngi|gfi|iwm|tkb|okj|myz|mjc|hnz|odm|tjk|tms|kno|izn|hkn|mkg|kkc|awb|stt|tth|ang|kqs|ksg|pth|mtx|hkc|tkh|knm|ewk)-\d+\]\]$')
+# Short quotations from the NBTHK's Jūyō entries, as quoted on NihontoWatch: ref nj:<artist page>/<session>-<item>. Quote briefly, link the page; its own profiles are not copied, and its terms bar scripted reading.
+NJ = {'HID81': 'hidemitsu-HID81', 'HID79': 'hidemitsu-HID79', 'MOR1081': 'moromitsu-MOR1081', 'NAR12': 'nariie-NAR12', 'IYE136': 'iemori-IYE136', 'MOR287': 'morisuke-MOR287'}
+PRE = '|'.join(sorted({b[0] for b in [*BOOK.values(), *WEB.values()]} | {'nbj'}))   # from the lists above: a code left out here would repeat its notes on every run
+MINE = re.compile(rf'\[\[({PRE})-[\d-]+\]\]$')
 def main():
     raw = open('data/stories.json').read(); D = json.loads(raw)
     ids = {r[0] for r in json.load(open('data/smiths.json'))}; sch = {x['id'] for x in json.load(open('data/schools.json'))}
@@ -193,11 +196,15 @@ def main():
             if f in v: v[f] = [t for t in v[f] if not MINE.search(t)]
     for x in D['named']:
         if x.get('p') == []: del x['p']
-    for k in [k for k in D['src'] if re.match(r'(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|tzw|sog|ksz|kdt|kjo|sot|fsn|opl|tjt|djj|htk|hno|tks|tkg|tkz|hyg|szo|nrj|mkd|ymz|inh|inr|thg|kbk|bcs|jsk|chg|wkm|skj|trz|oit|mfd|kwn|rsn|nhi|tsi|thn|kzk|isk|hkk|sjg|gbk|gmo|tts|tmn|krs|okr|srs|kry|nbt|tmt|kmg|mrn|krt|ogn|rsb|mss|hbz|mas|iwt|szt|okg|sjy|dmn|rcs|dsj|awg|kfi|kfj|kfr|kfs|kft|kfu|kks|kfk|nrt|tbk|jrk|kpg|fkk|osz|tib|jdm|gkr|tkp|ykd|oug|khb|fkg|fkh|sgk|sgm|nrs|nwj|mkn|mkm|kjk|kpa|kpb|kpc|kfa|kfb|kfc|kcz|mtw|cym|cks|hbn|jbl|snk|tkw|amr|tky|inp|txp|sty|hgi|mng|hts|khy|ngi|gfi|iwm|tkb|okj|myz|mjc|hnz|odm|tjk|tms|kno|izn|hkn|mkg|kkc|awb|stt|tth|ang|kqs|ksg|pth|mtx|hkc|tkh|knm|ewk)-\d+$', k)]: del D['src'][k]
+    old = {k: v for k, v in D['src'].items() if re.match(rf'({PRE})-[\d-]+$', k)}
+    for k in old: del D['src'][k]
     codes = re.findall(r"^(?:BOOK = \{| {8})'(\w+)': \('\w+', \d+,", open('tools/add_kenwa.py').read(), re.M)
     assert len(codes) == len(set(codes)), ('book code used twice', [c for c in codes if codes.count(c) > 1])
     def src(ref):
         b, fr = ref.split(':')
+        if b == 'nj':
+            pg, no = fr.split('/'); k = f'nbj-{no}'; a, c = no.split('-')
+            D['src'][k] = [f'NBTHK, Jūyō Tōken entry, session {a}, no. {c}, as quoted on NihontoWatch', f'https://nihontowatch.com/artists/{NJ[pg]}']; return k
         if b in WEB: pre, name, url = WEB[b]; k = f'{pre}-{fr}'; D['src'][k] = [name, url]
         else: pre, pid, name = BOOK[b]; k = f'{pre}-{fr}'; D['src'][k] = [f'{name}, National Diet Library, frame {fr}', f'https://dl.ndl.go.jp/pid/{pid}/1/{fr}']
         return k
@@ -225,6 +232,7 @@ def main():
         else: D['school' if kind[0] == 's' else 'smith'].setdefault(who, {'k': [], 'p': []}).setdefault(kind[-1], []).append(t)
         n += 1
     assert not bad, bad
+    text = json.dumps(D, ensure_ascii=False); D['src'].update({k: v for k, v in old.items() if k not in D['src'] and re.search(rf'\b{k}\b', text)})   # still cited by a note that this file does not hold
     open('data/stories.json', 'w').write(json.dumps(D, ensure_ascii=False, indent=0) + ('\n' if raw.endswith('\n') else ''))
     print(len(new), 'new named swords,', n, 'notes')
 main()

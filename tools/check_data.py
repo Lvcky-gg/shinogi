@@ -88,6 +88,8 @@ for g in ('smith', 'school'):
         for k in ('p', 'k'):
             if k in e and not isinstance(e[k], list): err.append(f'stories {g} {i}: {k} is not a list')
         if not e.get('p') and not e.get('k'): warn.append(f'stories {g} {i}: empty entry')
+        for f in ('k', 'p'):
+            if len(e.get(f) or []) != len(set(e.get(f) or [])): err.append(f'stories {g} {i}: the same note twice in {f}')
 _txt = [t for g in ('smith', 'school') for e in ST.get(g, {}).values() for k in ('p', 'k') for t in e.get(k, [])]
 _txt += [t for x in ST.get('named', []) for t in x.get('p', [])]
 for x in ST.get('apart', []):

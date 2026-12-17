@@ -1,0 +1,63 @@
+# school id | trait:weight ... | keys of the cited notes they rest on. Applied to data/schools.json by tools/add_school_traits.py.
+# Weights: 3 typical, 2 common, 1 sometimes. A trait is only ever raised. Traits of one smith belong in smith_traits.tsv instead.
+ayanokoji|e_dull:2 b_hakikake:3 b_niekuzure:3 h_kogunome:2 h_nijuba:2 p_taper:2 n_sujikai:2 g_kijimomo:2|sk-y5
+awataguchi|h_hososugu:2 r_gomabashi:2|nag-yamashiro nag-terms sk-y10
+hasebe|j_masame:3 j_itamasa:3 p_thin:3 b_kaerifukai:3 h_notare:2 m_mitsu:2|sk-y31 nt-hasebe tb-698 tkw2-52
+nobukuni|h_koshinohiraita:2 h_yahazu:2 a_sunagashi:2|sk-y28
+senjuin|a_ara:2 e_bright:2|nag-yamato kdk-99
+taima|j_dark:2 a_kinsuji:3 j_chikei:3|nag-yamato tb-686
+tegai|a_uchinoke:3 n_takanoha:2 j_jinie:2|sk:1582 nag-yamato
+hosho|j_kitaeware:2 a_uchinoke:2|tb-678 nmc-161 nag-yamato
+shikkake|j_zanguri:2 n_iriyama:2 h_nijuba:2|tkw2-63 nag-yamato
+kobizen|u_jifu:2|nag-early
+kohoki|y_yakiotoshi:3 a_sunagashi:3 u_jifu:2|sk-y1 wj-安綱 tb31-kansho
+yoshioka|a_sakaashi:2 b_midarekomi:3 h_koshinohiraita:2 p_notaper:2|wj-吉岡一文字 nag-bizen nt-ichimonji
+katayama|b_midarekomi:2 j_oitame:2|nag-bizen
+hatakeda|j_hadatatsu:2 a_nie:2 h_juka:2|nag-bizen tb-702
+unrui|b_omaru:2 b_kaeriasai:2 a_yo:2 o_torii:2 n_osujikai:2 a_sakaashi:2 u_midare:2|tb-750 wj-鵜飼派 nag-yamashiro nt-unrui
+kozori|u_jifu:2 j_chikei:2 b_midarekomi:3 b_togari:2 h_kogunome:3|tb-664 tb-699 tb-701
+omiya|u_jifu:2 e_dull:2 j_hadatatsu:3 j_oitame:2 p_thick:2 h_notare:2|tb-664 tb-717 tb-810 nag-bizen sk:1630
+yoshii|p_thick:2 k_ko:2 j_shirakeji:2 a_nie:2 m_iori:2|kdn-47 nag-bizen tb-714
+koaoe|e_dull:2 a_nezumi:2 u_jifu:2|tb31-kantei tb-673 nag-yamashiro
+chuaoe|b_togari:3 e_tight:3 a_nezumi:2|tb31-kantei nag-yamashiro nt-aoe
+suesoshu|h_choji:2|nt-hasebe tb-698
+suesoma|b_kaerifukai:2|nag-ss
+sa|b_togari:3 b_kaerifukai:3 e_bright:3|wj-左文字源慶 nag-soshu
+shizu|h_togari:3|nag-mino
+naoe|h_togari:3 a_sunagashi:2 b_jizo:2 b_kaerifukai:2 j_shirakeji:2|nag-mino nt-naoe
+sueseki|e_tight:2 b_kaerifukai:2|nag-mino
+zenjo|e_tight:3 h_hososugu:3 a_nioi:2 u_shirake:2 h_kogunome:2 b_ichimai:2|nag-ys
+sengo|b_kaerifukai:2 n_hakurijiri:2 n_kiri:2|nag-soshu
+mihara|u_shirake:3 e_tight:3 p_highshinogi:3 b_kaerifukai:2 n_tanago:2|tb-663 tb-703 kdk-115
+hokke|p_thick:2 p_highshinogi:2 h_hirosugu:2 p_narrow:1 h_hako:1 h_onotare:1|hnt-250
+gassan|e_dull:3 h_hososugu:3 a_nioi:2 j_dark:2 u_shirake:2 b_kaeriasai:1|tb-667 nag-ys tkw3-141
+naminohira|n_higaki:3 e_dull:3 h_hososugu:2 p_highshinogi:2 h_nijuba:2 j_shirakeji:2|tkw1-131 tb-670 tb-714 wj-波平行安
+enju|h_nijuba:3 j_shirakeji:2 n_kiri:2|tb-686 tb-695 nag-yamashiro cym-36
+dotanuki|k_nobi:2 j_shirakeji:2 h_onotare:2 h_hirosugu:2 n_kiri:2|wj-同田貫 hnt-288
+takada|e_tight:3 u_shirake:2 h_komidare:2 a_ashi:2 n_kattesagari:2 n_hakurijiri:2|tb-725 tb-753 nt-takada
+fujishima|b_hakikake:3 b_kaen:2 p_narrow:2 h_komidare:2 m_iori:2|tkw2-118
+uda|p_highshinogi:3 a_muranie:2 b_kaerifukai:3 b_togari:2 a_uchinoke:2 h_nijuba:2|nt-uda tb-683 tb-750 sk:1208
+kaifu|z_katakiriha:3 s_hira:2|wj-海部刀 kdk-116
+shitahara|n_tanago:3 j_dark:3 e_dull:2 o_shallow:2 h_sanbonsugi:1|nag-soshu
+shimada|e_dull:2 j_shirakeji:2 b_hakikake:3 b_kaerifukai:2 p_wide:2 p_thin:2|tkw3-129 nag-soshu
+kongobyoe|m_kaku:3 b_ichimai:3 p_thick:3 p_highshinogi:3 p_wideshinogiji:2 u_shirake:3 e_tight:2 n_kattesagari:2|tkw2-140 nag-yamato kdk-117
+kobungo|h_nijuba:3 h_hososugu:2 e_dull:2 b_hakikake:2 b_kaen:2 p_wideshinogiji:2|nag-yamato wj-左文字源慶
+mogusa|j_hadatatsu:3 j_zanguri:2 mei_niji:2|tkw3-140 tb31-kanzan
+hizen|j_sumigane:2|nag-shinto hno-110
+edo|j_hadatatsu:2|hno-110
+horikawa|a_muranie:2 e_dull:2|tb-669
+umetada|z_katakiriha:2 m_mitsu:2|nag-shinto nag-terms
+shimosaka|j_dark:3 j_hadatatsu:2 b_kaerifukai:3 e_dull:2 m_mitsu:2 p_highshinogi:2|nt-yasutsugu tb-728 nag-terms
+ishido|j_shirakeji:2|nag-shinto
+sendai|p_highshinogi:3 p_wideshinogiji:2 b_hakikake:3|nag-terms nag-shinto tb-721
+owari|h_notare:3|tb30-kansho sk:1630
+aizu|j_masame:2 a_sunagashi:2 a_muranie:2 n_kiri:2|hnt-344 tb-723 tb-777 nag-shinto
+kiyomaro|a_ashi:3 k_o:3 j_chikei:2|nag-ssh nt-kiyomaro
+hosokawa|a_ashi:3 n_sujikai:3 e_tight:2|nag-ssh tb-671 fj-s163
+koyama|o_shallow:2 p_notaper:2 k_nobi:2|tb-682
+kato|j_muji:3 e_tight:2|nt-tsunatoshi nag-ssh
+kishu|j_mokume:3 j_chikei:3 p_highshinogi:3 b_yakitsume:2 h_nijuba:2|tb-675 tb-689 nag-shinto nag-terms nt-shigekuni
+mizuta|a_ara:3 b_kaerifukai:3 j_dark:2|tb-742 ksn-116
+nio|e_dull:2 p_highshinogi:3 p_thick:2|nag-yamato
+osakagassan|r_elaborate:3 a_nie:2|kapp-gassan
+satsuma_ss|h_togari:2|tb-679 nag-ssh

@@ -54,6 +54,8 @@ BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tō
         'kz3': ('kz3', 2590756, 'Kotō Oshigata (古刀押形), scroll 3, unsigned drawings that count their dates to 1845'),
         'yma': ('yma', 2590576, 'Yamada Genroku Yoshisada, Tōken Oshigata (刀劔押形), vol. 1, rubbings of tangs, 1825'),
         'ymb': ('ymb', 2590577, 'Yamada Genroku Yoshisada, Tōken Oshigata (刀劔押形), vol. 2, rubbings of tangs, 1824–25'),
+        'ymd': ('ymd', 2590579, 'Yamada family, Tōken Oshigata Zokuhen (刀剣押形続篇), vol. 4, rubbings of tangs and notes on cutting tests, 1841–42'),
+        'yme': ('yme', 2590580, 'Yamada family, Tōken Oshigata Zokuhen (刀剣押形続篇), vol. 5, rubbings of tangs and notes on cutting tests, 1842–43'),
         'ymi': ('ymi', 2590584, 'Yamada family, Tōken Oshigata (刀劔押形), vol. 9, rubbings of tangs, 1840s–1852'),
         'kbj': ('kbj', 926897, 'Kibi Kajikō Keifu (吉備鍛冶工系譜), genealogies of the Bizen, Bitchū and Bingo smiths, 1916'),
         'kmt': ('kmt', 854130, 'Kotō Meizukushi Taizen (古刀銘尽大全), 1792, here the 1901 reprint, vol. 1'),
@@ -200,7 +202,8 @@ BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tō
         'rr': ('awg', 2561077, 'Awajigusa (淡路草), vol. 2, 1825'),
         'bj': ('bcs', 766285, 'Bitchū-shi (備中誌), Aga-gun, printed 1904'),
         'x': ('tkh', 1125197, 'Hon’ami Kōson, Tōken Kantei Hiwa (刀剣鑑定秘話), 1942')}
-WEB = {'ryd': ('ryd', 'Sakamoto Ryōma Tabi Shinbun (ryomado.com), “腰の秋水”, on the swords of Sakamoto Ryōma, retrieved 17 Dec 2026', 'http://ryomado.com/Sakaryo/SRanec/saryo_anec02-03.html'),
+WEB = {'clb': ('clb', 'Robert Cole, Sho-shin: Ko-Bizen, the Tomonari school', 'https://www.sho-shin.com/biz2.htm'),
+       'ryd': ('ryd', 'Sakamoto Ryōma Tabi Shinbun (ryomado.com), “腰の秋水”, on the swords of Sakamoto Ryōma, retrieved 17 Dec 2026', 'http://ryomado.com/Sakaryo/SRanec/saryo_anec02-03.html'),
        'k': ('knm', 'Suekane Toshihiko, “Meibutsu Shimazu Masamune ni tsuite” (名物「島津正宗」について), Kyoto National Museum Bulletin 37', 'https://www.kyohaku.go.jp/jp/learn/assets/publications/knm-bulletin/37/037_sakuhin_a.pdf'),
        'e': ('ewk', 'Wikipedia (English), “Masamune”, retrieved 15 Dec 2026', 'https://en.wikipedia.org/wiki/Masamune')}
 # Short quotations from the NBTHK's Jūyō entries, as quoted on NihontoWatch: ref nj:<artist page>/<session>-<item>. Quote briefly, link the page; its own profiles are not copied, and its terms bar scripted reading.

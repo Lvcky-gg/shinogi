@@ -88,11 +88,35 @@ BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tō
         'og': ('ogn', 1224236, 'Ogasawara Naganari (小笠原長生), Omoide o Kataru (思ひ出を語る), 1929'),
         'rs': ('rsb', 1215483, 'Kokka Club, Risai Bijutsuhin Mokuroku (罹災美術品目録), art lost in the 1923 earthquake, 1933'),
         'ms': ('mss', 1222992, 'Santō-gun Shi (三島郡誌), Niigata, 1937'),
+        'gj': ('gfi', 1232562, 'Gifu-ken Kyōdo Ijinden (岐阜県郷土偉人伝), 1933'),
+        'iw': ('iwm', 1170495, 'Kimura Bansui, Iwami Monogatari (石見物語), 1932'),
+        'tc': ('tkb', 978657, 'Tsukubo-gun Shi (都窪郡誌), Okayama, 1923'),
+        'oj': ('okj', 1228764, 'Shimane Prefecture, Go-Toba-in to Oki no Seiseki (後鳥羽院と隠岐の聖蹟), 1936'),
+        'mz': ('myz', 1107202, 'Miyazaki-ken Kyōdo Tokuhon (宮崎県郷土読本), school reader, 1933'),
+        'mj': ('mjc', 1123653, 'Miyazaki Jingū Chōkokan, guide to the exhibits (宮崎神宮徴古館陳列品解説書), 1941'),
+        'hz': ('hnz', 766288, 'Tsubokura Shikatarō, Hino-yama Zakura (日野山桜), Tottori, 1910'),
+        'od': ('odm', 1085841, 'Ōita-ken Kyōdo Densetsu oyobi Min’yō (大分縣郷土傳説及び民謡), 1931'),
+        'tq': ('tjk', 765808, 'Sakurai Shūzan, Tajima-kō (但馬考), printed 1894'),
+        'sb': ('tms', 1175301, 'Amano Saichirō, Tama no Shiseki (多摩の史蹟), 1927'),
+        'kn': ('kno', 932576, 'Utsuno Masatake, Kunōzan Tōshōgū Hōmotsu Kaidai (久能山東照宮宝物解題), 1915'),
+        'iz': ('izn', 1101943, 'Sakurai Tsutomu, Izushi Nenpyō (出石年表), 1929'),
+        'hi': ('hkn', 1033284, 'Hikone no Shiseki to Keishō (彦根の史蹟と景勝), 1941'),
+        'mq': ('mkg', 952065, 'Miike-gun Shi (三池郡誌), 1914'),
+        'kc': ('kkc', 960684, 'Kikuchi-gun Shi (菊池郡誌), 1919'),
+        'aw': ('awb', 1186390, 'Matsuura Tokujirō, Awa Meika Boshoki (阿波名家墓所記), 1932'),
+        'sa': ('stt', 1265423, 'Wada Shigeyuki, Satetsu to Nihontō (砂鉄と日本刀), 1944'),
+        'th': ('tth', 1918542, 'Tottori-ken Kyōdo-shi (鳥取県郷土史), 1932'),
+        'an': ('ang', 918302, 'Anō-gun Shi (安濃郡誌), Mie, 1924'),
+        'kq': ('kqs', 802684, 'Kanazawa City, Kanazawa Kōgyō Enkaku Shiryō (金沢工業沿革誌料), 1905'),
+        'ks': ('ksg', 951542, 'Kanazawa City, Kōhon Kanazawa-shi Shi (稿本金沢市史), streets volume 3, before 1925'),
+        'pt': ('pth', 1876691, 'Takehito Shinnō Gyōjitsu (威仁親王行実), life of Prince Arisugawa Takehito, vol. 2, 1926'),
+        'mt': ('mtx', 1234504, 'Shigakkai, catalogue of the exhibition held by the Mitsui family (三井家主催展覧会図録), 1935'),
+        'hc': ('hkc', 1116602, 'Tominaga Tatetsu, Hōken Kōshō (宝剣攷証), vol. 1, 1936'),
         'bj': ('bcs', 766285, 'Bitchū-shi (備中誌), Aga-gun, printed 1904'),
         'x': ('tkh', 1125197, 'Hon’ami Kōson, Tōken Kantei Hiwa (刀剣鑑定秘話), 1942')}
 WEB = {'k': ('knm', 'Suekane Toshihiko, “Meibutsu Shimazu Masamune ni tsuite” (名物「島津正宗」について), Kyoto National Museum Bulletin 37', 'https://www.kyohaku.go.jp/jp/learn/assets/publications/knm-bulletin/37/037_sakuhin_a.pdf'),
        'e': ('ewk', 'Wikipedia (English), “Masamune”, retrieved 15 Dec 2026', 'https://en.wikipedia.org/wiki/Masamune')}
-MINE = re.compile(r'\[\[(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|tzw|sog|ksz|kdt|kjo|sot|fsn|opl|tjt|djj|htk|hno|tks|tkg|tkz|hyg|szo|nrj|mkd|ymz|inh|inr|thg|kbk|bcs|jsk|chg|wkm|skj|trz|oit|mfd|kwn|rsn|nhi|tsi|thn|kzk|isk|hkk|sjg|gbk|gmo|tts|tmn|krs|okr|srs|kry|nbt|tmt|kmg|mrn|krt|ogn|rsb|mss|tkh|knm|ewk)-\d+\]\]$')
+MINE = re.compile(r'\[\[(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|tzw|sog|ksz|kdt|kjo|sot|fsn|opl|tjt|djj|htk|hno|tks|tkg|tkz|hyg|szo|nrj|mkd|ymz|inh|inr|thg|kbk|bcs|jsk|chg|wkm|skj|trz|oit|mfd|kwn|rsn|nhi|tsi|thn|kzk|isk|hkk|sjg|gbk|gmo|tts|tmn|krs|okr|srs|kry|nbt|tmt|kmg|mrn|krt|ogn|rsb|mss|gfi|iwm|tkb|okj|myz|mjc|hnz|odm|tjk|tms|kno|izn|hkn|mkg|kkc|awb|stt|tth|ang|kqs|ksg|pth|mtx|hkc|tkh|knm|ewk)-\d+\]\]$')
 def main():
     raw = open('data/stories.json').read(); D = json.loads(raw)
     ids = {r[0] for r in json.load(open('data/smiths.json'))}; sch = {x['id'] for x in json.load(open('data/schools.json'))}
@@ -103,7 +127,7 @@ def main():
             if f in v: v[f] = [t for t in v[f] if not MINE.search(t)]
     for x in D['named']:
         if x.get('p') == []: del x['p']
-    for k in [k for k in D['src'] if re.match(r'(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|tzw|sog|ksz|kdt|kjo|sot|fsn|opl|tjt|djj|htk|hno|tks|tkg|tkz|hyg|szo|nrj|mkd|ymz|inh|inr|thg|kbk|bcs|jsk|chg|wkm|skj|trz|oit|mfd|kwn|rsn|nhi|tsi|thn|kzk|isk|hkk|sjg|gbk|gmo|tts|tmn|krs|okr|srs|kry|nbt|tmt|kmg|mrn|krt|ogn|rsb|mss|tkh|knm|ewk)-\d+$', k)]: del D['src'][k]
+    for k in [k for k in D['src'] if re.match(r'(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|tzw|sog|ksz|kdt|kjo|sot|fsn|opl|tjt|djj|htk|hno|tks|tkg|tkz|hyg|szo|nrj|mkd|ymz|inh|inr|thg|kbk|bcs|jsk|chg|wkm|skj|trz|oit|mfd|kwn|rsn|nhi|tsi|thn|kzk|isk|hkk|sjg|gbk|gmo|tts|tmn|krs|okr|srs|kry|nbt|tmt|kmg|mrn|krt|ogn|rsb|mss|gfi|iwm|tkb|okj|myz|mjc|hnz|odm|tjk|tms|kno|izn|hkn|mkg|kkc|awb|stt|tth|ang|kqs|ksg|pth|mtx|hkc|tkh|knm|ewk)-\d+$', k)]: del D['src'][k]
     def src(ref):
         b, fr = ref.split(':')
         if b in WEB: pre, name, url = WEB[b]; k = f'{pre}-{fr}'; D['src'][k] = [name, url]

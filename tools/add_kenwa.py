@@ -145,11 +145,20 @@ BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tō
         'qj': ('sgm', 2549660, 'Sengoku Sakyō Ikken (仙石左京一件), papers of the Sengoku affair of 1835, manuscript, vol. 18'),
         'qk': ('nrs', 2553571, 'Nanroshi (南路志), history of Tosa, manuscript, vol. 115, quoting the Keinan Manroku (桂南漫録)'),
         'ql': ('nwj', 1240927, 'Okamoto Buzan (岡本撫山), Naniwa Jinbutsushi (浪華人物誌), vol. 3, 1920 printing'),
+        'qm': ('fkk', 2577141, 'Komiyama Fūken (小宮山楓軒), Fūken Kidan (楓軒紀談), manuscript, vol. 5'),
+        'qn': ('osz', 10301236, 'Ōshuku Zakki (鶯宿雑記), manuscript, vols. 507–508, copying a work of Komiyama Fūken'),
+        'qo': ('tib', 766510, 'Teraishi Masamichi (寺石正路), Tosa Ibunroku (土佐遺聞録), part 2, 1897'),
+        'qp': ('jdm', 2568105, 'Ōtani Kijundō (大谷木醇堂), Jundō Manpitsu (醇堂漫筆), manuscript, vol. 7'),
+        'qq': ('gkr', 1098493, 'Kikuchi Kenjirō (菊池謙二郎), Gikō Ryakuden (義公略伝), 1928'),
+        'qr': ('tkp', 1443710, 'Tokugawa Jidai Keisatsu Enkakushi (徳川時代警察沿革誌), part 2, 1927, printing papers on the Ōshio uprising of 1837'),
+        'qs': ('ykd', 950662, 'Yokoyama Kendō (横山健堂), Jinbutsu Kenkyū to Shiron (人物研究と史論), 1913'),
+        'qt': ('oug', 951646, 'Gunma-ken Ōra-gun Shi (群馬県邑楽郡誌), 1917'),
+        'qu': ('khb', 1020181, 'Tokiyama Yahachi (時山弥八), Kanhasshū Meiboshi (関八州名墓誌), 1926'),
         'bj': ('bcs', 766285, 'Bitchū-shi (備中誌), Aga-gun, printed 1904'),
         'x': ('tkh', 1125197, 'Hon’ami Kōson, Tōken Kantei Hiwa (刀剣鑑定秘話), 1942')}
 WEB = {'k': ('knm', 'Suekane Toshihiko, “Meibutsu Shimazu Masamune ni tsuite” (名物「島津正宗」について), Kyoto National Museum Bulletin 37', 'https://www.kyohaku.go.jp/jp/learn/assets/publications/knm-bulletin/37/037_sakuhin_a.pdf'),
        'e': ('ewk', 'Wikipedia (English), “Masamune”, retrieved 15 Dec 2026', 'https://en.wikipedia.org/wiki/Masamune')}
-MINE = re.compile(r'\[\[(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|tzw|sog|ksz|kdt|kjo|sot|fsn|opl|tjt|djj|htk|hno|tks|tkg|tkz|hyg|szo|nrj|mkd|ymz|inh|inr|thg|kbk|bcs|jsk|chg|wkm|skj|trz|oit|mfd|kwn|rsn|nhi|tsi|thn|kzk|isk|hkk|sjg|gbk|gmo|tts|tmn|krs|okr|srs|kry|nbt|tmt|kmg|mrn|krt|ogn|rsb|mss|fkg|fkh|sgk|sgm|nrs|nwj|mkn|mkm|kjk|kpa|kpb|kpc|kfa|kfb|kfc|kcz|mtw|cym|cks|hbn|jbl|snk|tkw|amr|tky|inp|txp|sty|hgi|mng|hts|khy|ngi|gfi|iwm|tkb|okj|myz|mjc|hnz|odm|tjk|tms|kno|izn|hkn|mkg|kkc|awb|stt|tth|ang|kqs|ksg|pth|mtx|hkc|tkh|knm|ewk)-\d+\]\]$')
+MINE = re.compile(r'\[\[(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|tzw|sog|ksz|kdt|kjo|sot|fsn|opl|tjt|djj|htk|hno|tks|tkg|tkz|hyg|szo|nrj|mkd|ymz|inh|inr|thg|kbk|bcs|jsk|chg|wkm|skj|trz|oit|mfd|kwn|rsn|nhi|tsi|thn|kzk|isk|hkk|sjg|gbk|gmo|tts|tmn|krs|okr|srs|kry|nbt|tmt|kmg|mrn|krt|ogn|rsb|mss|fkk|osz|tib|jdm|gkr|tkp|ykd|oug|khb|fkg|fkh|sgk|sgm|nrs|nwj|mkn|mkm|kjk|kpa|kpb|kpc|kfa|kfb|kfc|kcz|mtw|cym|cks|hbn|jbl|snk|tkw|amr|tky|inp|txp|sty|hgi|mng|hts|khy|ngi|gfi|iwm|tkb|okj|myz|mjc|hnz|odm|tjk|tms|kno|izn|hkn|mkg|kkc|awb|stt|tth|ang|kqs|ksg|pth|mtx|hkc|tkh|knm|ewk)-\d+\]\]$')
 def main():
     raw = open('data/stories.json').read(); D = json.loads(raw)
     ids = {r[0] for r in json.load(open('data/smiths.json'))}; sch = {x['id'] for x in json.load(open('data/schools.json'))}
@@ -160,7 +169,7 @@ def main():
             if f in v: v[f] = [t for t in v[f] if not MINE.search(t)]
     for x in D['named']:
         if x.get('p') == []: del x['p']
-    for k in [k for k in D['src'] if re.match(r'(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|tzw|sog|ksz|kdt|kjo|sot|fsn|opl|tjt|djj|htk|hno|tks|tkg|tkz|hyg|szo|nrj|mkd|ymz|inh|inr|thg|kbk|bcs|jsk|chg|wkm|skj|trz|oit|mfd|kwn|rsn|nhi|tsi|thn|kzk|isk|hkk|sjg|gbk|gmo|tts|tmn|krs|okr|srs|kry|nbt|tmt|kmg|mrn|krt|ogn|rsb|mss|fkg|fkh|sgk|sgm|nrs|nwj|mkn|mkm|kjk|kpa|kpb|kpc|kfa|kfb|kfc|kcz|mtw|cym|cks|hbn|jbl|snk|tkw|amr|tky|inp|txp|sty|hgi|mng|hts|khy|ngi|gfi|iwm|tkb|okj|myz|mjc|hnz|odm|tjk|tms|kno|izn|hkn|mkg|kkc|awb|stt|tth|ang|kqs|ksg|pth|mtx|hkc|tkh|knm|ewk)-\d+$', k)]: del D['src'][k]
+    for k in [k for k in D['src'] if re.match(r'(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|tzw|sog|ksz|kdt|kjo|sot|fsn|opl|tjt|djj|htk|hno|tks|tkg|tkz|hyg|szo|nrj|mkd|ymz|inh|inr|thg|kbk|bcs|jsk|chg|wkm|skj|trz|oit|mfd|kwn|rsn|nhi|tsi|thn|kzk|isk|hkk|sjg|gbk|gmo|tts|tmn|krs|okr|srs|kry|nbt|tmt|kmg|mrn|krt|ogn|rsb|mss|fkk|osz|tib|jdm|gkr|tkp|ykd|oug|khb|fkg|fkh|sgk|sgm|nrs|nwj|mkn|mkm|kjk|kpa|kpb|kpc|kfa|kfb|kfc|kcz|mtw|cym|cks|hbn|jbl|snk|tkw|amr|tky|inp|txp|sty|hgi|mng|hts|khy|ngi|gfi|iwm|tkb|okj|myz|mjc|hnz|odm|tjk|tms|kno|izn|hkn|mkg|kkc|awb|stt|tth|ang|kqs|ksg|pth|mtx|hkc|tkh|knm|ewk)-\d+$', k)]: del D['src'][k]
     def src(ref):
         b, fr = ref.split(':')
         if b in WEB: pre, name, url = WEB[b]; k = f'{pre}-{fr}'; D['src'][k] = [name, url]

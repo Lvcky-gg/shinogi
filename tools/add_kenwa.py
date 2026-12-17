@@ -126,11 +126,13 @@ BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tō
         'ht': ('hts', 1150370, 'Hata-son Shi (八多村誌), Hyōgo, 1933'),
         'kh': ('khy', 1047543, 'Ministry of Railways, Seichi Ko-Hyūga (聖地古日向), 1940'),
         'ng': ('ngi', 1222560, 'Iwata Bonpei, report of 1912 on the deaths of General Nogi and his wife, printed 1936'),
+        'cm': ('cym', 2539344, 'Chōkyō Meizukushi (長享銘尽), sword book of 1488, in the traced copy of 1940'),
+        'cs': ('cks', 11891840, 'Shokoku Kaji Meitō-shū (諸国鍛冶名刀集), undated manuscript in Chūko Sōsho vol. 136'),
         'bj': ('bcs', 766285, 'Bitchū-shi (備中誌), Aga-gun, printed 1904'),
         'x': ('tkh', 1125197, 'Hon’ami Kōson, Tōken Kantei Hiwa (刀剣鑑定秘話), 1942')}
 WEB = {'k': ('knm', 'Suekane Toshihiko, “Meibutsu Shimazu Masamune ni tsuite” (名物「島津正宗」について), Kyoto National Museum Bulletin 37', 'https://www.kyohaku.go.jp/jp/learn/assets/publications/knm-bulletin/37/037_sakuhin_a.pdf'),
        'e': ('ewk', 'Wikipedia (English), “Masamune”, retrieved 15 Dec 2026', 'https://en.wikipedia.org/wiki/Masamune')}
-MINE = re.compile(r'\[\[(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|tzw|sog|ksz|kdt|kjo|sot|fsn|opl|tjt|djj|htk|hno|tks|tkg|tkz|hyg|szo|nrj|mkd|ymz|inh|inr|thg|kbk|bcs|jsk|chg|wkm|skj|trz|oit|mfd|kwn|rsn|nhi|tsi|thn|kzk|isk|hkk|sjg|gbk|gmo|tts|tmn|krs|okr|srs|kry|nbt|tmt|kmg|mrn|krt|ogn|rsb|mss|hbn|jbl|snk|tkw|amr|tky|inp|txp|sty|hgi|mng|hts|khy|ngi|gfi|iwm|tkb|okj|myz|mjc|hnz|odm|tjk|tms|kno|izn|hkn|mkg|kkc|awb|stt|tth|ang|kqs|ksg|pth|mtx|hkc|tkh|knm|ewk)-\d+\]\]$')
+MINE = re.compile(r'\[\[(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|tzw|sog|ksz|kdt|kjo|sot|fsn|opl|tjt|djj|htk|hno|tks|tkg|tkz|hyg|szo|nrj|mkd|ymz|inh|inr|thg|kbk|bcs|jsk|chg|wkm|skj|trz|oit|mfd|kwn|rsn|nhi|tsi|thn|kzk|isk|hkk|sjg|gbk|gmo|tts|tmn|krs|okr|srs|kry|nbt|tmt|kmg|mrn|krt|ogn|rsb|mss|cym|cks|hbn|jbl|snk|tkw|amr|tky|inp|txp|sty|hgi|mng|hts|khy|ngi|gfi|iwm|tkb|okj|myz|mjc|hnz|odm|tjk|tms|kno|izn|hkn|mkg|kkc|awb|stt|tth|ang|kqs|ksg|pth|mtx|hkc|tkh|knm|ewk)-\d+\]\]$')
 def main():
     raw = open('data/stories.json').read(); D = json.loads(raw)
     ids = {r[0] for r in json.load(open('data/smiths.json'))}; sch = {x['id'] for x in json.load(open('data/schools.json'))}
@@ -141,7 +143,7 @@ def main():
             if f in v: v[f] = [t for t in v[f] if not MINE.search(t)]
     for x in D['named']:
         if x.get('p') == []: del x['p']
-    for k in [k for k in D['src'] if re.match(r'(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|tzw|sog|ksz|kdt|kjo|sot|fsn|opl|tjt|djj|htk|hno|tks|tkg|tkz|hyg|szo|nrj|mkd|ymz|inh|inr|thg|kbk|bcs|jsk|chg|wkm|skj|trz|oit|mfd|kwn|rsn|nhi|tsi|thn|kzk|isk|hkk|sjg|gbk|gmo|tts|tmn|krs|okr|srs|kry|nbt|tmt|kmg|mrn|krt|ogn|rsb|mss|hbn|jbl|snk|tkw|amr|tky|inp|txp|sty|hgi|mng|hts|khy|ngi|gfi|iwm|tkb|okj|myz|mjc|hnz|odm|tjk|tms|kno|izn|hkn|mkg|kkc|awb|stt|tth|ang|kqs|ksg|pth|mtx|hkc|tkh|knm|ewk)-\d+$', k)]: del D['src'][k]
+    for k in [k for k in D['src'] if re.match(r'(tdn|kw1|kw2|mbk|eih|tiw|nsd|ssz|uks|hkj|hnt|sjs|szh|iwk|tkj|thk|itz|chs|tsk|nmt|nmk|tzw|sog|ksz|kdt|kjo|sot|fsn|opl|tjt|djj|htk|hno|tks|tkg|tkz|hyg|szo|nrj|mkd|ymz|inh|inr|thg|kbk|bcs|jsk|chg|wkm|skj|trz|oit|mfd|kwn|rsn|nhi|tsi|thn|kzk|isk|hkk|sjg|gbk|gmo|tts|tmn|krs|okr|srs|kry|nbt|tmt|kmg|mrn|krt|ogn|rsb|mss|cym|cks|hbn|jbl|snk|tkw|amr|tky|inp|txp|sty|hgi|mng|hts|khy|ngi|gfi|iwm|tkb|okj|myz|mjc|hnz|odm|tjk|tms|kno|izn|hkn|mkg|kkc|awb|stt|tth|ang|kqs|ksg|pth|mtx|hkc|tkh|knm|ewk)-\d+$', k)]: del D['src'][k]
     def src(ref):
         b, fr = ref.split(':')
         if b in WEB: pre, name, url = WEB[b]; k = f'{pre}-{fr}'; D['src'][k] = [name, url]

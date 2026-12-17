@@ -54,6 +54,7 @@ BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tō
         'kz3': ('kz3', 2590756, 'Kotō Oshigata (古刀押形), scroll 3, unsigned drawings that count their dates to 1845'),
         'yma': ('yma', 2590576, 'Yamada Genroku Yoshisada, Tōken Oshigata (刀劔押形), vol. 1, rubbings of tangs, 1825'),
         'ymb': ('ymb', 2590577, 'Yamada Genroku Yoshisada, Tōken Oshigata (刀劔押形), vol. 2, rubbings of tangs, 1824–25'),
+        'ymi': ('ymi', 2590584, 'Yamada family, Tōken Oshigata (刀劔押形), vol. 9, rubbings of tangs, 1840s–1852'),
         'kbj': ('kbj', 926897, 'Kibi Kajikō Keifu (吉備鍛冶工系譜), genealogies of the Bizen, Bitchū and Bingo smiths, 1916'),
         'kmt': ('kmt', 854130, 'Kotō Meizukushi Taizen (古刀銘尽大全), 1792, here the 1901 reprint, vol. 1'),
         'kyk': ('kyk', 1183687, "Hon'ami Kōzan, Kōzan Oshigata (光山押形), vol. Kon (printed 1917–18)"),

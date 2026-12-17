@@ -17,6 +17,7 @@ OSH = {'tsuchiya1': ('Tsuchiya Harunao', 'Tsuchiya', 'tracing of the tang · Tsu
        'kotozu3': ('Unsigned scroll', 'Kotō', 'drawing of the blades and tangs · Kotō Oshigata, scroll 3, which counts its dates to 1845'),
        'yamada1': ('Yamada Genroku Yoshisada', 'Yamada', 'rubbing of the tang · Yamada Yoshisada, 1825'),
        'yamada2': ('Yamada Genroku Yoshisada', 'Yamada', 'rubbing of the tang · Yamada Yoshisada, 1824–25'),
+       'yamada9': ('Yamada family', 'Yamada', 'rubbing of the tang with the hamon sketched · Yamada family, 1840s–1852'),
        'imamura1': ('Imamura Chōga', 'Imamura', 'Imamura Oshigata vol. 1 (1927)')}
 raw = open('data/images.json').read(); I = json.loads(raw); n = 0
 for ln in open('tools/photos.tsv'):

@@ -17,6 +17,19 @@ __run(async()=>{const P=[],ok=(c,m)=>{if(!c)P.push(m)},key=k=>document.body.disp
   showSchool(SCH.sa);await __W(900);ok(/Kongōbyōe/.test($('#dstory .apart')?.textContent||''),'the Sa school card should have its telling-apart note against Kongōbyōe');
   showSmith(BY.unsho);await __W(900);const dzb=$('#dstory .dozen [data-cmpab="unsho/unji/unju"]');ok(dzb&&/Unji/.test($('#dstory .dozen').textContent)&&$('#dstory .dozen sup.cite'),'Unshō should list Unji and Unju as counted as one, with a citation');
   if(dzb){dzb.click();await __W(900);ok(title()==='Compare'&&/counted as one/.test($('#cmpb').textContent),'its Compare button should open all three with the dōzen note')}
+  // schools side by side: from the card's picker, the cited note, the part that differs most first, adding and removing, a bad address
+  showSchool(SCH.hasebe);await __W(900);{const b=$('#dbody [data-vsadd]');ok($('#vsq').hidden&&b,'a school card should have a Compare button with its picker folded');b.click();ok(!$('#vsq').hidden&&$('#vsq optgroup').label==='Most alike'&&[...$('#vsq optgroup').children].some(o=>o.value==='suesoshu'),'the picker should open with the most alike schools first');
+   $('#vsq').value='suesoshu';b.click();await __W(700)}
+  ok(title()==='Compare schools'&&location.hash==='#versus/hasebe/suesoshu'&&/round heads/.test($('#cmpb').textContent)&&$('#cmpb .srcs li'),'comparing two schools should show the cited note and its sources');
+  ok($('#dbody').querySelectorAll('.vsb svg [data-k="body"]').length===2&&$('#dbody').querySelectorAll('.vsp').length===7&&$('#dbody .vsf.own li'),'two drawings, six parts and the points should show, with marks');
+  ok(!$('#dprint').hidden&&!$('#dlink').hidden,'the school comparison should print and have a link');
+  $('#vsq').value='hizen';$('#dbody [data-vsadd]').click();await __W(500);ok(location.hash==='#versus/hasebe/suesoshu/hizen'&&$('#dbody .vsg.n3'),'Add should bring in a third school');
+  $('#dbody .cmprm').click();await __W(500);ok(location.hash==='#versus/suesoshu/hizen','× should take a school out');
+  showSchool(SCH.sa);await __W(900);{const b=$('#dstory .apart [data-vs]');ok(b,'a cited school pair should have a Compare button');b&&b.click();await __W(500);ok(title()==='Compare schools','its Compare button should open the school comparison')}
+  showCompare(BY.shinkai,BY.yasuyo);await __W(400);ok($('#dbody [data-vs="osaka/satsuma"]'),'comparing smiths of two schools should offer the school comparison');
+  location.hash='#versus/hosho/tegai';await __W(600);ok(/Steel/.test($('#dbody .vsp .vsh').textContent),'Hōshō and Tegai should differ most in the steel, got '+$('#dbody .vsp .vsh').textContent);
+  {const wp=window.print;let n=0;window.print=()=>{dispatchEvent(new Event('beforeprint'));n=$('#pstory').querySelectorAll('.poshi svg [data-k="body"]').length;dispatchEvent(new Event('afterprint'))};$('#dprint').click();await __W(3500);window.print=wp;ok(n===2,'school comparison print should have one oshigata per school, got '+n)}
+  location.hash='#versus/nope/rai';await __W(500);ok(!/versus/.test(location.hash),'a bad school comparison address should be cleared');
   closeDlg();await __W(500);
   // stepping through a school with the arrow keys
   showSmith(BY.sadamune);await __W(600);key('ArrowRight');await __W(500);ok(title()==='Sekishū Naotsuna','→ should open the next smith of the school');

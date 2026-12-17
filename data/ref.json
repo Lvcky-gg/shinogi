@@ -1,4 +1,97 @@
 {
+"eras":{
+"src": {
+"k39": [
+"Hon'ami Kōson, Tōken Kantei Kōwa (刀剣鑑定講話), 1925, National Diet Library, frame 39",
+"https://dl.ndl.go.jp/pid/1017613/1/39"
+],
+"k57": [
+"Hon'ami Kōson, Tōken Kantei Kōwa (刀剣鑑定講話), 1925, National Diet Library, frame 57",
+"https://dl.ndl.go.jp/pid/1017613/1/57"
+],
+"k58": [
+"Hon'ami Kōson, Tōken Kantei Kōwa (刀剣鑑定講話), 1925, National Diet Library, frame 58",
+"https://dl.ndl.go.jp/pid/1017613/1/58"
+],
+"q33": [
+"Kondō Kakudō, Kantō Hikkei (鑑刀必携), 1934, National Diet Library, frame 33",
+"https://dl.ndl.go.jp/pid/1118505/1/33"
+],
+"q34": [
+"Kondō Kakudō, Kantō Hikkei (鑑刀必携), 1934, National Diet Library, frame 34",
+"https://dl.ndl.go.jp/pid/1118505/1/34"
+],
+"q91": [
+"Kondō Kakudō, Kantō Hikkei (鑑刀必携), 1934, National Diet Library, frame 91",
+"https://dl.ndl.go.jp/pid/1118505/1/91"
+]
+},
+"cols": [
+[
+"Kotō",
+"古刀",
+"before about 1596"
+],
+[
+"Shintō",
+"新刀",
+"about 1596 to 1780"
+],
+[
+"Shinshintō",
+"新々刀",
+"from about 1781"
+]
+],
+"rows": [
+[
+"In the hand",
+"Sits calmly. Even a sturdy blade does not feel that heavy. [[k57]]",
+"Heavy. Thick kasane, wide, and full in the niku. [[k57,q33]]",
+""
+],
+[
+"Curve and point",
+"More curve than shintō. [[q33]] The shape changes a lot with the period: see the chart below.",
+"Shallow curve. A rather long kissaki with a full fukura, and mostly a low mune. [[k57,q33]]",
+"Often copies old shapes instead of shintō ones, so do not date it by shape alone. [[k58]]"
+],
+[
+"Grooves and carving",
+"On Kyoto-style tachi the groove often runs down into the tang. [[k39]]",
+"The groove usually stops in a round end just above the machi, and its top sits lower too. Little carving, apart from Umetada, Ikkanshi Tadatsuna and a few others. [[k57]]",
+"The most carving of the three: rich, crowded designs, often by a separate carver. [[k58]]"
+],
+[
+"Steel",
+"Each school has its own, above all before Ōei (1394), when smiths smelted their own iron. [[q34]]",
+"A hard shine. The burnished shinogi-ji looks too bright. [[k57]]",
+"Plain, with hardly any grain to see (muji). [[k58]]"
+],
+[
+"Edge of the hamon",
+"Soft, like mist. [[q33]]",
+"Crisp and sharply marked, often a little harsh, with bright nie. [[k57,q33]]",
+""
+],
+[
+"Start of the hamon",
+"",
+"On Kyoto and Osaka work, and some other smiths, it often starts straight even when the rest is midare. [[k57]]",
+"No straight start. [[k58]]"
+],
+[
+"Bōshi",
+"The turn-back looks hazy. [[q33]]",
+"A clear turn-back. Mostly ko-maru, and calm even above a wild hamon. [[k57,q33]]",
+"Often like old work. Many are midare-komi, and the turn-back varies. [[q91]]"
+]
+],
+"notes": [
+"Some shintō will fool you. Kondō makes an exception for the best work of Kunihiro, Tadayoshi and Nanki Shigekuni, whose nioi can be as soft as kotō. [[q33]]",
+"If the shape says kotō but the steel is plain and the carving is rich and crowded, think of shinshintō. [[k58]]"
+]
+},
 "periods":[
 ["H","Heian","~900–1185",900,1185,"The curved tachi is born from straight chokutō. Tachi are slender with deep koshi-zori, funbari and ko-kissaki; the upper blade often droops. Ko-midare and ko-chōji in ko-nie. Sanjō, Gojō, Ko-Bizen, Ko-Hōki, Ko-Aoe, Mogusa.","Nagasa about 75–85 cm, sori 2.5–3.5 cm.",[75,85],[2.4,3.6]],
 ["KE","Early Kamakura","1185–1250",1185,1250,"Emperor Go-Toba's goban-kaji gather the best smiths. Heian elegance with more body; Ko-Ichimonji, Awataguchi, Ko-Aoe at their peak.","Nagasa 72–82 cm, sori 2.4–3.2 cm.",[72,82],[2.3,3.3]],

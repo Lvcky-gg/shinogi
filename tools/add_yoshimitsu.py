@@ -11,7 +11,7 @@ H = lambda n: f" Hawley YOS{n}."
 A = [
  ["yoshimitsu_ichimonji","Ichimonji Yoshimitsu","一文字吉光","fukuoka","KL","c. 1311–1319","","Late Fukuoka Ichimonji smith, son of Sukehide. Fujishiro jōjō-saku; Tōkō Taikan ¥8M."+H(412)],
  ["yoshimitsu_sagami","Sagami Yoshimitsu","相州吉光","fukuoka","KE","c. 1201–1204","","Hawley lists him in Sagami as a pupil of a Yoshifusa, with no school given; filed with Ichimonji for that link."+H(439)],
- ["yoshimitsu_kozori1","Kozori Yoshimitsu (1st)","小反吉光 (初代)","kozori","NB","c. 1375–1389","","Dated work of 1376 and 1389. Signed 備州長船吉光 and 備前國住人吉光; the index equates him with Yoshikiyo (吉清). Tōkō Taikan ¥4M."+H(413)],
+ ["yoshimitsu_kozori1","Kozori Yoshimitsu (1st)","小反吉光 (初代)","kozori","NB","c. 1375–1389","","Dated work of 1376, signed 備州長船吉光, and of 1389, signed 備前國住人吉光; the index equates him with Yoshikiyo (吉清). Tōkō Taikan ¥4M."+H(413)],
  ["yoshimitsu_kozori2","Kozori Yoshimitsu (2nd)","小反吉光 (二代)","kozori","MO","c. 1429–1441","","A tang dated 1430 is recorded. Signed 備州長船吉光."+H(414)],
  ["yoshimitsu_kozori3","Kozori Yoshimitsu (3rd)","小反吉光 (三代)","kozori","ML","c. 1469–1487","","A date of 1482 is recorded. Signed 備州長船吉光."+H(415)],
  ["yoshimitsu_osafune4","Osafune Yoshimitsu (4th)","長船吉光 (四代)","suebizen","ML","c. 1520–1521","","A tang dated 1520 is recorded. Sue-Bizen continuation of the Kozori Yoshimitsu line; signed 備州長船吉光."+H(416)],

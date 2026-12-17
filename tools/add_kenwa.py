@@ -48,6 +48,16 @@ BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tō
         'ty3': ('tsc', 1266646, 'Tsuchiya Harunao, Tsuchiya Oshigata (土屋押形), last part, 1926'),
         'kzo': ('koy', 1183668, "Hon'ami Kōzan, Kōzan Oshigata (光山押形), vol. Ken (printed 1917–18)"),
         'okn': ('okn', 772582, 'Kanzawa Tokō (神沢杜口), Okinagusa (翁草), late Edo miscellany, vol. 15 of the 1906 edition'),
+        'hck': ('hck', 2563723, 'Kamata Natae, Honchō Kajikō (本朝鍛冶考), 1796, here the 1851 printing, part 2 of the library’s set'),
+        'kbj': ('kbj', 926897, 'Kibi Kajikō Keifu (吉備鍛冶工系譜), genealogies of the Bizen, Bitchū and Bingo smiths, 1916'),
+        'kmt': ('kmt', 854130, 'Kotō Meizukushi Taizen (古刀銘尽大全), 1792, here the 1901 reprint, vol. 1'),
+        'kyk': ('kyk', 1183687, "Hon'ami Kōzan, Kōzan Oshigata (光山押形), vol. Kon (printed 1917–18)"),
+        'srm': ('srm', 1917633, 'Sakamoto Ryōma Kankei Monjo (坂本龍馬関係文書), vol. 2, 1926'),
+        'nnr': ('nnr', 2562008, 'Nenroku (年録), record of the shogunal government, vol. 328, for 1793'),
+        'hks': ('hks', 1885085, 'Hōki-shi (伯耆志), a gazetteer of Hōki province, vol. 3 of the 1916 edition'),
+        'kur': ('kur', 815086, 'Ijin Kurozumi Munetada (偉人黒住宗忠), 1908'),
+        'krk': ('krk', 943480, 'Kurozumi Kyōso Ichidaiki (黒住教祖一代記), 1914'),
+        'snb': ('snb', 1174646, 'Shinpan Nihon Adauchi (新版日本仇討), 1931'),
         'ts': ('tks', 977701, 'Hon’ami Kōson and Murotsu Geitarō (eds), Tōkō Sōran (刀工総覧), a directory of smiths, pocket edition, 1925'),
         'tg': ('tkg', 1110622, 'Tōken Kōgei-sha (ed.), Tōkō Gairan (刀工概覧), 1943: the 1825 index to Yamada Asaemon Yoshimutsu’s Kokon Kaji Bikō, and Uchida Soten’s list of shinshintō smiths'),
         'tz': ('tkz', 854219, 'Shimizu Kitsuson (清水橘村), Zoku Tōken Zensho (続刀剣全書), 1912'),
@@ -184,7 +194,8 @@ BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tō
         'rr': ('awg', 2561077, 'Awajigusa (淡路草), vol. 2, 1825'),
         'bj': ('bcs', 766285, 'Bitchū-shi (備中誌), Aga-gun, printed 1904'),
         'x': ('tkh', 1125197, 'Hon’ami Kōson, Tōken Kantei Hiwa (刀剣鑑定秘話), 1942')}
-WEB = {'k': ('knm', 'Suekane Toshihiko, “Meibutsu Shimazu Masamune ni tsuite” (名物「島津正宗」について), Kyoto National Museum Bulletin 37', 'https://www.kyohaku.go.jp/jp/learn/assets/publications/knm-bulletin/37/037_sakuhin_a.pdf'),
+WEB = {'ryd': ('ryd', 'Sakamoto Ryōma Tabi Shinbun (ryomado.com), “腰の秋水”, on the swords of Sakamoto Ryōma, retrieved 17 Dec 2026', 'http://ryomado.com/Sakaryo/SRanec/saryo_anec02-03.html'),
+       'k': ('knm', 'Suekane Toshihiko, “Meibutsu Shimazu Masamune ni tsuite” (名物「島津正宗」について), Kyoto National Museum Bulletin 37', 'https://www.kyohaku.go.jp/jp/learn/assets/publications/knm-bulletin/37/037_sakuhin_a.pdf'),
        'e': ('ewk', 'Wikipedia (English), “Masamune”, retrieved 15 Dec 2026', 'https://en.wikipedia.org/wiki/Masamune')}
 # Short quotations from the NBTHK's Jūyō entries, as quoted on NihontoWatch: ref nj:<artist page>/<session>-<item>. Quote briefly, link the page; its own profiles are not copied, and its terms bar scripted reading.
 NJ = {'HID81': 'hidemitsu-HID81', 'HID79': 'hidemitsu-HID79', 'MOR1081': 'moromitsu-MOR1081', 'NAR12': 'nariie-NAR12', 'IYE136': 'iemori-IYE136', 'MOR287': 'morisuke-MOR287'}

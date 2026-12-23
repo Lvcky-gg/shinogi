@@ -14953,7 +14953,9 @@
 "The Kaifunki of 1620 on his steel: like the moon on a clear night, or the sky on a spring day. [[kfj-13]]",
 "A scroll of drawings from about 1845 shows two signed tantō, one with a broad groove beside the mune, one with twin grooves. Both are in suguha, and on the second a few small peaks rise just above the machi. [[kz3-39]]",
 "The same scroll calls the characters of his signature thin, and draws them small in the middle of the tang. [[kz3-39]]",
-"In another scroll of the set, a tantō signed only 吉光 stands between 行仁 and 壽命, far from the Awataguchi smiths. It has a suguha, a pointed bōshi with a long return and flowing grain. The scroll names no province, so the two characters alone don't make a blade Awataguchi. [[kz1-28]]"
+"In another scroll of the set, a tantō signed only 吉光 stands between 行仁 and 壽命, far from the Awataguchi smiths. It has a suguha, a pointed bōshi with a long return and flowing grain. The scroll names no province, so the two characters alone don't make a blade Awataguchi. [[kz1-28]]",
+"Kūchūsai Hidensho (1653): for about 1 sun above the machi the hamon has a touch of midare. It is wide in the middle and narrows at the fukura, and along the narrow part runs a second line in nie. The bōshi is round with a return, all in nioi. [[kssh-96]]",
+"Kūchūsai Hidensho (1653) on his steel: masame, but forged so that half of it looks like masame and half like itame. The book calls this a secret of the school. [[kssh-96]]"
 ],
 "p": [
 "Yoshimitsu, called Tōshirō, was Kuniyoshi's son or student; other theories make him a son of Norikuni, Kuniyasu or Shintōgo Kunimitsu. The meikan date him around Kōan (1278–1288) or Shōō (1288–1293), but no dated work is known. One theory has him from a well-placed family near Tsuruga in Echizen, trained in Guzei’in-ryū calligraphy, which experts see reflected in his carefully designed signatures. [[sk-y12]]",
@@ -15237,13 +15239,15 @@
 "yoshimitsu_yamato_ryakuo": {
 "k": [
 "Takase (1910), giving his elders’ view: a Yamato Yoshimitsu of the Ryakuō era is recorded; Takase had not seen his work, but it is said to be nothing like Awataguchi Yoshimitsu's. [[tkd-121]]",
-"Osaka price list, 1936: masame, and almost always suguha. [[opl-62]]"
+"Osaka price list, 1936: masame, and almost always suguha. [[opl-62]]",
+"Kūchūsai Hidensho (1653), on a \"Yamato Yoshimitsu\" it does not date: a narrow suguha, a darkish ji with fine grain, a round bōshi with a short return, and nie only rarely. The shape and above all the tang are like Awataguchi Yoshimitsu's, but the blade is very thick and narrow. The book names no generation, so the note may not belong to this smith alone. [[kssh-89]]"
 ],
 "p": [
 "Nihonto Club's Hawley-based index (ID YOS472) records Yamato Yoshimitsu (Ryakuō) (大和吉光 (暦応)) of Yamato, era Ryakuō (1338-1342). Ratings: Hawley 60 points. Its note: “Nara” [[nc-YOS472]]",
 "Imamura (lecture of 1898) says genuine early Senjuin work is very rare, and that Senjuin work after Kenmu (1334–36) is not much to admire. [[tkw4-6]]",
 "Osaka price list, 1936: he lived at Nara about 1338–42, and is said to have made only tantō. [[opl-62]]",
-"The Tōken Jiten (1915): a Yamato smith living at Nara, of the Ryakuō era (1338–42), or by another account of Kenryaku (1211–13). [[tjt-311]]"
+"The Tōken Jiten (1915): a Yamato smith living at Nara, of the Ryakuō era (1338–42), or by another account of Kenryaku (1211–13). [[tjt-311]]",
+"The same book says this Yamato Yoshimitsu signs 吉光 above the peg hole with 大六 below it, or the two characters 吉光 alone. [[kssh-89]]"
 ]
 },
 "yoshimochi_fukuoka": {
@@ -30513,6 +30517,14 @@
 "tjt-153": [
 "Shimizu Kitsuson (清水橘村), Tōken Jiten (刀剣辞典), 1915, National Diet Library, frame 153",
 "https://dl.ndl.go.jp/pid/936739/1/153"
+],
+"kssh-96": [
+"Hon'ami Kōho (attributed by the 1913 editor), Kūchūsai Hidensho (空中齋祕傳書), colophon dated 1653, printed in Ukō Inshi (ed.), Kantō Shūsei (鑑刀集成), 1913, National Diet Library, frame 96",
+"https://dl.ndl.go.jp/pid/951154/1/96"
+],
+"kssh-89": [
+"Hon'ami Kōho (attributed by the 1913 editor), Kūchūsai Hidensho (空中齋祕傳書), colophon dated 1653, printed in Ukō Inshi (ed.), Kantō Shūsei (鑑刀集成), 1913, National Diet Library, frame 89",
+"https://dl.ndl.go.jp/pid/951154/1/89"
 ],
 "ksn-85": [
 "Hon'ami Kōson, Tōken Kantei Kōwa (刀剣鑑定講話), 1925, National Diet Library, frame 85",

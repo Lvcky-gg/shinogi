@@ -64,6 +64,7 @@ BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tō
         'yms': ('yms', 2590594, 'Yamada family, Tōken Oshigata (刀劔押形), vol. 19, notes on cutting tests with tangs drawn, 1848–52'),
         'ymt': ('ymt', 2590595, 'Yamada family, Tōken Oshigata (刀劔押形), vol. 20, rubbings of tangs pasted in'),
         'kbj': ('kbj', 926897, 'Kibi Kajikō Keifu (吉備鍛冶工系譜), genealogies of the Bizen, Bitchū and Bingo smiths, 1916'),
+        'khs': ('kssh', 951154, "Hon'ami Kōho (attributed by the 1913 editor), Kūchūsai Hidensho (空中齋祕傳書), colophon dated 1653, printed in Ukō Inshi (ed.), Kantō Shūsei (鑑刀集成), 1913"),
         'kmt2': ('kmt2', 854131, 'Kotō Meizukushi Taizen (古刀銘尽大全), 1792, here the 1901 reprint, vol. 2'),
         'kmt': ('kmt', 854130, 'Kotō Meizukushi Taizen (古刀銘尽大全), 1792, here the 1901 reprint, vol. 1'),
         'kyk': ('kyk', 1183687, "Hon'ami Kōzan, Kōzan Oshigata (光山押形), vol. Kon (printed 1917–18)"),

@@ -74,6 +74,7 @@ BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tō
         'snb': ('snb', 1174646, 'Shinpan Nihon Adauchi (新版日本仇討), 1931'),
         'ts': ('tks', 977701, 'Hon’ami Kōson and Murotsu Geitarō (eds), Tōkō Sōran (刀工総覧), a directory of smiths, pocket edition, 1925'),
         'tg': ('tkg', 1110622, 'Tōken Kōgei-sha (ed.), Tōkō Gairan (刀工概覧), 1943: the 1825 index to Yamada Asaemon Yoshimutsu’s Kokon Kaji Bikō, and Uchida Soten’s list of shinshintō smiths'),
+        'tzn': ('tkzn', 854218, 'Shimizu Kitsuson (清水橘村), Tōken Zensho (刀剣全書), main volume, 1911–12'),
         'tz': ('tkz', 854219, 'Shimizu Kitsuson (清水橘村), Zoku Tōken Zensho (続刀剣全書), 1912'),
         'hy': ('hyg', 1145914, 'Wakayama Kōzō (若山甲蔵), Hyūga Bunken Shiryō (日向文献史料), 1934; here Kamata Natae, Shintō Bengi (新刀弁疑), 1779, and local lives of Kunihiro and Shinkai'),
         'sz': ('szo', 1206966, 'Numadate Aizō (沼舘愛三), Swordsmiths of Tōtōmi, Suruga and Izu (遠駿豆三州に於ける刀鍛冶), in Shizuoka-ken Kyōdo Kenkyū 6, 1936'),

@@ -33,6 +33,7 @@ A = [
  ["yoshimitsu_hizen","Hizen Yoshimitsu","肥前吉光","hizen","SH","c. 1624–1644","","Signed 肥前國吉光."+H(424)],
  ["yoshimitsu_settsu","Settsu Yoshimitsu","摂州吉光","mishina","SH","c. 1661–1673","","Pupil of Yoshimichi; signed 攝州住藤原吉光, and also worked as Yoshisada (吉貞). Tōkō Taikan ¥1.5M."+H(444)],
  ["yoshimitsu_fukuda","Fukuda Yoshimitsu","肥前国吉光 (福田光雄)","gendai","GD","1935–1970","","Fukuda Mitsuo (b. 1912) of Saga; studied under Koyama Nobumitsu from 1932 and worked as a navy-commissioned smith. Sesko, Index of Japanese Swordsmiths p. 840."+H(438)],
+ ["yoshimitsu_mikawa","Mikawa Yakuōji Yoshimitsu","三河薬王寺吉光","ishido","ML","c. 1487–1489","","Mikawa, of the Yakuōji smiths; son of Kuniyoshi in the Tōken Zensho (1912). Signed 佐竹住藥王寺吉光. Not in the Hawley-based index; filed with Yakuōji Suketsugu."],
  ["yoshimitsu_tanaka","Tanaka Yoshimitsu","田中吉光","gendai","GD","1969–1989","","Nagano smith; signed 於坂城伊那谷吉光作 and 田中吉光."+H(437)],
 ]
 

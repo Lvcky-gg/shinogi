@@ -20,6 +20,7 @@ OSH = {'tsuchiya1': ('Tsuchiya Harunao', 'Tsuchiya', 'tracing of the tang · Tsu
        'yamada4': ('Yamada family', 'Yamada', 'rubbing of the tang with the hamon sketched · Yamada family, about 1842'),
        'yamada5': ('Yamada family', 'Yamada', 'rubbing of the tang with the hamon and bōshi sketched · Yamada family, about 1843'),
        'yamada6': ('Yamada family', 'Yamada', 'rubbing of the tang with the hamon sketched · Yamada family, 1844'),
+       'yamada7': ('Yamada family', 'Yamada', 'rubbing of the tang · Yamada family, 1840s'),
        'yamada9': ('Yamada family', 'Yamada', 'rubbing of the tang with the hamon sketched · Yamada family, 1840s–1852'),
        'imamura1': ('Imamura Chōga', 'Imamura', 'Imamura Oshigata vol. 1 (1927)')}
 raw = open('data/images.json').read(); I = json.loads(raw); n = 0

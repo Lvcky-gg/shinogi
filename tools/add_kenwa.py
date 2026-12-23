@@ -57,6 +57,7 @@ BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tō
         'ymd': ('ymd', 2590579, 'Yamada family, Tōken Oshigata Zokuhen (刀剣押形続篇), vol. 4, rubbings of tangs and notes on cutting tests, 1841–42'),
         'yme': ('yme', 2590580, 'Yamada family, Tōken Oshigata Zokuhen (刀剣押形続篇), vol. 5, rubbings of tangs and notes on cutting tests, 1842–43'),
         'ymf': ('ymf', 2590581, 'Yamada family, Tōken Oshigata Zokuhen (刀剣押形続篇), vol. 6, rubbings of tangs and notes on cutting tests, 1844'),
+        'ymg': ('ymg', 2590582, 'Yamada family, Tōken Oshigata Zokuhen (刀剣押形続篇), vol. 7, rubbings of tangs pasted in, 1840s'),
         'ymi': ('ymi', 2590584, 'Yamada family, Tōken Oshigata (刀劔押形), vol. 9, rubbings of tangs, 1840s–1852'),
         'kbj': ('kbj', 926897, 'Kibi Kajikō Keifu (吉備鍛冶工系譜), genealogies of the Bizen, Bitchū and Bingo smiths, 1916'),
         'kmt': ('kmt', 854130, 'Kotō Meizukushi Taizen (古刀銘尽大全), 1792, here the 1901 reprint, vol. 1'),

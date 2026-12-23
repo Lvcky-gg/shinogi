@@ -36,6 +36,9 @@ A = [
  ["yoshimitsu_mikawa","Mikawa Yakuōji Yoshimitsu","三河薬王寺吉光","ishido","ML","c. 1487–1489","","Mikawa, of the Yakuōji smiths; son of Kuniyoshi in the Tōken Zensho (1912). Signed 佐竹住藥王寺吉光. Not in the Hawley-based index; filed with Yakuōji Suketsugu."],
  ["yoshimitsu_sa","Chikuzen Sa Yoshimitsu","筑前左吉光","sa","MO","c. 1394–1428","","Chikuzen, of the later Sa line. The Tōkō Sōran (1925, after one older book) and the Tōken Jiten (1915) put him in Ōei; the Kotō Meizukushi Taizen (1792) lists him among the Sa smiths with no date. Not in the Hawley-based index."],
  ["yoshimitsu_naminohira","Naminohira Yoshimitsu","波平吉光","naminohira","ML","c. 1469–1487","","Satsuma, of Taniyama; signs 波平吉光作 in the Kotō Meizukushi Taizen (1792). The Tōken Jiten (1915) calls him a kotō smith and, after one account, puts him in Bunmei; the date is not sure. Not in the Hawley-based index."],
+ ["yoshimitsu_tosa_genroku","Tosa Yoshimitsu (Genroku)","土佐吉光 (元禄)","tegai","SH","c. 1688–1704","","Tosa smith of the Genroku era, called a late branch of Awataguchi in the Dai Nihon Jinmei Jisho (1926) genealogy. Also in the 1825 index to the Kokon Kaji Bikō and the Tōken Jiten (1915). Not in the Hawley-based index; filed with the Tosa Yoshimitsu line."],
+ ["yoshimitsu_fujimoto","Tosa Yoshimitsu (Fujimoto Keinojō)","土佐吉光 (藤本慶之丞)","tosa","SS","c. 1844–1854","","Fujimoto Keinojō of Tosa, pupil of Sa Yukihide; first signed 敬吉, later the two characters 吉光 and 土佐國住吉光作. Counted as the 10th of the shintō Tosa Yoshimitsu line. Not in the Hawley-based index."],
+ ["yoshimitsu_aizu","Aizu Tōshirō Yoshimitsu","会津藤四郎吉光","aizu","SS","c. 1772–1781","","Aizu, Mutsu; signs 奥州會津藤四郎吉光, of the An'ei era. The Tōkō Sōran (1925) adds a 2nd generation in Kyōwa and a 3rd in Tenpō. Not in the Hawley-based index."],
  ["yoshimitsu_tanaka","Tanaka Yoshimitsu","田中吉光","gendai","GD","1969–1989","","Nagano smith; signed 於坂城伊那谷吉光作 and 田中吉光."+H(437)],
 ]
 
@@ -46,6 +49,7 @@ EDGES = [
  ["yoshimitsu_tosa1","yoshimitsu_tosa2","f"],["yoshimitsu_tosa2","yoshimitsu_tosa3","f"],["yoshimitsu_tosa3","yoshimitsu_tosa4","f"],
  ["yoshimitsu_tosa4","yoshimitsu_tosa5","f"],["yoshimitsu_tosa5","yoshimitsu_tosa6","f"],
  ["yoshimichi_osaka","yoshimitsu_settsu","s"],
+ ["yukihide","yoshimitsu_fujimoto","s"],
 ]
 
 def main():

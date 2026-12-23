@@ -34,6 +34,8 @@ A = [
  ["yoshimitsu_settsu","Settsu Yoshimitsu","摂州吉光","mishina","SH","c. 1661–1673","","Pupil of Yoshimichi; signed 攝州住藤原吉光, and also worked as Yoshisada (吉貞). Tōkō Taikan ¥1.5M."+H(444)],
  ["yoshimitsu_fukuda","Fukuda Yoshimitsu","肥前国吉光 (福田光雄)","gendai","GD","1935–1970","","Fukuda Mitsuo (b. 1912) of Saga; studied under Koyama Nobumitsu from 1932 and worked as a navy-commissioned smith. Sesko, Index of Japanese Swordsmiths p. 840."+H(438)],
  ["yoshimitsu_mikawa","Mikawa Yakuōji Yoshimitsu","三河薬王寺吉光","ishido","ML","c. 1487–1489","","Mikawa, of the Yakuōji smiths; son of Kuniyoshi in the Tōken Zensho (1912). Signed 佐竹住藥王寺吉光. Not in the Hawley-based index; filed with Yakuōji Suketsugu."],
+ ["yoshimitsu_sa","Chikuzen Sa Yoshimitsu","筑前左吉光","sa","MO","c. 1394–1428","","Chikuzen, of the later Sa line. The Tōkō Sōran (1925, after one older book) and the Tōken Jiten (1915) put him in Ōei; the Kotō Meizukushi Taizen (1792) lists him among the Sa smiths with no date. Not in the Hawley-based index."],
+ ["yoshimitsu_naminohira","Naminohira Yoshimitsu","波平吉光","naminohira","ML","c. 1469–1487","","Satsuma, of Taniyama; signs 波平吉光作 in the Kotō Meizukushi Taizen (1792). The Tōken Jiten (1915) calls him a kotō smith and, after one account, puts him in Bunmei; the date is not sure. Not in the Hawley-based index."],
  ["yoshimitsu_tanaka","Tanaka Yoshimitsu","田中吉光","gendai","GD","1969–1989","","Nagano smith; signed 於坂城伊那谷吉光作 and 田中吉光."+H(437)],
 ]
 

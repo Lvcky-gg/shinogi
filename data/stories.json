@@ -18329,7 +18329,28 @@
 "p": [
 "The Tōken Zensho (1912) sets out the Mikawa smiths: Kunimori of Kyōto's Ōmiya line in Ōei, his son Kunitsuna, Kunitsuna's son Kuniyoshi in Chōroku, and Kuniyoshi's son Yoshimitsu in the Chōkyō era (1487–89), who signs 佐竹住藥王寺吉光. [[tkzn-105]]",
 "The same price list has a Takamitsu (孝滿) signing 藥王寺孝滿 in the Bunmei era (1469–87), and says he is held to be the same man as the Mikawa Yoshimitsu. [[opl-78]]",
-"The Tōkō Sōran (1925) counts 24 smiths named 吉光 and lists him among them as 佐竹住藥王子吉光, Chōkyō, Mikawa. [[tks-63]]"
+"The Tōkō Sōran (1925) counts 24 smiths named 吉光 and lists him among them as 佐竹住藥王子吉光, Chōkyō, Mikawa. [[tks-63]]",
+"The Kotō Meizukushi Taizen (1792) draws the Mikawa line as Kunitsuna (Eikyō), his son Kuniyoshi, then Yoshimitsu, whom it dates about Bun'an (1444–49), forty years before the Chōkyō date of the later books. It gives him two sons, Yoshinori and Michiyoshi. [[kmt-30]]",
+"The Tōken Jiten (1915) calls him Yakuōji Yoshimitsu of Satake in Mikawa and gives Chōkyō (1487–89), or else Bun'an (1444–49). It adds that some make him Kuniyoshi's son and put him in Genkō–Shōchū (1321–26), and that another of the name worked about Meitoku (1390–94). [[tjt-311]]",
+"The Kotō Meizukushi Taizen (1792) counts the smiths named 吉光 by place, and one of them is ミカハ薬王寺, the Yakuōji smith of Mikawa. [[kmt-49]]"
+]
+},
+"yoshimitsu_sa": {
+"k": [],
+"p": [
+"The Kotō Meizukushi Taizen (1792) lists a Yoshimitsu among the Sa smiths of Chikuzen, beside Sadayoshi, the son of Sadahiro. It gives no date and no signature. [[kmt2-18]]",
+"The same book's count of smiths named 吉光 has one at the end of the Sa line (左ノ末). [[kmt-49]]",
+"The Tōken Jiten (1915): a Chikuzen smith of the Sa school, working in the Ōei era (1394–1428). [[tjt-311]]",
+"The Tōkō Sōran (1925) also has him, \"after one book\": Chikuzen, Sa school, a two-character signature, Ōei. [[tks-63]]"
+]
+},
+"yoshimitsu_naminohira": {
+"k": [],
+"p": [
+"The Kotō Meizukushi Taizen (1792) lists him among the Naminohira smiths of Satsuma, between Shigeyoshi and Morishige, and says he signs 波平吉光作. It gives no date. [[kmt2-30]]",
+"The same book's count of smiths named 吉光 has one at Naminohira. [[kmt-49]]",
+"The Tōken Jiten (1915): he uses the Naminohira name, lived at Taniyama in Satsuma, and was a kotō smith, by one account of the Bunmei era (1469–87). [[tjt-311]]",
+"The Tōkō Sōran (1925) lists a Naminohira Yoshimitsu of Satsuma among its 24 smiths named 吉光, with no date. [[tks-63]]"
 ]
 }
 },
@@ -30461,6 +30482,22 @@
 "tkzn-105": [
 "Shimizu Kitsuson (清水橘村), Tōken Zensho (刀剣全書), main volume, 1911–12, National Diet Library, frame 105",
 "https://dl.ndl.go.jp/pid/854218/1/105"
+],
+"kmt-30": [
+"Kotō Meizukushi Taizen (古刀銘尽大全), 1792, here the 1901 reprint, vol. 1, National Diet Library, frame 30",
+"https://dl.ndl.go.jp/pid/854130/1/30"
+],
+"kmt-49": [
+"Kotō Meizukushi Taizen (古刀銘尽大全), 1792, here the 1901 reprint, vol. 1, National Diet Library, frame 49",
+"https://dl.ndl.go.jp/pid/854130/1/49"
+],
+"kmt2-18": [
+"Kotō Meizukushi Taizen (古刀銘尽大全), 1792, here the 1901 reprint, vol. 2, National Diet Library, frame 18",
+"https://dl.ndl.go.jp/pid/854131/1/18"
+],
+"kmt2-30": [
+"Kotō Meizukushi Taizen (古刀銘尽大全), 1792, here the 1901 reprint, vol. 2, National Diet Library, frame 30",
+"https://dl.ndl.go.jp/pid/854131/1/30"
 ],
 "ksn-85": [
 "Hon'ami Kōson, Tōken Kantei Kōwa (刀剣鑑定講話), 1925, National Diet Library, frame 85",

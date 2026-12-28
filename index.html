@@ -880,7 +880,7 @@ a.brand{text-decoration:none;color:inherit;border-radius:6px;transition:opacity 
 @media(max-width:860px){.kparts{scroll-margin-top:120px}}
 @media(max-width:600px){.taq .mq{grid-template-columns:minmax(0,1fr)}.ktrow button{font-size:.8125rem}.kquiz .kseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}#srsdeck{flex-wrap:wrap}.kseg button{padding:6px 8px}.kparts button{font-size:.75rem}.kparts i{font-size:1.0625rem}.mq .btn{min-height:52px}}
 @media(prefers-reduced-motion:reduce){.ktrow button::after{transition:none}}
-@media print{.kparts,.kpnext,.cjump,.rtabs,.ktabs,.xmore{display:none!important}.xtra[hidden]{display:block!important;content-visibility:visible!important}}
+@media print{.kparts,.kpnext,.cjump,.rtabs,.ktabs,.xmore{display:none!important}.xtra[hidden]{display:block!important;content-visibility:visible!important}/* a fade-in would start at the moment of printing and leave its text invisible on paper */.pstory,.pstory *,#pblank,#pblank *,.xtra{animation:none!important;transition:none!important}}
 /* ── Display settings, skip link, stronger contrast, forced colours ── */
 .skip{position:fixed;left:12px;top:8px;z-index:60;padding:12px 18px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;transform:translateY(-200%)}.skip:focus{transform:none}
 :is(h1,h2,h3)[tabindex="-1"]:focus{outline:none}
@@ -1776,7 +1776,7 @@ function placeNav(){const a=document.querySelector('.top nav a[aria-current]'),b
 let POSN=0;
 function oshiFig(T,cap,cls){const fig=document.createElement('figure');fig.className='oshi poshi'+(cls?' '+cls:'');const id='po'+(++POSN);
   fig.innerHTML=`<svg id="${id}" role="img" aria-label="Oshigata drawing"></svg>${cap?`<figcaption><span lang="ja">押形</span> ${esc(cap)}</figcaption>`:''}`;
-  $('#pstage').appendChild(fig);const sv=fig.querySelector('svg');R.cur.delete(sv);R.set(T,sv);sv.setAttribute('viewBox',`0 0 ${sv.clientWidth} ${sv.clientHeight}`);R.cur.delete(sv);fig.remove();return fig}
+  $('#pstage').appendChild(fig);const sv=fig.querySelector('svg');R.cur.delete(sv);R.set(T,sv);{/* a short, curved blade can rise past the stage: widen the frame to hold the whole outline */const W=sv.clientWidth,H=sv.clientHeight;let t=0,b=H;sv.querySelectorAll('[data-k="body"],[data-k="nak"]').forEach(e=>{try{const r=e.getBBox();if(r.height){t=Math.min(t,r.y-6);b=Math.max(b,r.y+r.height+6)}}catch{}});sv.setAttribute('viewBox',`0 ${t} ${W} ${b-t}`)}R.cur.delete(sv);fig.remove();return fig}
 const strongF=f=>new Set(Object.entries(f||{}).filter(([,w])=>w>=2).map(([c])=>c));
 /* the oshigata(s) for whatever is printing */
 function printOshi(){const k=PFOR&&PFOR.k,id=PFOR&&PFOR.id,out=[];

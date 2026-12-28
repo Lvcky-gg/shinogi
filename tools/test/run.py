@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Headless browser checks for Shinogi.
 
-    python3 tools/test/run.py            # sweep, links, behaviour, phone, home, load, rank, axe
+    python3 tools/test/run.py            # sweep, links, behaviour, phone, home, load, rank, print, axe
     python3 tools/test/run.py sweep axe  # just these
     python3 tools/test/run.py offline    # service worker (starts a local server)
 
@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT, CACHE = os.path.join(HERE, '.out'), os.path.join(HERE, '.cache')
 AXE_URL = 'https://unpkg.com/axe-core@4.10.2/axe.min.js'
 BLOCK = '<script>\n{\nconst $=s=>document.querySelector(s);'
-DEFAULT = ['sweep', 'links', 'behaviour', 'phone', 'home', 'load', 'rank', 'axe']
+DEFAULT = ['sweep', 'links', 'behaviour', 'phone', 'home', 'load', 'rank', 'print', 'axe']
 
 
 def browser():
@@ -122,6 +122,34 @@ def run_offline():
     return {'ok': all(r['ok'] for r in out), 'detail': ' · '.join(r['detail'] for r in out)}
 
 
+def run_print():
+    """Print real PDFs and check that every story note can be read on them. Text that is laid out but
+    invisible (an animation caught at its first frame, say) is missing from the PDF's text, so this sees it."""
+    if not shutil.which('pdftotext'):
+        return {'ok': True, 'detail': 'skipped: pdftotext (poppler) is not installed'}
+    class H(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+    srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, directory=ROOT))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    os.makedirs(OUT, exist_ok=True); prof = os.path.join(OUT, 'printprofile'); shutil.rmtree(prof, ignore_errors=True)
+    D = json.load(open(os.path.join(ROOT, 'data', 'stories.json'), encoding='utf-8')); flat = lambda x: re.sub(r'\W+', '', x)
+    problems, n = [], 0
+    try:
+        for kind, i in (('smith', 'yoshimitsu'), ('smith', 'masamune'), ('school', 'awataguchi')):
+            pdf = os.path.join(OUT, f'print-{i}.pdf')
+            if os.path.exists(pdf): os.remove(pdf)
+            subprocess.run([browser(), '--headless=new', '--disable-gpu', f'--user-data-dir={prof}', '--virtual-time-budget=20000', '--no-pdf-header-footer', f'--print-to-pdf={pdf}',
+                            f'http://127.0.0.1:{srv.server_address[1]}/index.html#{kind}/{i}'], capture_output=True, timeout=120)
+            if not os.path.exists(pdf): problems.append(f'{i}: no PDF was made'); continue
+            text = flat(subprocess.run(['pdftotext', pdf, '-'], capture_output=True, text=True).stdout)
+            notes = [re.sub(r'\s*\[\[[^\]]+\]\]', '', x)[:45] for k in 'pk' for x in D[kind][i].get(k, [])]
+            lost = [x for x in notes if flat(x) not in text]; n += len(notes)
+            if lost: problems.append(f'{i}: {len(lost)} of {len(notes)} notes are invisible on paper, first: {lost[0]}')
+    finally:
+        srv.shutdown()
+    return {'ok': not problems, 'detail': f'{n} story notes readable on paper' if not problems else 'print lost story text', 'problems': problems}
+
+
 RUNNERS = {
     'sweep': lambda: run_page('sweep', page(suite('sweep'))),
     'links': lambda: run_page('links', page(suite('links'))),
@@ -130,6 +158,7 @@ RUNNERS = {
     'home': lambda: run_page('home', page(suite('home'))),
     'load': lambda: run_page('load', page(suite('load'))),
     'rank': lambda: run_page('rank', page(suite('rank'))),
+    'print': run_print,
     'axe': run_axe,
     'offline': run_offline,
 }

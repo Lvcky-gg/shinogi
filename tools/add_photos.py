@@ -26,6 +26,7 @@ OSH = {'tsuchiya1': ('Tsuchiya Harunao', 'Tsuchiya', 'tracing of the tang · Tsu
        'yamada11': ('Yamada family', 'Yamada', 'rubbing of the tang · Yamada family, 1840s'),
        'yamada20': ('Yamada family', 'Yamada', 'rubbing of the tang · Yamada family scrapbook'),
        'umetada': ('Umetada workshop', 'Umetada', 'drawing of the tang · Umetada Meikan, made mostly in the early 1600s, printed 1917'),
+       'teihaku': ('Imperial Household Museums', 'Teihaku', 'plate in the annual report of the Imperial Household Museums for 1925 (1926)'),
        'imamura1': ('Imamura Chōga', 'Imamura', 'Imamura Oshigata vol. 1 (1927)')}
 raw = open('data/images.json').read(); I = json.loads(raw); n = 0
 for ln in open('tools/photos.tsv'):
@@ -35,7 +36,7 @@ for ln in open('tools/photos.tsv'):
     if any(w['u'] == u for w in ws): continue
     if u.startswith('img/osh/'):
         by, bk, tail = OSH[u.split('/')[2].split('-')[0]]
-        ws.append({'c': t, 'm': m + ' · ' + tail, 'u': u, 'f': f, 'lic': 'Public domain', 'by': by, 'src': 'National Diet Library (' + ('Fujishiro, Nihon Tōkō Jiten' if bk == 'Fujishiro' else 'Umetada Meikan' if bk == 'Umetada' else bk + ' Oshigata') + ')'}); n += 1; continue
+        ws.append({'c': t, 'm': m + ' · ' + tail, 'u': u, 'f': f, 'lic': 'Public domain', 'by': by, 'src': 'National Diet Library (' + ('Fujishiro, Nihon Tōkō Jiten' if bk == 'Fujishiro' else 'Umetada Meikan' if bk == 'Umetada' else 'Imperial Household Museums, annual report' if bk == 'Teihaku' else bk + ' Oshigata') + ')'}); n += 1; continue
     ws.append({'c': t, 'm': m, 'u': u, 'f': f, 'lic': 'CC BY 4.0', 'by': '', 'src': SRC[f.split('/')[4]]}); n += 1
 one = '\n' not in raw.strip()
 open('data/images.json', 'w').write((json.dumps(I, ensure_ascii=False, separators=(',', ':')) if one else json.dumps(I, ensure_ascii=False, indent=0)) + ('\n' if raw.endswith('\n') else ''))

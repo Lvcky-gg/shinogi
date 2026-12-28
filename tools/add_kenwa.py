@@ -105,6 +105,8 @@ BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tō
         'hoa': ('hoa', 2552933, "Kotō (古刀), tangs copied by Hon'ami 忠皎, 18th head of the family, 1794, vol. 1"),
         'hoc': ('hoc', 2552935, "Kotō (古刀), tangs copied by Hon'ami 忠皎, 18th head of the family, 1794, vol. 3"),
         'hod': ('hod', 2552936, "Kotō (古刀), tangs copied by Hon'ami 忠皎, 18th head of the family, 1794, vol. 4"),
+        'hoe': ('hoe', 2552937, "Kotō (古刀), tangs copied by Hon'ami 忠皎, 18th head of the family, 1794, vol. 5"),
+        'hsg': ('hsg', 2540978, 'Tōken no Zu (刀剣の図), a scroll of sword drawings by Hasegawa Chūemon Naotsugu, dated the sixth month of 1620'),
         'kmt2': ('kmt2', 854131, 'Kotō Meizukushi Taizen (古刀銘尽大全), 1792, here the 1901 reprint, vol. 2'),
         'kmt': ('kmt', 854130, 'Kotō Meizukushi Taizen (古刀銘尽大全), 1792, here the 1901 reprint, vol. 1'),
         'kyk': ('kyk', 1183687, "Hon'ami Kōzan, Kōzan Oshigata (光山押形), vol. Kon (printed 1917–18)"),

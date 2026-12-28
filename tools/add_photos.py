@@ -35,6 +35,7 @@ OSH = {'tsuchiya1': ('Tsuchiya Harunao', 'Tsuchiya', 'tracing of the tang · Tsu
        'koto4': ('Hon’ami 忠皎', 'Hon’ami 1794', 'copy of the tang · Kotō, vol. 4, by the 18th head of the Hon’ami, 1794'),
        'koto5': ('Hon’ami 忠皎', 'Hon’ami 1794', 'copy of the tang · Kotō, vol. 5, by the 18th head of the Hon’ami, 1794'),
        'hasegawa': ('Hasegawa Naotsugu', 'Hasegawa 1620', 'drawing · Tōken no Zu, a scroll by Hasegawa Chūemon Naotsugu, 1620'),
+       'meibutsu': ('Ukō Inshi', 'Meibutsu-chō 1913', 'woodcut of the tang and point · appendix to the Shōchū Tōken Meibutsu-chō, 1913'),
        'honami': ('Hon’ami Kōtoku and Kōon', 'Hon’ami 1928', 'drawing of the blade and tang · Hon’ami drawings printed with the Tsuguhira Oshigata, 1928'),
        'imamura1': ('Imamura Chōga', 'Imamura', 'Imamura Oshigata vol. 1 (1927)')}
 raw = open('data/images.json').read(); I = json.loads(raw); n = 0

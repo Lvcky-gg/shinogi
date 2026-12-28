@@ -30,6 +30,7 @@ OSH = {'tsuchiya1': ('Tsuchiya Harunao', 'Tsuchiya', 'tracing of the tang · Tsu
        'itsukushima': ('Yamano Shunpōsai and others', 'Itsukushima', 'rubbing of the tang and drawing of the blade · Itsukushima Zue, vol. 8 (1842)'),
        'shinei': ('Unsigned album', 'Shin’ei', 'rubbing of the tang, blade drawn · Kotō Shin’ei, Edo-period album'),
        'meifu': ('Unsigned album', 'Meifu', 'rubbing of the tang · Tōkei Meifu, Edo-period album'),
+       'honami': ('Hon’ami Kōtoku and Kōon', 'Hon’ami 1928', 'drawing of the blade and tang · Hon’ami drawings printed with the Tsuguhira Oshigata, 1928'),
        'imamura1': ('Imamura Chōga', 'Imamura', 'Imamura Oshigata vol. 1 (1927)')}
 raw = open('data/images.json').read(); I = json.loads(raw); n = 0
 for ln in open('tools/photos.tsv'):
@@ -39,7 +40,7 @@ for ln in open('tools/photos.tsv'):
     if any(w['u'] == u for w in ws): continue
     if u.startswith('img/osh/'):
         by, bk, tail = OSH[u.split('/')[2].split('-')[0]]
-        ws.append({'c': t, 'm': m + ' · ' + tail, 'u': u, 'f': f, 'lic': 'Public domain', 'by': by, 'src': 'National Diet Library (' + ('Fujishiro, Nihon Tōkō Jiten' if bk == 'Fujishiro' else 'Umetada Meikan' if bk == 'Umetada' else 'Imperial Household Museums, annual report' if bk == 'Teihaku' else 'Itsukushima Zue' if bk == 'Itsukushima' else 'Kotō Shin’ei' if bk == 'Shin’ei' else 'Tōkei Meifu' if bk == 'Meifu' else bk + ' Oshigata') + ')'}); n += 1; continue
+        ws.append({'c': t, 'm': m + ' · ' + tail, 'u': u, 'f': f, 'lic': 'Public domain', 'by': by, 'src': 'National Diet Library (' + ('Fujishiro, Nihon Tōkō Jiten' if bk == 'Fujishiro' else 'Umetada Meikan' if bk == 'Umetada' else 'Imperial Household Museums, annual report' if bk == 'Teihaku' else 'Itsukushima Zue' if bk == 'Itsukushima' else 'Hon’ami drawings, 1928' if bk == 'Hon’ami 1928' else 'Kotō Shin’ei' if bk == 'Shin’ei' else 'Tōkei Meifu' if bk == 'Meifu' else bk + ' Oshigata') + ')'}); n += 1; continue
     ws.append({'c': t, 'm': m, 'u': u, 'f': f, 'lic': 'CC BY 4.0', 'by': '', 'src': SRC[f.split('/')[4]]}); n += 1
 one = '\n' not in raw.strip()
 open('data/images.json', 'w').write((json.dumps(I, ensure_ascii=False, separators=(',', ':')) if one else json.dumps(I, ensure_ascii=False, indent=0)) + ('\n' if raw.endswith('\n') else ''))

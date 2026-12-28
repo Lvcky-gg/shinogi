@@ -97,6 +97,7 @@ BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tō
         'ksi': ('ksi', 2533694, 'Kotō Shin’ei (古刀真影), an unsigned Edo-period album of tang rubbings with the hamon drawn; its notes run to at least 1813'),
         'tkm': ('tkm', 2533693, 'Tōkei Meifu (刀茎銘譜), an unsigned album of tang rubbings; one is dated 1835'),
         'hcf': ('hcf', 2563722, 'Kamata Natae, Honchō Kajikō (本朝鍛冶考), 1796, here the 1851 printing, part 1 of the library’s set'),
+        'tgh': ('tgh', 1190999, 'Tsuguhira Oshigata (継平押形), drawings finished in 1717, printed in 1928 with the drawings of Hon’ami Kōtoku and Hon’ami Kōon'),
         'kmt2': ('kmt2', 854131, 'Kotō Meizukushi Taizen (古刀銘尽大全), 1792, here the 1901 reprint, vol. 2'),
         'kmt': ('kmt', 854130, 'Kotō Meizukushi Taizen (古刀銘尽大全), 1792, here the 1901 reprint, vol. 1'),
         'kyk': ('kyk', 1183687, "Hon'ami Kōzan, Kōzan Oshigata (光山押形), vol. Kon (printed 1917–18)"),

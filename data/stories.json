@@ -3645,7 +3645,8 @@
 "p": [
 "The Meibutsu-chō gives it as 2 shaku 2 sun 8 bu (about 69 cm) with an added signature: it had been about 2 shaku 8 sun 3 bu, burned, was rehardened and cut down to this length. The annotator says it burned in the Meireki fire of 1657 and was rehardened by Echizen Yasutsugu, probably when the hamon became straight, and explains the name (“one in a lifetime”) by Yoshimitsu having otherwise made only tantō and naginata. Imamura Chōga told him the hamon starts in midare near the base and turns to suguha, and that the steel is so fine it hardly looks rehardened; by 1919 the Owari Tokugawa had presented it to the Imperial Household Ministry. [[mbc-120]]",
 "The Umetada book draws another long blade signed 吉光 and says it is not this one. It is 2 shaku 2 sun 5 bu, against 2 shaku 2 sun 8 bu for this sword in the register. A later note in the book says this one was narrow with grooves on both sides, and that its hamon became straight but was once midare. [[umt-37]]",
-"Some copies of the register add a sword at Osaka called only “the lord's Yoshimitsu”, 2 shaku 3 sun 3 bu (about 71 cm), which burned there. The editor of 1913 was sure it was this one, although the main entry says 2 shaku 2 sun 8 bu. [[mbn-147]]"
+"Some copies of the register add a sword at Osaka called only “the lord's Yoshimitsu”, 2 shaku 3 sun 3 bu (about 71 cm), which burned there. The editor of 1913 was sure it was this one, although the main entry says 2 shaku 2 sun 8 bu. [[mbn-147]]",
+"A chronicle of the Mōri gives the day it changed hands. Hideyoshi visited the Mōri house on the 18th of the ninth month of 1590, and with the first cups he was given “the tachi called Ichigo Hitofuri”, signed by Yoshimitsu, in fittings of shakudō with paulownia crests. Kobayakawa Takakage announced the gift. [[mhk-170]]"
 ]
 },
 {
@@ -6381,7 +6382,9 @@
 "id": "yoshimitsu",
 "p": [
 "Asakura Yoshikage's heirloom. Nobunaga took it when Yoshikage killed himself in 1573. It had never been worn down, so it was called Arami, “new blade”. It burned with Hideyori's great hall at Osaka in 1615. [[mbk-123]]",
-"The Hon'ami part draws the whole dagger: unsigned, 9 sun 3 bu (about 28 cm), with a three-faced back, twin grooves, a wavy hamon near the base and a gourd-shaped peg hole. It adds that it burned at Osaka on the 7th of the fifth month of 1615. Tsuguhira's drawing of the tang agrees. [[tgh-198]]"
+"The Hon'ami part draws the whole dagger: unsigned, 9 sun 3 bu (about 28 cm), with a three-faced back, twin grooves, a wavy hamon near the base and a gourd-shaped peg hole. It adds that it burned at Osaka on the 7th of the fifth month of 1615. Tsuguhira's drawing of the tang agrees. [[tgh-198]]",
+"The monk Eishun of Nara wrote about an Arami Tōshirō in his diary in 1585, probably this one. When Niwa Nagahide died that spring it went to Hideyoshi as a keepsake. Eishun's visitor had seen it: a short sword by Yoshimitsu, 1 shaku long (about 30 cm), famous, and as fresh as if it had never touched a whetstone. [[tmnx-218]]",
+"The same diary says it was once found lying on the shore near Ōtsu. The finder tore off the metal fittings, leaving only the grip ornaments, which were thought to be lions. It then passed from hand to hand until it reached Niwa Nagahide. The ornaments alone were valued at 500 kan. [[tmnx-218]]"
 ]
 },
 {
@@ -6623,7 +6626,8 @@
 "In 1626, before the shogun Iemitsu's visit, the go-between Naitō Geki told Date Masamune that the shogun was hoping to be given this dagger. Masamune had already laid out more than a hundred swords to choose from. He answered that Hideyoshi had given it to him and that he would not part with it if he had to die tomorrow. [[ssz-121]]",
 "He told Naitō that a samurai's honour was worth more than gold, and left the room. After his death in 1636 his son presented it to Iemitsu as a bequest, and it is on the list of swords burned with Edo Castle in 1657. The sword register says it was Hidetsugu who gave it to Masamune, not Hideyoshi. [[ssz-122]]",
 "The Umetada workshop drew its tang: signed 吉光, 8 sun 8 bu (about 26.7 cm), with a groove that runs down into the tang and two filled peg holes, one of them through 吉. Their note says it was given to the shogun when Matsudaira Mutsu-no-kami, that is Date Masamune, died. That agrees with the story of his bequest. [[umt-36]]",
-"The Hon'ami part draws the whole blade, with the ridge that gave it its name. It is signed 吉光, and the length is given as 9 sun 9 bu (about 30 cm), against 8 sun 8 bu in the Umetada book. The two do not agree. [[tgh-196]]"
+"The Hon'ami part draws the whole blade, with the ridge that gave it its name. It is signed 吉光, and the length is given as 9 sun 9 bu (about 30 cm), against 8 sun 8 bu in the Umetada book. The two do not agree. [[tgh-196]]",
+"A Sendai history sides with Masamune's own account. At the end of 1598, it says, Hideyoshi's treasures were shared out among the lords as he had wished, and this dagger was Date Masamune's share. [[sndx-71]]"
 ]
 },
 {
@@ -6891,6 +6895,20 @@
 "lost": 1,
 "p": [
 "It was 8 sun 1 bu long (about 25 cm) and belonged to Sanada Izu no Kami. The editor of 1913 took him to be the lord of Matsushiro, son of Sanada Masayuki. The register lists it among the swords lost by fire. [[mbn-122]]"
+]
+},
+{
+"jp": "初桜吉光",
+"n": "Hatsuzakura Yoshimitsu",
+"s": "itkx-131",
+"t": "sword",
+"id": "yoshimitsu",
+"h": "The Ōuchi of Yamaguchi, to 1557",
+"u": 1,
+"lost": 1,
+"p": [
+"The name means “first cherry blossom”. A war chronicle says it was an heirloom of the Ōuchi, and that Ōuchi Yoshinaga still had it with him in 1557, when the Mōri had him cornered in a temple. He wanted it and two famous tea caddies taken to his brother Ōtomo Yoshishige in Bungo, who was to pay 3,000 ryō for a memorial stone to him in China. [[itkx-131]]",
+"A retainer, Sugi Gyōbu, took the treasures and put out to sea. His boat struck a rock and went down with everything in it, and Yoshinaga killed himself in the temple. The book tells its history as a story, and does not say which Yoshimitsu made the sword. [[itkx-132]]"
 ]
 }
 ],
@@ -15234,7 +15252,18 @@
 "In 1603 Tokugawa Ieyasu gave Bizen to his grandson Ikeda Tadatsugu, who was only five by the old count, and added a Yoshimitsu. [[ikm-131]]",
 "When the writer Mori Ōgai was posted to Kokura in June 1899, his neighbour, the old scholar Nemoto Tsūmei, came on the day he left with a dagger said to be by Tōshirō Yoshimitsu, mounted to look like a pipe case. It was to protect him on the journey. [[ogi-60]]",
 "Matsura Akira, the last lord of Hirado, bought a Yoshimitsu dagger on 27 March 1874, twelve days after a Sadamune and six weeks before a Masamune. The great names were changing hands quickly in those years. [[mtr-52]]",
-"The Okamoto, a family of village heads in the Hamada domain, wrote down the arms their founder brought when he settled there in 1572. One was a dagger signed 吉光, 9 sun 5 bu long (about 29 cm). The record does not say which Yoshimitsu. [[heis-207]]"
+"The Okamoto, a family of village heads in the Hamada domain, wrote down the arms their founder brought when he settled there in 1572. One was a dagger signed 吉光, 9 sun 5 bu long (about 29 cm). The record does not say which Yoshimitsu. [[heis-207]]",
+"When Osaka Castle fell in 1615, men of Ōgaki under their lord Tonomo no Kami took a fine Yoshimitsu from an enemy they had killed. Tokugawa Ieyasu was delighted with it and said that Hideyori had given it to Akashi Kamon, the Christian general from Bizen. He asked who the dead man was, but nobody had known his face. [[stc-75]]",
+"Akashi Kamon was never found. Some years later, says the same record, the shogun Hidetada concluded from the sword that the unknown man must have been Akashi, whose head had gone in with the others because the men of Ōgaki came from Mikawa and could not have recognised him. [[stc-75]]",
+"Ukita Naoie of Okayama paid for a killing with a Yoshimitsu. In 1566 two brothers named Endō crept up to a temple in Mimasaka by night and shot his enemy Mimura Iechika through a paper door. They got a small Yoshimitsu, a hundred kan in coins and five robes. [[kbh-161]]",
+"When Ukita Naoie's death was announced in 1582, his house sent Oda Nobunaga a Yoshimitsu short sword and 1,000 ryō in gold as his bequest. Nobunaga let Naoie's young son Hideie keep the lands. [[bzg-31]]",
+"Ukita Hideie gave a Yoshimitsu short sword to Senbara Katsunori, the man who laid out the building work at Okayama Castle, according to the Senbara family's history. [[kbg2-445]]",
+"Ikeda Mitsumasa, lord of Okayama, wore a Yoshimitsu short sword and a Masamune sword on New Year's Day of 1664 and sat in quiet meditation before he received his men. He wore the same two makers in 1666. The Ikeda owned the Mōri Tōshirō, but the entry does not name the dagger. [[ikm2-353]]",
+"In 1582 the Takeda were destroyed in Kai. Oda Nobutada gave the man who had killed Takeda Katsuyori a Yoshimitsu short sword, a horse and 500 ryō in gold, says an early chronicle. [[szs-24]]",
+"On his way home from Kai in 1582, near Mount Fuji, Oda Nobunaga gave Tokugawa Ieyasu a Yoshimitsu short sword, an Ichimonji sword and three horses. [[szs-25]]",
+"When the castle of the retired Kaga lord Maeda Toshinaga in Etchū burned down in the spring of 1609, almost everything was lost. A Yoshimitsu short sword, a tea jar called Ochiba, “fallen leaves”, and a tea caddy were saved. [[szs-78]]",
+"In 1603 Tokugawa Ieyasu gave a Yoshimitsu short sword to the young adopted son of Yamaoka Dōami. The official chronicle adds that the Takeda of Kai had treasured it for generations. [[jk1-53]]",
+"Danzan Shrine near Nara showed a dagger signed 吉光 at the Nara exhibition of 1873. The list gives no length and does not say which Yoshimitsu it was. [[nra-12]]"
 ]
 },
 "yoshimitsu_buzen": {
@@ -25488,6 +25517,10 @@
 "Ukō Inshi (羽皐隠史), Shōchū Tōken Meibutsu-chō (詳註刀剣名物帳), first edition with tang drawings, 1913, National Diet Library, frame 122",
 "https://dl.ndl.go.jp/pid/951683/1/122"
 ],
+"itkx-131": [
+"Kagawa Masanori (香川正矩), Intoku Taiheiki (陰徳太平記), 1911 edition, National Diet Library, frame 131",
+"https://dl.ndl.go.jp/pid/772380/1/131"
+],
 "kw1-37": [
 "Betsuyaku Nariyoshi, Kenwaroku (劍話錄), vol. 1, 1912, National Diet Library, frame 37",
 "https://dl.ndl.go.jp/pid/854113/1/37"
@@ -31563,6 +31596,62 @@
 "yd3-23": [
 "Yamada Asaemon family, Tōken Oshigata Zokuhen (刀剣押形続篇), vol. 3, manuscript, about 1840–48, National Diet Library, frame 23",
 "https://dl.ndl.go.jp/pid/2553025/1/23"
+],
+"itkx-132": [
+"Kagawa Masanori (香川正矩), Intoku Taiheiki (陰徳太平記), 1911 edition, National Diet Library, frame 132",
+"https://dl.ndl.go.jp/pid/772380/1/132"
+],
+"tmnx-218": [
+"Tamon’in Nikki (多聞院日記), vol. 3, diary of the monk Eishun, 1939 edition, National Diet Library, frame 218",
+"https://dl.ndl.go.jp/pid/1207471/1/218"
+],
+"sndx-71": [
+"Sendai Sōsho (仙台叢書), vol. 17, 1929, National Diet Library, frame 71",
+"https://dl.ndl.go.jp/pid/1190422/1/71"
+],
+"mhk-170": [
+"Miyoshi Norinari (三吉規為), Mōri Hidemoto Ki (毛利秀元記), 1915 edition, National Diet Library, frame 170",
+"https://dl.ndl.go.jp/pid/948841/1/170"
+],
+"stc-75": [
+"Asai Yūsei (浅井幽清), Settsu Chōsho (摂津徴書), vols 31–32, manuscript, late Edo period, National Diet Library, frame 75",
+"https://dl.ndl.go.jp/pid/2553318/1/75"
+],
+"kbh-161": [
+"Kibi Gunsho Shūsei (吉備群書集成), vol. 8, 1931, National Diet Library, frame 161",
+"https://dl.ndl.go.jp/pid/1913059/1/161"
+],
+"bzg-31": [
+"Dohi Tsunehira (土肥経平), Bizen Gunki (備前軍記), in Kibi Sōsho vol. 6, 1899, National Diet Library, frame 31",
+"https://dl.ndl.go.jp/pid/766142/1/31"
+],
+"kbg2-445": [
+"Nagayama Usaburō (永山卯三郎), Kibi-gun Shi (吉備郡史), vol. 2, 1938, National Diet Library, frame 445",
+"https://dl.ndl.go.jp/pid/1218699/1/445"
+],
+"ikm2-353": [
+"Ishizaka Zenjirō, ed., Ikeda Mitsumasa-kō Den (池田光政公伝), vol. 2, 1932, National Diet Library, frame 353",
+"https://dl.ndl.go.jp/pid/1208478/1/353"
+],
+"szs-24": [
+"Shiseki Zassan (史籍雑纂), vol. 2, 1912, National Diet Library, frame 24",
+"https://dl.ndl.go.jp/pid/769631/1/24"
+],
+"szs-25": [
+"Shiseki Zassan (史籍雑纂), vol. 2, 1912, National Diet Library, frame 25",
+"https://dl.ndl.go.jp/pid/769631/1/25"
+],
+"szs-78": [
+"Shiseki Zassan (史籍雑纂), vol. 2, 1912, National Diet Library, frame 78",
+"https://dl.ndl.go.jp/pid/769631/1/78"
+],
+"jk1-53": [
+"Tokugawa Jikki (徳川実紀), 1907 edition, National Diet Library, frame 53",
+"https://dl.ndl.go.jp/pid/772965/1/53"
+],
+"nra-12": [
+"Nara exhibition, catalogue of objects no. 4, 1873, National Diet Library, frame 12",
+"https://dl.ndl.go.jp/pid/849690/1/12"
 ],
 "ksn-85": [
 "Hon'ami Kōson, Tōken Kantei Kōwa (刀剣鑑定講話), 1925, National Diet Library, frame 85",

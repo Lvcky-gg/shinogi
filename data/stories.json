@@ -4336,7 +4336,8 @@
 "s": "wj-日本刀一覧",
 "t": "wakizashi",
 "p": [
-"Nobody knows why it is called “crying fox”. It is an odd sword for its time: 54 cm, with no ridge line, thicker than a dagger and worn edge-up, so probably a special order. It is signed in full 左兵衛尉藤原国吉. It went from a retainer of the Ikeda of Himeji to the Akimoto of Tatebayashi. [[ws-鳴狐]]"
+"Nobody knows why it is called “crying fox”. It is an odd sword for its time: 54 cm, with no ridge line, thicker than a dagger and worn edge-up, so probably a special order. It is signed in full 左兵衛尉藤原国吉. It went from a retainer of the Ikeda of Himeji to the Akimoto of Tatebayashi. [[ws-鳴狐]]",
+"An Edo-period scroll has a life-size tracing that is probably this blade. It is signed 左兵衛尉藤原国吉, has no ridge line, and measures about 53 cm. The groove runs close to the back and ends in a slanting cut just above the tang. [[shzi-23]]"
 ]
 },
 {
@@ -6922,6 +6923,20 @@
 "The name means “wisteria”. Matsudaira Sadanobu's great picture book of antiquities, made about 1800, shows it as a dagger of Ashikaga Yoshiaki, the last Ashikaga shogun. It was then with a merchant in Osaka. [[sjk3-48]]",
 "The blade was signed by Kanemitsu of Osafune and dated the 7th month of Enbun 2 (1357), 9 sun 3.5 bu long (about 28 cm), with a collar of solid silver. The scabbard was lacquered with flowering sprays, the flowers in silver and the leaves in cut gold, and a purse hung from it. [[sjk3-48]]"
 ]
+},
+{
+"jp": "御賀丸",
+"n": "Ogamaru",
+"s": "shzi-25",
+"t": "tachi",
+"id": "hisakuni",
+"h": "The Ashikaga shōguns, the Yamana, the Imperial house",
+"lost": 1,
+"p": [
+"An Edo-period scroll traces it at life size. One side of the tang is signed 藤次郎久国, Tōjirō Hisakuni, and the other has the name 御賀丸. The tracing measures about 74.2 cm; the register of famous swords says 2 shaku 4 sun 4 bu, or 73.9 cm. [[shzi-25]]",
+"The register lists it among the swords of the palace in Kyoto, with a straight hamon. It adds that the name on the tang was not cut by the smith and that the blade has been rehardened. A later note says it was missing from the palace inventory of early Meiji and may have burned. [[mbk-165]]",
+"Takase found its story in the Ōninki. The shōgun Ashikaga Yoshimitsu had given it to the Yamana. In the Ōnin War, Ōtagaki Shinbei beat an invading force from Tanba, and Yamana Sōzen rewarded him with this sword and his own armour. Takase could not find out when it came to the palace. [[tdn-32]]"
+]
 }
 ],
 "school": {
@@ -7064,7 +7079,8 @@
 "Kanzan: the tachi of Shōchū 1 (1324) signed 左衛門尉藤原国友 is very rare, because no standard list of smiths has an Enju Kunitomo. The signature is cut thin and runs long down the tang. [[tb31-kanzan]]",
 "A family genealogy in Takase (1915): in the 16th century the line turned to farm tools, and some of them never made a sword. One descendant tried to go back to swords and failed. The next generations managed it, and one learned the forging of Masafusa of Satsuma. [[tiw-145]]",
 "The “thousand spears of Kikuchi” were daggers with a triangular section mounted on poles. The story is that Kikuchi Takeshige used the idea in the Hakone campaign of 1335 and had Enju Kunimura make more when he got home. Most are 18–21 cm. A few are twice as long, and one of those is supposed to have marked each hundred. [[nmt-93]]",
-"Imamura describes a tachi of 2 shaku 9 sun 3 bu (about 89 cm) signed by Fujiwara Kunitomo of Kikuchi and dated in the Shōchū era (1324–26). It has a midare hamon, not the usual Enju suguha, and was without a flaw for its size. It came down in the Ogasawara of Katsuyama. [[kdt-58]]"
+"Imamura describes a tachi of 2 shaku 9 sun 3 bu (about 89 cm) signed by Fujiwara Kunitomo of Kikuchi and dated in the Shōchū era (1324–26). It has a midare hamon, not the usual Enju suguha, and was without a flaw for its size. It came down in the Ogasawara of Katsuyama. [[kdt-58]]",
+"An Edo-period scroll has a dagger dated 正平廿二年七月廿五日, the 25th day of the seventh month of 1367. The smith signs as a man of Kikuchi in Higo, with the title Saemon no Jō. The date uses the era of the Southern Court. [[shzq-11]]"
 ]
 },
 "etchu": {
@@ -8656,7 +8672,9 @@
 "p": [
 "Hisakuni, Kuniie's second son, used the name Tōjirō. He was Go-Toba's sword-forging instructor, reportedly for eight years, and received the title Ōsumi Gon-no-Kami. An extra intercalary month was added to the goban-kaji roster to include him, and he was named head of all Yamashiro smiths. Virtually all experts agree he was the best of the Awataguchi smiths. [[sk-y7]]",
 "Many of his works survive, both tachi and tantō. His masterpiece is a Kokuhō tachi signed “Hisakuni” with a kaō, formerly of the Matsudaira of Iyo Saijō: nagasa 80.4 cm, sori 3.0 cm. The kaō on that tang was added later, probably for an owner. Hisakuni is often cited among the makers of the earliest fine tantō. [[sk-y7]]",
-"Bunka Isan Online, Japan's national cultural-properties database, lists a designated work by this smith: tachi “銘久国” (National Treasure). [[bk-149881]]"
+"Bunka Isan Online, Japan's national cultural-properties database, lists a designated work by this smith: tachi “銘久国” (National Treasure). [[bk-149881]]",
+"His lost sword Ogamaru, once in the palace at Kyoto, survives as a life-size tracing. It is signed in full 藤次郎久国. The scroll draws its outline and ridge but no hamon. [[shzi-25]]",
+"The same scroll has a dagger signed 久国, about 27.7 cm long. It has a narrow, slightly uneven suguha with a round turn-back, and a groove with a second, shorter one beside it at the base. [[shzi-19]]"
 ]
 },
 "hisamichi": {
@@ -10322,7 +10340,9 @@
 "p": [
 "Kunikiyo was Kuniie's fourth son and used the name Tōshirō. Only two authentic signed works are known, a jūyō-bunkazai tachi from the Satake of Akita and a jūyō-bijutsuhin, along with a few ō-suriage mumei attributions. The two signatures differ so much that Honma was unsure they were by one smith; Tanobe leans toward one smith at two stages. [[sk-y8]]",
 "Bunka Isan Online, Japan's national cultural-properties database, lists a designated work by this smith: tachi “銘国清” (Important Cultural Property). [[bk-164935]]",
-"The Hon'ami album of 1794 has a dagger signed 國清, 7 sun 9 bu long (about 24 cm). The note beside it says it is in the manner of Yoshimitsu, and seems to add that it is a little inferior. [[hoa-28]]"
+"The Hon'ami album of 1794 has a dagger signed 國清, 7 sun 9 bu long (about 24 cm). The note beside it says it is in the manner of Yoshimitsu, and seems to add that it is a little inferior. [[hoa-28]]",
+"An Edo-period scroll of Awataguchi blades has a long sword signed 国清, with a ridge line and a hamon of small, close peaks. Only two certain signed works are known today, so each old record counts. [[shzi-13]]",
+"The same scroll has a dagger signed 国清, about 23.3 cm long, with a pair of thin grooves at the base. [[shzi-10]]"
 ]
 },
 "kunikiyo_yamashiro": {
@@ -10644,7 +10664,8 @@
 "p": [
 "Nihonto Club's Hawley-based index (ID KUN1211) records Enju Kunisuke (延寿国資 (初代)) of Higo, era Shōhei (1346-1370), Enju. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥8M; Hawley 100 points. [[nc-KUN1211]]",
 "Cole separates a first Kunisuke, son of Kunimura, of about 1326, from a second, son of Kuniyasu, of Shōhei (1346–70). [[ss-sai16]]",
-"The state list of Jūyō Bijutsuhin as of March 1942 has two tachi signed 国資 and a tantō. One of the tachi came from the Moriya collection. [[jbl-210]]"
+"The state list of Jūyō Bijutsuhin as of March 1942 has two tachi signed 国資 and a tantō. One of the tachi came from the Moriya collection. [[jbl-210]]",
+"An Edo-period scroll of Kyushu blades has two daggers signed 国資. One has 八幡大菩薩, the name of the war god Hachiman, cut in large characters on the blade. [[shzq-13]]"
 ]
 },
 "kunitoki_enju": {
@@ -10671,7 +10692,8 @@
 "Kunitomo was Kuniie's eldest son and is the earliest Awataguchi smith with surviving blades. He is traditionally dated around Kenkyū (1190–1199). The Kotō Mei Zukushi Taizen, first published in 1792, says he died in 1213 at 67, but Sesko warns that its birth and death dates appear in no earlier source. [[sk-y6]]",
 "He served Go-Toba as goban-kaji: smith for the sixth month on the first list, and for the first month on the 24-smith list. His works can be counted on one hand. The best known is a jūyō-bunkazai tachi at Atsuta-jingū, with nagasa 75.7 cm, sori 2.2 cm and a mitsu-mune. [[sk-y6]]",
 "He is recorded as Fujibayashi (or Tōrin) Saemon. A tachi signed with that name once failed an old kichō shinsa because of its unusual signature. [[sk-y6]]",
-"The Kanchi-in Meizukushi, the oldest surviving sword book, labels his tang “Awataguchi Tōrin”. It tells how the retired emperor on Oki had blades by Tōrin and by a Senjuin smith tested. Tōrin's did not chip at all but would not cut fine hair. The Senjuin blade cut fine hair, but its edge chipped a little. The hand is hard to read in places. [[kcz-13]]"
+"The Kanchi-in Meizukushi, the oldest surviving sword book, labels his tang “Awataguchi Tōrin”. It tells how the retired emperor on Oki had blades by Tōrin and by a Senjuin smith tested. Tōrin's did not chip at all but would not cut fine hair. The Senjuin blade cut fine hair, but its edge chipped a little. The hand is hard to read in places. [[kcz-13]]",
+"A dagger signed 藤林国友, with the family name in front, is on an Edo-period scroll of life-size tracings. It is about 24.8 cm long, with a narrow suguha, a groove on one side and a small spear-point carving on the other. A signature this unusual needs care: a long sword signed with the family name once failed a modern judging. [[shzi-11]]"
 ]
 },
 "kunitoshi_rai": {
@@ -10739,7 +10761,8 @@
 "Kanzan: an ōdachi signed 建長二年鎌倉国綱 (1250) proved that he worked in Kamakura. It disappeared in the confusion after the war. [[tb31-kanzan]]",
 "Kaifunki (1607) on his long blades: notare-midare up to the middle, then a wide suguha. It looks for a koshiba that seems to lie under water. [[kfa-39]]",
 "The Kaifunki of 1620 on the koshiba, the small hump low on his blades: it should look like a white jewel wrapped in blue silk, or like something moving just under the water. If it stands out clearly, that is bad. [[kfk-20]]",
-"The Kaifunki of 1620 on the one smith to rule out: Enju Kunitsuna. The koshiba, the small hump low on the blade, decides it. Awataguchi Kunitsuna has it and the Enju smith does not. [[kfs-29]]"
+"The Kaifunki of 1620 on the one smith to rule out: Enju Kunitsuna. The koshiba, the small hump low on the blade, decides it. Awataguchi Kunitsuna has it and the Enju smith does not. [[kfs-29]]",
+"The second Kunitsuna on that scroll has the same slanting patch at the base on both sides, and a wide groove that ends in a round tip. [[shzi-6]]"
 ],
 "p": [
 "Kunitsuna, the youngest brother, used the name Tōroku and the title Sakon Shōgen. The Kotō Meizukushi Taizen says he was born in 1163, moved at the shogunate's request to Yamanouchi near Kamakura, and died in 1255 at 93. Most sources name Hōjō Tokiyori, regent and renowned connoisseur, as the man who invited him in the Kenchō era (1249–1256). Tokiyori also recruited Saburō Kunimune and Ichimonji Sukezane of Bizen. [[sk-y9]]",
@@ -10751,7 +10774,8 @@
 "Did he forge for Go-Toba in exile on Oki? Mitsuya Miyamatsu (1939) doubted that there were any smiths there. The story is in no early book, and the Hōjō were too afraid of the emperor to let him have swords made. [[gbk-46]]",
 "Which regent called him to Kamakura? The usual answer is Tokiyori. Mitsuya Miyamatsu (1939) pointed out that the Kanchi-in Meizukushi names Hōkōji-dono, which is Hōjō Tokimune, and thought this an important piece of evidence. [[mtw-8]]",
 "The Kanchi-in Meizukushi, in a part written in 1316, says both his tachi and his tantō are rare. [[kcz-8]]",
-"A sword book of the Keichō era (1596–1615) says he was good at midare from the time he went to Kamakura, with much nie, and calls him the father of Shintōgo Kunimitsu. [[kkm-14]]"
+"A sword book of the Keichō era (1596–1615) says he was good at midare from the time he went to Kamakura, with much nie, and calls him the father of Shintōgo Kunimitsu. [[kkm-14]]",
+"An Edo-period scroll of Awataguchi blades opens with a long sword signed 国綱. At the base the hamon ends in a slanting patch that points up the blade, the habit known from his other late swords. [[shzi-3]]"
 ]
 },
 "kunitsuna_osaka": {
@@ -10779,7 +10803,9 @@
 ],
 "p": [
 "Kuniyasu, the third brother, used the name Tōsaburō and the title Yamashiro no Kami, and was goban-kaji for the fourth month. He is traditionally dated around Shōji (1199–1201). His blades show a shift toward wider, more magnificent tachi, sometimes with chū-kissaki and often with bōhi. A two-generation theory exists, but Sesko thinks one long career is enough to explain it. [[sk-y8]]",
-"Bunka Isan Online, Japan's national cultural-properties database, lists a designated work by this smith: tachi “銘国安”. [[bk-516909]]"
+"Bunka Isan Online, Japan's national cultural-properties database, lists a designated work by this smith: tachi “銘国安”. [[bk-516909]]",
+"An Edo-period scroll of Awataguchi blades has a long sword signed 国安, with a wide groove that runs down into the tang. [[shzi-16]]",
+"The same scroll has a dagger signed 国安, about 25.4 cm long, with a narrow hamon and a signature in large characters. [[shzi-18]]"
 ]
 },
 "kuniyasu_higo": {
@@ -10846,7 +10872,8 @@
 "Many of his works survive: tachi, uchigatana, ken, tantō and sunnobi tantō, with tantō the majority and long swords rarest. Only two signed tachi are “bulletproof”. One is a completely ubu tokubetsu-jūyō; the other is a jūyō-bunkazai. [[sk-y11]]",
 "His jūyō-bunkazai meibutsu Nakigitsune (“howling fox”), from the Akimoto of Tatebayashi, is a long hira-zukuri uchigatana, the only one of its kind by a famous Kamakura smith. Some rank Kuniyoshi the best tantō smith of all; Honma placed him second in the school after Hisakuni. [[sk-y11]]",
 "Bunka Isan Online, Japan's national cultural-properties database, lists designated works by this smith, including: tachi “銘国吉” (Important Cultural Property); tantō “銘国吉”. [[bk-595919,bk-568502]]",
-"A sword book of the Keichō era (1596–1615) dates him to Bunryaku (1234–35) and says he was the teacher of Yoshimitsu. It describes a very fine itame and mostly suguha. [[kkm-15]]"
+"A sword book of the Keichō era (1596–1615) dates him to Bunryaku (1234–35) and says he was the teacher of Yoshimitsu. It describes a very fine itame and mostly suguha. [[kkm-15]]",
+"An Edo-period scroll of Awataguchi blades has two daggers signed 国吉. One has a pair of narrow grooves on each side. The other has a sword and Sanskrit letters carved on one side, and a groove under a Sanskrit letter on the other. [[shzi-20]]"
 ]
 },
 "kuniyoshi_hojoji": {
@@ -11487,7 +11514,8 @@
 "A signed Mitsuyo at Kushida shrine in Hakata, given by a merchant around 1740, is said to be the sword in the local legend of Kome Ichimaru. In the 1930s a plain clay cup was dug up where Mitsuyo's house is supposed to have stood, and the newspapers said it was his. [[nmt-126]]",
 "Osaka price list, 1936: it knew hardly any genuine signed Mitsuyo, and says any blade with an unusually wide groove tends to be given to Miike. [[opl-188]]",
 "A place at the north end of Kunugi, near Ōmuta, is called Tenta's yard. The Miike county history (1914) says he was born at Kokubu, near Kurume, and moved to Miike. [[mkg-132]]",
-"A sword book of 1488 already says that a signed Miike Tenta is rare. It draws one, signed 三池典太, and says the groove runs right through to the end of the tang. [[cym-36]]"
+"A sword book of 1488 already says that a signed Miike Tenta is rare. It draws one, signed 三池典太, and says the groove runs right through to the end of the tang. [[cym-36]]",
+"The Kyushu scroll of an Edo-period set opens with an unsigned long sword labelled 三池典太, Miike Tenta. It has the very wide groove that made people call a blade Miike. [[shzq-3]]"
 ]
 },
 "moriie": {
@@ -11785,7 +11813,8 @@
 ],
 "p": [
 "Nihonto Club's Hawley-based index (ID MUN643) records Ichimonji Muneyoshi (一文字宗吉) of Bizen, era Jōgen (1207-1211), Ko-Ichimonji. Ratings: Fujishiro Sai-jo saku; Tōkō Taikan ¥20M; Hawley 150 points. [[nc-MUN643]]",
-"In Imamura's lists (1899), Muneyoshi is among Go-Toba's first twelve goban-kaji and among the six who served him on Oki. [[tkw4-90]]"
+"In Imamura's lists (1899), Muneyoshi is among Go-Toba's first twelve goban-kaji and among the six who served him on Oki. [[tkw4-90]]",
+"A long sword signed with three characters, 宗吉作, is on an Edo-period scroll of Ichimonji blades. Its two lower peg holes are drawn filled in. [[shzj-11]]"
 ]
 },
 "muneyuki_takada": {
@@ -12302,7 +12331,8 @@
 "Norifusa was one of the leading mid-Kamakura Ichimonji masters with Yoshifusa and Sukezane, all known for their gorgeous chōji-midare. [[wj-吉房,wj-助真]]",
 "Nagayama credits Norifusa with founding the Katayama Ichimonji school after moving to Bitchū. [[nag-bizen]]",
 "Weissberg: the Katayama he moved to about 1225 was long taken to be in Bitchū, but is now usually placed in Bizen, near Fukuoka. [[nt-ichimonji]]",
-"NBTHK: his signature comes in many forms, so some think several smiths used the name. The same has been said of Yoshifusa, who has three or four kinds of signature. [[tb-691]]"
+"NBTHK: his signature comes in many forms, so some think several smiths used the name. The same has been said of Yoshifusa, who has three or four kinds of signature. [[tb-691]]",
+"A long sword signed 則房 is on an Edo-period scroll of Ichimonji blades, with a hamon of rounded, closely spaced peaks. [[shzj-13]]"
 ],
 "k": [
 "Imamura on Fukuoka Ichimonji work: fine itame steel; a deep-nioi, brilliant chōji with utsuri; tangs tapering to a kurijiri, mostly with two-character tachi signatures, some in kijimomo shape. Norimune and Nobufusa work in a small pattern that can pass for Ko-Bizen; Sukemune, Yoshifusa, Norifusa, Yoshihira and Sukekane in a large, flamboyant one. [[tkw4-90]]",
@@ -12367,7 +12397,8 @@
 "p": [
 "Norikuni, Kunitomo's son, used the name Tōmanosuke and belonged to the Oki goban-kaji group. He is traditionally dated around Jōkyū (1219–1222), sometimes Katei (1235–1238). He is the early Awataguchi master with the most surviving tantō. [[sk-y10]]",
 "His representative work is a Kokuhō tachi from the Ikeda of Tottori: nagasa 74.7 cm, sori 2.1 cm. A jūyō-bunkazai tachi at Konda-Hachimangū was handed down in the Ōhashi family under the nickname Karigiri (“temple-bell cutter”). [[sk-y10]]",
-"Bunka Isan Online, Japan's national cultural-properties database, lists a designated work by this smith: tachi “銘則国” (National Treasure). [[bk-574106,bk-178072]]"
+"Bunka Isan Online, Japan's national cultural-properties database, lists a designated work by this smith: tachi “銘則国” (National Treasure). [[bk-574106,bk-178072]]",
+"A long sword on an Edo-period scroll is signed 則国 low on a shortened tang, which has three peg holes. A groove with a thin line beside it runs down into the tang. [[shzi-8]]"
 ]
 },
 "norimitsu_ho": {
@@ -12424,7 +12455,8 @@
 "The Uesugi had a tachi listed as an unsigned Norimune. Going over it, Imamura found a faint chrysanthemum just below the notch, where the habaki covers it. He took it for one of Emperor Go-Toba's own swords, made with Norimune and Yukihira helping. [[kdt-33]]",
 "The emperor's own swords are often called Kiku-ichimonji, as if Norimune had made them and added the flower. Mitsuya Miyamatsu (1939) argued against the name. Some of them look like Awataguchi work, and even the ones in Ichimonji style are not like Norimune's own. [[gbk-50]]",
 "Mitsuya Miyamatsu (1939) found no older source than the Kanchi-in Meizukushi for the emperor's monthly smiths. It is also an early witness for the chrysanthemum on the emperor's own swords, which it draws. [[mtw-10]]",
-"A list of smiths from 1605 says he outdid everyone and was given the first month among the emperor's smiths. He was granted the character 一 (“one”) as a mark but did not cut it. His son Sukemune was the first to use it. The emperor's own swords had a chrysanthemum of sixteen petals, and the best of them a chrysanthemum on a branch. [[kks-9]]"
+"A list of smiths from 1605 says he outdid everyone and was given the first month among the emperor's smiths. He was granted the character 一 (“one”) as a mark but did not cut it. His son Sukemune was the first to use it. The emperor's own swords had a chrysanthemum of sixteen petals, and the best of them a chrysanthemum on a branch. [[kks-9]]",
+"A long sword signed 則宗 is on an Edo-period scroll of Ichimonji blades. The hamon is narrow and quiet, close to a suguha, unlike the showy blades beside it. [[shzj-9]]"
 ]
 },
 "norinaga": {
@@ -13292,7 +13324,8 @@
 "Takase (1912): he owned a Sukemune about which no two experts agreed. He let it go three times, and three times the buyer brought it back. The writer Fukuchi Ōchi came to see it, laughed and wrote on the scabbard “Mikaeri Ichimonji”, the Ichimonji that came back three times. After that Takase would not sell it to anyone. [[eih-175]]",
 "Viscount Tanaka gave Emperor Meiji a Sukemune at Hiroshima in the war of 1894–95. It had come down in the Toki family, masters of ceremony to the shogun. Imamura found it slender and quiet, nothing like the showy blades signed only 一. [[kdt-33]]",
 "On the Oki islands a house in Ama village was called the smith's house. The Kajitani family said that they came from the smiths who worked there for the exiled emperor Go-Toba. They kept an old bellows and a long sword signed Sukemune. The Oki guide of 1936 lists both. [[okj-20]]",
-"A list of smiths from 1605 credits him with starting the 一 mark, which his father Norimune had been granted but never cut. It says he was called Ō-Ichimonji, the “great Ichimonji”. [[kks-9]]"
+"A list of smiths from 1605 credits him with starting the 一 mark, which his father Norimune had been granted but never cut. It says he was called Ō-Ichimonji, the “great Ichimonji”. [[kks-9]]",
+"A long sword signed 助宗 is on an Edo-period scroll of Ichimonji blades. The signature sits near the end of a shortened tang. [[shzj-7]]"
 ]
 },
 "sukemune_shimada": {
@@ -15943,7 +15976,8 @@
 ],
 "p": [
 "Nihonto Club's Hawley-based index (ID YUK177) records Ichimonji Yukikuni (一文字行国) of Bizen, era Jōgen (1207-1211), Ko-Ichimonji. Ratings: Fujishiro Jo-jo saku; Tōkō Taikan ¥10M; Hawley 140 points. [[nc-YUK177]]",
-"In Imamura's lists (1899), Yukikuni is among both Go-Toba's first twelve and later twenty-four goban-kaji. [[tkw4-90]]"
+"In Imamura's lists (1899), Yukikuni is among both Go-Toba's first twelve and later twenty-four goban-kaji. [[tkw4-90]]",
+"An Edo-period scroll of Bizen Ichimonji blades has a long sword signed 行国 with three peg holes. The hamon is a small, even midare. [[shzj-5]]"
 ]
 },
 "yukimitsu": {
@@ -16294,7 +16328,8 @@
 "p": [
 "The description of an Important Cultural Property tachi signed Kuniyasu saku places him among the Ko-Enju of Higo at the end of the Kamakura period, a name carried by several generations; though shortened, the blade keeps the deep central (torii) curve of late Kamakura to Nanbokuchō work. Another signed tachi is owned by the city of Nagoya. [[bk-18634,bk-156091]]",
 "Bunka Isan Online, Japan's national cultural-properties database, lists designated works by this smith, including: tachi “銘国泰” (Important Cultural Property); tachi “銘国泰作” (Important Cultural Property). [[bk-156091,bk-18634]]",
-"Shimizu's sword dictionary (1915): third son of Enju Kunimura, about 1308–38. A second Kuniyasu worked at Kikuchi about 1346–70. [[tjt-109]]"
+"Shimizu's sword dictionary (1915): third son of Enju Kunimura, about 1308–38. A second Kuniyasu worked at Kikuchi about 1346–70. [[tjt-109]]",
+"An Edo-period scroll of Kyushu blades has two daggers signed 国泰. One has a pair of thin grooves on one side and a straight sword on the other. [[shzq-12]]"
 ],
 "k": [
 "NBTHK: the strongest nie in the Enju school, with fine nijūba and a pale whitish utsuri instead of Rai's bō-utsuri. [[tb-715]]",
@@ -16899,7 +16934,8 @@
 "Hon'ami Kōson (1942): tachi gentle in shape, with a narrow, rather tight suguha in fine, quiet mokume. Many of the tantō are small. [[hnt-286]]"
 ],
 "p": [
-"Weissberg names a Kuniyoshi among Kunimura's pupils and again among the middle Enju smiths of the Nanbokuchō period, so the name may cover more than one smith. [[nt-enju]]"
+"Weissberg names a Kuniyoshi among Kunimura's pupils and again among the middle Enju smiths of the Nanbokuchō period, so the name may cover more than one smith. [[nt-enju]]",
+"An Edo-period scroll of Kyushu blades has two daggers signed 国吉, both with one wide groove along the back and a narrow, slightly wavy hamon. [[shzq-10]]"
 ]
 },
 "kanenobu_mino": {
@@ -25645,6 +25681,10 @@
 "Matsudaira Sadanobu (松平定信), ed., Shūko Jisshu (集古十種), swords, vol. 3, 1900 printing, National Diet Library, frame 48",
 "https://dl.ndl.go.jp/pid/1900390/1/48"
 ],
+"shzi-25": [
+"Tōken Shashin (刀劍寫眞), Edo-period scrolls of life-size sword tracings, scroll 6: Awataguchi, National Diet Library, frame 25",
+"https://dl.ndl.go.jp/pid/2575045/1/25"
+],
 "kw1-37": [
 "Betsuyaku Nariyoshi, Kenwaroku (劍話錄), vol. 1, 1912, National Diet Library, frame 37",
 "https://dl.ndl.go.jp/pid/854113/1/37"
@@ -32076,6 +32116,98 @@
 "shzs-17": [
 "Tōken Shashin (刀劍寫眞), Edo-period scrolls of life-size sword tracings, scroll 11: Shikoku and Kyushu, National Diet Library, frame 17",
 "https://dl.ndl.go.jp/pid/2575050/1/17"
+],
+"mbk-165": [
+"Ukō Inshi (羽皐隠史), Shōchū Tōken Meibutsu-chō (詳註刀剣名物帳), 1919, National Diet Library, frame 165",
+"https://dl.ndl.go.jp/pid/951684/1/165"
+],
+"tdn-32": [
+"Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tōken-dan (刀劍談), 1910, National Diet Library, frame 32",
+"https://dl.ndl.go.jp/pid/854220/1/32"
+],
+"shzi-19": [
+"Tōken Shashin (刀劍寫眞), Edo-period scrolls of life-size sword tracings, scroll 6: Awataguchi, National Diet Library, frame 19",
+"https://dl.ndl.go.jp/pid/2575045/1/19"
+],
+"shzi-23": [
+"Tōken Shashin (刀劍寫眞), Edo-period scrolls of life-size sword tracings, scroll 6: Awataguchi, National Diet Library, frame 23",
+"https://dl.ndl.go.jp/pid/2575045/1/23"
+],
+"shzi-20": [
+"Tōken Shashin (刀劍寫眞), Edo-period scrolls of life-size sword tracings, scroll 6: Awataguchi, National Diet Library, frame 20",
+"https://dl.ndl.go.jp/pid/2575045/1/20"
+],
+"shzi-11": [
+"Tōken Shashin (刀劍寫眞), Edo-period scrolls of life-size sword tracings, scroll 6: Awataguchi, National Diet Library, frame 11",
+"https://dl.ndl.go.jp/pid/2575045/1/11"
+],
+"shzi-13": [
+"Tōken Shashin (刀劍寫眞), Edo-period scrolls of life-size sword tracings, scroll 6: Awataguchi, National Diet Library, frame 13",
+"https://dl.ndl.go.jp/pid/2575045/1/13"
+],
+"shzi-10": [
+"Tōken Shashin (刀劍寫眞), Edo-period scrolls of life-size sword tracings, scroll 6: Awataguchi, National Diet Library, frame 10",
+"https://dl.ndl.go.jp/pid/2575045/1/10"
+],
+"shzi-16": [
+"Tōken Shashin (刀劍寫眞), Edo-period scrolls of life-size sword tracings, scroll 6: Awataguchi, National Diet Library, frame 16",
+"https://dl.ndl.go.jp/pid/2575045/1/16"
+],
+"shzi-18": [
+"Tōken Shashin (刀劍寫眞), Edo-period scrolls of life-size sword tracings, scroll 6: Awataguchi, National Diet Library, frame 18",
+"https://dl.ndl.go.jp/pid/2575045/1/18"
+],
+"shzi-8": [
+"Tōken Shashin (刀劍寫眞), Edo-period scrolls of life-size sword tracings, scroll 6: Awataguchi, National Diet Library, frame 8",
+"https://dl.ndl.go.jp/pid/2575045/1/8"
+],
+"shzi-3": [
+"Tōken Shashin (刀劍寫眞), Edo-period scrolls of life-size sword tracings, scroll 6: Awataguchi, National Diet Library, frame 3",
+"https://dl.ndl.go.jp/pid/2575045/1/3"
+],
+"shzi-6": [
+"Tōken Shashin (刀劍寫眞), Edo-period scrolls of life-size sword tracings, scroll 6: Awataguchi, National Diet Library, frame 6",
+"https://dl.ndl.go.jp/pid/2575045/1/6"
+],
+"shzj-5": [
+"Tōken Shashin (刀劍寫眞), Edo-period scrolls of life-size sword tracings, scroll 7: Bizen Ichimonji, National Diet Library, frame 5",
+"https://dl.ndl.go.jp/pid/2575046/1/5"
+],
+"shzj-7": [
+"Tōken Shashin (刀劍寫眞), Edo-period scrolls of life-size sword tracings, scroll 7: Bizen Ichimonji, National Diet Library, frame 7",
+"https://dl.ndl.go.jp/pid/2575046/1/7"
+],
+"shzj-9": [
+"Tōken Shashin (刀劍寫眞), Edo-period scrolls of life-size sword tracings, scroll 7: Bizen Ichimonji, National Diet Library, frame 9",
+"https://dl.ndl.go.jp/pid/2575046/1/9"
+],
+"shzj-11": [
+"Tōken Shashin (刀劍寫眞), Edo-period scrolls of life-size sword tracings, scroll 7: Bizen Ichimonji, National Diet Library, frame 11",
+"https://dl.ndl.go.jp/pid/2575046/1/11"
+],
+"shzj-13": [
+"Tōken Shashin (刀劍寫眞), Edo-period scrolls of life-size sword tracings, scroll 7: Bizen Ichimonji, National Diet Library, frame 13",
+"https://dl.ndl.go.jp/pid/2575046/1/13"
+],
+"shzq-3": [
+"Tōken Shashin (刀劍寫眞), Edo-period scrolls of life-size sword tracings, scroll 10: the provinces of Kyushu, National Diet Library, frame 3",
+"https://dl.ndl.go.jp/pid/2575049/1/3"
+],
+"shzq-10": [
+"Tōken Shashin (刀劍寫眞), Edo-period scrolls of life-size sword tracings, scroll 10: the provinces of Kyushu, National Diet Library, frame 10",
+"https://dl.ndl.go.jp/pid/2575049/1/10"
+],
+"shzq-12": [
+"Tōken Shashin (刀劍寫眞), Edo-period scrolls of life-size sword tracings, scroll 10: the provinces of Kyushu, National Diet Library, frame 12",
+"https://dl.ndl.go.jp/pid/2575049/1/12"
+],
+"shzq-13": [
+"Tōken Shashin (刀劍寫眞), Edo-period scrolls of life-size sword tracings, scroll 10: the provinces of Kyushu, National Diet Library, frame 13",
+"https://dl.ndl.go.jp/pid/2575049/1/13"
+],
+"shzq-11": [
+"Tōken Shashin (刀劍寫眞), Edo-period scrolls of life-size sword tracings, scroll 10: the provinces of Kyushu, National Diet Library, frame 11",
+"https://dl.ndl.go.jp/pid/2575049/1/11"
 ],
 "ksn-85": [
 "Hon'ami Kōson, Tōken Kantei Kōwa (刀剣鑑定講話), 1925, National Diet Library, frame 85",

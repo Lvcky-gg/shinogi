@@ -44,6 +44,9 @@ OSH = {'tsuchiya1': ('Tsuchiya Harunao', 'Tsuchiya', 'tracing of the tang · Tsu
        'kajibiko': ('Unknown', 'Midashi', 'woodblock index to the Kokon Kaji Bikō'),
        'shashin': ('Unknown', 'Shashin', 'life-size tracing · Edo-period scrolls Tōken Shashin'),
        'kanteisho': ('Unknown', 'Kanteisho', 'page of a manuscript on judging swords'),
+       'scroll6': ('Unknown', 'Shashin', 'life-size tracing · Edo-period scrolls Tōken Shashin'),
+       'scroll7': ('Unknown', 'Shashin', 'life-size tracing · Edo-period scrolls Tōken Shashin'),
+       'scroll10': ('Unknown', 'Shashin', 'life-size tracing · Edo-period scrolls Tōken Shashin'),
        'yamada': ('Yamada Asaemon family', 'Yamada', 'rubbing of the tang · register of the Yamada sword testers, about 1840–48'),
        'honami': ('Hon’ami Kōtoku and Kōon', 'Hon’ami 1928', 'drawing of the blade and tang · Hon’ami drawings printed with the Tsuguhira Oshigata, 1928'),
        'imamura1': ('Imamura Chōga', 'Imamura', 'Imamura Oshigata vol. 1 (1927)')}

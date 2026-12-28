@@ -39,6 +39,8 @@ OSH = {'tsuchiya1': ('Tsuchiya Harunao', 'Tsuchiya', 'tracing of the tang · Tsu
        'minase': ('Takashimaya', 'Minase', 'photo from the catalogue of the Minase Shrine memorial exhibition, 1941'),
        'nanroshi': ('Mutō Munekazu', 'Nanroshi', 'page of a manuscript copy · Nanroshi, vol. 47'),
        'shuko': ('Matsudaira Sadanobu, ed.', 'Shūko', 'drawing · Shūko Jisshu, about 1800 (1900 printing)'),
+       'meizukushi': ('Unknown', 'Meizukushi', 'page of a sword book · Honchō Kokon Meizukushi, 1596–1615'),
+       'fujizukan': ('Fujishiro Yoshio', 'Zukan', 'blade and rubbing of the tang · Fujishiro Meitō Zukan (1935)'),
        'yamada': ('Yamada Asaemon family', 'Yamada', 'rubbing of the tang · register of the Yamada sword testers, about 1840–48'),
        'honami': ('Hon’ami Kōtoku and Kōon', 'Hon’ami 1928', 'drawing of the blade and tang · Hon’ami drawings printed with the Tsuguhira Oshigata, 1928'),
        'imamura1': ('Imamura Chōga', 'Imamura', 'Imamura Oshigata vol. 1 (1927)')}
@@ -50,7 +52,7 @@ for ln in open('tools/photos.tsv'):
     if any(w['u'] == u for w in ws): continue
     if u.startswith('img/osh/'):
         by, bk, tail = OSH[u.split('/')[2].split('-')[0]]
-        ws.append({'c': t, 'm': m + ' · ' + tail, 'u': u, 'f': f, 'lic': 'Public domain', 'by': by, 'src': 'National Diet Library (' + ('Fujishiro, Nihon Tōkō Jiten' if bk == 'Fujishiro' else 'Umetada Meikan' if bk == 'Umetada' else 'Imperial Household Museums, annual report' if bk == 'Teihaku' else 'Itsukushima Zue' if bk == 'Itsukushima' else 'Minase Shrine exhibition catalogue, 1941' if bk == 'Minase' else 'Hon’ami drawings, 1928' if bk == 'Hon’ami 1928' else 'Kotō Shin’ei' if bk == 'Shin’ei' else 'Tōkei Meifu' if bk == 'Meifu' else 'Shūko Jisshu, 1900' if bk == 'Shūko' else 'Nanroshi, vol. 47' if bk == 'Nanroshi' else bk + ' Oshigata') + ')'}); n += 1; continue
+        ws.append({'c': t, 'm': m + ' · ' + tail, 'u': u, 'f': f, 'lic': 'Public domain', 'by': by, 'src': 'National Diet Library (' + ('Fujishiro, Nihon Tōkō Jiten' if bk == 'Fujishiro' else 'Umetada Meikan' if bk == 'Umetada' else 'Imperial Household Museums, annual report' if bk == 'Teihaku' else 'Itsukushima Zue' if bk == 'Itsukushima' else 'Minase Shrine exhibition catalogue, 1941' if bk == 'Minase' else 'Hon’ami drawings, 1928' if bk == 'Hon’ami 1928' else 'Kotō Shin’ei' if bk == 'Shin’ei' else 'Tōkei Meifu' if bk == 'Meifu' else 'Honchō Kokon Meizukushi' if bk == 'Meizukushi' else 'Fujishiro Meitō Zukan' if bk == 'Zukan' else 'Shūko Jisshu, 1900' if bk == 'Shūko' else 'Nanroshi, vol. 47' if bk == 'Nanroshi' else bk + ' Oshigata') + ')'}); n += 1; continue
     ws.append({'c': t, 'm': m, 'u': u, 'f': f, 'lic': 'CC BY 4.0', 'by': '', 'src': SRC[f.split('/')[4]]}); n += 1
 one = '\n' not in raw.strip()
 open('data/images.json', 'w').write((json.dumps(I, ensure_ascii=False, separators=(',', ':')) if one else json.dumps(I, ensure_ascii=False, indent=0)) + ('\n' if raw.endswith('\n') else ''))

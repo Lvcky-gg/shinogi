@@ -30,6 +30,9 @@ OSH = {'tsuchiya1': ('Tsuchiya Harunao', 'Tsuchiya', 'tracing of the tang · Tsu
        'itsukushima': ('Yamano Shunpōsai and others', 'Itsukushima', 'rubbing of the tang and drawing of the blade · Itsukushima Zue, vol. 8 (1842)'),
        'shinei': ('Unsigned album', 'Shin’ei', 'rubbing of the tang, blade drawn · Kotō Shin’ei, Edo-period album'),
        'meifu': ('Unsigned album', 'Meifu', 'rubbing of the tang · Tōkei Meifu, Edo-period album'),
+       'koto1': ('Hon’ami 忠皎', 'Hon’ami 1794', 'copy of the tang · Kotō, vol. 1, by the 18th head of the Hon’ami, 1794'),
+       'koto3': ('Hon’ami 忠皎', 'Hon’ami 1794', 'copy of the tang · Kotō, vol. 3, by the 18th head of the Hon’ami, 1794'),
+       'koto4': ('Hon’ami 忠皎', 'Hon’ami 1794', 'copy of the tang · Kotō, vol. 4, by the 18th head of the Hon’ami, 1794'),
        'honami': ('Hon’ami Kōtoku and Kōon', 'Hon’ami 1928', 'drawing of the blade and tang · Hon’ami drawings printed with the Tsuguhira Oshigata, 1928'),
        'imamura1': ('Imamura Chōga', 'Imamura', 'Imamura Oshigata vol. 1 (1927)')}
 raw = open('data/images.json').read(); I = json.loads(raw); n = 0

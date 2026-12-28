@@ -154,6 +154,7 @@ BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tō
         'nyu': ('nyu', 1042249, 'Nyū-mura Shi (丹生村史), Ōita, 1941'),
         'kkm': ('kkm', 9892696, 'Honchō Kokon Meizukushi (本朝古今銘尽), sword book of the Keichō era (1596–1615)'),
         'fmz': ('fmz', 1150503, 'Fujishiro Yoshio (藤代義雄), Fujishiro Meitō Zukan (藤代名刀図鑑), parts 3–4, 1935'),
+        'kkb': ('kkb', 2536961, 'Kokon Kaji Bikō Midashi (古今鍛冶備考見出), woodblock pocket index to Yamada Asaemon Yoshimutsu’s Kokon Kaji Bikō'),
         'kmt2': ('kmt2', 854131, 'Kotō Meizukushi Taizen (古刀銘尽大全), 1792, here the 1901 reprint, vol. 2'),
         'kmt': ('kmt', 854130, 'Kotō Meizukushi Taizen (古刀銘尽大全), 1792, here the 1901 reprint, vol. 1'),
         'kyk': ('kyk', 1183687, "Hon'ami Kōzan, Kōzan Oshigata (光山押形), vol. Kon (printed 1917–18)"),

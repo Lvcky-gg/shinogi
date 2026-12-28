@@ -4116,7 +4116,8 @@
 "s": "wj-日本刀一覧",
 "t": "katana",
 "p": [
-"Imamura saw it with the Tokugawa, one of seven famous Gō he had examined. All are unsigned. [[kw2-13]]"
+"Imamura saw it with the Tokugawa, one of seven famous Gō he had examined. All are unsigned. [[kw2-13]]",
+"In 1639 Tokugawa Mitsutomo of Owari received it from the shogun Iemitsu, together with a Yoshimitsu dagger, days after he married Iemitsu's daughter Chiyohime. [[jkk-36]]"
 ]
 },
 {
@@ -5120,6 +5121,15 @@
 "p": [
 "Named after Matsui Okinaga, chief retainer of the Hosokawa and keeper of Yatsushiro Castle. The shogun Tsunayoshi gave it to his son-in-law Tokugawa Tsunanori of Kii at the wedding in 1685, with a paper from the Hon'ami valuing it at 200 gold pieces. [[ws-松井江]]"
 ]
+},
+{
+"jp": "昆布屋吉光",
+"n": "Kobuya Yoshimitsu",
+"s": "mns-22",
+"t": "tantō",
+"id": "yoshimitsu",
+"d": "Important Art Object",
+"h": "Sen no Rikyū, the Sen family; the Yoshida family, Kyoto, in 1941"
 },
 {
 "jp": "本庄正宗",
@@ -6780,6 +6790,107 @@
 "u": 1,
 "p": [
 "Another name from the back of other copies of the register, among the swords at Osaka: 7 sun 2.5 bu (about 22 cm), with nothing known of its history. The entry says only Ko-midare, “small midare”. The editor thought that “Tōshirō” had been left out. [[mbn-147]]"
+]
+},
+{
+"jp": "こぶや吉光",
+"n": "Kobuya Yoshimitsu",
+"s": "mns-22",
+"t": "tantō",
+"id": "yoshimitsu",
+"d": "Important Art Object",
+"h": "Sen no Rikyū, the Sen family; the Yoshida family, Kyoto, in 1941",
+"p": [
+"The catalogue of 1941 calls it the famous “Kobuya Yoshimitsu” and says the tea master Sen no Rikyū used it. It stayed in the Sen family until the start of the Taishō era (1912), when a Yoshida of Kyoto got it. A letter by Hon'ami Kōho goes with it. [[mns-22]]",
+"It is 8 sun 2.5 bu (about 25 cm), flat with a three-sided back, a narrow straight temper line in small nie, a round turn-back and a groove on both sides. The tang has two peg holes and is signed 吉光 near the tip. The catalogue writes the name こぶや (Kobuya) and does not explain it. [[mns-22]]"
+]
+},
+{
+"jp": "烏丸藤四郎",
+"n": "Karasumaru Tōshirō",
+"s": "mbn-8",
+"t": "tantō",
+"id": "yoshimitsu",
+"h": "The Karasumaru family; Miki Gondayū, Kyoto",
+"p": [
+"It is signed and 8 sun 5.5 bu long (about 26 cm), though one copy of the register says 1 shaku 8 sun. It had long belonged to the Karasumaru, a family of court nobles. From about 1673–81 a Kyoto townsman, Miki Gondayū, had it. [[mbn-8]]"
+]
+},
+{
+"jp": "長岡藤四郎",
+"n": "Nagaoka Tōshirō",
+"s": "mbn-116",
+"t": "tantō",
+"id": "yoshimitsu",
+"h": "Hosokawa Tadaoki, the Tokugawa shoguns",
+"lost": 1,
+"p": [
+"Signed, 8 sun 2 bu (about 25 cm), with grooves on both sides. The shogun Hidetada gave it to Hosokawa Tadaoki, whose earlier family name was Nagaoka, and it later went back to the shogun. The register lists it among the swords lost by fire. [[mbn-116]]"
+]
+},
+{
+"jp": "車屋藤四郎",
+"n": "Kurumaya Tōshirō",
+"s": "mbn-116",
+"t": "tantō",
+"id": "yoshimitsu",
+"h": "Kurumaya Sōtan of Sakai, the Tokugawa shoguns",
+"lost": 1,
+"p": [
+"Signed, 8 sun 2 bu (about 25 cm), with an irregular temper line, unusual for him, and a tang with many peg holes. It was named after Kurumaya Sōtan, a merchant of Sakai. The register lists it among the swords lost by fire. [[mbn-116]]"
+]
+},
+{
+"jp": "飯塚藤四郎",
+"n": "Iizuka Tōshirō",
+"s": "mbn-119",
+"t": "tantō",
+"id": "yoshimitsu",
+"h": "Iizuka of Ashikaga, the Tokugawa shoguns",
+"u": 1,
+"lost": 1,
+"p": [
+"Also called Ashikaga Tōshirō. It was 9 sun 3 bu long (about 28 cm) and belonged to a man named Iizuka from Ashikaga in Shimotsuke, a retainer of Tokugawa Tadanaga. It then went to the shogun Hidetada. The register lists it among the swords lost by fire. Only one copy says it was signed. [[mbn-119]]"
+]
+},
+{
+"jp": "大森藤四郎",
+"n": "Ōmori Tōshirō",
+"s": "mbn-121",
+"t": "tantō",
+"id": "yoshimitsu",
+"h": "Ōmori Sōya of Kyoto, the Tokugawa shoguns",
+"u": 1,
+"lost": 1,
+"p": [
+"It was 8 sun 2 bu long (about 25 cm), with a pair of thin grooves on each side, slightly longer on the back. The owner who gave it its name was Ōmori Sōya, a townsman of Kyoto. It was valued at 9,000 kan, and the register lists it among the swords lost by fire. [[mbn-121]]",
+"In 1639 the shogun Iemitsu gave an “Ōmori Yoshimitsu” to Tokugawa Yoshinao of Owari, just after his daughter Chiyohime married Yoshinao's son. The son received the Samidare Gō and another Yoshimitsu. [[jkk-36]]"
+]
+},
+{
+"jp": "塩川藤四郎",
+"n": "Shiokawa Tōshirō",
+"s": "mbn-121",
+"t": "tantō",
+"id": "yoshimitsu",
+"h": "The Shiokawa of Ōmi, the Tokugawa shoguns",
+"u": 1,
+"lost": 1,
+"p": [
+"It was 8 sun long (about 24 cm), grooved on both sides and valued at 300 gold pieces. It was named after its owner, a lord Shiokawa of Ōmi, whom the editor of 1913 could not identify. The register lists it among the swords lost by fire. [[mbn-121]]"
+]
+},
+{
+"jp": "真田藤四郎",
+"n": "Sanada Tōshirō",
+"s": "mbn-122",
+"t": "tantō",
+"id": "yoshimitsu",
+"h": "Sanada Izu no Kami, the Tokugawa shoguns",
+"u": 1,
+"lost": 1,
+"p": [
+"It was 8 sun 1 bu long (about 25 cm) and belonged to Sanada Izu no Kami. The editor of 1913 took him to be the lord of Matsushiro, son of Sanada Masayuki. The register lists it among the swords lost by fire. [[mbn-122]]"
 ]
 }
 ],
@@ -9915,7 +10026,10 @@
 "Hikone still shows the well he is said to have used, in Nagasone. The town guide (1941) says thirteen master smiths lived there. Ishida Mitsunari called them to his castle at Sawayama, Kotetsu's father among them, and after Sekigahara they scattered. On his way from Echizen to Edo he stayed in Nagasone for over a year and tried making swords. [[hkn-26]]",
 "A military teacher of Tosa, Hirose Den'dayū, put Kotetsu among the swords not to take to war, with Hizen Tadayoshi, Tadahiro and Hankei: hard steel that chips on armour. Quoted in the Tosa history Nanroshi. [[nrs-82]]",
 "The essayist Ōtani Kijundō drew the swords his mother's father had worn every day. The pair was all Kotetsu. The long one, dated the eighth month of 1661, had a straight hamon and the “hako-tora” signature. The short one, dated the second month of 1663, had a small midare and the “hane-tora”. [[jdm-44]]",
-"An old book on sword guards knew him as a guard maker too. He was clever with his hands, it says, and cut openwork dragons that look a little thin. The iron is good. Even so, the writer would not put them in the top class. [[tbk-7]]"
+"An old book on sword guards knew him as a guard maker too. He was clever with his hands, it says, and cut openwork dragons that look a little thin. The iron is good. Even so, the writer would not put them in the top class. [[tbk-7]]",
+"A short sword signed with his name Okisato (長曽祢興里) cut through two bodies in 1661, very early in his career as a smith. The tester was Yamano Kanjūrō. It was 1 shaku 4 sun 9 bu long (about 45 cm), and the Yamada family marked it “good blade” in their register. [[yd3-8]]",
+"Yamano Kaemon Nagahisa cut two bodies with a short sword of his of about 45 cm on the 23rd of the fifth month of 1664, and had the result put on the tang. It had a groove on the front and a pair on the back. [[yd1-16]]",
+"Another two-body cut by Yamano Kaemon Nagahisa, on the 10th of the eighth month of 1663, with a short sword of about 51 cm. The blade reached the Yamada family at the end of 1847. [[yd5-26]]"
 ]
 },
 "kunihira": {
@@ -11596,7 +11710,8 @@
 "Weissberg: born in Shirakawa in 1802, younger brother of Munehira and Munetoshi, he became Bizen no Suke in 1845 and died in 1872. He worked closely with the Yamada family of sword testers, so many blades have a cutting test from his peak in the Tenpō years. The forger Kajihei copied him in his own lifetime. [[nt-munetsugu]]",
 "Fujishiro: he learned how well his blades cut from Yamada Asaemon and Iga Tomo, and became Bizen no Suke in 1845. When Kiyomaro opened a forge in Yotsuya without calling on him first, Munetsugu, who also lived in Yotsuya, is said to have sent him a written challenge. [[fj-s101]]",
 "Matsuzaki Kōdō's diary for the tenth month of 1841: Munetsugu, called Sōbei, was swordsmith to the lord of Kuwana. He lived at the top of Nagasaka in Azabu, on the east side, and was 39. [[mkn-240]]",
-"After the Restoration the court noble Iwakura Tomomi had him make tantō and gave one each to more than twenty old comrades, among them Tanaka Mitsuaki. The families of those who had died, such as Sakamoto Ryōma, got money for offerings. [[iwt-164]]"
+"After the Restoration the court noble Iwakura Tomomi had him make tantō and gave one each to more than twenty old comrades, among them Tanaka Mitsuaki. The families of those who had died, such as Sakamoto Ryōma, got money for offerings. [[iwt-164]]",
+"He made a sword of about 70 cm to the taste of the official tester Yamada Asaemon Yoshimasa, and signed it so. On the 18th of the eleventh month of 1836 Gotō Gosaburō tried it at the prison. The tang records two of the hardest cuts, taitai and ryōguruma, down to the earth mound below. [[yd3-23]]"
 ]
 },
 "muneyoshi_ichi": {
@@ -12330,7 +12445,8 @@
 "Nagasone Okimasa, Kotetsu's son or pupil and adopted heir, is rated shintō saijō-saku and saijō ō-wazamono. He is said to have assisted Kotetsu since his armour-making days. Dated works run from Kanbun 13 (1673) to Genroku 3 (1690), mostly after Kotetsu's death. He later moved to Kanda. [[wj-長曽祢興正]]",
 "In Yamada Asaemon Yoshimutsu's cutting-test ranking, the Kaihō Kenshaku (1797), the entry 「長曽祢興正（二代 虎徹）」 is listed as saijō ō-wazamono. [[wj-刀剣の業物一覧]]",
 "Nagayama: Kotetsu's pupil, later adopted as the second generation; like Kotetsu but less skilful. [[nag-shs]]",
-"Takase (1910), quoting Kanda Hakuryūshi: Okimasa's son, Kotetsu Shōzaemon, lived at Yushima but did not forge. Okimasa's own blades are much rarer than Kotetsu's. [[tdn-159]]"
+"Takase (1910), quoting Kanda Hakuryūshi: Okimasa's son, Kotetsu Shōzaemon, lived at Yushima but did not forge. Okimasa's own blades are much rarer than Kotetsu's. [[tdn-159]]",
+"A sword of his of about 71.5 cm was tested on the 26th of the eighth month of 1685 by Yamano Kichizaemon Hisatoyo, who cut through two bodies. The Yamada family rubbed the tang around 1843. [[yd5-7]]"
 ]
 },
 "ryokai": {
@@ -15048,7 +15164,8 @@
 "The 1620 scroll seems to be drawn at life size. Measured against the library's ruler, his named blades come out 1 to 4 per cent shorter than the lengths in the old books. [[hsg-21]]",
 "One of the six is a long blade of about 66 cm in the drawing, with a broad groove running to the end of the tang. The tang is blank and 吉光 is written beside it. Ichigo Hitofuri and the long blade in the Umetada book are both only a little longer, but both were signed, so this may be a third one. [[hsg-22]]",
 "Two daggers in the 1620 scroll are signed 吉光 but not named. Each measures about 23.5 cm. One has a ken carved in outline, the other a pair of thin grooves, and both have two peg holes above the signature. [[hsg-10]]",
-"A list credited to Hon'ami Nagane names the smiths who are known only for short blades. Three of them are Yoshimitsu: the Awataguchi one, the Yamato one and the Tosa one. [[ktb-118]]"
+"A list credited to Hon'ami Nagane names the smiths who are known only for short blades. Three of them are Yoshimitsu: the Awataguchi one, the Yamato one and the Tosa one. [[ktb-118]]",
+"Collectors had a name for one way he signed: ōguchi-mei, “big-mouth signature”. In it the lower part of 吉 opens wide. The 1941 catalogue shows an example, a dagger with a pair of thin grooves, owned by Kurokawa Fukusaburō of Osaka. [[mns-21]]"
 ],
 "p": [
 "Yoshimitsu, called Tōshirō, was Kuniyoshi's son or student; other theories make him a son of Norikuni, Kuniyasu or Shintōgo Kunimitsu. The meikan date him around Kōan (1278–1288) or Shōō (1288–1293), but no dated work is known. One theory has him from a well-placed family near Tsuruga in Echizen, trained in Guzei’in-ryū calligraphy, which experts see reflected in his carefully designed signatures. [[sk-y12]]",
@@ -15111,7 +15228,13 @@
 "In 1598 the Shimazu held off a large Ming army in Korea so that the others could sail home. A chronicle of the Mōri houses says their reward included a blade by Yoshimitsu for the son, Matashichirō. That name belongs to the nephew Toyohisa, so the chronicle may have mixed up the two. [[gks-166]]",
 "Fukuoka City Museum has an Edo-period sheet of rubbings from Higo of two daggers: a Sukesada received from Hideyoshi, and a Yoshimitsu received from Akechi Mitsuhide. The title does not name the owner. The Hosokawa, lords of Higo, are one possibility, as Hosokawa Tadaoki was Mitsuhide's son-in-law. [[fkr-1]]",
 "A scroll of sword drawings is dated the sixth month of 1620, five years after Osaka Castle burned. Hasegawa Chūemon Naotsugu gave it, one of a set of two, to a man who was keen on famous swords, and told him to show it to nobody. Six of its drawings carry the name 吉光. [[hsg-25]]",
-"A sword handbook of 1941 counts sixteen smiths called 吉光. Besides the Awataguchi master it has four in Tosa, two in Bizen, one each in Heianjō, Yamato, Mikawa, Sanuki, Chikuzen and Naminohira, and three of the Edo period. Other books know more, in Bizen above all. [[ktb-126]]"
+"A sword handbook of 1941 counts sixteen smiths called 吉光. Besides the Awataguchi master it has four in Tosa, two in Bizen, one each in Heianjō, Yamato, Mikawa, Sanuki, Chikuzen and Naminohira, and three of the Edo period. Other books know more, in Bizen above all. [[ktb-126]]",
+"In 1548 Kikkawa Motoharu and Sue Takafusa swore to be brothers. Motoharu gave a short sword by Yoshimitsu, and Sue gave a horse called Ōmi-guro, said to have no equal in western Japan. Seven years later the Mōri, Motoharu's family, destroyed Sue at Itsukushima. [[gsk-72]]",
+"A chronicle of the Korean war says that Hideyoshi, pleased with Katō Kiyomasa, sent him a letter in his own hand, a short sword by Yoshimitsu and 5,000 ryō in gold. [[ckj-81]]",
+"In 1603 Tokugawa Ieyasu gave Bizen to his grandson Ikeda Tadatsugu, who was only five by the old count, and added a Yoshimitsu. [[ikm-131]]",
+"When the writer Mori Ōgai was posted to Kokura in June 1899, his neighbour, the old scholar Nemoto Tsūmei, came on the day he left with a dagger said to be by Tōshirō Yoshimitsu, mounted to look like a pipe case. It was to protect him on the journey. [[ogi-60]]",
+"Matsura Akira, the last lord of Hirado, bought a Yoshimitsu dagger on 27 March 1874, twelve days after a Sadamune and six weeks before a Masamune. The great names were changing hands quickly in those years. [[mtr-52]]",
+"The Okamoto, a family of village heads in the Hamada domain, wrote down the arms their founder brought when he settled there in 1572. One was a dagger signed 吉光, 9 sun 5 bu long (about 29 cm). The record does not say which Yoshimitsu. [[heis-207]]"
 ]
 },
 "yoshimitsu_buzen": {
@@ -25341,6 +25464,30 @@
 "Ukō Inshi (羽皐隠史), Shōchū Tōken Meibutsu-chō (詳註刀剣名物帳), first edition with tang drawings, 1913, National Diet Library, frame 147",
 "https://dl.ndl.go.jp/pid/951683/1/147"
 ],
+"mns-22": [
+"Takashimaya, Minase Jingū and Oki Jinja commemorative sword exhibition catalogue (昭和の御番鍛冶作刀展), 1941, National Diet Library, frame 22",
+"https://dl.ndl.go.jp/pid/1139938/1/22"
+],
+"mbn-8": [
+"Ukō Inshi (羽皐隠史), Shōchū Tōken Meibutsu-chō (詳註刀剣名物帳), first edition with tang drawings, 1913, National Diet Library, frame 8",
+"https://dl.ndl.go.jp/pid/951683/1/8"
+],
+"mbn-116": [
+"Ukō Inshi (羽皐隠史), Shōchū Tōken Meibutsu-chō (詳註刀剣名物帳), first edition with tang drawings, 1913, National Diet Library, frame 116",
+"https://dl.ndl.go.jp/pid/951683/1/116"
+],
+"mbn-119": [
+"Ukō Inshi (羽皐隠史), Shōchū Tōken Meibutsu-chō (詳註刀剣名物帳), first edition with tang drawings, 1913, National Diet Library, frame 119",
+"https://dl.ndl.go.jp/pid/951683/1/119"
+],
+"mbn-121": [
+"Ukō Inshi (羽皐隠史), Shōchū Tōken Meibutsu-chō (詳註刀剣名物帳), first edition with tang drawings, 1913, National Diet Library, frame 121",
+"https://dl.ndl.go.jp/pid/951683/1/121"
+],
+"mbn-122": [
+"Ukō Inshi (羽皐隠史), Shōchū Tōken Meibutsu-chō (詳註刀剣名物帳), first edition with tang drawings, 1913, National Diet Library, frame 122",
+"https://dl.ndl.go.jp/pid/951683/1/122"
+],
 "kw1-37": [
 "Betsuyaku Nariyoshi, Kenwaroku (劍話錄), vol. 1, 1912, National Diet Library, frame 37",
 "https://dl.ndl.go.jp/pid/854113/1/37"
@@ -31364,6 +31511,58 @@
 "ktb-113": [
 "Kondō Kakudō (近藤鶴堂), Kantō Hikkei (鑑刀必携), 1941, National Diet Library, frame 113",
 "https://dl.ndl.go.jp/pid/1139212/1/113"
+],
+"jkk-36": [
+"Tokugawa Jikki (徳川実紀), vols 139–143, 1899 edition, National Diet Library, frame 36",
+"https://dl.ndl.go.jp/pid/772999/1/36"
+],
+"mns-21": [
+"Takashimaya, Minase Jingū and Oki Jinja commemorative sword exhibition catalogue (昭和の御番鍛冶作刀展), 1941, National Diet Library, frame 21",
+"https://dl.ndl.go.jp/pid/1139938/1/21"
+],
+"gsk-72": [
+"Yano Tarō, ed., Geikō Sankeshi (芸侯三家誌), 1918, National Diet Library, frame 72",
+"https://dl.ndl.go.jp/pid/948831/1/72"
+],
+"ckj-81": [
+"Kurokawa Mamichi, ed., Chōsen Seibatsuki (朝鮮征伐記), vol. 1, 1917, National Diet Library, frame 81",
+"https://dl.ndl.go.jp/pid/985953/1/81"
+],
+"ikm-131": [
+"Ishizaka Zenjirō, ed., Ikeda Mitsumasa-kō Den (池田光政公伝), vol. 1, 1932, National Diet Library, frame 131",
+"https://dl.ndl.go.jp/pid/1208455/1/131"
+],
+"ogi-60": [
+"Mori Junzaburō (森潤三郎), Ōgai Mori Rintarō (鴎外森林太郎), 1942, National Diet Library, frame 60",
+"https://dl.ndl.go.jp/pid/1069406/1/60"
+],
+"mtr-52": [
+"Matsura Akira-haku Den (松浦詮伯伝), chronology, 1927, National Diet Library, frame 52",
+"https://dl.ndl.go.jp/pid/1880379/1/52"
+],
+"heis-207": [
+"Ono Takeo (小野武夫), Nihon Heinō Shiron (日本兵農史論), 1942, National Diet Library, frame 207",
+"https://dl.ndl.go.jp/pid/1716085/1/207"
+],
+"yd3-8": [
+"Yamada Asaemon family, Tōken Oshigata Zokuhen (刀剣押形続篇), vol. 3, manuscript, about 1840–48, National Diet Library, frame 8",
+"https://dl.ndl.go.jp/pid/2553025/1/8"
+],
+"yd1-16": [
+"Yamada Asaemon family, Tōken Oshigata Zokuhen (刀剣押形続篇), vol. 1, manuscript, about 1840–48, National Diet Library, frame 16",
+"https://dl.ndl.go.jp/pid/2553023/1/16"
+],
+"yd5-26": [
+"Yamada Asaemon family, Tōken Oshigata Zokuhen (刀剣押形続篇), vol. 5, manuscript, about 1840–48, National Diet Library, frame 26",
+"https://dl.ndl.go.jp/pid/2553027/1/26"
+],
+"yd5-7": [
+"Yamada Asaemon family, Tōken Oshigata Zokuhen (刀剣押形続篇), vol. 5, manuscript, about 1840–48, National Diet Library, frame 7",
+"https://dl.ndl.go.jp/pid/2553027/1/7"
+],
+"yd3-23": [
+"Yamada Asaemon family, Tōken Oshigata Zokuhen (刀剣押形続篇), vol. 3, manuscript, about 1840–48, National Diet Library, frame 23",
+"https://dl.ndl.go.jp/pid/2553025/1/23"
 ],
 "ksn-85": [
 "Hon'ami Kōson, Tōken Kantei Kōwa (刀剣鑑定講話), 1925, National Diet Library, frame 85",

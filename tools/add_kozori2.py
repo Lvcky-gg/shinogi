@@ -59,7 +59,7 @@ SMITH = {
  "yoshimitsu_kozori1": {"k": [
    "The mei 備州長船吉光 stayed the same for about 160 years, so the mei alone does not name the generation. Look for a date, then judge the shape: late Nanbokuchō for the first, Eikyō for the second, Bunmei for the third, Sue-Bizen for the fourth and fifth. [[nc-YOS413,nc-YOS414,nc-YOS415,nc-YOS416,nc-YOS417]]"]},
  "yoshimitsu_kozori2": {"k": [
-   "No source here describes his hamon. The period is Eikyō-Bizen: the gunome is smaller and narrower than in Ōei work, and the valleys run further down toward the edge. [[sk-laterbizen]]",
+   "The only word found on his own hamon is in a book of 1792: midare, a wavy hamon, on the blade of 1430. The period is Eikyō-Bizen: the gunome is smaller and narrower than in Ōei work, and the valleys run further down toward the edge. [[sk-laterbizen]]",
    "Compare Norimitsu of the same years: a gentle shape with shallow sori, fine mokume with bō-utsuri, a large koshi-no-hiraita with little activity, and a short kaeri. [[nag-bs]]"]},
  "morihisa_kozori": {"k": ["Cole: mokume, with ko-gunome midare and ashi, or gunome-chōji." + C(1)], "p": ["Cole keeps him apart from Shigeyoshi's line and starts a small line with him: Morimoto, then Iehide and Moriyuki. A second Morihisa, in Ōei, was a son of the first Morimitsu (守光)." + C(1)]},
  "morimitsu_kozori": {"k": ["Cole on the first: Kanemitsu's manner, gunome-chōji with wide valleys. The second, in Ōei: tachi of normal width with a thick back, a strong bō-utsuri, and small gunome-chōji mixed with ko-chōji." + C(1)],

@@ -314,7 +314,10 @@ BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tō
         'rr': ('awg', 2561077, 'Awajigusa (淡路草), vol. 2, 1825'),
         'bj': ('bcs', 766285, 'Bitchū-shi (備中誌), Aga-gun, printed 1904'),
         'x': ('tkh', 1125197, 'Hon’ami Kōson, Tōken Kantei Hiwa (刀剣鑑定秘話), 1942')}
-WEB = {'mzo1': ('mzo1', 'Ōnishi Yoshikata, Kokon Tōken Meizukushi (古今刀劔銘尽), 1828, vol. 1, National Archives of Japan (images 6 and 8)', 'https://www.digital.archives.go.jp/item/3938512'),
+WEB = {'kmd9': ('kmd9', 'Ōgi Hirokuni, Kotō Meizukushi Taizen (古刀銘尽大全), 1792, vol. 9, National Archives of Japan (image 22)', 'https://www.digital.archives.go.jp/item/4248916'),
+       'hmd': ('hmd', 'Ozeki Zenbei Nagatomi, Kōsei Kokon Kaji Mei Hayamidashi (校正古今鍛冶銘早見出), 1849, vol. 1, National Archives of Japan (image 31)', 'https://www.digital.archives.go.jp/item/3938515'),
+       'mzk': ('mzk', 'Meizukushi (銘尽), undated woodblock book of tangs, National Archives of Japan (image 2)', 'https://www.digital.archives.go.jp/file/1271631'),
+       'mzo1': ('mzo1', 'Ōnishi Yoshikata, Kokon Tōken Meizukushi (古今刀劔銘尽), 1828, vol. 1, National Archives of Japan (images 6 and 8)', 'https://www.digital.archives.go.jp/item/3938512'),
        'mzo2': ('mzo2', 'Ōnishi Yoshikata, Kokon Tōken Meizukushi (古今刀劔銘尽), 1828, vol. 2, National Archives of Japan (images 20–22 and 36)', 'https://www.digital.archives.go.jp/item/3938513'),
        'bnt': ('bnt', 'Agency for Cultural Affairs: tantō signed 吉光, with its koshigatana mounting (National Treasure)', 'https://online.bunka.go.jp/heritages/detail/125827'),
        'bns': ('bns', 'Agency for Cultural Affairs: ken signed 吉光, Shirayama Hime Shrine (National Treasure)', 'https://online.bunka.go.jp/heritages/detail/149921'),

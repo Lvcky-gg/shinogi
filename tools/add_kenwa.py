@@ -314,7 +314,9 @@ BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tō
         'rr': ('awg', 2561077, 'Awajigusa (淡路草), vol. 2, 1825'),
         'bj': ('bcs', 766285, 'Bitchū-shi (備中誌), Aga-gun, printed 1904'),
         'x': ('tkh', 1125197, 'Hon’ami Kōson, Tōken Kantei Hiwa (刀剣鑑定秘話), 1942')}
-WEB = {'bnt': ('bnt', 'Agency for Cultural Affairs: tantō signed 吉光, with its koshigatana mounting (National Treasure)', 'https://online.bunka.go.jp/heritages/detail/125827'),
+WEB = {'mzo1': ('mzo1', 'Ōnishi Yoshikata, Kokon Tōken Meizukushi (古今刀劔銘尽), 1828, vol. 1, National Archives of Japan (images 6 and 8)', 'https://www.digital.archives.go.jp/item/3938512'),
+       'mzo2': ('mzo2', 'Ōnishi Yoshikata, Kokon Tōken Meizukushi (古今刀劔銘尽), 1828, vol. 2, National Archives of Japan (images 20–22 and 36)', 'https://www.digital.archives.go.jp/item/3938513'),
+       'bnt': ('bnt', 'Agency for Cultural Affairs: tantō signed 吉光, with its koshigatana mounting (National Treasure)', 'https://online.bunka.go.jp/heritages/detail/125827'),
        'bns': ('bns', 'Agency for Cultural Affairs: ken signed 吉光, Shirayama Hime Shrine (National Treasure)', 'https://online.bunka.go.jp/heritages/detail/149921'),
        'bny': ('bny', 'Agency for Cultural Affairs: tantō signed 吉光, Yōmei Bunko (Important Cultural Property)', 'https://online.bunka.go.jp/heritages/detail/131424'),
        'bna': ('bna', 'Agency for Cultural Affairs: tantō signed 吉光, Aguchi Shrine (Important Cultural Property)', 'https://online.bunka.go.jp/heritages/detail/155388'),

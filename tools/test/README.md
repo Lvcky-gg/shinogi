@@ -6,13 +6,14 @@ python3 tools/test/run.py links axe    # just these
 python3 tools/test/run.py offline      # the service worker and photo cache (starts a local server)
 ```
 
-Needs Chromium or Chrome on the PATH. Suites run side by side, up to eight browsers at once, and `sweep` and `axe` are split over several. Chrome will not open
+Needs Chromium or Chrome on the PATH. Suites run side by side, up to eight browsers at once, and `sweep`, `links` and `axe` are split over several. Chrome will not open
 a window narrower than 500px, so phone widths run in a frame of the real width. Each suite in `suites/` runs inside the app's own script, opens cards and
 views, and reports back through the page title. The data files are served from memory, so no server is needed
 (except for `offline`). It exits with 1 if anything fails, and prints what.
 
 | suite | checks |
 |---|---|
+| split | every smith, school, comparison and named sword reads the same from the small files in `data/st/` as from `data/stories.json`; no page or card loads the big file; it steps in when a small one fails |
 | sweep | every smith, school, feature, province, story, sword, fitting, smith comparison and cited school pair render without `undefined`, `NaN`, `[object` or `null`, with no page errors and no duplicate ids |
 | links | every link inside every card (smith, school, feature, province, sword, fitting, citation, in-text) points at something that exists |
 | home | the front page opens with no hash, from the brand and with H; counts fill in; the tradition picker redraws the blade, takes arrow keys and loads into Kantei with undo; the welcome-back line; its links and the section cards point at real things |

@@ -20,7 +20,7 @@ AXE_URL = 'https://unpkg.com/axe-core@4.10.2/axe.min.js'
 BLOCK = '<script>\n{\nconst $=s=>document.querySelector(s);'
 JOBS = threading.Semaphore(max(2, min(8, (os.cpu_count() or 4) // 2)))  # browsers open at once
 MIN_W = 500  # Chrome will not make a window narrower than this, so phone widths run in a frame
-DEFAULT = ['sweep', 'links', 'behaviour', 'phone', 'home', 'load', 'rank', 'print', 'axe']
+DEFAULT = ['split', 'sweep', 'links', 'behaviour', 'phone', 'home', 'load', 'rank', 'print', 'axe']
 
 
 def browser():
@@ -34,8 +34,9 @@ def page(suite_js, extra_head=''):
     """index.html with the data shim in <head> and the suite injected at the end of the main block."""
     h = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
     data = {os.path.basename(f)[:-5]: json.load(open(f, encoding='utf-8')) for f in glob.glob(os.path.join(ROOT, 'data', '*.json'))}
+    data.update({'st/' + os.path.basename(f)[:-5]: json.load(open(f, encoding='utf-8')) for f in glob.glob(os.path.join(ROOT, 'data', 'st', '*.json'))})
     shim = ('<script>const __D=' + json.dumps(data, ensure_ascii=False) +
-            ";const __f=window.fetch;window.fetch=async u=>{const m=String(u).match(/data\\/(\\w+)\\.json/);"
+            ";const __f=window.fetch,__GOT=[];window.fetch=async u=>{const m=String(u).match(/data\\/([\\w\\/-]+)\\.json/);if(m){__GOT.push(m[1]);if(window.__DOWN&&window.__DOWN.test(m[1]))throw new Error('down')}"
             "if(m&&__D[m[1]])return new Response(JSON.stringify(__D[m[1]]),{status:200});return __f(u)};"
             "sessionStorage.setItem('shinogi.intro','1');localStorage.clear()</script>" + extra_head)
     h = h.replace('<head>', '<head>' + shim, 1)
@@ -97,16 +98,17 @@ def sharded(name, n, make, **kw):
     return rs, tot, sum((r.get('problems') or ([r['error']] if 'error' in r else []) for r in rs), [])
 
 
-def run_sweep():
-    rs, tot, bad = sharded('sweep', 3, lambda head: page(suite('sweep'), head))
-    return {'ok': all(r['ok'] for r in rs), 'detail': ', '.join(f'{v} {k}' for k, v in tot.items()) + (f' · {len(bad)} bad' if bad else ' · all clean'), 'problems': bad}
+def run_cards(name, good):
+    rs, tot, bad = sharded(name, 3, lambda head: page(suite(name), head))
+    bad = list(dict.fromkeys(bad))
+    return {'ok': all(r['ok'] for r in rs), 'detail': ', '.join(f'{v} {k}' for k, v in tot.items()) + (f' · {len(bad)} bad' if bad else f' · {good}'), 'problems': bad}
 
 
 def run_axe():
     lib = '<script>' + axe_js().replace('</script>', '<\\/script>') + '</script>'
     def one(size):
         w = int(size.split(',')[0])
-        rs, tot, bad = sharded(f'axe-{w}', 3, lambda head: page(suite('axe'), head + lib), size=size, budget=200000)
+        rs, tot, bad = sharded(f'axe-{w}', 4, lambda head: page(suite('axe'), head + lib), size=size, budget=200000)
         bad += [f"asked for {w}px, tested at {r['width']}px" for r in rs if r.get('width', w) != w]
         return {'ok': all(r['ok'] for r in rs) and not bad, 'detail': f"{w}px: {tot.get('scans', 0)} scans, {len(bad) or 'no'} violations", 'problems': [f'{w}px {b}' for b in bad]}
     with ThreadPoolExecutor(2) as ex:
@@ -125,8 +127,8 @@ def run_offline():
     load = "const load=u=>new Promise(r=>{const i=new Image();i.onload=()=>r('ok');i.onerror=()=>r('err');i.src=u});"
     one = ("<!DOCTYPE html><title>wait</title><script>" + load + "navigator.serviceWorker.register('sw.js');"
            "navigator.serviceWorker.addEventListener('controllerchange',()=>Promise.all(" + json.dumps(pick) + ".map(load)).then(async rs=>{"
-           "await new Promise(r=>setTimeout(r,2500));const n=(await (await caches.open('shinogi-img')).keys()).length;"
-           "document.title='RESULT '+JSON.stringify({ok:rs.every(x=>x==='ok')&&n>=2,detail:'online: '+rs+', cached '+n})}))</script><script src='/slow'></script>")
+           "navigator.serviceWorker.controller.postMessage('stories');await new Promise(r=>setTimeout(r,2500));const st=await caches.match('data/stories.json'),ix=await caches.match('data/st/index.json');const n=(await (await caches.open('shinogi-img')).keys()).length;"
+           "document.title='RESULT '+JSON.stringify({ok:rs.every(x=>x==='ok')&&n>=2&&!!st&&!!ix,detail:'online: '+rs+', cached '+n+', stories '+(st&&ix?'saved':'MISSING')})}))</script><script src='/slow'></script>")
     two = ("<!DOCTYPE html><title>wait</title><script>" + load + "navigator.serviceWorker.ready.then(()=>{const go=()=>Promise.all(" + json.dumps(pick + ['https://upload.wikimedia.org/never-cached.jpg']) +
            ".map(load)).then(rs=>document.title='RESULT '+JSON.stringify({ok:rs[0]==='ok'&&rs[1]==='ok'&&rs[2]==='err',detail:'hosts blocked: '+rs}));"
            "navigator.serviceWorker.controller?go():navigator.serviceWorker.addEventListener('controllerchange',go)})</script><script src='/slow'></script>")
@@ -182,8 +184,9 @@ def run_print():
 
 
 RUNNERS = {
-    'sweep': run_sweep,
-    'links': lambda: run_page('links', page(suite('links'))),
+    'split': lambda: run_page('split', page(suite('split'))),
+    'sweep': lambda: run_cards('sweep', 'all clean'),
+    'links': lambda: run_cards('links', 'none broken'),
     'behaviour': lambda: run_page('behaviour', page(suite('behaviour')), budget=120000, timeout=300),
     'phone': lambda: run_page('phone', page(suite('behaviour'), '<script>window.__WANT=390</script>'), size='390,844', budget=120000, timeout=300),
     'home': lambda: run_page('home', page(suite('home'))),

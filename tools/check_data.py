@@ -78,6 +78,10 @@ if '--links' in sys.argv:  # slow: fetch every image once
             if not r.headers.get('Content-Type', '').startswith('image'): err.append(f'images {sid}: not an image {u}')
         except Exception as e: err.append(f'images {sid}: {e} {u}')
         time.sleep(.4)
+# the small story files the page loads must match the master
+import split_stories as _sp
+_old = _sp.stale(_sp.build())
+if _old: err.append(f'data/st: {len(_old)} files out of date ({", ".join(_old[:4])}): run python3 tools/split_stories.py')
 # stories: known ids, list-shaped entries, every [[citation]] has a source
 import re as _re
 ST = json.load(open('data/stories.json', encoding='utf-8'))

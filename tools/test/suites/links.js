@@ -14,11 +14,11 @@ __run(async()=>{const bad=[],cnt={};
     b.querySelectorAll('[data-fsrc]').forEach(e=>{c('citation');if(!document.getElementById('fdsrc-'+e.dataset.fsrc))bad.push(where+' → source '+e.dataset.fsrc)});
     b.querySelectorAll('a.xl').forEach(()=>c('in-text'));
     b.querySelectorAll('a[href^="#"]').forEach(e=>{const t=e.getAttribute('href');if(t!=='#'&&!/^#(kantei|smiths|lineage|fittings|kata|reference|library|market)$/.test(t)&&!/^#(smith|school|feature|province|fitting|sword|compare)\//.test(t))bad.push(where+' → href '+t)})};
-  for(const s of S){showSmith(s,true);await __W(5);check('smith/'+s.id)}
-  for(const s of SCHOOLS){showSchool(s,true);await __W(5);check('school/'+s.id)}
-  for(const k of Object.keys(FEAT)){showFeature(k,true);await __W(5);check('feature/'+k)}
-  for(const p of PROVS){if(showProvince(p,true))check('province/'+p);else bad.push('province card fails: '+p)}
-  for(const f of FIT.schools){showFitting(f.id,true);check('fitting/'+f.id)}
-  for(const x of NAMED){if(showSword(x.jp,true)){await __W(20);check('sword/'+x.jp)}else bad.push('sword card fails: '+x.jp)}
-  __report({ok:!bad.length,detail:Object.entries(cnt).map(([k,v])=>v+' '+k).join(', ')+(bad.length?` · ${bad.length} broken`:' · none broken'),problems:[...new Set(bad)].slice(0,40)});
+  for(const s of S){if(!__mine())continue;showSmith(s,true);await __W(5);check('smith/'+s.id)}
+  for(const s of SCHOOLS){if(!__mine())continue;showSchool(s,true);await __W(5);check('school/'+s.id)}
+  for(const k of Object.keys(FEAT)){if(!__mine())continue;showFeature(k,true);await __W(5);check('feature/'+k)}
+  for(const p of PROVS){if(!__mine())continue;if(showProvince(p,true))check('province/'+p);else bad.push('province card fails: '+p)}
+  for(const f of FIT.schools){if(!__mine())continue;showFitting(f.id,true);check('fitting/'+f.id)}
+  for(const x of NAMED){if(!__mine())continue;if(showSword(x.jp,true)){await __W(20);check('sword/'+x.jp)}else bad.push('sword card fails: '+x.jp)}
+  __report({ok:!bad.length,n:cnt,detail:Object.entries(cnt).map(([k,v])=>v+' '+k).join(', ')+(bad.length?` · ${bad.length} broken`:' · none broken'),problems:[...new Set(bad)].slice(0,40)});
 });

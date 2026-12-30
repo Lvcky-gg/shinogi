@@ -197,7 +197,9 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
    $('#fq').value='juka';$('#fq').dispatchEvent(new Event('input',{bubbles:true}));ok(shown().includes('Hamon'),'a search should look in every part');$('#fq').value='';$('#fq').dispatchEvent(new Event('input',{bubbles:true}));
    $('#kparts [data-part="all"]').click();ok(shown().length===GROUPS.length&&!$('#fall').hidden,'All should show every group');
    // the example gives way to the visitor's own first pick, and Undo brings it back
-   loaded=null;sel=new Set(DEFSEL);Object.assign(meas,{nagasa:71.2,sori:1.6,moto:3.25,saki:2.7,kasane:.62});syncMeas();update();$('#picker [data-c="h_choji"]').click();
+   loaded=null;sel=new Set(DEFSEL);Object.assign(meas,{nagasa:71.2,sori:1.6,moto:3.25,saki:2.7,kasane:.62});syncMeas();update();
+   const exOn=()=>[$('#ksheet').classList.contains('ex'),$('#kbox').classList.contains('ex'),!!$('#verdict .extag'),!!$('#verdict .exnote'),!!$('#hcall .extag'),/^Example/.test($('#status').textContent),/Example/.test($('#kbar').textContent)];
+   ok(exOn().every(Boolean),'the example should be labelled as one everywhere, got '+exOn());$('#picker [data-c="h_choji"]').click();ok(!exOn().some(Boolean),'the example labels should go with the first pick, got '+exOn());
    ok(sel.size===1&&sel.has('h_choji')&&blank(meas.nagasa),'a first pick should replace the example, got '+[...sel]);$('#toastu').click();ok(sel.size===DEFSEL.length&&+meas.nagasa===71.2,'Undo should bring the example back');
    const i=$('#m_sori');i.value='2.1';i.dispatchEvent(new Event('input',{bubbles:true}));ok(!sel.size&&blank(meas.nagasa)&&meas.sori===2.1,'a first measurement should replace the example');
    $('#picker [data-c="h_choji"]').click();$('#picker [data-c="a_nioi"]').click();ok(sel.size===2,'later picks should add up');ok($('#kparts [data-part="hamon"] b')?.textContent==='2','the Hamon part should count its picks');

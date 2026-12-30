@@ -1,6 +1,6 @@
 /* axe-core on every view and a few open cards, including the photo viewer. "skip-link" is ignored: the view
    links (#kantei, #kata…) are router links, not skip links. */
-__run(async()=>{const out=[];const scan=async w=>{/* measure the settled page: headless frames can leave a fade half done */document.getAnimations().forEach(x=>{try{x.finish()}catch{}});await __W(30);const r=await axe.run(document,{resultTypes:['violations']});r.violations.filter(x=>x.id!=='skip-link').forEach(x=>out.push(`${w}: ${x.id} (${x.impact}) ×${x.nodes.length} ${x.nodes.slice(0,2).map(n=>n.target.join(' ')).join(' ; ')}`))};
+__run(async()=>{const out=[];let n=0;const want=innerWidth;const scan=async w=>{if(!__mine())return;n++;/* measure the settled page: headless frames can leave a fade half done */document.getAnimations().forEach(x=>{try{x.finish()}catch{}});await __W(30);const r=await axe.run(document,{resultTypes:['violations']});r.violations.filter(x=>x.id!=='skip-link').forEach(x=>out.push(`${w}: ${x.id} (${x.impact}) ×${x.nodes.length} ${x.nodes.slice(0,2).map(n=>n.target.join(' ')).join(' ; ')}`))};
   viewSet('scheme','dark');
   for(const v of ['home','kantei','smiths','lineage','fittings','kata','reference','library','market']){location.hash=v;await __W(1500);await scan(v)}
   location.hash='kata';await __W(800);for(const k of ['daily','quiz','review','vote']){kataTab(k);await __W(300);await scan('kata '+k)}
@@ -17,5 +17,5 @@ __run(async()=>{const out=[];const scan=async w=>{/* measure the settled page: h
   viewSet('contrast','high');viewSet('text',1.5);for(const v of ['home','kantei','kata','smiths','lineage','library','reference']){location.hash=v;await __W(1200);await scan('high contrast, large text: '+v)}viewApply({});
   viewSet('scheme','dark');viewSet('quiet','on');viewSet('read','easy');for(const v of ['home','kantei','kata/daily','smiths','lineage','library','reference/glossary','smith/masamune']){location.hash=v;await __W(1300);await scan('quiet, easier reading: '+v)}$('#dlg').close();viewApply({});
   for(const c of [null,'high']){viewSet('scheme','light');viewSet('contrast',c);const w='light'+(c?', high contrast: ':': ');for(const v of ['home','kantei','kata','smiths','lineage','market','library','reference/places','reference/glossary','fittings/schools','smith/masamune','compare/masamune/sadamune/go']){location.hash=v;await __W(1300);await scan(w+v)}$('#dlg').close();location.hash='kantei';await __W(700);setMode('full');await __W(200);await scan(w+'full list');$('#aab').click();await __W(300);await scan(w+'display settings');$('#dset').close()}viewApply({});
-  __report({ok:!out.length,detail:out.length?`${out.length} violations`:'no violations',problems:out});
+  __report({ok:!out.length,n:{scans:n},width:want,detail:out.length?`${out.length} violations`:'no violations',problems:out});
 });

@@ -1,12 +1,13 @@
 # Browser checks
 
 ```
-python3 tools/test/run.py              # sweep, links, behaviour, home, load, rank, axe  (about 3 minutes)
+python3 tools/test/run.py              # sweep, links, behaviour, home, load, rank, axe  (about 2 minutes)
 python3 tools/test/run.py links axe    # just these
 python3 tools/test/run.py offline      # the service worker and photo cache (starts a local server)
 ```
 
-Needs Chromium or Chrome on the PATH. Each suite in `suites/` runs inside the app's own script, opens cards and
+Needs Chromium or Chrome on the PATH. Suites run side by side, up to eight browsers at once, and `sweep` and `axe` are split over several. Chrome will not open
+a window narrower than 500px, so phone widths run in a frame of the real width. Each suite in `suites/` runs inside the app's own script, opens cards and
 views, and reports back through the page title. The data files are served from memory, so no server is needed
 (except for `offline`). It exits with 1 if anything fails, and prints what.
 

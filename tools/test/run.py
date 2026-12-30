@@ -10,13 +10,16 @@ showSmith and the rest), then reports through document.title as `RESULT {json}`.
 by a fetch shim, so no server is needed except for the offline suite. Needs Chromium or Chrome.
 Exit code 1 if any suite fails.
 """
-import json, glob, os, re, sys, shutil, subprocess, html, time, threading, urllib.request, http.server, functools
+import json, glob, os, re, sys, shutil, subprocess, html, time, threading, urllib.request, http.server, functools, tempfile
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT, CACHE = os.path.join(HERE, '.out'), os.path.join(HERE, '.cache')
 AXE_URL = 'https://unpkg.com/axe-core@4.10.2/axe.min.js'
 BLOCK = '<script>\n{\nconst $=s=>document.querySelector(s);'
+JOBS = threading.Semaphore(max(2, min(8, (os.cpu_count() or 4) // 2)))  # browsers open at once
+MIN_W = 500  # Chrome will not make a window narrower than this, so phone widths run in a frame
 DEFAULT = ['sweep', 'links', 'behaviour', 'phone', 'home', 'load', 'rank', 'print', 'axe']
 
 
@@ -45,6 +48,16 @@ def run_page(name, doc, size='1300,900', budget=400000, timeout=240, flags=()):
     os.makedirs(OUT, exist_ok=True)
     p = os.path.join(OUT, name + '.html')
     open(p, 'w', encoding='utf-8').write(doc)
+    w, ht = map(int, size.split(','))
+    if w < MIN_W:
+        inner, p = os.path.basename(p), os.path.join(OUT, name + '.frame.html')
+        open(p, 'w', encoding='utf-8').write(f'<!DOCTYPE html><title>wait</title><style>body{{margin:0}}iframe{{border:0;display:block}}</style><script>addEventListener("message",e=>{{if(String(e.data).startsWith("RESULT "))document.title=e.data}})</script><iframe src="{inner}" width="{w}" height="{ht}"></iframe>')
+        size = f'{MIN_W},{ht}'
+    with JOBS, tempfile.TemporaryDirectory(prefix='shinogi-test-', ignore_cleanup_errors=True) as prof:
+        return _browse(p, size, budget, timeout, [f'--user-data-dir={prof}', *flags])
+
+
+def _browse(p, size, budget, timeout, flags):
     cmd = [browser(), '--headless=new', '--disable-gpu', f'--window-size={size}', f'--virtual-time-budget={budget}', *flags, '--dump-dom', 'file://' + p]
     for attempt in (1, 2):  # headless Chrome now and then hangs on exit; one retry clears it
         try:
@@ -74,13 +87,31 @@ def axe_js():
     return open(p, encoding='utf-8').read()
 
 
+def sharded(name, n, make, **kw):
+    """Run one suite over n browsers, each checking every nth item, and add up what they report."""
+    with ThreadPoolExecutor(n) as ex:
+        rs = list(ex.map(lambda i: run_page(f'{name}-{i}', make(f'<script>window.__SHARD=[{i},{n}]</script>'), **kw), range(n)))
+    tot = {}
+    for r in rs:
+        for k, v in r.get('n', {}).items(): tot[k] = tot.get(k, 0) + v
+    return rs, tot, sum((r.get('problems') or ([r['error']] if 'error' in r else []) for r in rs), [])
+
+
+def run_sweep():
+    rs, tot, bad = sharded('sweep', 3, lambda head: page(suite('sweep'), head))
+    return {'ok': all(r['ok'] for r in rs), 'detail': ', '.join(f'{v} {k}' for k, v in tot.items()) + (f' · {len(bad)} bad' if bad else ' · all clean'), 'problems': bad}
+
+
 def run_axe():
-    res = []
-    for size in ('1300,900', '390,844'):
-        r = run_page('axe-' + size.split(',')[0], page(suite('axe'), '<script>' + axe_js().replace('</script>', '<\\/script>') + '</script>'), size=size, budget=200000)
-        r['detail'] = f"{size.split(',')[0]}px: " + r.get('detail', '')
-        res.append(r)
-    return {'ok': all(r['ok'] for r in res), 'detail': ' | '.join(r['detail'] for r in res), 'problems': sum((r.get('problems', []) for r in res), [])}
+    lib = '<script>' + axe_js().replace('</script>', '<\\/script>') + '</script>'
+    def one(size):
+        w = int(size.split(',')[0])
+        rs, tot, bad = sharded(f'axe-{w}', 3, lambda head: page(suite('axe'), head + lib), size=size, budget=200000)
+        bad += [f"asked for {w}px, tested at {r['width']}px" for r in rs if r.get('width', w) != w]
+        return {'ok': all(r['ok'] for r in rs) and not bad, 'detail': f"{w}px: {tot.get('scans', 0)} scans, {len(bad) or 'no'} violations", 'problems': [f'{w}px {b}' for b in bad]}
+    with ThreadPoolExecutor(2) as ex:
+        res = list(ex.map(one, ('1300,900', '390,844')))
+    return {'ok': all(r['ok'] for r in res), 'detail': ' | '.join(r['detail'] for r in res), 'problems': sum((r['problems'] for r in res), [])}
 
 
 def run_offline():
@@ -151,10 +182,10 @@ def run_print():
 
 
 RUNNERS = {
-    'sweep': lambda: run_page('sweep', page(suite('sweep'))),
+    'sweep': run_sweep,
     'links': lambda: run_page('links', page(suite('links'))),
     'behaviour': lambda: run_page('behaviour', page(suite('behaviour')), budget=120000, timeout=300),
-    'phone': lambda: run_page('phone', page(suite('behaviour')), size='390,844', budget=120000, timeout=300),
+    'phone': lambda: run_page('phone', page(suite('behaviour'), '<script>window.__WANT=390</script>'), size='390,844', budget=120000, timeout=300),
     'home': lambda: run_page('home', page(suite('home'))),
     'load': lambda: run_page('load', page(suite('load'))),
     'rank': lambda: run_page('rank', page(suite('rank'))),
@@ -169,11 +200,12 @@ if __name__ == '__main__':
     if bad:
         sys.exit(f"Unknown suite: {', '.join(bad)}. Choose from: {', '.join(RUNNERS)}")
     failed = 0
-    for n in names:
-        t = time.time(); print(f'{n} …', flush=True)
-        r = RUNNERS[n]()
-        print(f"  {'ok  ' if r['ok'] else 'FAIL'} {r.get('detail') or r.get('error', '')}  ({time.time() - t:.0f}s)")
-        for p in r.get('problems', [])[:40]:
-            print('     -', p)
-        failed += not r['ok']
+    def timed(n):
+        t = time.time(); r = RUNNERS[n](); return n, r, time.time() - t
+    with ThreadPoolExecutor(len(names)) as ex:  # suites run side by side; JOBS caps the browsers
+        for n, r, s in ex.map(timed, names):
+            print(f"{n}\n  {'ok  ' if r['ok'] else 'FAIL'} {r.get('detail') or r.get('error', '')}  ({s:.0f}s)", flush=True)
+            for p in r.get('problems', [])[:40]:
+                print('     -', p)
+            failed += not r['ok']
     sys.exit(1 if failed else 0)

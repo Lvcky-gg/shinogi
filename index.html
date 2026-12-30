@@ -547,7 +547,7 @@ html{scrollbar-color:var(--k3a322e) transparent;scrollbar-width:thin}
 .oshi svg{display:block;width:100%;height:clamp(110px,17vw,150px);filter:grayscale(1) sepia(.18) contrast(1.15) brightness(1.05);mix-blend-mode:multiply}
 .oshi [data-k="shadow"],.oshi [data-k="refl"],.oshi [data-k="reflg"],.oshi [data-k="hglow"],.oshi .spec,.oshi [data-k="hab"],.oshi [data-k="glint"]{display:none}
 .oshi figcaption{margin-top:4px;font-size:.75rem;color:#5a4c42;letter-spacing:.04em}.oshi figcaption span{font-family:"Shippori Mincho B1","Noto Serif Display",serif;color:#8f2219;margin-right:4px}
-@media(pointer:coarse){dialog[open]::backdrop{backdrop-filter:none}}@media(max-width:600px){.oshi svg{height:78px}}
+@media(pointer:coarse){dialog[open]::backdrop{backdrop-filter:none}}@media(max-width:600px){.oshi svg{height:78px}#dbody>.oshi{margin-bottom:10px;padding:6px 10px}#dbody>.oshi svg{height:58px}.oshi .wide{display:none}}.oshi .wide{font-style:normal}.citen{font-size:.8125rem;font-weight:400;letter-spacing:0;margin-left:6px}
 @media print{.tip{display:none!important}}
 /* ── Premium restraint: vermilion only for the seal and the leading result; quiet labels; slower motion ── */
 @media screen{
@@ -923,7 +923,7 @@ a.brand{text-decoration:none;color:inherit;border-radius:6px;transition:opacity 
 .sec h3,.sec2>summary h3{font-family:"Zen Kaku Gothic New",Urbanist,system-ui,sans-serif}
 #anat dt::first-letter{text-transform:uppercase}
 }
-@media(max-width:600px){.dha .btn{min-height:40px}#dbody .cact{display:grid;grid-template-columns:minmax(0,1fr) auto}#dbody .cact .btn.pri{grid-column:1/-1}#dbody .cact .inp{width:100%;min-width:0}}
+@media(max-width:600px){.dha .btn{min-height:40px}#dbody .cact .btn{padding-left:12px;padding-right:12px}#dbody .cact .btn.pri{flex:1 1 auto}#dbody .cact .inp{min-width:0}}
 div.empty{grid-column:1/-1}.empty .btn{margin-left:8px}.smask{flex-basis:100%;margin:10px 0 14px;padding:12px 14px;border:1px solid var(--line2);border-radius:12px;background:var(--panel)}.smask p{margin:0 0 8px}.smask p:last-child{margin:0}.book .bdel{align-self:flex-start;margin-top:10px}#dycopy{white-space:pre-wrap;user-select:all;font:inherit;margin:10px 0 0}
 /* home: short */
 .hhero{padding-top:clamp(40px,6vw,84px)}.hsec{padding:clamp(44px,5vw,72px) 0}.hhero{padding-bottom:clamp(44px,6vw,84px)}
@@ -2111,7 +2111,7 @@ function cardJump(){$('#dlg').style.setProperty('--dh',$('.dh').offsetHeight-1+'
   if(st.querySelector('p'))it.push(['story','Story']);
   const nm={k:'Kantei notes',apart:'Telling apart',named:'Named swords',blades:'Signed blades',mei:'Signatures',src:'Sources'};
   secs.filter(e=>e.dataset.sec!=='src').forEach(e=>it.push([e.dataset.sec,nm[e.dataset.sec]]));
-  if(ph)it.push(['works','Photos']);if(st.querySelector('[data-sec="src"]'))it.push(['src','Sources']);
+  if(ph)it.push(['works','Photos']);if(st.querySelector('[data-sec="src"]'))it.push(['src','Sources']);if(it.length>2&&$('#dbody .mine'))it.push(['mine','Your notes']);
   let j=$('#djump');if(it.length<3){j?.remove();return}
   if(!j){j=document.createElement('nav');j.id='djump';j.className='cjump';j.setAttribute('aria-label','Parts of this card');$('#dstory').before(j)}
   j.innerHTML=it.map(([k,t])=>`<button type="button" class="chip" data-cj="${k}">${t}</button>`).join('')}
@@ -2165,8 +2165,8 @@ function markSeen(id){if(seen[id])return;seen[id]=srsDay();store.set('shinogi.se
 function showSmith(s,nav){if(s)markSeen(s.id);
   if(!s)return;dlgNav('smith',s.id,nav);
   const x=last.find(y=>y.s.id===s.id)||{s,hit:null,miss:[],anti:[],m:[]};
-  openDlg(s.jp,s.name,{h:`${SCH[s.sid]?`<a href="#school/${s.sid}" data-school="${s.sid}">${esc(s.school)}</a>`:esc(s.school)} · ${provLinks(s.prov)} · ${esc(s.yrs)}`},`<figure class="oshi"><svg id="dblade" role="img" aria-label="Oshigata-style drawing of a typical blade by ${esc(s.name)}"></svg><figcaption><span lang="ja">押形</span> Oshigata · a typical blade drawn from ${esc(s.name)}’s kantei points</figcaption></figure>`+`<div class="tools cact"><button class="btn pri" data-load="${s.id}">Load into Kantei</button><input class="inp" id="cmpq" hidden list="smithlist" placeholder="Compare with…" aria-label="Compare with another smith" style="flex:1 1 180px"><button class="btn" data-cmp="${s.id}">Compare…</button></div>`+smithDetail(x,`<div id="dstory" data-k="smith/${s.id}">${SKEL}</div><div id="dworks" data-k="${s.id}"></div>`)+schoolStrip(s));
-  $('#dbody .cact')?.insertAdjacentHTML('beforeend',starHTML(s));$('#dbody .cact')?.insertAdjacentHTML('afterend',mineHTML(s));$('#dbody').insertAdjacentHTML('beforeend',`<p class="dshare"><button class="btn sm" data-shimg="${s.id}">Save or share as an image</button></p>`);
+  openDlg(s.jp,s.name,{h:`${SCH[s.sid]?`<a href="#school/${s.sid}" data-school="${s.sid}">${esc(s.school)}</a>`:esc(s.school)} · ${provLinks(s.prov)} · ${esc(s.yrs)}`},`<figure class="oshi"><svg id="dblade" role="img" aria-label="Oshigata-style drawing of a typical blade by ${esc(s.name)}"></svg><figcaption><span lang="ja">押形</span> Oshigata · a typical blade<i class="wide"> drawn from ${esc(s.name)}’s kantei points</i></figcaption></figure>`+`<div class="tools cact"><button class="btn pri" data-load="${s.id}">Load into Kantei</button><input class="inp" id="cmpq" hidden list="smithlist" placeholder="Compare with…" aria-label="Compare with another smith" style="flex:1 1 180px"><button class="btn" data-cmp="${s.id}">Compare…</button></div>`+smithDetail(x,`<div id="dstory" data-k="smith/${s.id}">${SKEL}</div><div id="dworks" data-k="${s.id}"></div>`)+schoolStrip(s));
+  $('#dbody .cact')?.insertAdjacentHTML('beforeend',starHTML(s));/* a note already written stays on top; an empty one waits below the story and photos */(mine[s.id]?.n?$('#dbody .cact'):$('#dworks'))?.insertAdjacentHTML('afterend',mineHTML(s));$('#dbody').insertAdjacentHTML('beforeend',`<p class="dshare"><button class="btn sm" data-shimg="${s.id}">Save or share as an image</button></p>`);
   {const sib=S.filter(x=>x.sid===s.sid).sort((a,b)=>yr(a)-yr(b)||a.name.localeCompare(b.name)),i=sib.indexOf(s),pv=sib[i-1],nx=sib[i+1];
    if(sib.length>1)$('#dbody').insertAdjacentHTML('beforeend',`<nav class="sibnav" aria-label="Smiths of the ${esc(s.school)} school">${pv?`<button type="button" data-sib="${pv.id}" data-dir="-1">‹ ${esc(pv.name)}</button>`:'<span></span>'}<span class="note">${i+1} of ${sib.length} · ${esc(s.school)}, by date</span>${nx?`<button type="button" data-sib="${nx.id}" data-dir="1">${esc(nx.name)} ›</button>`:'<span></span>'}</nav>`)}
   fillStory('smith',s.id);fillWorks(s.id);requestAnimationFrame(()=>{const sv=$('#dblade');if(!sv)return;const f=new Set(Object.entries(s.f).filter(([,w])=>w>=2).map(([c])=>c));R.cur.delete(sv);R.set(target(null,f),sv)});

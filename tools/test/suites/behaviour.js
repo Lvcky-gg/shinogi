@@ -158,6 +158,16 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
    const d=$('#dstory .srcd');ok(d&&!d.open,'sources should start folded');$('#dstory [data-cite]').click();ok(d&&d.open,'a citation should open the sources');
    ok($('#dbody .ckey')&&($('#dbody .ckey').compareDocumentPosition($('#dstory'))&4),'key points should come before the story');
    dispatchEvent(new Event('beforeprint'));const ps=$('#pstory');ok(!ps.querySelector('[hidden],[data-xmore],details.srcd')&&/Sources/.test(ps.textContent),'a printed card should have nothing folded');dispatchEvent(new Event('afterprint'));}
+  if(window.__WANT)ok(innerWidth===window.__WANT,`asked for ${window.__WANT}px, tested at ${innerWidth}px`);
+  // a long run of citation numbers is one button on screen, and the numbers on paper; empty notes wait below the story
+  {showSmith(BY.yoshimitsu);await __until(()=>$('#dstory [data-cites]'));await __W(300);const b=$('#dstory [data-sec="named"] [data-cites]'),L=b?b.dataset.cites.split(','):[],want=new Set(NAMED.filter(x=>x.id==='yoshimitsu').flatMap(x=>x.s.split(','))).size;
+   ok(b&&L.length===want&&b.textContent===want+' sources',`the named swords should fold ${want} sources into one button, got ${b&&b.textContent}`);
+   if(b){b.click();ok($('#dstory .srcd').open&&L.every(n=>$('#cite-'+n).classList.contains('hl')),'the sources button should open the list and mark each one')}
+   const d=document.createElement('div');d.innerHTML=cardPrintHTML();ok(!d.querySelector('[data-cites]')&&L.every(n=>[...d.querySelectorAll('h4 sup.cite span')].some(s=>s.textContent===n)),'a printed card should carry every folded source number');
+   dispatchEvent(new Event('beforeprint'));{const ps=$('#pstory');ok(!ps.querySelector('[data-cites]')&&L.every(n=>[...ps.querySelectorAll('h4 sup.cite span')].some(s=>s.textContent===n)),'the printed story should carry every folded source number')}dispatchEvent(new Event('afterprint'));
+   const m=()=>$('#dbody .mine');ok(m()&&($('#dstory').compareDocumentPosition(m())&4),'empty notes should sit below the story');const mj=$('#djump [data-cj="mine"]');ok(mj,'the contents row should list Your notes');mj?.click();ok(m().querySelector('details').open,'Your notes should open from the contents row');
+   const note=async v=>{const t=$('#mynote');t.value=v;t.dispatchEvent(new Event('input',{bubbles:true}));await __W(600)};await note('seen');showSmith(BY.yoshimitsu,true);ok(m().compareDocumentPosition($('#dstory'))&4,'a written note should stay above the story');await note('');
+   if(innerWidth<=400){const t=[...document.querySelectorAll('#dbody .cact .btn')].map(x=>Math.round(x.getBoundingClientRect().top));ok(new Set(t).size===1,'the card buttons should share one row on a phone, got '+t)}}
   closeDlg();await __W(400);
   // Kata shows one exercise at a time, and links into it open the right one
   location.hash='#kata';await __until(()=>curView==='practice');

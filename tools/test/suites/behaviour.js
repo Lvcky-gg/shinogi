@@ -158,6 +158,9 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
    const d=$('#dstory .srcd');ok(d&&!d.open,'sources should start folded');$('#dstory [data-cite]').click();ok(d&&d.open,'a citation should open the sources');
    ok($('#dbody .ckey')&&($('#dbody .ckey').compareDocumentPosition($('#dstory'))&4),'key points should come before the story');
    dispatchEvent(new Event('beforeprint'));const ps=$('#pstory');ok(!ps.querySelector('[hidden],[data-xmore],details.srcd')&&/Sources/.test(ps.textContent),'a printed card should have nothing folded');dispatchEvent(new Event('afterprint'));}
+  if(innerWidth<=700&&innerHeight>740){/* the first question fits above Back / Not sure */const was=[new Set(sel),{...meas},loaded,kmode,gstep,location.hash];location.hash='#kantei';await __until(()=>curView==='kantei');loaded=null;sel=new Set(DEFSEL);Object.assign(meas,{nagasa:71.2,sori:1.6,moto:3.25,saki:2.7,kasane:.62});setMode('guide',true);gstep=0;update();await __W(500);scrollTo(0,0);await __W(60);
+   const a=$('.gopts').getBoundingClientRect().bottom,b=$('.gfoot').getBoundingClientRect().top;ok(a<=b,`the first answers should not sit under the bar: ${Math.round(a)} > ${Math.round(b)}`);ok(!/tie at/.test($('#verdict').textContent),'the example should not advise on its own tie');
+   sel=was[0];Object.assign(meas,was[1]);loaded=was[2];gstep=was[4];setMode(was[3],true);update()}
   if(window.__WANT)ok(innerWidth===window.__WANT,`asked for ${window.__WANT}px, tested at ${innerWidth}px`);
   // a long run of citation numbers is one button on screen, and the numbers on paper; empty notes wait below the story
   {showSmith(BY.yoshimitsu);await __until(()=>$('#dstory [data-cites]'));await __W(300);const b=$('#dstory [data-sec="named"] [data-cites]'),L=b?b.dataset.cites.split(','):[],want=new Set(NAMED.filter(x=>x.id==='yoshimitsu').flatMap(x=>x.s.split(','))).size;

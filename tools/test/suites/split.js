@@ -14,6 +14,14 @@ __run(async()=>{const bad=[],n={smith:0,school:0,pair:0,sword:0},big=()=>__GOT.i
   for(const x of F.apart){n.pair++;same('pair '+x.a+'/'+x.b,D=>x.k==='smith'?srcCompare(D,[x.a,x.b],[BY[x.a].sid,BY[x.b].sid]):srcCompare(D,[],[x.a,x.b]))}
   F.named.forEach((x,i)=>{n.sword++;const y={...SD.named[i]};delete y.i;const k=o=>JSON.stringify(Object.entries(o).sort());if(k(x)!==k(y))bad.push('sword '+x.jp);for(const s of JSON.stringify(x).match(/\[\[[^\]]+\]\]/g)||[])for(const c of s.slice(2,-2).split(','))if(!SD.src[c.trim()])bad.push('sword '+x.jp+' lost source '+c)});
   if(JSON.stringify(SD.feat)!==JSON.stringify(F.feat)||JSON.stringify(SD.dozen)!==JSON.stringify(F.dozen))bad.push('feature lists or counted-as-one groups differ');
-  no('comparing');delete PART.rai;SD.have.delete('rai');window.__DOWN=/^st\//;const D=await storyFor(['rai']);if(!big()||D!==STORYD||!D.smith.kunitoshi_rai)bad.push('the big file should step in when a small one fails');
+  no('comparing');
+  /* search: names at once from the small files, the story text only from the third letter */
+  {const ty=async v=>{const i=$('#qji');i.value=v;i.dispatchEvent(new Event('input'));await __W(60)};
+   location.hash='home';await __W(500);quickJump();await __W(400);no('opening the search');await ty('ma');no('two letters');if(!$('#qjr [data-qs]'))bad.push('two letters should find smiths');
+   await ty('hideyoshi');await __until(()=>$('#qjr [data-qp]'));if(!big()||!$('#qjr [data-qp]'))bad.push('the third letter should bring in the stories');if(/Looking through/.test($('#qjr').textContent))bad.push('the waiting line should go');
+   /* with the file out of reach the search still works, says so, and does not keep asking */
+   $('#dlg').close();STORYD=null;STORY=null;__GOT.length=0;window.__DOWN=/^stories$/;quickJump();await __W(300);await ty('masamune');await __W(300);if(!$('#qjr [data-qs]')||!/could not be loaded/.test($('#qjr').textContent))bad.push('a failed story search should say so and keep the names');
+   if(__GOT.filter(x=>x==='stories').length>1)bad.push('a failed story search should not repeat itself');$('#dlg').close();STORYD=null;STORY=null;__GOT.length=0;window.__DOWN=null}
+  delete PART.rai;SD.have.delete('rai');window.__DOWN=/^st\//;const D=await storyFor(['rai']);if(!big()||D!==STORYD||!D.smith.kunitoshi_rai)bad.push('the big file should step in when a small one fails');
   __report({ok:!bad.length,detail:Object.entries(n).map(([k,v])=>v+' '+k).join(', ')+(bad.length?` · ${bad.length} differ`:' · all identical, big file never loaded'),problems:bad.slice(0,20)});
 });

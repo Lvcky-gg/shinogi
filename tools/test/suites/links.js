@@ -10,6 +10,7 @@ __run(async()=>{const bad=[],cnt={};
     b.querySelectorAll('[data-fit]').forEach(e=>{c('fitting');if(!FIT.schools.some(x=>x.id===e.dataset.fit))bad.push(where+' → fitting '+e.dataset.fit)});
     b.querySelectorAll('[data-prov]').forEach(e=>{c('province');if(!PROVS.has(e.dataset.prov))bad.push(where+' → province '+e.dataset.prov)});
     b.querySelectorAll('[data-cite]').forEach(e=>{c('citation');if(!b.querySelector('#cite-'+e.dataset.cite))bad.push(where+' → citation '+e.dataset.cite)});
+    b.querySelectorAll('[data-cites]').forEach(e=>e.dataset.cites.split(',').forEach(n=>{c('citation');if(!b.querySelector('#cite-'+n))bad.push(where+' → citation '+n)}));
     b.querySelectorAll('[data-fsrc]').forEach(e=>{c('citation');if(!document.getElementById('fdsrc-'+e.dataset.fsrc))bad.push(where+' → source '+e.dataset.fsrc)});
     b.querySelectorAll('a.xl').forEach(()=>c('in-text'));
     b.querySelectorAll('a[href^="#"]').forEach(e=>{const t=e.getAttribute('href');if(t!=='#'&&!/^#(kantei|smiths|lineage|fittings|kata|reference|library|market)$/.test(t)&&!/^#(smith|school|feature|province|fitting|sword|compare)\//.test(t))bad.push(where+' → href '+t)})};

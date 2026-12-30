@@ -978,6 +978,13 @@ html:not([data-quiet=on]) #toastx{display:none}
 @media(max-width:700px) and (max-height:740px){.gask .gfoot{position:static}}
 /* a question and its answers fit a phone screen above Back / Not sure */
 @media screen and (max-width:700px){:root:not([data-text=big]) #v-kantei.gask:has(.guided) .bladebox{height:136px}:root:not([data-text=big]) #v-kantei.gask .scale{top:4px}#v-kantei.gask .band{padding-top:12px}.gask .kmode{margin-bottom:10px}.gask .kguide{padding-top:8px}.gask .gbar{margin-bottom:4px}}
+/* the practice blade leaves room for the answer box */
+@media screen and (max-width:700px){#pbox{height:128px}.kvote{padding-top:16px}}
+/* one column: a term stands over its own meaning, with the space between pairs */
+@media screen and (max-width:600px){.dl{row-gap:0}.dl dt{color:var(--ink);font-weight:600;margin-top:14px}.dl dt:first-of-type{margin-top:0}.dl dd{color:var(--mute);margin-top:2px}
+ .hcta{gap:12px 10px}.hcta .btn{padding:10px 16px}.hcta .btn.pri::after{margin-left:8px}.cact .wide{display:none}}
+/* a source number stays with the word it follows */
+.cw{white-space:nowrap}
 /* fingers on a tablet or a touch laptop */
 @media(pointer:coarse){#v-home .hds,#v-reference #gloss b>*{display:inline-block;padding-top:6px;padding-bottom:6px}.lnk{min-height:42px}}
 @media(pointer:coarse),(max-width:700px){.kscheck input{width:22px;height:22px;flex:none}}
@@ -2141,13 +2148,15 @@ function cardJump(){$('#dlg').style.setProperty('--dh',$('.dh').offsetHeight-1+'
   let j=$('#djump');if(it.length<3){j?.remove();return}
   if(!j){j=document.createElement('nav');j.id='djump';j.className='cjump';j.setAttribute('aria-label','Parts of this card');$('#dstory').before(j)}
   j.innerHTML=it.map(([k,t])=>`<button type="button" class="chip" data-cj="${k}">${t}</button>`).join('')}
+/* a citation, with the word before it, so the number never starts a line of its own (one character for Japanese, which may break anywhere) */
+const CITED=/((?:[\u3000-\u9fff]|(?:&[#\w]+;|[^\s<>\[\]&;\u3000-\u9fff]){0,40}))\s*\[\[([^\]]+)\]\]/g;
 const CITEMAX=5,citeSpans=ns=>`<sup class="cite">${ns.split(',').map(n=>`<span>${n}</span>`).join('')}</sup>`;
 function storyHTML(D,kind,id){
   const e0=D&&D[kind]&&D[kind][id],mm=kind==='smith'&&D&&D.mei&&D.mei[id],nm=D&&D.named?D.named.filter(x=>kind==='smith'?x.id===id:kind==='school'&&x.sc===id):[],ap=apartFor(D,kind,id),dz=dozenFor(D,kind,id),bl=kind==='smith'&&D&&D.blades&&D.blades[id]||[];if(!e0&&!mm&&!nm.length&&!ap.length&&!dz.length&&!bl.length)return '';const e=e0||{p:[],k:[]};
   const order=[],num=k=>{let i=order.indexOf(k);if(i<0){order.push(k);i=order.length-1}return i+1},lc=lctx(kind+':'+id,kind==='smith'?BY[id]:null);
   /* more than CITEMAX numbers in a row become one button that opens and marks them all; paper gets the numbers */
-  const cite=t=>linkify(esc(t),lc).replace(/\s*\[\[([^\]]+)\]\]/g,(m,ks)=>{const L=ks.split(',').map(k=>k.trim());if(L.length>CITEMAX){const ns=[...new Set(L.map(num))].sort((a,b)=>a-b);return ` <button type="button" class="linkbtn citen" data-cites="${ns.join(',')}">${ns.length} sources</button>`}
-    return '<sup class="cite">'+L.map(k=>{const n=num(k);return `<button type="button" data-cite="${n}" title="${esc(D.src[k][0])}">${n}</button>`}).join('')+'</sup>'});
+  const cite=t=>linkify(esc(t),lc).replace(CITED,(m,w,ks)=>{const L=ks.split(',').map(k=>k.trim());if(L.length>CITEMAX){const ns=[...new Set(L.map(num))].sort((a,b)=>a-b);return w+` <button type="button" class="linkbtn citen" data-cites="${ns.join(',')}">${ns.length} sources</button>`}
+    return '<span class="cw">'+w+'<sup class="cite">'+L.map(k=>{const n=num(k);return `<button type="button" data-cite="${n}" title="${esc(D.src[k][0])}">${n}</button>`}).join('')+'</sup></span>'});
   const mei=mm?`<h4 data-sec="mei" tabindex="-1">Mei on record</h4><ul class="meil">${mm.m.map(([k,r])=>`<li><span lang="ja">${esc(k)}</span> <span class="note">${esc(r)}</span></li>`).join('')}</ul>${cite(' [[nc-'+mm.h+']]')}`:'';
   const nms=nm.length?`<h4 data-sec="named" tabindex="-1">Named swords${cite(' [['+[...new Set(nm.flatMap(x=>x.s.split(',')))].join(',')+']]')}</h4>${foldUl('meil nml',nm.map(x=>`<li id="named-${esc(x.jp)}"><button type="button" class="linkbtn nmb" data-sword="${esc(x.jp)}">${esc(x.n)}</button> <span lang="ja">${esc(x.jp)}</span> <span class="note">${[x.t,x.d,x.h,x.a?'unsigned or attributed':'',x.lost?'lost or whereabouts unknown':''].filter(Boolean).map(esc).join(' · ')}</span></li>`),6,'more named swords')}`:'';
   const pc=clip(e.p,3),kc=clip(e.k,5),ps=t=>`<p>${cite(t)}</p>`,ks=t=>`<li>${cite(t)}</li>`;
@@ -2202,7 +2211,7 @@ function srcCompare(D,ids,sids){
   const xs=(D.apart||[]).filter(x=>x.k==='smith'?ids.includes(x.a)&&ids.includes(x.b):sids.includes(x.a)&&sids.includes(x.b)&&SCH[x.a]&&SCH[x.b]);
     const dz=(D.dozen||[]).map(x=>({...x,m:x.k==='smith'?ids.filter(i=>x.ids.includes(i)):[...new Set(sids)].filter(i=>x.ids.includes(i)&&SCH[i])})).filter(x=>x.m.length>1);if(!xs.length&&!dz.length)return '';
     const order=[],num=k=>{let i=order.indexOf(k);if(i<0){order.push(k);i=order.length-1}return i+1};
-    const cite=t=>esc(t).replace(/\s*\[\[([^\]]+)\]\]/g,(m,ks)=>'<sup class="cite">'+ks.split(',').map(k=>{const n=num(k.trim());return `<button type="button" data-cite="${n}" title="${esc(D.src[k.trim()][0])}">${n}</button>`}).join('')+'</sup>');
+    const cite=t=>esc(t).replace(CITED,(m,w,ks)=>'<span class="cw">'+w+'<sup class="cite">'+ks.split(',').map(k=>{const n=num(k.trim());return `<button type="button" data-cite="${n}" title="${esc(D.src[k.trim()][0])}">${n}</button>`}).join('')+'</sup></span>');
     const who=x=>x.k==='smith'?`${esc(BY[x.a].name)} and ${esc(BY[x.b].name)}`:`The ${esc(SCH[x.a].n)} and ${esc(SCH[x.b].n)} schools`;
     const andj=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0],dzw=x=>x.k==='smith'?andj(x.m.map(i=>esc(BY[i].name))):'The '+andj(x.m.map(i=>esc(SCH[i].n)))+' schools';
     return `<section class="story"><h3>From the sources</h3>${xs.length?`<ul class="pts apart">${xs.map(x=>`<li><b>${who(x)}.</b> ${cite(x.t)}</li>`).join('')}</ul>`:''}${dz.length?`<ul class="pts dozen">${dz.map(x=>`<li><b>${dzw(x)}</b> are counted as one in kantei scoring: naming ${x.m.length>2?'any of them for another’s':'either for the other’s'} blade counts as a hit (<span lang="ja">当同然</span>).${cite(' [['+x.s+']]')}</li>`).join('')}</ul>`:''}${order.length>3?`<details class="srcd"><summary>Sources (${order.length})</summary>`:'<h4>Sources</h4>'}<ol class="srcs">${order.map((k,i)=>{const[t,u]=D.src[k];return `<li id="cite-${i+1}">${ja(esc(t))}${u?` · <a href="${esc(u)}" target="_blank" rel="noopener">link ↗</a>`:''}</li>`}).join('')}</ol>${order.length>3?'</details>':''}</section>`}
@@ -2293,7 +2302,7 @@ function showSword(jp,nav){
   let x=(NAMED||[]).find(n=>n.jp===jp);if(!x)return false;dlgNav('sword',jp,nav);const s=BY[x.id]||null,sc=SCH[x.sc]||null;
   Promise.all([storyFor([s?s.sid:x.sc]),worksData()]).then(([D,W])=>{const el=$('#dsword');if(!el||el.dataset.k!==jp)return;x=D?.named.find(n=>n.jp===jp)||x;/* now with its history */
     const order=[],num=k=>{let i=order.indexOf(k);if(i<0){order.push(k);i=order.length-1}return i+1};
-    const lc=lctx('sword:'+jp,s);if(s)lc.seen.add('smith:'+s.id);const cite=t=>linkify(esc(t),lc).replace(/\s*\[\[([^\]]+)\]\]/g,(m,ks)=>'<sup class="cite">'+ks.split(',').map(k=>`<span>${num(k.trim())}</span>`).join('')+'</sup>');
+    const lc=lctx('sword:'+jp,s);if(s)lc.seen.add('smith:'+s.id);const cite=t=>linkify(esc(t),lc).replace(CITED,(m,w,ks)=>'<span class="cw">'+w+'<sup class="cite">'+ks.split(',').map(k=>`<span>${num(k.trim())}</span>`).join('')+'</sup></span>');
     const ph=(W&&W[x.id]||[]).filter(w=>w.c.includes(x.n));
     const st=D&&D.smith&&D.smith[x.id]?(D.smith[x.id].p||[]).filter(p=>p.includes(x.n)||p.includes(x.jp)):[];
     x.s.split(',').forEach(k=>num(k.trim()));
@@ -2310,7 +2319,7 @@ function showSword(jp,nav){
 /* fittings: data/fittings.json, every sentence carries [[source]] refs like the stories */
 let FIT=null,FITP=null;
 function fitData(){return FITP||(FITP=fetch('data/fittings.json').then(r=>r.ok?r.json():null).then(d=>FIT=d).catch(()=>null))}
-function fcite(D,order,lc){return t=>linkify(esc(t),lc).replace(/\s*\[\[([^\]]+)\]\]/g,(m,ks)=>'<sup class="cite">'+ks.split(',').map(k=>{k=k.trim();let i=order.indexOf(k);if(i<0){order.push(k);i=order.length-1}return `<button type="button" data-fsrc="${i+1}" title="${esc(D.src[k][0])}">${i+1}</button>`}).join('')+'</sup>')}
+function fcite(D,order,lc){return t=>linkify(esc(t),lc).replace(CITED,(m,w,ks)=>'<span class="cw">'+w+'<sup class="cite">'+ks.split(',').map(k=>{k=k.trim();let i=order.indexOf(k);if(i<0){order.push(k);i=order.length-1}return `<button type="button" data-fsrc="${i+1}" title="${esc(D.src[k][0])}">${i+1}</button>`}).join('')+'</sup></span>')}
 const fsrcs=(D,order)=>order.map((k,i)=>{const[t,u]=D.src[k];return `<li id="fsrc-${i+1}">${ja(esc(t))}${u?` · <a href="${esc(u)}" target="_blank" rel="noopener">link ↗</a>`:''}</li>`}).join('');
 function renderFittings(){fitData().then(D=>{if(!D){$('#fera').innerHTML='<p class="note">Could not load the fittings data.</p>';return}
   const order=[],c=fcite(D,order,lctx('',null,['fit','prov','school','smith']));
@@ -2328,7 +2337,7 @@ function showSchool(sc,nav){
   const mem=S.filter(s=>s.sid===sc.id);
   const prof=Object.entries(sc.fm).sort((a,b)=>b[1]-a[1]).map(([c])=>c).filter(c=>FEAT[c]);
   const lc=lctx('school:'+sc.id,null);
-  openDlg(sc.jp,sc.n,{h:`${ja(DEN[sc.den])} ${denN(sc.den)} · ${provLinks(sc.prov)} · ${esc(sc.yrs)}`},`<div class="tools cact"><button class="btn pri" data-loadschool="${sc.id}">Load into Kantei</button><button class="btn" data-printschool="${sc.id}">Print a study sheet</button><select class="inp" id="vsq" hidden aria-label="Compare with another school">${vsSelect([sc])}</select><button class="btn" data-vsadd="${sc.id}">Compare…</button></div><p>${linkify(esc(sc.hist),lc)}</p><div id="dstory" data-k="school/${sc.id}">${SKEL}</div>
+  openDlg(sc.jp,sc.n,{h:`${ja(DEN[sc.den])} ${denN(sc.den)} · ${provLinks(sc.prov)} · ${esc(sc.yrs)}`},`<div class="tools cact"><button class="btn pri" data-loadschool="${sc.id}">Load into Kantei</button><button class="btn" data-printschool="${sc.id}">Print<span class="wide"> a study sheet</span></button><select class="inp" id="vsq" hidden aria-label="Compare with another school">${vsSelect([sc])}</select><button class="btn" data-vsadd="${sc.id}">Compare…</button></div><p>${linkify(esc(sc.hist),lc)}</p><div id="dstory" data-k="school/${sc.id}">${SKEL}</div>
    <dl class="dl"><dt>Sugata</dt><dd>${esc(sc.sugata)}</dd><dt>Jigane</dt><dd>${esc(sc.jigane)}</dd><dt>Hamon</dt><dd>${esc(sc.hamon)}</dd><dt>Bōshi</dt><dd>${esc(sc.boshi)}</dd><dt>Nakago</dt><dd>${esc(sc.nakago)}</dd><dt>Mei</dt><dd>${esc(sc.mei)}</dd></dl>
    <h3>Kantei points</h3><ul class="pts">${sc.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
    <h3>Telling apart</h3><p>${linkify(esc(sc.vs),lc)}</p>

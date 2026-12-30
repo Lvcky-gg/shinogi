@@ -212,7 +212,11 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
    ok(exOn().every(Boolean),'the example should be labelled as one everywhere, got '+exOn());$('#picker [data-c="h_choji"]').click();ok(!exOn().some(Boolean),'the example labels should go with the first pick, got '+exOn());
    ok(sel.size===1&&sel.has('h_choji')&&blank(meas.nagasa),'a first pick should replace the example, got '+[...sel]);$('#toastu').click();ok(sel.size===DEFSEL.length&&+meas.nagasa===71.2,'Undo should bring the example back');
    const i=$('#m_sori');i.value='2.1';i.dispatchEvent(new Event('input',{bubbles:true}));ok(!sel.size&&blank(meas.nagasa)&&meas.sori===2.1,'a first measurement should replace the example');
-   $('#picker [data-c="h_choji"]').click();$('#picker [data-c="a_nioi"]').click();ok(sel.size===2,'later picks should add up');ok($('#kparts [data-part="hamon"] b')?.textContent==='2','the Hamon part should count its picks');
+   $('#picker [data-c="h_choji"]').click();$('#picker [data-c="a_nioi"]').click();ok(sel.size===2,'later picks should add up');
+   // the seal is grey only on the example: red for a real pick, a loaded smith and on every card
+   {const red=q=>{const e=$(q);if(!e)return q+' missing';if(!e.getClientRects().length)return '';/* the banner has none on a phone */e.getAnimations().forEach(x=>x.finish());/* past the stamp */const c=getComputedStyle(e),[r,g,b]=(c.backgroundColor.match(/[\d.]+/g)||[]).map(Number);return c.filter==='none'&&+c.opacity>=.9&&r>140&&r>g*2&&r>b*2?'':q+' '+c.filter+' '+c.opacity+' '+c.backgroundColor},both=()=>red('#verdict .seal')+red('#hcall .hs');
+    ok(!both(),'the seal should be red after a pick: '+both());loadProfile(BY.masamune.f,BY.masamune.per,yr(BY.masamune),{id:'masamune'});ok(!both(),'the seal should be red for a loaded smith: '+both());$('#toastu').click();ok(sel.size===2,'Undo should bring the picks back after a loaded smith')}
+   ok($('#kparts [data-part="hamon"] b')?.textContent==='2','the Hamon part should count its picks');
    kpart='shape';store.set('shinogi.part','shape');renderPicker()}
   // a section opened by a link starts at its top; Back returns to the place you left
   {$('#dlg').open&&$('#dlg').close();location.hash='#smiths';await __until(()=>curView==='smiths');await __W(300);scrollTo(0,1500);await __W(100);const at=scrollY;

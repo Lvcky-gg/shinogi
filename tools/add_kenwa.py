@@ -103,6 +103,7 @@ BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tō
         'bkz': ('bkz', 773074, 'Bukō Zakki (武功雑記), printed 1903'),
         'gks': ('gks', 3441750, 'Geikō Sankashi (芸侯三家誌), in Kokushi Sōsho, 1918'),
         'hoa': ('hoa', 2552933, "Kotō (古刀), tangs copied by Hon'ami 忠皎, 18th head of the family, 1794, vol. 1"),
+        'ojk': ('ojk', 2483063, 'Ōjakushō (往昔抄), a book of tangs drawn in Mino, preface of 1519, in the facsimile of 1955'),
         'hob': ('hob', 2552934, "Kotō (古刀), tangs copied by Hon'ami 忠皎, 18th head of the family, 1794, vol. 2"),
         'hoc': ('hoc', 2552935, "Kotō (古刀), tangs copied by Hon'ami 忠皎, 18th head of the family, 1794, vol. 3"),
         'hod': ('hod', 2552936, "Kotō (古刀), tangs copied by Hon'ami 忠皎, 18th head of the family, 1794, vol. 4"),
@@ -315,7 +316,8 @@ BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tō
         'rr': ('awg', 2561077, 'Awajigusa (淡路草), vol. 2, 1825'),
         'bj': ('bcs', 766285, 'Bitchū-shi (備中誌), Aga-gun, printed 1904'),
         'x': ('tkh', 1125197, 'Hon’ami Kōson, Tōken Kantei Hiwa (刀剣鑑定秘話), 1942')}
-WEB = {'kmd9': ('kmd9', 'Ōgi Hirokuni, Kotō Meizukushi Taizen (古刀銘尽大全), 1792, vol. 9, National Archives of Japan (image 22)', 'https://www.digital.archives.go.jp/item/4248916'),
+WEB = {'ryz': ('ryz', 'Meizukushi, Ryūzōji copy (銘尽 龍造寺本), written about 1351 on the back of a petition, Saga Prefectural Library', 'https://www.sagalibdb.jp/komonjo/detail?id=60657'),
+       'kmd9': ('kmd9', 'Ōgi Hirokuni, Kotō Meizukushi Taizen (古刀銘尽大全), 1792, vol. 9, National Archives of Japan (image 22)', 'https://www.digital.archives.go.jp/item/4248916'),
        'hmd': ('hmd', 'Ozeki Zenbei Nagatomi, Kōsei Kokon Kaji Mei Hayamidashi (校正古今鍛冶銘早見出), 1849, vol. 1, National Archives of Japan (image 31)', 'https://www.digital.archives.go.jp/item/3938515'),
        'mzk': ('mzk', 'Meizukushi (銘尽), undated woodblock book of tangs, National Archives of Japan (image 2)', 'https://www.digital.archives.go.jp/file/1271631'),
        'mzo1': ('mzo1', 'Ōnishi Yoshikata, Kokon Tōken Meizukushi (古今刀劔銘尽), 1828, vol. 1, National Archives of Japan (images 6 and 8)', 'https://www.digital.archives.go.jp/item/3938512'),

@@ -31,6 +31,7 @@ OSH = {'tsuchiya1': ('Tsuchiya Harunao', 'Tsuchiya', 'tracing of the tang · Tsu
        'shinei': ('Unsigned album', 'Shin’ei', 'rubbing of the tang, blade drawn · Kotō Shin’ei, Edo-period album'),
        'meifu': ('Unsigned album', 'Meifu', 'rubbing of the tang · Tōkei Meifu, Edo-period album'),
        'koto1': ('Hon’ami 忠皎', 'Hon’ami 1794', 'copy of the tang · Kotō, vol. 1, by the 18th head of the Hon’ami, 1794'),
+       'koto2': ('Hon’ami 忠皎', 'Hon’ami 1794', 'copy of the tang · Kotō, vol. 2, by the 18th head of the Hon’ami, 1794'),
        'koto3': ('Hon’ami 忠皎', 'Hon’ami 1794', 'copy of the tang · Kotō, vol. 3, by the 18th head of the Hon’ami, 1794'),
        'koto4': ('Hon’ami 忠皎', 'Hon’ami 1794', 'copy of the tang · Kotō, vol. 4, by the 18th head of the Hon’ami, 1794'),
        'koto5': ('Hon’ami 忠皎', 'Hon’ami 1794', 'copy of the tang · Kotō, vol. 5, by the 18th head of the Hon’ami, 1794'),

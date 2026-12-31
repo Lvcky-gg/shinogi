@@ -103,6 +103,7 @@ BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tō
         'bkz': ('bkz', 773074, 'Bukō Zakki (武功雑記), printed 1903'),
         'gks': ('gks', 3441750, 'Geikō Sankashi (芸侯三家誌), in Kokushi Sōsho, 1918'),
         'hoa': ('hoa', 2552933, "Kotō (古刀), tangs copied by Hon'ami 忠皎, 18th head of the family, 1794, vol. 1"),
+        'hob': ('hob', 2552934, "Kotō (古刀), tangs copied by Hon'ami 忠皎, 18th head of the family, 1794, vol. 2"),
         'hoc': ('hoc', 2552935, "Kotō (古刀), tangs copied by Hon'ami 忠皎, 18th head of the family, 1794, vol. 3"),
         'hod': ('hod', 2552936, "Kotō (古刀), tangs copied by Hon'ami 忠皎, 18th head of the family, 1794, vol. 4"),
         'hoe': ('hoe', 2552937, "Kotō (古刀), tangs copied by Hon'ami 忠皎, 18th head of the family, 1794, vol. 5"),

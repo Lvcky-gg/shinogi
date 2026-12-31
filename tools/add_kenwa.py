@@ -319,7 +319,9 @@ BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tō
         'rr': ('awg', 2561077, 'Awajigusa (淡路草), vol. 2, 1825'),
         'bj': ('bcs', 766285, 'Bitchū-shi (備中誌), Aga-gun, printed 1904'),
         'x': ('tkh', 1125197, 'Hon’ami Kōson, Tōken Kantei Hiwa (刀剣鑑定秘話), 1942')}
-WEB = {'nkm2': ('nkm2', 'Sugawara Nagane (菅原長根), Kōsei Kotō Meikan (校正古刀銘鑑), a list of old smiths with their signatures and dates, 1830, vol. 2, National Archives of Japan', 'https://www.digital.archives.go.jp/item/4255775'),
+WEB = {'tks': ('tks', 'Tōkensho (刀剣書), a book on judging swords with drawn tangs, dated Kan’ei 2 (1625), National Institute of Japanese Literature', 'https://kokusho.nijl.ac.jp/biblio/200011908'),
+       'kbk': ('kbk', 'Yamada Asaemon Yoshimutsu (山田吉睦), Kokon Kaji Bikō (古今鍛冶備考), a dictionary of smiths with drawings of tangs, 1830, 7 vols, National Institute of Japanese Literature', 'https://kokusho.nijl.ac.jp/biblio/200005439'),
+       'nkm2': ('nkm2', 'Sugawara Nagane (菅原長根), Kōsei Kotō Meikan (校正古刀銘鑑), a list of old smiths with their signatures and dates, 1830, vol. 2, National Archives of Japan', 'https://www.digital.archives.go.jp/item/4255775'),
        'nkm3': ('nkm3', 'Sugawara Nagane (菅原長根), Kōsei Kotō Meikan (校正古刀銘鑑), a list of old smiths with their signatures and dates, 1830, vol. 3, National Archives of Japan', 'https://www.digital.archives.go.jp/item/4255777'),
        'ryz': ('ryz', 'Meizukushi, Ryūzōji copy (銘尽 龍造寺本), written about 1351 on the back of a petition, Saga Prefectural Library', 'https://www.sagalibdb.jp/komonjo/detail?id=60657'),
        'kmd9': ('kmd9', 'Ōgi Hirokuni, Kotō Meizukushi Taizen (古刀銘尽大全), 1792, vol. 9, National Archives of Japan (image 22)', 'https://www.digital.archives.go.jp/item/4248916'),

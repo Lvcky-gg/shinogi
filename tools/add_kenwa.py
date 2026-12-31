@@ -96,6 +96,7 @@ BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tō
         'ssk': ('ssk', 1123985, 'Ōta Akira (太田亮), Seishi Kakei Daijiten (姓氏家系大辞典), vol. 6, 1942–44'),
         'ksi': ('ksi', 2533694, 'Kotō Shin’ei (古刀真影), an unsigned Edo-period album of tang rubbings with the hamon drawn; its notes run to at least 1813'),
         'tkm': ('tkm', 2533693, 'Tōkei Meifu (刀茎銘譜), an unsigned album of tang rubbings; one is dated 1835'),
+        'bzk': ('bzk', 854161, 'Shintō Kotō Meizukushi Ichiran (新刀古刀銘尽一覧), a one-sheet ranking of swordsmiths, 1896'),
         'hcg': ('hcg', 2563725, 'Kamata Natae, Honchō Kajikō (本朝鍛冶考), 1796, here the 1851 printing, part 4 of the library’s set'),
         'hci': ('hci', 2563727, 'Kamata Natae, Honchō Kajikō (本朝鍛冶考), 1796, here the 1851 printing, part 6 of the library’s set'),
         'hcf': ('hcf', 2563722, 'Kamata Natae, Honchō Kajikō (本朝鍛冶考), 1796, here the 1851 printing, part 1 of the library’s set'),
@@ -318,7 +319,9 @@ BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tō
         'rr': ('awg', 2561077, 'Awajigusa (淡路草), vol. 2, 1825'),
         'bj': ('bcs', 766285, 'Bitchū-shi (備中誌), Aga-gun, printed 1904'),
         'x': ('tkh', 1125197, 'Hon’ami Kōson, Tōken Kantei Hiwa (刀剣鑑定秘話), 1942')}
-WEB = {'ryz': ('ryz', 'Meizukushi, Ryūzōji copy (銘尽 龍造寺本), written about 1351 on the back of a petition, Saga Prefectural Library', 'https://www.sagalibdb.jp/komonjo/detail?id=60657'),
+WEB = {'nkm2': ('nkm2', 'Sugawara Nagane (菅原長根), Kōsei Kotō Meikan (校正古刀銘鑑), a list of old smiths with their signatures and dates, 1830, vol. 2, National Archives of Japan', 'https://www.digital.archives.go.jp/item/4255775'),
+       'nkm3': ('nkm3', 'Sugawara Nagane (菅原長根), Kōsei Kotō Meikan (校正古刀銘鑑), a list of old smiths with their signatures and dates, 1830, vol. 3, National Archives of Japan', 'https://www.digital.archives.go.jp/item/4255777'),
+       'ryz': ('ryz', 'Meizukushi, Ryūzōji copy (銘尽 龍造寺本), written about 1351 on the back of a petition, Saga Prefectural Library', 'https://www.sagalibdb.jp/komonjo/detail?id=60657'),
        'kmd9': ('kmd9', 'Ōgi Hirokuni, Kotō Meizukushi Taizen (古刀銘尽大全), 1792, vol. 9, National Archives of Japan (image 22)', 'https://www.digital.archives.go.jp/item/4248916'),
        'hmd': ('hmd', 'Ozeki Zenbei Nagatomi, Kōsei Kokon Kaji Mei Hayamidashi (校正古今鍛冶銘早見出), 1849, vol. 1, National Archives of Japan (image 31)', 'https://www.digital.archives.go.jp/item/3938515'),
        'mzk': ('mzk', 'Meizukushi (銘尽), undated woodblock book of tangs, National Archives of Japan (image 2)', 'https://www.digital.archives.go.jp/file/1271631'),

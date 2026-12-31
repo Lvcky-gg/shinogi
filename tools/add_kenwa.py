@@ -96,6 +96,8 @@ BOOK = {'t': ('tdn', 854220, 'Takase Shinkyō (pen name Ukō, 高瀨羽皐), Tō
         'ssk': ('ssk', 1123985, 'Ōta Akira (太田亮), Seishi Kakei Daijiten (姓氏家系大辞典), vol. 6, 1942–44'),
         'ksi': ('ksi', 2533694, 'Kotō Shin’ei (古刀真影), an unsigned Edo-period album of tang rubbings with the hamon drawn; its notes run to at least 1813'),
         'tkm': ('tkm', 2533693, 'Tōkei Meifu (刀茎銘譜), an unsigned album of tang rubbings; one is dated 1835'),
+        'hcg': ('hcg', 2563725, 'Kamata Natae, Honchō Kajikō (本朝鍛冶考), 1796, here the 1851 printing, part 4 of the library’s set'),
+        'hci': ('hci', 2563727, 'Kamata Natae, Honchō Kajikō (本朝鍛冶考), 1796, here the 1851 printing, part 6 of the library’s set'),
         'hcf': ('hcf', 2563722, 'Kamata Natae, Honchō Kajikō (本朝鍛冶考), 1796, here the 1851 printing, part 1 of the library’s set'),
         'tgh': ('tgh', 1190999, 'Tsuguhira Oshigata (継平押形), drawings finished in 1717, printed in 1928 with the drawings of Hon’ami Kōtoku and Hon’ami Kōon'),
         'dns': ('dns', 3450641, 'Dai Nihon Shiryō (大日本史料), part 12, vol. 8 with supplements, 1919'),

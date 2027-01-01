@@ -161,6 +161,10 @@ def run_print():
     if not shutil.which('pdftotext'):
         return {'ok': True, 'detail': 'skipped: pdftotext (poppler) is not installed'}
     class H(http.server.SimpleHTTPRequestHandler):
+        def do_GET(self):
+            if self.path != '/worksheet.html': return super().do_GET()
+            h = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read().replace('<head>', "<head><script>window.print=()=>{};setTimeout(()=>document.querySelector('#kblank').click(),5000)</script>", 1).encode()
+            self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.end_headers(); self.wfile.write(h)
         def log_message(self, *a): pass
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, directory=ROOT))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -168,6 +172,23 @@ def run_print():
     D = json.load(open(os.path.join(ROOT, 'data', 'stories.json'), encoding='utf-8')); flat = lambda x: re.sub(r'\W+', '', x)
     problems, n = [], 0
     try:
+        # every section prints as it stands (all but Kantei once came out blank), in the light theme's ink, and the worksheet keeps to one page
+        base = f'http://127.0.0.1:{srv.server_address[1]}'
+        sections = {'home': 'Who made', 'kantei': 'Kantei study sheet', 'kata': 'Its features', 'smiths': 'Awataguchi', 'lineage': 'Masamune', 'lineage/timeline': 'Munechika',
+                    'market': 'Market ledger', 'library': 'The Japanese Sword', 'fittings': 'Parts of a mounting', 'reference': 'Blade anatomy', 'worksheet': 'Kantei worksheet'}
+        def section(name):
+            pdf = os.path.join(OUT, 'print-view-' + name.replace('/', '-') + '.pdf')
+            if os.path.exists(pdf): os.remove(pdf)
+            url = base + ('/worksheet.html#kantei' if name == 'worksheet' else '/index.html#' + name)
+            with JOBS, tempfile.TemporaryDirectory(prefix='shinogi-test-', ignore_cleanup_errors=True) as p:
+                subprocess.run([browser(), '--headless=new', '--disable-gpu', f'--user-data-dir={p}', '--virtual-time-budget=15000', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
+                                '--no-pdf-header-footer', f'--print-to-pdf={pdf}', url], capture_output=True, timeout=60)
+            if not os.path.exists(pdf): return f'{name}: no PDF was made'
+            text = subprocess.run(['pdftotext', pdf, '-'], capture_output=True, text=True).stdout
+            if flat(sections[name]) not in flat(text): return f'{name}: prints without "{sections[name]}" ({len(flat(text))} letters in all)'
+            if name == 'worksheet' and text.count('\f') != 1: return f'worksheet: should be one page, is {text.count(chr(12))}'
+        with ThreadPoolExecutor(len(sections)) as ex:
+            problems += [x for x in ex.map(section, sections) if x]
         for kind, i in (('smith', 'yoshimitsu'), ('smith', 'masamune'), ('school', 'awataguchi')):
             pdf = os.path.join(OUT, f'print-{i}.pdf')
             if os.path.exists(pdf): os.remove(pdf)
@@ -180,7 +201,7 @@ def run_print():
             if lost: problems.append(f'{i}: {len(lost)} of {len(notes)} notes are invisible on paper, first: {lost[0]}')
     finally:
         srv.shutdown()
-    return {'ok': not problems, 'detail': f'{n} story notes readable on paper' if not problems else 'print lost story text', 'problems': problems}
+    return {'ok': not problems, 'detail': f'{n} story notes readable on paper, {len(sections)} sections print' if not problems else 'print lost story text', 'problems': problems}
 
 
 RUNNERS = {

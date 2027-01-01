@@ -132,6 +132,12 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
    ok(ps.querySelectorAll('.srcs').length>=1&&ps.querySelectorAll('.srcs a[href^="http"]').length>0,'print has no sources');
    ok(!ps.querySelector('[id^="cite-"]'),'print copies the card citation ids');}
   dispatchEvent(new Event('afterprint'));ok(!$('#pstory').innerHTML,'print section not emptied afterwards');
+  // printing borrows the light theme, opens folds and fits the lineage chart, then puts all three back
+  {const r=document.documentElement,was=r.dataset.scheme;r.dataset.scheme='dark';location.hash='#reference';await __W(600);const open=()=>document.querySelectorAll('.view.on details[open]').length,n=open();
+   dispatchEvent(new Event('beforeprint'));ok(r.dataset.scheme==='light'&&open()>n,'printing should use the light theme and open the folds');
+   dispatchEvent(new Event('afterprint'));ok(r.dataset.scheme==='dark'&&open()===n,'the theme and folds should come back after printing');
+   location.hash='#lineage/masamune';await __W(900);const vb=$('#lsvg').getAttribute('viewBox');dispatchEvent(new Event('beforeprint'));/* phones show a list in place of the tree, so there is no chart to trim */ok(!$('#lsvg').clientWidth||$('#lsvg').getAttribute('viewBox')!==vb,'the printed lineage chart should fit the paper');
+   dispatchEvent(new Event('afterprint'));ok($('#lsvg').getAttribute('viewBox')===vb,'the lineage chart should come back after printing');r.dataset.scheme=was}
   // a smith card prints its own pack (oshigata first), not the kantei leader's
   location.hash='#smith/nagamitsu';await __W(600);ok(!$('#dprint').hidden,'no Print button on a smith card');
   {const wp=window.print;let txt='',osh=0;window.print=()=>{dispatchEvent(new Event('beforeprint'));txt=$('#pstory').textContent;osh=$('#pstory').querySelectorAll('.poshi svg [data-k="body"]').length;dispatchEvent(new Event('afterprint'))};

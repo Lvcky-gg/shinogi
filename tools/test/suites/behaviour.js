@@ -155,8 +155,13 @@ ok($('#dbody .sstrip .ssr.me')&&$('#dbody').querySelectorAll('.sstrip .ssr').len
   {const wp=window.print;let n=0;window.print=()=>{dispatchEvent(new Event('beforeprint'));n=$('#pstory').querySelectorAll('.poshi svg [data-k="body"]').length;dispatchEvent(new Event('afterprint'))};$('#dprint').click();await __W(3500);window.print=wp;ok(n===2,'compare print should have one oshigata per smith, got '+n)}
   location.hash='#feature/h_choji';await __W(500);ok(!$('#dprint').hidden,'no Print button on a feature card');
   $('#dclose').click();await __W(400);
+  // an essay leads the card, and every note it was written from is still there, folded
+  location.hash='#smith/yoshimitsu_kozori1';await __until(()=>$('#dstory .essay'));
+  {const e=STORYD?STORYD.smith.yoshimitsu_kozori1:SD.smith.yoshimitsu_kozori1,es=$('#dstory .essay'),x=$('#dstory .essay~.xtra');ok(es&&es.querySelectorAll('p').length===e.e.filter(q=>!q.startsWith('# ')).length&&es.querySelector('h4'),'the essay should show whole');
+   ok(x&&x.hasAttribute('hidden')&&x.querySelectorAll('p').length===e.p.length&&/^Show \d+ notes from the sources$/.test(x.nextElementSibling.textContent),'all notes should be folded under the essay');
+   ok([...es.querySelectorAll('p')].every(q=>q.querySelector('[data-cite],[data-cites]')),'every essay paragraph should carry a citation')}
   // long cards: first entries shown, the rest behind a button; a contents row; sources folded but opened by a citation
-  location.hash='#smith/masahide';await __until(()=>$('#dstory .xtra')&&$('#djump'));
+  location.hash='#smith/masahide';await __until(()=>$('#dstory')?.dataset.k==='smith/masahide'&&$('#dstory .xtra')&&$('#djump'));
   {const x=$('#dstory .xtra'),b=x&&x.nextElementSibling,all=$('#dstory').textContent;ok(x&&x.hasAttribute('hidden')&&b&&/^Show \d+ more of the story$/.test(b.textContent),'a long story should fold after the first few paragraphs');
    ok(STORYD.smith.masahide.p.every(q=>all.includes(q.replace(/\s*\[\[[^\]]+\]\]/g,'').slice(0,40))),'folded paragraphs should still be on the card');
    if(b){b.click();ok(!x.hasAttribute('hidden')&&!b.isConnected&&x.contains(document.activeElement),'Show more should open the rest and move focus to it')}

@@ -189,7 +189,7 @@ def run_print():
             if name == 'worksheet' and text.count('\f') != 1: return f'worksheet: should be one page, is {text.count(chr(12))}'
         with ThreadPoolExecutor(len(sections)) as ex:
             problems += [x for x in ex.map(section, sections) if x]
-        for kind, i in (('smith', 'yoshimitsu'), ('smith', 'masamune'), ('school', 'awataguchi')):
+        for kind, i in (('smith', 'yoshimitsu'), ('smith', 'masamune'), ('smith', 'masahide'), ('school', 'awataguchi')):
             pdf = os.path.join(OUT, f'print-{i}.pdf')
             if os.path.exists(pdf): os.remove(pdf)
             subprocess.run([browser(), '--headless=new', '--disable-gpu', f'--user-data-dir={prof}', '--virtual-time-budget=20000', '--no-pdf-header-footer', f'--print-to-pdf={pdf}',
@@ -197,6 +197,8 @@ def run_print():
             if not os.path.exists(pdf): problems.append(f'{i}: no PDF was made'); continue
             text = flat(subprocess.run(['pdftotext', pdf, '-'], capture_output=True, text=True).stdout)
             notes = [re.sub(r'\s*\[\[[^\]]+\]\]', '', x)[:45] for k in 'pk' for x in D[kind][i].get(k, [])]
+            # an essay has citation numbers inside its paragraphs, so each stretch between them is looked for
+            notes += [s.strip()[:45] for x in D[kind][i].get('e', []) for s in re.split(r'\[\[[^\]]+\]\]', x) if s.strip()]
             lost = [x for x in notes if flat(x) not in text]; n += len(notes)
             if lost: problems.append(f'{i}: {len(lost)} of {len(notes)} notes are invisible on paper, first: {lost[0]}')
     finally:

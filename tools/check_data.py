@@ -128,6 +128,15 @@ for i, bs in ST.get('blades', {}).items():
         if des not in ('', 'N', 'I', 'B', 'Q', 'J') or mus not in ('', 'T', 'K', 'N', 'F', 'S'): err.append(f'blades {i}: bad code {des}/{mus}')
         if u.startswith('tk:') and u[3:] not in ST.get('lists', {}): err.append(f'blades {i}: unknown list {u}')
         if not _re.match(r'(bk:\d+|cb:\w+/.+|tk:\w+)$', u): err.append(f'blades {i}: bad record {u}')
+# essays: each claim cited from the same card's notes, its numbers and names found there, and re-read when the notes change
+import essays as _es
+_known = _es.known_names(ST); _nm = {r[0]: r[1] for r in S}
+for i, e in ST['smith'].items():
+    if 'e' not in e: continue
+    err += [f'essay {i}: {p}' for p in _es.problems(e, _nm.get(i, ''), _known, ST['src'])]
+    _f = f'tools/essays/{i}.txt'
+    if not os.path.isfile(_f) or [p.strip() for p in open(_f, encoding='utf-8').read().split('\n\n') if p.strip()] != e['e']: err.append(f'essay {i}: {_f} differs: run python3 tools/essays.py')
+    if e.get('es') != _es.stamp(e): warn.append(f'essay {i}: its notes have changed. Re-read it, then run python3 tools/essays.py --reviewed {i}')
 for w in warn: print('warn:', w)
 for e in err: print('ERROR:', e)
 print(f'{len(S)} smiths, {len(C)} schools, {len(L["edges"])} edges, {len(seen)} photos: {len(err)} errors, {len(warn)} warnings')
